@@ -27,7 +27,16 @@ let q: QuranDB | null = null, session: Session | null = null, engine: QuranCtcEn
 let loadP: Promise<void> | null = null, on = false, ourLast = -1, firstOf = new Map<string, number>();
 // Niveau du micro (pour voir si le son arrive vraiment)
 let micPeak = 0, micChunks = 0, quietSince = 0, lastChunkAt = 0, everHeard = false;
-const cap = new AudioCapture({ onChunk: (p, t) => { let m = 0; for (let i = 0; i < p.length; i += 2) { const a = Math.abs(p[i]); if (a > m) m = a; } micPeak = Math.max(m, micPeak * 0.7); micChunks++; lastChunkAt = performance.now(); if (m > 0.01) everHeard = true; if (on) engine?.pushAudio(p, t); }, onStatus: (s, w) => { if (s === 'interrupted' && on) st('Micro interrompu : ' + w); } });
+// Gain automatique : un micro trop faible (émulateur, écouteurs) est amené à un niveau normal avant la reconnaissance.
+let agcRef = 0.05, gain = 1;
+function agc(p: Float32Array, m: number): Float32Array {
+  agcRef = m > agcRef ? 0.6 * agcRef + 0.4 * m : Math.max(0.004, agcRef * 0.995); // suit les pics de voix (~2 s de mémoire)
+  const target = Math.min(30, Math.max(1, 0.35 / agcRef)); gain += (target - gain) * 0.2;
+  if (gain < 1.05) return p;
+  const o = new Float32Array(p.length); for (let i = 0; i < p.length; i++) { const v = p[i] * gain; o[i] = v > 0.98 ? 0.98 : v < -0.98 ? -0.98 : v; }
+  return o;
+}
+const cap = new AudioCapture({ onChunk: (p, t) => { let m = 0; for (let i = 0; i < p.length; i += 2) { const a = Math.abs(p[i]); if (a > m) m = a; } micPeak = Math.max(m, micPeak * 0.7); micChunks++; lastChunkAt = performance.now(); if (m > 0.002) everHeard = true; const q = agc(p, m); if (on) engine?.pushAudio(q, t); }, onStatus: (s, w) => { if (s === 'interrupted' && on) st('Micro interrompu : ' + w); } });
 
 function waitQuran(): Promise<void> {
   return new Promise(res => { const t = setInterval(() => { try { if (V.length === 6236 && W.length) { clearInterval(t); res(); } } catch { /* pas encore */ } }, 150); });
@@ -67,17 +76,17 @@ function syncMode() { if (session) session.setMode(MODE[document.body.dataset.mo
 function micMeter() {
   let e = document.getElementById('mlv'); if (!e) { e = document.createElement('div'); e.id = 'mlv'; document.body.appendChild(e); }
   if (!on) { e.hidden = true; return; } e.hidden = false;
-  const now = performance.now(), bars = '▁▂▃▄▅▆▇█', lv = Math.min(7, Math.floor(Math.sqrt(micPeak) * 9));
+  const now = performance.now(), bars = '▁▂▃▄▅▆▇█', db = 20 * Math.log10(Math.max(1e-6, micPeak)), lv = Math.max(0, Math.min(7, Math.round((db + 60) / 7)));
   let msg = '';
   if (!micChunks || now - lastChunkAt > 2500) msg = 'Micro : aucune donnée reçue';
-  else if (micPeak < 0.003) { if (!quietSince) quietSince = now; if (now - quietSince > 4000) msg = everHeard ? 'Micro : silence' : 'Micro : seulement du silence — le son de l’ordinateur n’arrive pas (voir Aide)'; }
+  else if (micPeak < 0.0005) { if (!quietSince) quietSince = now; if (now - quietSince > 4000) msg = everHeard ? 'Micro : silence' : 'Micro : seulement du silence — le son de l’ordinateur n’arrive pas (voir Aide)'; }
   else quietSince = 0;
-  e.textContent = '🎤 ' + bars.slice(0, lv + 1).padEnd(8, '·') + (msg ? '  ' + msg : '');
+  e.textContent = '🎤 ' + bars.slice(0, lv + 1).padEnd(8, '·') + (gain > 1.5 ? `  gain ×${Math.round(gain)}` : '') + (msg ? '  ' + msg : '');
   e.className = msg ? 'bad' : '';
 }
 setInterval(micMeter, 250);
 async function start() {
-  micChunks = 0; micPeak = 0; quietSince = 0; everHeard = false;
+  micChunks = 0; micPeak = 0; quietSince = 0; everHeard = false; agcRef = 0.05; gain = 1;
   const wb = $('wb');
   try {
     await load(); syncMode();
