@@ -25,12 +25,15 @@ export class LetterLocator {
   readonly o: Required<LocatorOptions>;
   private H: number[] = []; private lastEmit = -1; private sawBlank = true;
   private p = -1; private locked = false; private hinted = false; private jumpVotes: { at: number; n: number } | null = null;
-  private idx7 = new Map<number, number[]>(); private idx5 = new Map<number, number[]>();
+  private idx7: Float64Array; private idx5: Float64Array;
   private conf: Int8Array;
   letters = 0; jumps = 0;
   constructor(private ids: Int32Array, private blank: number, vocabSize: number, confGroups: number[][] = [], o: LocatorOptions = {}) {
     this.o = { K: 24, minLetters: 8, maxErr: 0.25, margin: 3, jumpMargin: 3, peak: 0.35, back: 12, fwd: 45, ...o };
-    for (let i = 0; i < ids.length; i++) { const k7 = this.key(i, 7); if (k7 >= 0) push(this.idx7, k7, i); const k5 = this.key(i, 5); if (k5 >= 0) push(this.idx5, k5, i); }
+    // Index compact (≈ 5 Mo) : chaque entrée = clé × 2^19 + position, triées ; recherche par dichotomie.
+    if (ids.length >= P) throw new Error('corpus trop grand pour l\'index');
+    const build = (n: number) => { const a = new Float64Array(ids.length); let m = 0; for (let i = 0; i < ids.length; i++) { const k = this.key(i, n); if (k >= 0) a[m++] = k * P + i; } return a.slice(0, m).sort(); };
+    this.idx5 = build(5); this.idx7 = build(7);
     this.conf = new Int8Array(vocabSize * vocabSize);
     for (const g of confGroups) for (const a of g) for (const b of g) if (a !== b) this.conf[a * vocabSize + b] = 1;
     this.V = vocabSize;
@@ -38,8 +41,14 @@ export class LetterLocator {
   private V: number;
   private key(end: number, n: number, src: ArrayLike<number> = this.ids): number {
     if (end - n + 1 < 0) return -1; let k = 0;
-    for (let j = end - n + 1; j <= end; j++) { const v = src[j]; if (v < 0) return -1; k = k * 37 + v; }
+    for (let j = end - n + 1; j <= end; j++) { const v = src[j]; if (v < 0) return -1; k = (k * 37 + v) % HMOD; }
     return k;
+  }
+  /** Positions (fins de n-gramme) ayant cette clé, ou null s'il y en a plus de `max`. */
+  private lookup(a: Float64Array, k: number, max: number): number[] | null {
+    let lo = 0, hi = a.length; const lowV = k * P; while (lo < hi) { const mid = (lo + hi) >> 1; if (a[mid] < lowV) lo = mid + 1; else hi = mid; }
+    const out: number[] = []; for (let i = lo; i < a.length && Math.floor(a[i] / P) === k; i++) { if (out.length >= max) return null; out.push(a[i] - k * P); }
+    return out;
   }
   reset() { this.H = []; this.lastEmit = -1; this.sawBlank = true; this.p = -1; this.locked = false; this.hinted = false; this.jumpVotes = null; }
   /** Départ connu : la prochaine lettre attendue est `index`. */
@@ -89,10 +98,10 @@ export class LetterLocator {
   }
   private candidates(): number[] {
     const H = this.H, out = new Set<number>();
-    for (const [n, idx] of [[7, this.idx7], [5, this.idx5]] as [number, Map<number, number[]>][]) {
+    for (const [n, idx] of [[7, this.idx7], [5, this.idx5]] as [number, Float64Array][]) {
       for (const skip of [...new Set([0, 1, this.tent, this.tent + 1])]) { // aussi sans la dernière lettre, et en s'arrêtant aux lettres sûres
-        if (H.length - skip < n) continue; const k = this.key(H.length - 1 - skip, n, H); const l = idx.get(k); if (!l) continue;
-        if (l.length > 400) continue; for (const e of l) out.add(e + skip);
+        if (H.length - skip < n) continue; const k = this.key(H.length - 1 - skip, n, H); if (k < 0) continue; const l = this.lookup(idx, k, 400); if (!l) continue;
+        for (const e of l) out.add(e + skip);
       }
       if (out.size) break;
     }
@@ -134,7 +143,7 @@ export class LetterLocator {
     return { index: this.p, locked: this.locked, cost: best.c, margin: second - best.c, letters: L, jumped };
   }
 }
-function push(m: Map<number, number[]>, k: number, v: number) { const l = m.get(k); if (l) l.push(v); else m.set(k, [v]); }
+const P = 524288, HMOD = 134217689; // 2^19 positions ; clés < 2^27 (5 lettres exactes, 7 lettres hachées)
 
 /**
  * Flux de lettres « sûres + provisoires » à partir de passes successives du modèle sur une fenêtre glissante.

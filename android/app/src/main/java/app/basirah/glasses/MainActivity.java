@@ -9,6 +9,7 @@ import android.view.KeyEvent;
 import android.view.View;
 import android.view.WindowManager;
 import android.webkit.PermissionRequest;
+import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
@@ -41,6 +42,8 @@ public class MainActivity extends Activity {
     }).build();
     web.setWebViewClient(new WebViewClient() {
       @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest req) { return loader.shouldInterceptRequest(req.getUrl()); }
+      // La page a planté (mémoire) : on la recharge au lieu de fermer l'application
+      @Override public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) { web = null; recreate(); return true; }
     });
     web.setWebChromeClient(new WebChromeClient() {
       @Override public void onPermissionRequest(PermissionRequest req) {
@@ -91,5 +94,5 @@ public class MainActivity extends Activity {
     js("window.basirahKey&&window.basirahKey('" + a + "')"); return true;
   }
   private void js(String s) { web.evaluateJavascript(s, null); }
-  @Override protected void onDestroy() { if (web != null) web.destroy(); super.onDestroy(); }
+  @Override protected void onDestroy() { try { if (web != null) web.destroy(); } catch (Exception ignored) {} super.onDestroy(); }
 }

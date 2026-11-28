@@ -68,6 +68,7 @@ function load(): Promise<void> {
       } else st(v.live ? 'Recherche de la position…' : 'À l’écoute… récitez');
     });
     await engine.load();
+    st('Préparation du Coran…'); await new Promise(r => setTimeout(r, 30)); const t0 = performance.now(); if (engine.vocab) session.prepareCtc(engine.vocab); console.log('index Coran', Math.round(performance.now() - t0), 'ms');
     syncMode(); st('Moteur Basirah prêt (hors ligne).');
   })();
 }

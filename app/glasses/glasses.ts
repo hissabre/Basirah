@@ -61,7 +61,7 @@ let listening = false, micErr = '', level = 0;
 const rms = (p: Float32Array) => { let s = 0; for (let i = 0; i < p.length; i += 4) s += p[i] * p[i]; return Math.sqrt(s / (p.length / 4)); };
 session.attachEngine(engine, 'ctc');
 engine.on('state', (s, w) => { if (s === 'loading-model') loadMsg = w; if (s === 'error') engineErr = w; render(); });
-engine.load().then(() => { engineReady = true; render(); }).catch(e => { engineErr = (e as Error).message; render(); });
+engine.load().then(() => { if (engine.vocab) session.prepareCtc(engine.vocab); engineReady = true; render(); }).catch(e => { engineErr = (e as Error).message; render(); });
 
 // ── Écrans ───────────────────────────────────────────────────────────────────
 type Screen = 'home' | 'recite' | 'settings' | 'pick' | 'help';

@@ -1,5 +1,4 @@
 import type { RecognitionEngine, RecognitionResult, RecognizerState, CtcVocab } from '../types.ts';
-import { buildTokenCorpus } from '../decoder/ctc-tracker.ts';
 import { LetterLocator, LetterStream, type LocatorOptions } from '../decoder/letter-locator.ts';
 import { buildLetterCorpus, type LetterCorpus } from '../quran/letters.ts';
 import { QuranDB } from '../quran/db.ts';
@@ -105,13 +104,15 @@ export class Session {
     this.emit();
   }
   /** Corpus de lettres + suivi, construits une fois par vocabulaire de modèle (≈ 0,3 s). */
+  /** À appeler dès que le moteur est chargé : prépare le corpus et l'index avant la première écoute. */
+  prepareCtc(v: CtcVocab) { this.ensureCtc(v); }
   private ensureCtc(v: CtcVocab) {
     if (this.ctc && this.ctc.vocab === v) return this.ctc;
     const id = new Map<string, number>(); v.tokens.forEach((t, i) => { if (i !== v.blank && !v.fold.includes(i) && t) id.set(t, i); });
     const lc = buildLetterCorpus(this.d.quran, ch => id.has(ch));
-    const tc = buildTokenCorpus(lc.units, id, v.blank, v.tokens.length, 99);
+    const ids = new Int32Array(lc.units.length); for (let i = 0; i < ids.length; i++) ids[i] = id.get(lc.units[i].t) ?? -1;
     const groups = ['سثص', 'ذزظض', 'تط', 'كق', 'حهخ', 'عغ', 'دض', 'اء'].map(g => [...g].map(c => id.get(c)).filter((x): x is number => x !== undefined));
-    const tr = new LetterLocator(tc.ids, v.blank, v.tokens.length, groups, { maxErr: 0.4, ...this.trackerOptions });
+    const tr = new LetterLocator(ids, v.blank, v.tokens.length, groups, { maxErr: 0.4, ...this.trackerOptions });
     this.ctc = { vocab: v, tr, ls: new LetterStream(1.0), lc, fold: new Float32Array(v.tokens.length), blank: v.blank };
     this.note(`suivi acoustique : ${lc.units.length} lettres, vocabulaire ${v.tokens.length} (${[...id.keys()].join('')})`);
     if (this.pos) tr.startAt(lc.wordFirst[this.pos.index]);
