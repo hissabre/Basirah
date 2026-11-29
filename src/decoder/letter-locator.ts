@@ -151,10 +151,12 @@ const P = 524288, HMOD = 134217689; // 2^19 positions ; clés < 2^27 (5 lettres 
  * Raccord entre passes : la dernière lettre sûre est retrouvée (même lettre, ± 0,12 s) et on continue après elle.
  */
 export class LetterStream {
-  committed: { id: number; t: number }[] = [];
+  committed: { id: number; t: number }[] = []; private cutoff = -Infinity;
   constructor(public commitSec = 1.0) {}
-  reset() { this.committed = []; }
+  /** Oublie tout ; si `before` est donné, les lettres entendues avant cet instant sont ignorées (même si une passe les revoit). */
+  reset(before?: number) { this.committed = []; this.cutoff = before ?? -Infinity; }
   update(L: { id: number; t: number }[], end: number): { ids: number[]; tent: number } {
+    if (this.cutoff > -Infinity) L = L.filter(x => x.t > this.cutoff);
     const C = this.committed, last = C[C.length - 1];
     let fresh = L.filter(x => x.t <= end - this.commitSec);
     if (last) {

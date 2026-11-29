@@ -106,6 +106,9 @@ export class Session {
   /** Corpus de lettres + suivi, construits une fois par vocabulaire de modèle (≈ 0,3 s). */
   /** À appeler dès que le moteur est chargé : prépare le corpus et l'index avant la première écoute. */
   prepareCtc(v: CtcVocab) { this.ensureCtc(v); }
+  private lastAudioEnd = 0;
+  /** Oublie ce qui a été entendu jusqu'ici (ex. une formule de prière qui n'est pas du Coran) : le suivi repart sur la suite. */
+  forgetHeard() { if (!this.ctc) return; this.ctc.ls.reset(this.lastAudioEnd); this.ctc.tr.reset(); this.pos = null; this.liveP = null; this.heard = ''; this.status = 'searching'; }
   private ensureCtc(v: CtcVocab) {
     if (this.ctc && this.ctc.vocab === v) return this.ctc;
     const id = new Map<string, number>(); v.tokens.forEach((t, i) => { if (i !== v.blank && !v.fold.includes(i) && t) id.set(t, i); });
@@ -120,7 +123,7 @@ export class Session {
   }
   /** Moteur acoustique : chaque image (≈ 40 ms) fait avancer le suivi dans le texte du Coran ; la position n'est confirmée que verrouillée. */
   private onCtc(r: RecognitionResult) {
-    const c = r.ctc; if (!c || !c.letters) return;
+    const c = r.ctc; if (!c || !c.letters) return; this.lastAudioEnd = c.end ?? r.audioEnd;
     const k = this.ensureCtc(c.vocab), { tr, lc } = k;
     const h = k.ls.update(c.letters, c.end ?? r.audioEnd), out = tr.setHistory(h.ids, h.tent);
     this.heard = h.ids.slice(-40).map(i => c.vocab.tokens[i]).join('');
