@@ -2,7 +2,7 @@
 name: khutbah-e2e-mt
 on:
   workflow_dispatch: {}
-  push: { paths: ['.github/workflows/khutbah-e2e-mt.yml', 'tools/khutbah/quran_spot.py'] }
+  push: { paths: ['.github/workflows/khutbah-e2e-mt.yml'] }
 permissions: { contents: write }
 jobs:
   mt:
@@ -12,9 +12,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { model: llm-gemma3-4b, n: 4 }
-          - { model: llm-qwen3-4b, n: 4 }
-          - { model: llm-gemma3-12b, n: 2 }
+          - { model: llm-gemma3n-e4b, n: 4 }
+          - { model: llm-gemma3n-e2b, n: 4 }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4

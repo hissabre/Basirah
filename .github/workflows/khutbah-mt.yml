@@ -2,7 +2,7 @@
 name: khutbah-mt
 on:
   workflow_dispatch: {}
-  push: { paths: ['.github/workflows/khutbah-mt.yml', 'tools/khutbah/bench_mt.py', 'tools/khutbah/arfix.py'] }
+  push: { paths: ['.github/workflows/khutbah-mt.yml'] }
 permissions: { contents: write }
 jobs:
   mt:

@@ -114,6 +114,8 @@ def make(model):
             'llm-qwen3-4b': 'https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF/resolve/main/Qwen3-4B-Instruct-2507-Q4_K_M.gguf',
             'llm-gemma3-4b': 'https://huggingface.co/ggml-org/gemma-3-4b-it-GGUF/resolve/main/gemma-3-4b-it-Q4_K_M.gguf',
             'llm-gemma3-12b': 'https://huggingface.co/ggml-org/gemma-3-12b-it-GGUF/resolve/main/gemma-3-12b-it-Q4_K_M.gguf',
+            'llm-gemma3n-e4b': 'https://huggingface.co/unsloth/gemma-3n-E4B-it-GGUF/resolve/main/gemma-3n-E4B-it-Q4_K_M.gguf',
+            'llm-gemma3n-e2b': 'https://huggingface.co/unsloth/gemma-3n-E2B-it-GGUF/resolve/main/gemma-3n-E2B-it-Q4_K_M.gguf',
         }[model]
         path = '/tmp/model.gguf'
         if not os.path.exists(path): urllib.request.urlretrieve(gguf, path)
