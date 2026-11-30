@@ -1,0 +1,878 @@
+{
+ "summary": {
+  "model": "llm-gemma3-4b",
+  "source": "asr+quran",
+  "docs": 4,
+  "chrf": 54.05331651362222,
+  "bleu": 12.020400679904107,
+  "words_per_s": 2.758050442205104,
+  "load_s": 11.654060363769531,
+  "cpu": 4
+ },
+ "rows": [
+  {
+   "key": "1435-03-22_x",
+   "imam": null,
+   "chunks": 118,
+   "src_words": 1695,
+   "secs": 623.9777503013611,
+   "words_per_s": 2.7164430128820616,
+   "chrf": 48.98767853713338,
+   "bleu": 8.086977055234039,
+   "sample": [
+    {
+     "ar": "يخطب الشيخ صالح يُحمدُ في السرَّاء والضرَّاء، وتمتنُّ له الخلائقُ في البأساء والنَّعماء",
+     "en": "The Sheikh Saleh speaks with excellence in times of ease and hardship, and all creation benefits from his words whether times are good or bad."
+    },
+    {
+     "ar": "أفعالُه سبحانَه لحِكَم، وهي للمؤمن في كل أحواله نِعَم يُداوِلُ المُلكَ ويدبِّرُ الملكوت، ليعلمَ الخلقُ بأنه وحدَه الحيُّ الدائِمُ الذي لا يموت",
+     "en": "His actions, may His Glory be upon Him, have wisdom behind them, and these wisdoms are a blessing for the believer in all circumstances. He exchanges dominion and governs the kingdom, so that the creation may know that He alone is the Ever-Living, the Never-Decreasing, who does not die."
+    },
+    {
+     "ar": "أشهد أن لا إله إلا الله وحده لا شريك له يعطي المال وينزعه",
+     "en": "I bear witness that there is no god except Allah, alone without any partners. He gives and He takes away."
+    },
+    {
+     "ar": "ويهب الملك ويرفعه وينزل البلاء ويدفعه مقاديره لا تستثني أحدا وقضاؤه نافذٌ في خلقه أزلًا وسرمدًا",
+     "en": "And Allah, the King, raises and lowers, and removes affliction and pushes it away with His decrees. His dominion extends over all things, and His judgment is absolute and eternal in the creation of all beings."
+    },
+    {
+     "ar": "وأشهد أن محمدًا عبد الله ورسوله كان رحيله أعزَّ رحيل وفي وفاته عزاءٌ وسلوى عماً مضى في ذلك السبيل",
+     "en": "And I bear witness that Muhammad is a slave of Allah and His messenger, and his passing away is the most beloved departure, and his death is a source of comfort and solace for those who have gone before him on this path."
+    },
+    {
+     "ar": "صلى الله وسلم وبارك عليه وصلى على آله السادة وأصحابه الذين كانوا في الخير أئمةًا وقادة",
+     "en": "May Allah bless and peace be upon him and his family, and upon his esteemed companions and those who were leaders in goodness, the Imams and leaders."
+    },
+    {
+     "ar": "وعلى من تبعهم بإحسانٍ إلى يوم الدين أما بعد أيها المسلمون أوصيكم ونفسي بالتقوى",
+     "en": "And to those who follow them [the Prophet ﷺ and his companions] with good conduct until the Day of Judgment. Now, O Muslims, I advise you and myself with taqwa – with God’s awareness and fear."
+    },
+    {
+     "ar": "فإنَّها الزَّادُ الذي يبقى، والعُدَّة للحياة الأخرى مع التقوى لا يضيرُك ما فقت، ومع فقدها لا ينفعُك ما اكتسبت",
+     "en": "Indeed, it is the sustenance that remains, and the preparation for the Hereafter with piety. It does not harm you if you are afflicted, and if you lose it, it does not benefit you what you have acquired."
+    },
+    {
+     "ar": "واتَّقوا يوماً تُرجعون فيه إلى الله، ثم توفَّى كلُّ نفسٍ ما كسبت وهم لا يُظلمون",
+     "en": "[Qur'an 2:281] And fear a Day when you will be returned to Allah. Then every soul will be compensated for what it earned, and they will not be treated unjustly."
+    },
+    {
+     "ar": "التقوى أمانٌ عند البلايا، وذخرٌ عند الرزايا، وعصمةٌ من الدنايا، فاتقوا الله رحمكم الله،",
+     "en": "Taqwa is safety in times of affliction, a reserve in times of hardship, and protection from wrongdoing. So fear Allah, may He have mercy upon us, and fear Allah."
+    },
+    {
+     "ar": "ولا تغُرَّنَّكم الحياةُ الدنيا، ولا يغُرَّنَّكم بالله الغرور",
+     "en": "[Qur'an 31:33] O mankind, fear your Lord and fear a Day when no father will avail his son, nor will a son avail his father at all. Indeed, the promise of Allah is truth, so let not the worldly life delude you and be not deceived about Allah by the Deceiver."
+    },
+    {
+     "ar": "الدنيا ظلٌ زائل وعرضٌ حائل",
+     "en": "This world is a fleeting shadow and a passing appearance."
+    },
+    {
+     "ar": "يا قوم إنما هذه الحياة الدنيا متاع وإن الآخرة هي دار القرار",
+     "en": "[Qur'an 40:39] O my people, this worldly life is only [temporary] enjoyment, and indeed, the Hereafter - that is the home of [permanent] settlement."
+    },
+    {
+     "ar": "الموت في هذه الدنيا نهاية كل حي وختام كل شيء كل من عليها فان",
+     "en": "Death in this world is the end of every living thing and the conclusion of all things upon it; everything that exists therein is transient."
+    },
+    {
+     "ar": "ويبقى وجه ربك ذو الجلال والإكرام",
+     "en": "[Qur'an 55:27] And there will remain the Face of your Lord, Owner of Majesty and Honor."
+    },
+    {
+     "ar": "وما جعلنا لبشرٍ من قبلك الخُلد أَفَإِن مِتَّ فَهُمُ الْخَالِدُونَ",
+     "en": "[Qur'an 21:34] And We did not grant to any man before you eternity [on earth]; so if you die - would they be eternal?"
+    },
+    {
+     "ar": "أيها المسلمون الرحيل عن هذه الحياة ووداع الأحياء هو القدر الذي ليس عنه مناص",
+     "en": "O Muslims, departing from this life and saying farewell to the living is a decree from Allah, from which there is no escape."
+    },
+    {
+     "ar": "والحتم الذي لا مهرب منه ولا خلاص خطته الأقلام وأوقعته المقادير فهو قدر الحياة والأحياء",
+     "en": "And that which is inevitable, from which there is no escape nor release, its plan was written by the pens and decreed by fate – it is the decree of life and of all who live."
+    },
+    {
+     "ar": "ومنتهى الخلائق ومآل الأشياء وهو المُصيبةُ التي قال الله عنها",
+     "en": "“And this is the end of all creation, and the destination of all things, and it is the affliction that Allah has spoken of.”"
+    },
+    {
+     "ar": "فأصابتكم مُصيبةُ الموت",
+     "en": "[Qur'an 5:106] O you who have believed, testimony [should be taken] among you when death approaches one of you at the time of bequest - [that of] two just men from among you or two others from outside if you are traveling through the land and the disaster of death should strike you. Detain them after the prayer and let them both swear by Allah if you doubt [their testimony, saying], \"We will not exchange our oath for a price, even if he should be a near relative, and we will not withhold the testimony of Allah. Indeed, we would then be of the sinful.\""
+    },
+    {
+     "ar": "ورغم يقين الخلق به وانتِظارهم له إلا أن لحضوره هيبة ولوقعه في النفس رهبة",
+     "en": "Despite the certainty of its coming and their anticipation of it, its presence evokes awe and a sense of reverence in the hearts of people."
+    },
+    {
+     "ar": "يترك حضوره في النفوس كسارًا وأحزانًا ويُخلِّف مروره في الأفئدة لوعةً وأشجانًا",
+     "en": "His presence leaves in hearts a shattering and grief, and his passing leaves in the souls a longing and anguish."
+    },
+    {
+     "ar": "ولئن استحكم الحزن على النفس لوفاة حبيبٍ أو قريب فإن الخطب يجل والمصيبة تعظم",
+     "en": "And if sorrow were to tighten its grip upon the soul due to the loss of a beloved friend or relative, then the speech [of the Imam] is a balm and the affliction is magnified."
+    },
+    {
+     "ar": "حين يخطف الموت الأمهات والآباء والعلماء والفضلاء فكيف إذا غيَّب الموت قائداً وحاكماً لبلد",
+     "en": "When death takes mothers, fathers, scholars, and the learned, how then if death takes a leader and a ruler of a country?"
+    },
+    {
+     "ar": "وإماماً وملكاً لدولة ورمزاً لأمة ولقد رُزِئت هذه البلاد المملكة العربية السعودية يوم أمس بوفاة ملكها خادم الحرمين الشريفين الملك عبد الله بن عبد العزيز آل سعود",
+     "en": "And a leader and a sovereign and a symbol of a nation. Yesterday, the Kingdom of Saudi Arabia was saddened by the passing of its Custodian of the Two Holy Mosques, King Abdullah bin Abdulaziz Al Saud."
+    },
+    {
+     "ar": "رحم الله منه الجسد والروح وأقال الله عثاره وأعلى في الجنة مقامه وتغمَّده بواسع عفوه وسكب عليه من فيوض رحماته",
+     "en": "May Allah have mercy on his body and soul, and may He remove his hardships and elevate his status in Paradise, and may He envelop him in the vastness of His forgiveness, and may He pour upon him the springs of His mercy."
+    },
+    {
+     "ar": "وأخلف الله على بلادنا والمسلمين خيرا فقده العرب والمسلمون وافتقدت هيبته الأمم والدول",
+     "en": "And Allah has granted us and the Muslims good fortune in our land, but the Arabs and Muslims have lost it, and the prestige of nations and states has been lost to it."
+    },
+    {
+     "ar": "وافتقدت حزمه المواقف والأزمات إلا أن عزاءنا في أثره الخالد وتركته الباقية وأعماله الشاهدة",
+     "en": "And I missed the firmness of stances and crises, except for our solace in his eternal legacy and his lasting remains, and his deeds that stand as witnesses."
+    },
+    {
+     "ar": "تشهد بذلك مآذن المسجد الحرام وسواريه ومطاف الكعبة الشريفة وأروقة الصلاة ومباني مسجد النبي صلى الله عليه وسلم وساحاته",
+     "en": "Bearing witness to this are the minarets of the Grand Mosque, its guards, the Kaaba’s sacred pathway, the prayer corridors, the buildings of the Prophet’s Mosque, and its courtyards."
+    },
+    {
+     "ar": "وتعترف بفضله حدود البلاد التي بعون الله أمَّنها وأرجاء الدولة التي بتوفيق الله نمَّاها وأصلحها",
+     "en": "And you acknowledge His favor in the lands secured by His help, and the expanses of the state nurtured by His grace, and improved and made right."
+    },
+    {
+     "ar": "والتعليم الذي أعلى من شأوه وصروح الصحة التي شادها حقٌّ علينا أن ندعو له ونكثر",
+     "en": "And the education which elevates its stature and the hospitals which it has built are a right upon us, so we should call for its goodness and increase our supplications for it."
+    },
+    {
+     "ar": "حقٌّ علينا أن ندعو له ونكثر فقد كان كثيرًا ما يسأل شعبه الدعوات",
+     "en": "It is incumbent upon us to call upon him and increase our invocations, for he was often asked by his people to make du’a (supplication)."
+    },
+    {
+     "ar": "ويأمل منهم أن يسأل الله له العافية والرحمات",
+     "en": "And he hopes that Allah will grant him wellness and blessings of mercy."
+    },
+    {
+     "ar": "إنا لله وإنا إليه راجعون",
+     "en": "[Qur'an 2:156] Who, when disaster strikes them, say, \"Indeed we belong to Allah, and indeed to Him we will return.\""
+    },
+    {
+     "ar": "ولا حول ولا قوة إلا بالله العلي العظيم اللهم أجرنا في مصيبتنا واخلف علينا خيرًا منه",
+     "en": "And there is no power and no might except Allah, the Almighty and the Most Great. O Allah, grant us security in our affliction and replace it with something better."
+    },
+    {
+     "ar": "أحسن الله عزاءنا وعزاءكم وجبر مصابنا ومصابكم وَأَخْلَفَ عَلَيْنَا خَيْرًا وَلَا نَقُولُ إِلَّا مَا يُرْضِي رَبَّنَا",
+     "en": "May Allah grant us and you the best of condolences, and may He heal our wounds and yours. And may He have granted us better than we deserve, and we say only what pleases our Lord."
+    },
+    {
+     "ar": "وَالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ",
+     "en": "[Qur'an 37:182] And praise to Allah, Lord of the worlds."
+    },
+    {
+     "ar": "أيها المسلمون منذ ثلاثة قرون وحين مكَّن الله لهذه الأسرة الحاكمة الكريمة على هذه الأرض الطيبة",
+     "en": "O Muslims, for three centuries now, Allah has granted this noble and esteemed ruling family dominion over this good land."
+    },
+    {
+     "ar": "المملكة العربية السعودية والحكام والأمراء منها يتعاقبون في الحكم والقيام بمسؤولياته ما غاب منهم سيدٌ إلا قام سيدٌ ققولٌ لما قال الكرامُ فعولُّ",
+     "en": "The Kingdom of Saudi Arabia and its rulers and princes are held accountable for their governance and the responsibilities associated with it. Whoever is absent from them, a replacement will arise. When the noble ones spoke, their actions followed."
+    },
+    {
+     "ar": "وحين ولدت هذه البلاد ولدت واقفة وسرعان ما أصبحت شابةً ولم تزل",
+     "en": "And when this land was born, it was born standing, and it quickly became young, and it has never ceased to be so."
+    }
+   ],
+   "fr": [
+    {
+     "ar": "يخطب الشيخ صالح يُحمدُ في السرَّاء والضرَّاء، وتمتنُّ له الخلائقُ في البأساء والنَّعماء",
+     "fr": "The Sheikh Saleh speaks with sincerity in times of ease and hardship, and all creation benefits from his wisdom whether in good times or bad."
+    },
+    {
+     "ar": "أفعالُه سبحانَه لحِكَم، وهي للمؤمن في كل أحواله نِعَم يُداوِلُ المُلكَ ويدبِّرُ الملكوت، ليعلمَ الخلقُ بأنه وحدَه الحيُّ الدائِمُ الذي لا يموت",
+     "fr": "His actions, Glory be to Him, have wisdom behind them, and they are a blessing for the believer in all his circumstances. He exchanges dominion and governs the kingdom, so that the creation may know that He alone is the Eternal Living One who never dies."
+    },
+    {
+     "ar": "أشهد أن لا إله إلا الله وحده لا شريك له يعطي المال وينزعه",
+     "fr": "Je témoigne qu’il n’y a de divinité digne d’être adorée qu’Allah, Seul, sans associé. Il donne la richesse et il l’enlève."
+    },
+    {
+     "ar": "ويهب الملك ويرفعه وينزل البلاء ويدفعه مقاديره لا تستثني أحدا وقضاؤه نافذٌ في خلقه أزلًا وسرمدًا",
+     "fr": "And Allah, the King, raises and lowers, brings forth affliction and removes it, guiding all with His decrees. His judgment is absolute and effective in all creation, eternally and forever."
+    },
+    {
+     "ar": "وأشهد أن محمدًا عبد الله ورسوله كان رحيله أعزَّ رحيل وفي وفاته عزاءٌ وسلوى عماً مضى في ذلك السبيل",
+     "fr": "Je témoigne qu’Muhammad est l’esclave d’Allah et Son messager, et son départ est le plus noble des départs, et sa mort est du deuil et du réconfort pour un bienfaiteur qui a suivi ce chemin."
+    },
+    {
+     "ar": "صلى الله وسلم وبارك عليه وصلى على آله السادة وأصحابه الذين كانوا في الخير أئمةًا وقادة",
+     "fr": "Peace be upon Allah, His Messenger ﷺ, and upon him and his family, O Companions and those who followed in their righteousness – leaders and guides among those who were in good."
+    },
+    {
+     "ar": "وعلى من تبعهم بإحسانٍ إلى يوم الدين أما بعد أيها المسلمون أوصيكم ونفسي بالتقوى",
+     "fr": "And to those who follow them [the Prophet ﷺ and his companions] with good deeds, until the Day of Judgment. As for you, O Muslims, I advise you and myself with piety."
+    },
+    {
+     "ar": "فإنَّها الزَّادُ الذي يبقى، والعُدَّة للحياة الأخرى مع التقوى لا يضيرُك ما فقت، ومع فقدها لا ينفعُك ما اكتسبت",
+     "fr": "Indeed, it is the sustenance that remains, and the preparation for the Hereafter with piety. It does not harm you if you are faced with adversity, and it does not avail you if you lose it, with piety."
+    },
+    {
+     "ar": "واتَّقوا يوماً تُرجعون فيه إلى الله، ثم توفَّى كلُّ نفسٍ ما كسبت وهم لا يُظلمون",
+     "fr": "[Coran 2:281] Et craignez le jour où vous serez ramenés vers Allah. Alors chaque âme sera pleinement rétribuée de ce qu'elle aura acquis. Et ils ne seront point lésés."
+    },
+    {
+     "ar": "التقوى أمانٌ عند البلايا، وذخرٌ عند الرزايا، وعصمةٌ من الدنايا، فاتقوا الله رحمكم الله،",
+     "fr": "Taqwa is safety in times of affliction, a reserve in times of hardship, and protection from evil deeds. So fear Allah, have mercy on us."
+    }
+   ],
+   "hyp_full": "The Sheikh Saleh speaks with excellence in times of ease and hardship, and all creation benefits from his words whether times are good or bad. His actions, may His Glory be upon Him, have wisdom behind them, and these wisdoms are a blessing for the believer in all circumstances. He exchanges dominion and governs the kingdom, so that the creation may know that He alone is the Ever-Living, the Never-Decreasing, who does not die. I bear witness that there is no god except Allah, alone without any partners. He gives and He takes away. And Allah, the King, raises and lowers, and removes affliction and pushes it away with His decrees. His dominion extends over all things, and His judgment is absolute and eternal in the creation of all beings. And I bear witness that Muhammad is a slave of Allah and His messenger, and his passing away is the most beloved departure, and his death is a source of comfort and solace for those who have gone before him on this path. May Allah bless and peace be upon him and his family, and upon his esteemed companions and those who were leaders in goodness, the Imams and leaders. And to those who follow them [the Prophet ﷺ and his companions] with good conduct until the Day of Judgment. Now, O Muslims, I advise you and myself with taqwa – with God’s awareness and fear. Indeed, it is the sustenance that remains, and the preparation for the Hereafter with piety. It does not harm you if you are afflicted, and if you lose it, it does not benefit you what you have acquired. [Qur'an 2:281] And fear a Day when you will be returned to Allah. Then every soul will be compensated for what it earned, and they will not be treated unjustly. Taqwa is safety in times of affliction, a reserve in times of hardship, and protection from wrongdoing. So fear Allah, may He have mercy upon us, and fear Allah. [Qur'an 31:33] O mankind, fear your Lord and fear a Day when no father will avail his son, nor will a son avail his father at all. Indeed, the promise of Allah is truth, so let not the worldly life delude you and be not deceived about Allah by the Deceiver. This world is a fleeting shadow and a passing appearance. [Qur'an 40:39] O my people, this worldly life is only [temporary] enjoyment, and indeed, the Hereafter - that is the home of [permanent] settlement. Death in this world is the end of every living thing and the conclusion of all things upon it; everything that exists therein is transient. [Qur'an 55:27] And there will remain the Face of your Lord, Owner of Majesty and Honor. [Qur'an 21:34] And We did not grant to any man before you eternity [on earth]; so if you die - would they be eternal? O Muslims, departing from this life and saying farewell to the living is a decree from Allah, from which there is no escape. And that which is inevitable, from which there is no escape nor release, its plan was written by the pens and decreed by fate – it is the decree of life and of all who live. “And this is the end of all creation, and the destination of all things, and it is the affliction that Allah has spoken of.” [Qur'an 5:106] O you who have believed, testimony [should be taken] among you when death approaches one of you at the time of bequest - [that of] two just men from among you or two others from outside if you are traveling through the land and the disaster of death should strike you. Detain them after the prayer and let them both swear by Allah if you doubt [their testimony, saying], \"We will not exchange our oath for a price, even if he should be a near relative, and we will not withhold the testimony of Allah. Indeed, we would then be of the sinful.\" Despite the certainty of its coming and their anticipation of it, its presence evokes awe and a sense of reverence in the hearts of people. His presence leaves in hearts a shattering and grief, and his passing leaves in the souls a longing and anguish. And if sorrow were to tighten its grip upon the soul due to the loss of a beloved friend or relative, then the speech [of the Imam] is a balm and the affliction is magnified. When death takes mothers, fathers, scholars, and the learned, how then if death takes a leader and a ruler of a country? And a leader and a sovereign and a symbol of a nation. Yesterday, the Kingdom of Saudi Arabia was saddened by the passing of its Custodian of the Two Holy Mosques, King Abdullah bin Abdulaziz Al Saud. May Allah have mercy on his body and soul, and may He remove his hardships and elevate his status in Paradise, and may He envelop him in the vastness of His forgiveness, and may He pour upon him the springs of His mercy. And Allah has granted us and the Muslims good fortune in our land, but the Arabs and Muslims have lost it, and the prestige of nations and states has been lost to it. And I missed the firmness of stances and crises, except for our solace in his eternal legacy and his lasting remains, and his deeds that stand as witnesses. Bearing witness to this are the minarets of the Grand Mosque, its guards, the Kaaba’s sacred pathway, the prayer corridors, the buildings of the Prophet’s Mosque, and its courtyards. And you acknowledge His favor in the lands secured by His help, and the expanses of the state nurtured by His grace, and improved and made right. And the education which elevates its stature and the hospitals which it has built are a right upon us, so we should call for its goodness and increase our supplications for it. It is incumbent upon us to call upon him and increase our invocations, for he was often asked by his people to make du’a (supplication). And he hopes that Allah will grant him wellness and blessings of mercy. [Qur'an 2:156] Who, when disaster strikes them, say, \"Indeed we belong to Allah, and indeed to Him we will return.\" And there is no power and no might except Allah, the Almighty and the Most Great. O Allah, grant us security in our affliction and replace it with something better. May Allah grant us and you the best of condolences, and may He heal our wounds and yours. And may He have granted us better than we deserve, and we say only what pleases our Lord. [Qur'an 37:182] And praise to Allah, Lord of the worlds. O Muslims, for three centuries now, Allah has granted this noble and esteemed ruling family dominion over this good land. The Kingdom of Saudi Arabia and its rulers and princes are held accountable for their governance and the responsibilities associated with it. Whoever is absent from them, a replacement will arise. When the noble ones spoke, their actions followed. And when this land was born, it was born standing, and it quickly became young, and it has never ceased to be so. It is remarkable that a young man, his age three hundred years, and this could not have continued, and it is only through the grace of Allah, His will, that good has been bestowed upon this land and its people. Those who are the bedrock of the Arab people and the foundation of Islam, and the path upon which this land has traveled, and the building upon which this country was established. [Qur'an 9:109] Then is one who laid the foundation of his building on righteousness [with fear] from Allah and [seeking] His approval better or one who laid the foundation of his building on the edge of a bank about to collapse, so it collapsed with him into the fire of Hell? And Allah does not guide the wrongdoing people. For the Messenger of Allah, in elevating His religion, establishing His law, and expanding His word, and it will remain as long as he continues on this path. And it will continue as long as you maintain this foundation, and it is a beautiful state and a good fortune that kings and princes among them have gone to the mercy of Allah. And whoever remained under the protection of Allah’s grace, aware of this truth, realizing this matter, Allah increased them in steadfastness and guidance. And the greatest consolation in the loss of a great ruler is that his legacy is great, both in himself and in the hearts of his people. May God’s servant, King Salman bin Abdulaziz Al Saud, bless him, speak of action and safety. May Allah preserve him and keep him safe, and may He hold his hand in the paths of success, and may He make easy for him every matter. And He made easy for him every difficulty that the land had previously presented to him, with the keys to leadership, and crowned him with the crown of kingship. And the lands recall its long history in leadership, governance, determination, and decisiveness, and they are optimistic about a bright and good future to come. It includes, as it has accustomed it, in reverence for Allah’s law, its propagation, preserving the law, and protecting its integrity. And we have pushed forward the pace of development and progress in all aspects, and guided the ship of the nation in these complex circumstances surrounding us. And it is his right, and we pledge our allegiance to the Book of Allah and the Sunnah of His Messenger, peace and blessings upon him. To listen and obey in ease and hardship, in prosperity and adversity, is a right of his – it is incumbent upon us to advise him and assist him. And that the Ummah gathers around him, especially the scholars, the princes, and the elders, in a bond of unity that displeases the enemy, subdues the arrogant, and exposes the boasting of the defiant. Those who constantly argue and bet upon every situation and event, so that everyone may know that this nation is not weakened by the absence of leaders, even if they are prominent. And her departure does not harm her, even if kings depart, for indeed her strength lies in the power of her cause and the extension of her endurance – this is her method that is established. And its laws which it applies and governs, O Muslims, O Muslims generally, and the people of the Kingdom specifically. As the event grows greater, rumors, speculations, lies, and whispers spread around it, and falsehoods are disseminated swiftly. And rumour is a weapon for the enemy, tested throughout past centuries. Therefore, beware of assisting the enemy in harming yourselves. And He burdens you with the hardship of your own actions, particularly with your hands, especially considering the ease with which news spreads in these times. Verily, your enemies’ weapons are these, and these are their battlegrounds. Therefore, let your equipment be hidden places for rumors and slander. Let your approach and conduct be God’s command to you. [Qur'an 4:83] And when there comes to them information about [public] security or fear, they spread it around. But if they had referred it back to the Messenger or to those of authority among them, then the ones who [can] draw correct conclusions from it would have known about it. And if not for the favor of Allah upon you and His mercy, you would have followed Satan, except for a few. May Allah bless me and you in the Book and the Sunnah, and grant us benefit from what is within them of verses and wisdom. I say this, and I seek forgiveness from Allah, the Exalted. Praise be to Allah. Praise be to Allah, the First and the Last. And we give thanks to Him, even if it is with tears flowing like rivers. We praise Allah, the grateful and patient, and we bear witness that there is no god but Allah. [Qur'an 45:19] Indeed, they will never avail you against Allah at all. And indeed, the wrongdoers are allies of one another; but Allah is the protector of the righteous. We testify that Muhammad is a servant of Allah and His messenger to all of creation, peace and blessings of Allah be upon him, and upon him and upon all his companions. After greeting, it is from the blessing of the Sharia – the unity of words and agreement on matters – and if the rightful people (ahl al-ḥaql) appoint a leader, then if they give him their authority… It is incumbent upon everyone to obey him in what is right, and his pledge is sufficient for the oath of allegiance, with the firming of the heart towards him, accepting the self with the ruler, and agreeing with him. And this is for those for whom direct allegiance [bi’ah] did not become easy, and in the saying of the Prophet ﷺ: “Whoever dies without having established allegiance [bi’ah] in his neck.” “He died a pagan death, and the pledge [bayah] is a tradition of Islam, and the fees [biddah] of religion, and they are among the highest virtues of a nation’s security and the stability of the land.” And the stipulations and obligations associated with the pledge and the one who pledges, and the one being pledged to, are great in the eyes of Allah and the people. May Allah assist everyone in fulfilling their rights and honoring their commitments. And we bear witness to Allah that we have pledged our allegiance to the Custodian of the Two Holy Mosques, King Salman bin Abdulaziz, upon the Book of Allah and the Sunnah of His Messenger, peace and blessings be upon him. We pledge allegiance to the listening and obeying the truth, to what Allah has commanded and what the Messenger of Allah ﷺ commanded, just as we pledge allegiance to Prince Muqrin bin Abdul Aziz. And Allah has granted him [the Imam] success and support and guided him, and He has secured his path and blessed his hands with good, for he is the one entrusted with the responsibility of obedience and submission, and following the commands of Allah and His Messenger ﷺ, as revealed in the Qur’an and exemplified in the Sunnah. And we pledge allegiance to the Custodian of the Two Holy Mosques, Prince Mohammed bin Nayef bin Abdulaziz Al Saud, may Allah guide him, assist him, and protect him, and may Allah direct his steps. O Allah, have mercy on Your servant, Abdullah ibn Abd al-Aziz. O Most Compassionate, O Allah, grant him ease. Indeed, he has found refuge and proximity to You. O Allah, forgive him, have mercy upon him, accept his repentance, pardon his shortcomings, honor his arrival, expand his entrance, wash him with water, snow, and cold. And He cleanses [the believer’s] heart of sins and transgressions, just as the white garment is cleansed of dirt, and He rewards good deeds with even greater good deeds, granting them ease. And with the shortcomings, forgiveness and recompense, and greater reward for what was presented for his homeland and his nation – may Allah grant them the best recompense. O Allah, grant our righteous brother, the custodian of the Two Holy Mosques, success. May Allah assist him upon what has been placed upon him and blessed for us in it. O Allah, unite with this [khutbah] the word of Islam and the Muslims, and make it a key to all goodness and a seal to all evil. O Allah, grant our leader, Prince مقرن بن عبد العزيز, success in his undertaking, and guide him, and perfect him. And make it a good support and assistance for his brother, O Alive One, O Self-Sufficient One, O Eternal One. [Qur'an 55:27] And there will remain the Face of your Lord, Owner of Majesty and Honor. O Allah, grant assistance to the Wali (Guardian) of the Crown Prince, Prince Mohammed bin Nayef, and assist him and perfect his guidance, O Most Generous. O Allah, grant success and help everyone who has taken charge of affairs for the Muslims. O Allah, restore and make right everyone who has taken charge of affairs for the Muslims. O Allah, restore the right of all those who have taken charge of the affairs of the Muslims, and fill their hearts with Your fear and reverence, secretly and openly. O Allah, send your blessings and peace upon Your servant and Messenger, Muhammad, and upon his pure and righteous family. And his wives were the mothers of the believers, and his companions were the brilliant ones of the time, and those who followed them with good conduct until the Day of Judgment. O Allah, grant us acceptance of the four rightly guided Caliphs, the sincere Imams, Abu Bakr, Umar, Osman, and Ali. And about all the Companions of your Prophet ﷺ, and about us with them, O Most Merciful of the Most Merciful, Lord! Exalted be Islam and the Muslims. And beware of the tyrants, the atheists, and the corrupt. O Allah, arrange for this Ummah a righteous matter in which Your obedient ones are exalted. And in it, the people of disobedience are guided, and in it, you are commanded to do good and forbidden from wrongdoing, O Lord of the Universe. O Allah, if anyone intends harm upon us, upon our land, or upon Islam and Muslims, then distract him with himself and repel his evil plot against us. And surround him with evil, O Lord of the Worlds. O Allah, grant victory to the Mujahideen in Your cause in Palestine and in every place, O Lord of the Worlds. O Allah, break the siege of them, rectify their affairs, and frustrate the enemy against them. O Allah, liberate the Al-Aqsa Mosque from the oppression of the oppressors and the aggression of the occupier. O Allah, please be merciful towards our brothers in Syria, Burma, Central Africa, and everywhere. O Allah, remove affliction from them and hasten their relief. O Allah, grant relief to their weakness, mend their brokenness, and take care of their affairs. O Allah, stop their bloodshed and secure their hearts. Preserve their reputations, block their destructive paths, feed the hungry among them, bind their hearts with piety, strengthen their feet, and support them against those who conspire against them. O Allah, grant them Your warmth, Your healing, and Your security. O Allah, restore their affairs, unite them on the right path, and protect them from their enemies. O Allah, frustrate the enemy, O Allah, turn Your anger upon the tyrants and oppressors and those who support them. O Allah, support our religion, Your Book, the Sunnah of Our Prophet ﷺ, and Your faithful servants. O Allah, grant our custodian (Amir) guidance to what You love and approve, and take him by it for righteousness and piety. O Allah, grant him and his deputies and their brothers and their supporters. May Allah guide the good of people and nations. O Allah, grant our leaders, the rulers of the Muslim nations, the ability to govern by Your law. And following the Sunnah of your Prophet Muhammad, peace and blessings of Allah be upon him, and making it a mercy upon Your servants, the believers. O Allah, spread security and prosperity in our land and the lands of the Muslims, and ward off the evil of the wicked, the treachery of the transgressors, and the evils that befall us in the darkness of night and the brightness of day. [Qur'an 2:201] But among them is he who says, \"Our Lord, give us in this world [that which is] good and in the Hereafter [that which is] good and protect us from the punishment of the Fire.\" [Qur'an 3:147] And their words were not but that they said, \"Our Lord, forgive us our sins and the excess [committed] in our affairs and plant firmly our feet and give us victory over the disbelieving people.\" Forgive our sins, conceal our imperfections, and ease our affairs. Grant us fulfillment of our hopes, O Allah. Forgive us and our parents and their parents. O Allah, forgive us and our forefathers and the forefathers of our parents. O Allah, grant them mercy as they raised us when we were young. O Allah, if any of them is still alive, grant him health and wellbeing in obedience to You. And whoever of them was dead, then bestow upon him your mercy, and illuminate his grave, and expand for him within it, and make it a paradise garden from the gardens of Paradise, and gather us with him in your glorious dwelling. O Alive, O Self-Sufficient, O Possessor of Majesty and Generosity, O Allah! Forgive them and their parents and their descendants, and our spouses and our descendants. Indeed, You are the Hearing of Supplications. [Qur'an 2:127] And [mention] when Abraham was raising the foundations of the House and [with him] Ishmael, [saying], \"Our Lord, accept [this] from us. Indeed You are the Hearing, the Knowing. [Qur'an 2:128] Our Lord, and make us Muslims [in submission] to You and from our descendants a Muslim nation [in submission] to You. And show us our rites and accept our repentance. Indeed, You are the Accepting of repentance, the Merciful. [Qur'an 37:180-182] Exalted is your Lord, the Lord of might, above what they describe. And peace upon the messengers. And praise to Allah, Lord of the worlds.",
+   "ref_start": "Part One Praise be to Allah to whose glory everything submits and to whose greatness everything succumbs. There is no other deity except Him. He causes things to proceed in accordance with what He has predestined and with His infinite might. I praise Him (May He be extolled) and I thank Him as He bestowed his bounty and grace on us, and promised the thankful more of them. I bear witness that there is no other deity worth worshipping except Allah alone with no associate in His Names and Attributes and in His Divinity and Sovereignty. I also bear witness that our Master and Prophet, Muhammad, is the Servant and Messenger of Allah Almighty Who bestowed upon us the favour of sending him to us as the last Prophet and made his Message the last of all Messages. May Allah send his bounteous Salat (Graces, Honours, and Mercy), Peace and Blessing upon him, his Companions, family and tabi’in (the contemporaries of the Companions of the Prophet after his death), and upon all those who righteously followed in their footsteps, heeded his guidance and adopted his Sunnah (tradition). Now then O people! I counsel you and myself to abide by taqwa (fear) of Allah Almighty. Observe taqwa –May Allah have mercy upon you! Happy is the one who is in a good health, feels secure at heart, has enough food for the day, and worships his Lord in peace. Glory will he have achieved he whose wealth is rather in his heart and is content with his earnings. Such a man certainly knows that life in the herein is "
+  },
+  {
+   "key": "1435-04-07_الشريم",
+   "imam": "الشريم",
+   "chunks": 120,
+   "src_words": 1683,
+   "secs": 597.2102851867676,
+   "words_per_s": 2.818102838724001,
+   "chrf": 54.88505587811754,
+   "bleu": 12.801073125250323,
+   "sample": [
+    {
+     "ar": "السلام عليكم ورحمة الله وبركاته الله أكبر الله أكبر الله أكبر الله أكبر",
+     "en": "Peace be upon you and upon the mercy and blessings of Allah.\nAllah is the Greatest, Allah is the Greatest, Allah is the Greatest, Allah is the Greatest."
+    },
+    {
+     "ar": "أشهد أن لا إلا الله محمد الرسول الله أشهد أن محمد الرسول الله على الصالح",
+     "en": "I bear witness that there is no god but Allah, and Muhammad is the Messenger of Allah. I bear witness that Muhammad is the Messenger of Allah, upon him be peace."
+    },
+    {
+     "ar": "الحمد لله نحمده ونستعينه ونستغفره ونتوب إليه ونعوذ بالله من شرور أنفسنا ومن سيئات أعمالنا",
+     "en": "Praise be to Allah, we praise Him, we seek His help and forgiveness, we ask for His forgiveness and repentance, and we turn to Him. And we seek refuge in Allah from the evil of our own selves and from the evil of our deeds."
+    },
+    {
+     "ar": "من يهده الله فلا مضل له ومن يضلل فلا هادي له وأشهد أن لا إله إلا الله وحده لا شريك له",
+     "en": "Whoever Allah guides, there is no misguidance for him; and whoever He misleads, there is no one to guide him. And I bear witness that there is no god but Allah, alone without partners, and I bear witness that Muhammad is His slave and messenger."
+    },
+    {
+     "ar": "وأشهد أن محمدًا عبد الله ورسوله يَا",
+     "en": "And I bear witness that Muhammad is a servant of Allah and His messenger."
+    },
+    {
+     "ar": "أَيُّهَا الَّذِينَ آمَنُوا اتَّقُوا اللَّهَ حَقَّةُ وَقَاتِهِ وَلَا تَمُوتُنَّ إِلَّا وَأَنْتُمْ مُسْلِمُونَ",
+     "en": "[Qur'an 3:102] O you who have believed, fear Allah as He should be feared and do not die except as Muslims [in submission to Him]."
+    },
+    {
+     "ar": "يَا أَيُّهَا النَّاسُ اتَّقُوا رَبَّكُمْ الَّذِي خَلَقَكُمْ مِن نَفْسٍ وَاحِدَةٍ وَخَلَقَ مِنْهَا زَوْجَهَا وَبَثَّ مِنْهُمَا رِجَالًا كَثِيرًا وَنِسَاءً واتقوا الله الذي تساءلون به والأرحام إن الله كان عليكم",
+     "en": "[Qur'an 4:1] O mankind, fear your Lord, who created you from one soul and created from it its mate and dispersed from both of them many men and women. And fear Allah, through whom you ask one another, and the wombs. Indeed Allah is ever, over you, an Observer."
+    },
+    {
+     "ar": "أيها الذين آمنوا اتقوا الله وقولوا قولا سديدا يُصلِح لكم أعمالكم ويغفِر لكم ذنوبكم ومن يُطِع الله ورسوله فقد فاز فوزا",
+     "en": "[Qur'an 33:70-71] O you who have believed, fear Allah and speak words of appropriate justice. He will [then] amend for you your deeds and forgive you your sins. And whoever obeys Allah and His Messenger has certainly attained a great attainment."
+    },
+    {
+     "ar": "عظيما أما بعد فيا أيها الناس للبشر ولعٌ فطري بتلمُّس الأخبار وقبول الشائعات",
+     "en": "Indeed, I commend you, O people, and know that there is a natural inclination towards suspicion, arising from the touching of news and the acceptance of rumors."
+    },
+    {
+     "ar": "واستيادها في الهواء قبل وقوعها في حين إنهم قد اعتادوا الكسل المفرِط عن التثبُّت والآنات والتُؤدَة والتبيُّن",
+     "en": "And to speak of it in the air before it has occurred, whereas they had become accustomed to excessive idleness, lacking steadfastness, gratitude, diligence, and clarity."
+    },
+    {
+     "ar": "هكذا معظم الناس إلا من رحم الله وقليلٌ ما هم ولقد صدق الله خُلِقَ الإنسانُ من عجل",
+     "en": "Thus is most of mankind, except those whom Allah has Most Mercifully spared, and few are they. And indeed, Allah has created man from [mixed] clay."
+    },
+    {
+     "ar": "وكان الإنسانُ عجولًا",
+     "en": "[Qur'an 17:11] And man supplicates for evil as he supplicates for good, and man is ever hasty."
+    },
+    {
+     "ar": "إن من المقرَّر عقلاً وشرعاً إن من المقرَّر عقلاً وشرعاً أن الحوادث المستحكمة لأخبار العامة",
+     "en": "It is established, both rationally and by Islamic law, that public events are often shrouded in secrecy."
+    },
+    {
+     "ar": "أن الحوادث المستحكمة والأخبار العامة التي تتعلَّق بأساسات الأمة ليس لها إلا التثبُّتُ الدقيق والتأني",
+     "en": "“Concerning the weighty events and public news pertaining to the foundations of the Ummah, there is no recourse except for meticulous firmness and deliberation.”"
+    },
+    {
+     "ar": "ونبذُو العجلة من تصديقها إلى إيقاعها حتى يجتمِع فيها شروطُها وتنتفي عنها موانِعُها",
+     "en": "And we reject haste in accepting it, until we bring it to a state where its conditions are complete and its impediments are removed."
+    },
+    {
+     "ar": "من خلال نفسٍّ متئدةٍ نبيلةٍ تُحسِنُ التصرُّف في الأزمات بعيدًا عن الهزل",
+     "en": "Through a sincere, noble heart that acts well in times of crisis, distancing itself from frivolity."
+    },
+    {
+     "ar": "بعيدًا عن الهزل والاستخفاف بالحقوق والذمم والأعراض لأن من الناس من يجعل من العجلة في تلقي الأخبار والشائعات",
+     "en": "Far from jesting and trivializing rights, reputations, and honor, for there are some people who make haste in receiving news and rumors."
+    },
+    {
+     "ar": "وإيقاعها على خلاف حقيقتها ستاراً يوارون به تفريطهم المعيب وضيق عطنهم الذميم",
+     "en": "And obscuring it [the truth] is like a veil, which they use to conceal their grievous neglect and their despicable stinginess."
+    },
+    {
+     "ar": "ولا يُعدُّ مثلُ هذا إلا التواءً يُعلِّقُ القلب بالريب ويطيشُ بالعقول عند الكُرب",
+     "en": "And such a thing is nothing more than a twisting, which attaches the heart to doubt and leads the mind astray in times of hardship."
+    },
+    {
+     "ar": "فلا يجلِبُ إلا معرَّةً وعودًا بالألم فيما طلبُوا منه السلامة إن عقل الرجل وميزانه إنما هو فيما يحمِلُه عقله وفكرُه",
+     "en": "And [one does not attain] salvation except with a reckoning and a promise of pain regarding what they requested from it [Allah]. A man’s reason and his balance are only in what carries his mind and his thought."
+    },
+    {
+     "ar": "من مُكتسبات الأناة والتثبُّت في أموره وبالأخص فيما يتعلَّق بحقوق الناس وذِمَمهم وأعراضهم وأموالهم ودينهم",
+     "en": "Whoever acquires steadfastness and serenity in his affairs, especially concerning the rights of others – their honor, their possessions, their religion – and protecting them."
+    },
+    {
+     "ar": "وكفى بعدم التثبُّت ذمَّا أن جعل الله عاقبته الندامة والتحسُّر ولا تساعة من",
+     "en": "And what is more disgraceful is that Allah has decreed for some a reckoning of regret and remorse, and there is no expiation for that."
+    },
+    {
+     "ar": "دم يَا أَيُّهَا الَّذِينَ آمَنُوا إِنْ جَاءَكُمْ فَاسِقٌ بِنَبَأٍ فَتَبَيَّنُوا فَتَبَيَّنُوا أَنْ تُصِيبُوا قَوْمًا بِجَهَالَةٍ فَتُصْبِحُوا عَلَى مَا فَعَلْتُمْ",
+     "en": "[Qur'an 49:6] O you who have believed, if there comes to you a disobedient one with information, investigate, lest you harm a people out of ignorance and become, over what you have done, regretful."
+    },
+    {
+     "ar": "نَادِمِينَ إن معظم الشائعات والأخبار دافعها الفضول وحب الاستطلاع ومعرفة الخبر وما ينطوي عليه بأدنى سبب",
+     "en": "“Regretting that most rumors and news are driven by curiosity, a love of exploration, and a desire to know what a story contains, even with the slightest pretext.”"
+    },
+    {
+     "ar": "ولو أن يبذُل أحدُهم شيئًا من مالِه لتحصيلِه مع أنه ليس بينه وبين أن يتلقَّاه دون عوض",
+     "en": "And if one of you were to give up something from his wealth in order to attain something, while he has nothing to give and receives nothing in return,"
+    },
+    {
+     "ar": "إلا لحظاتُ تروِّن وانتظارُ تعقُّل بينهما من الفُروق ما الله به عليم",
+     "en": "But moments of relaxation and waiting between them, there is a difference between them that Allah is aware of."
+    },
+    {
+     "ar": "وقديماً قيل ستُبدي لك الأيامُ ما كُنت جاهِلًا ويأتيك بالأخبار من لم تُزوِّدي",
+     "en": "“As it was often said, ‘The days will reveal to you what you were ignorant of, and they will bring you news from those who were not provided for.’”"
+    },
+    {
+     "ar": "ويأتيك بالأخبار من لم تبع له بتاتاً ولم تضرب له وقت موعدي",
+     "en": "And He brings you news from those who did not give you any portion, nor set any time for their meeting with you."
+    },
+    {
+     "ar": "إنه ليس كل تلقي الشائعات وتداول الأخبار كيفما اتفق يكون منطلقه الفضول",
+     "en": "It is not the case that simply receiving rumors and circulating news indiscriminately stems from curiosity."
+    },
+    {
+     "ar": "فلربما كان منطلقه الرئيس هو التشويش وإثارة البلبلة لتحقيق مآرب فكرية أو سياسية أو اجتماعية أو اقتصادية أو دينية",
+     "en": "Verily, perhaps the initial impetus behind it was to sow confusion and create discord, in order to achieve intellectual, political, social, economic, or religious objectives."
+    },
+    {
+     "ar": "من أجل خلخلة محكم وفرط منظوم ليتفرق الصف وتنزع الثقة ولو من باب أن يقول الناس كيف وقد قيل",
+     "en": "In order to loosen a firmly established and intricately structured system, and to cause confusion in the ranks, and to undermine confidence, even if it is simply for people to say “how” and “why” when something has already been said."
+    },
+    {
+     "ar": "إن المجتمع الجاد لا يعطي فسحةً لفضول الحديث الإعلامي الذي يُفرِّق ولا يجمع، ويضر ولا ينفع، ويُهدِر طاقاتٍ وجهودًا للبناء والنماء",
+     "en": "The serious community does not give space for the idle chatter of media that divides and does not unite, harms and does not benefit, and wastes energies and efforts for building and progress."
+    },
+    {
+     "ar": "حين يشغله تناقلُ الأخبار وترويجُ الشائعات إذ هذه سماتُ المجتمع البليد الذي يُقطِّع أوقات فراغه بما يزيدُها فراغًا ويُضاعِفُ هوتَها",
+     "en": "When he is occupied with the exchange of news and the propagation of rumors, this is the characteristic of the foolish community that wastes its time, increasing its emptiness and multiplying its decline."
+    },
+    {
+     "ar": "لأن المجتمع إذا شغل نفسه وعمر وقته بقيل وقال فلن يُشيِّد معرفةً ولن يستطيع حمل الأثقال في المصاعب",
+     "en": "Because a community, if it occupies itself with idle talk and spends its time on speculation, will not build knowledge and will not be able to bear burdens in times of difficulty."
+    },
+    {
+     "ar": "ففي الحديث أن النبي صلى الله عليه وسلم قال إن الله كرِه لكم ثلاثاً",
+     "en": "It is narrated that the Prophet ﷺ said: “Indeed, Allah dislikes three things…”"
+    },
+    {
+     "ar": "قيل وقال وإضاعة المال وكثرة السؤال رواه البخاري فانظروا يا رعاكم الله",
+     "en": "It was said and it was stated, and the wasting of money and excessive asking – this was narrated by al-Bukari. So, look at you, may Allah preserve you."
+    },
+    {
+     "ar": "فانظروا يا رعاكم الله كيف جمع في الحديث بين قيل وقال وكثرة السؤال وإضاعة المال",
+     "en": "Look, O those whom Allah protects, how the Messenger of Allah (peace be upon him) combined between what was said and what was asked, and abundance of questioning with the wasting of money."
+    },
+    {
+     "ar": "وكأن في هذا إشارة إلى أن إضاعة المال سببٌ للإفلاس وكثرة السؤال سببٌ للوقوع في العنت",
+     "en": "And this is as if it indicates that wasting money is a cause of bankruptcy, and excessive asking is a cause of falling into hardship."
+    },
+    {
+     "ar": "فكذلك إضاعة الوقت بقيل وقال سببٌ لإفلاس الأوقات دون عمارتها بما يُفيد",
+     "en": "Indeed, wasting time with idle talk and speculation is the cause of the loss of times, without building them with what benefits them."
+    },
+    {
+     "ar": "فتملأُ أجواء الفكر تشويشًا وتهويشًا ورحم الله بن الجوزي حيث قال شاهدتُ خلقًا كثيرًا لا يعرفون معنى الحياة",
+     "en": "And the atmosphere becomes filled with confusion and agitation, praise be to Ibn al-Jawzi, who said, “I have seen many people who do not know the meaning of life.”"
+    }
+   ],
+   "fr": [
+    {
+     "ar": "السلام عليكم ورحمة الله وبركاته الله أكبر الله أكبر الله أكبر الله أكبر",
+     "fr": "Wa alaikum assalaam wa rahmatullahi wa barakatahu.\nAllahu Akbar, Allahu Akbar, Allahu Akbar, Allahu Akbar."
+    },
+    {
+     "ar": "أشهد أن لا إلا الله محمد الرسول الله أشهد أن محمد الرسول الله على الصالح",
+     "fr": "Je témoigne qu’il n’y a de divinité digne d’être adorée qu’Allah, et que Muhammad est son messager. Je témoigne que Muhammad est le messager d’Allah sur la bonne voie."
+    },
+    {
+     "ar": "الحمد لله نحمده ونستعينه ونستغفره ونتوب إليه ونعوذ بالله من شرور أنفسنا ومن سيئات أعمالنا",
+     "fr": "Louange à Allah, nous le louons, nous cherchons Son aide et Son pardon, nous nous repentons vers Lui et nous nous soumettons à Lui. Nous cherchons refuge auprès d’Allah contre les maux de nos propres âmes et contre les mauvais actes que nous avons commis."
+    },
+    {
+     "ar": "من يهده الله فلا مضل له ومن يضلل فلا هادي له وأشهد أن لا إله إلا الله وحده لا شريك له",
+     "fr": "Whoever Allah guides, He will never mislead, and whoever He misleads, there is no one to guide him. I bear witness that there is no god but Allah, alone without partners."
+    },
+    {
+     "ar": "وأشهد أن محمدًا عبد الله ورسوله يَا",
+     "fr": "Je témoigne qu’Muhammad est le serviteur d’Allah et Son messager, Ô les gens !"
+    },
+    {
+     "ar": "أَيُّهَا الَّذِينَ آمَنُوا اتَّقُوا اللَّهَ حَقَّةُ وَقَاتِهِ وَلَا تَمُوتُنَّ إِلَّا وَأَنْتُمْ مُسْلِمُونَ",
+     "fr": "[Coran 3:102] O les croyants! Craignez Allah comme Il doit être craint. Et ne mourez qu'en pleine soumission."
+    },
+    {
+     "ar": "يَا أَيُّهَا النَّاسُ اتَّقُوا رَبَّكُمْ الَّذِي خَلَقَكُمْ مِن نَفْسٍ وَاحِدَةٍ وَخَلَقَ مِنْهَا زَوْجَهَا وَبَثَّ مِنْهُمَا رِجَالًا كَثِيرًا وَنِسَاءً واتقوا الله الذي تساءلون به والأرحام إن الله كان عليكم",
+     "fr": "[Coran 4:1] O hommes! Craignez votre Seigneur qui vous a créés d'un seul être, et a créé de celui-ci son épouse, et qui de ces deux là a fait répandre (sur la terre) beaucoup d'hommes et de femmes. Craignez Allah au nom duquel vous vous implorez les uns les autres, et craignez de rompre les liens du sang. Certes Allah vous observe parfaitement."
+    },
+    {
+     "ar": "أيها الذين آمنوا اتقوا الله وقولوا قولا سديدا يُصلِح لكم أعمالكم ويغفِر لكم ذنوبكم ومن يُطِع الله ورسوله فقد فاز فوزا",
+     "fr": "[Coran 33:70-71] O vous qui croyez! Craignez Allah et parlez avec droiture, afin qu'Il améliore vos actions et vous pardonne vos péchés. Quiconque obéit à Allah et à Son messager obtient certes une grande réussite."
+    },
+    {
+     "ar": "عظيما أما بعد فيا أيها الناس للبشر ولعٌ فطري بتلمُّس الأخبار وقبول الشائعات",
+     "fr": "Magnificent indeed. And after, O people, there is a natural aversion to humanity, stemming from the touching of news and the acceptance of rumors."
+    },
+    {
+     "ar": "واستيادها في الهواء قبل وقوعها في حين إنهم قد اعتادوا الكسل المفرِط عن التثبُّت والآنات والتُؤدَة والتبيُّن",
+     "fr": "And praising it in the air before it manifested, whereas they had become accustomed to excessive laziness, lacking steadfastness, patience, diligence, and clarity."
+    }
+   ],
+   "hyp_full": "Peace be upon you and upon the mercy and blessings of Allah.\nAllah is the Greatest, Allah is the Greatest, Allah is the Greatest, Allah is the Greatest. I bear witness that there is no god but Allah, and Muhammad is the Messenger of Allah. I bear witness that Muhammad is the Messenger of Allah, upon him be peace. Praise be to Allah, we praise Him, we seek His help and forgiveness, we ask for His forgiveness and repentance, and we turn to Him. And we seek refuge in Allah from the evil of our own selves and from the evil of our deeds. Whoever Allah guides, there is no misguidance for him; and whoever He misleads, there is no one to guide him. And I bear witness that there is no god but Allah, alone without partners, and I bear witness that Muhammad is His slave and messenger. And I bear witness that Muhammad is a servant of Allah and His messenger. [Qur'an 3:102] O you who have believed, fear Allah as He should be feared and do not die except as Muslims [in submission to Him]. [Qur'an 4:1] O mankind, fear your Lord, who created you from one soul and created from it its mate and dispersed from both of them many men and women. And fear Allah, through whom you ask one another, and the wombs. Indeed Allah is ever, over you, an Observer. [Qur'an 33:70-71] O you who have believed, fear Allah and speak words of appropriate justice. He will [then] amend for you your deeds and forgive you your sins. And whoever obeys Allah and His Messenger has certainly attained a great attainment. Indeed, I commend you, O people, and know that there is a natural inclination towards suspicion, arising from the touching of news and the acceptance of rumors. And to speak of it in the air before it has occurred, whereas they had become accustomed to excessive idleness, lacking steadfastness, gratitude, diligence, and clarity. Thus is most of mankind, except those whom Allah has Most Mercifully spared, and few are they. And indeed, Allah has created man from [mixed] clay. [Qur'an 17:11] And man supplicates for evil as he supplicates for good, and man is ever hasty. It is established, both rationally and by Islamic law, that public events are often shrouded in secrecy. “Concerning the weighty events and public news pertaining to the foundations of the Ummah, there is no recourse except for meticulous firmness and deliberation.” And we reject haste in accepting it, until we bring it to a state where its conditions are complete and its impediments are removed. Through a sincere, noble heart that acts well in times of crisis, distancing itself from frivolity. Far from jesting and trivializing rights, reputations, and honor, for there are some people who make haste in receiving news and rumors. And obscuring it [the truth] is like a veil, which they use to conceal their grievous neglect and their despicable stinginess. And such a thing is nothing more than a twisting, which attaches the heart to doubt and leads the mind astray in times of hardship. And [one does not attain] salvation except with a reckoning and a promise of pain regarding what they requested from it [Allah]. A man’s reason and his balance are only in what carries his mind and his thought. Whoever acquires steadfastness and serenity in his affairs, especially concerning the rights of others – their honor, their possessions, their religion – and protecting them. And what is more disgraceful is that Allah has decreed for some a reckoning of regret and remorse, and there is no expiation for that. [Qur'an 49:6] O you who have believed, if there comes to you a disobedient one with information, investigate, lest you harm a people out of ignorance and become, over what you have done, regretful. “Regretting that most rumors and news are driven by curiosity, a love of exploration, and a desire to know what a story contains, even with the slightest pretext.” And if one of you were to give up something from his wealth in order to attain something, while he has nothing to give and receives nothing in return, But moments of relaxation and waiting between them, there is a difference between them that Allah is aware of. “As it was often said, ‘The days will reveal to you what you were ignorant of, and they will bring you news from those who were not provided for.’” And He brings you news from those who did not give you any portion, nor set any time for their meeting with you. It is not the case that simply receiving rumors and circulating news indiscriminately stems from curiosity. Verily, perhaps the initial impetus behind it was to sow confusion and create discord, in order to achieve intellectual, political, social, economic, or religious objectives. In order to loosen a firmly established and intricately structured system, and to cause confusion in the ranks, and to undermine confidence, even if it is simply for people to say “how” and “why” when something has already been said. The serious community does not give space for the idle chatter of media that divides and does not unite, harms and does not benefit, and wastes energies and efforts for building and progress. When he is occupied with the exchange of news and the propagation of rumors, this is the characteristic of the foolish community that wastes its time, increasing its emptiness and multiplying its decline. Because a community, if it occupies itself with idle talk and spends its time on speculation, will not build knowledge and will not be able to bear burdens in times of difficulty. It is narrated that the Prophet ﷺ said: “Indeed, Allah dislikes three things…” It was said and it was stated, and the wasting of money and excessive asking – this was narrated by al-Bukari. So, look at you, may Allah preserve you. Look, O those whom Allah protects, how the Messenger of Allah (peace be upon him) combined between what was said and what was asked, and abundance of questioning with the wasting of money. And this is as if it indicates that wasting money is a cause of bankruptcy, and excessive asking is a cause of falling into hardship. Indeed, wasting time with idle talk and speculation is the cause of the loss of times, without building them with what benefits them. And the atmosphere becomes filled with confusion and agitation, praise be to Ibn al-Jawzi, who said, “I have seen many people who do not know the meaning of life.” “And among them are those who cut short the time, through the abundance of events from the sultans and inflation and laxity, and other things like that.” And I realized that Allah, may His Majesty be exalted, did not reveal His knowledge of the dignity of life and the understanding of the preciousness of times of well-being to all men. But only those whom Allah has guided and inspired to seize that opportunity and benefit from it. [Qur'an 41:35] But none is granted it except those who are patient, and none is granted it except one having a great portion [of good]. My brothers and sisters in faith, our Lord, may His Majesty be exalted, has taught us patience and contentment, and to not take news or stories whenever and wherever they may come. Without scrutiny or firm establishment, whatever distortion and judgment they create through false suspicion will not endure. And a heart for realities, and a judgment upon some people through knowledge of the unseen, regarding a people who are pure and whose speech is what they did not say in the first place. Or they bear accusations on things they never intended in the first place – as the Commander of the Faithful, may Allah be pleased with him, did when he heard such claims. The Prophet, peace and blessings of Allah be upon him, divorced his wives, and they came to him from their homes until they entered the mosque. And the people were saying that, but they could not endure it, so they asked permission from the Prophet, peace be upon him. And he understood her, as his wives understood her, and she said to him, “Do not,” and ‘Umar stood at the door of the mosque and called out with the loudest of his voice. The Prophet ﷺ did not divorce his wives, so this verse descended. [Qur'an 4:83] And when there comes to them information about [public] security or fear, they spread it around. But if they had referred it back to the Messenger or to those of authority among them, then the ones who [can] draw correct conclusions from it would have known about it. And if not for the favor of Allah upon you and His mercy, you would have followed Satan, except for a few. Indeed, our Lord, may His Majesty be exalted, and His Messenger ﷺ taught us that our ears should not be like discarded mats. O brothers! Should our ears be like loose mats, receiving every piece of news without verification, sending it out carelessly, without direction or restraint? And to send him [the Prophet ﷺ] without guidance, without a reins or a tether, so that news is the first thing that needs to be tested – its truthfulness against its falsehood. And then contemplate what this news means; let us not place it in anything other than what it is intended for. Or we exceed in our understanding of it more than it deserves and merits, let alone that we receive news about it superficially. “More than accepting news indiscriminately, without verification, is a path to a person’s adherence to falsehood.” He who guides someone to wrongdoing, and the Prophet ﷺ said: It is enough to discredit a person that he speaks about everything he has heard. The matter becomes more firmly established and more severe in its condemnation when the matter relates to our religion, such as accounts of the Prophet Muhammad ﷺ. And spreading news of the virtues of righteous deeds through social media and gatherings without verification—this was indeed said by the Prophet ﷺ. Whoever deliberately lies against me, may Allah have mercy on us all, should take a seat in Hellfire. Thus have we been taught by the servants of God. And does he understand that for anyone who possesses a sound mind, whether in the media sphere, and who is primarily concerned with it in our time,… Because it is a primary source of news, events, and rumors, through which those with insight and understanding judge. “The one with insight and understanding will judge the credibility of those media sources, or lack thereof, in the individual’s case.” Indeed, a person will be held accountable for every word he utters with his tongue and for every written word he produces with his hand, in the clear and unambiguous statements that cannot be interpreted. With meticulousness in presenting it, until the evidence points to the intended meaning. And indeed, Allah has said, “There is no doubt.” [Qur'an 50:18] Man does not utter any word except that with him is an observer prepared [to record]. [Qur'an 82:10-12] And indeed, [appointed] over you are keepers, Noble and recording; They know whatever you do. May Allah bless you all in the Great Qur’an, and benefit me and you with it. [Qur'an 3:58] This is what We recite to you, [O Muhammad], of [Our] verses and the precise [and wise] message. I have said what I have said. If it is correct, then it is from Allah. If it is incorrect, then it is from me and the devil. And I seek forgiveness from Allah for myself and for you, and for all Muslims, from every sin and error. So seek forgiveness from Him and repent. [Qur'an 28:16] He said, \"My Lord, indeed I have wronged myself, so forgive me,\" and He forgave him. Indeed, He is the Forgiving, the Merciful. Praise be to Allah for His kindness, and let us give thanks to Him for His bounty and guidance. And after, fear Allah, O servants of Allah. Know that Allah, may His glory be upon Him, when He commanded firmness (tawakkul) regarding news before it was transmitted or upon which judgments were based. Indeed, that is merely taking into account the extreme danger, taking into account the extreme danger and the consequences that arise from it regarding the known necessities of people’s religion, their minds, their reputations, their wealth, and their lives. May Allah guide us all.\n\nBrethren, regarding the value of knowledge and its impact on judgment, legal rulings, scholarly opinions, and the media in all its forms – understand that it is immense. And how many stories are like the killing of a soul, and how many stories are like being imprisoned? And how many stories are like a flash flood that separated a family, shattering it completely, and how many stories are like a terror that afflicted people, leaving some bankrupt and destitute. And from him, evil suspicions arose, and his honor was disgraced, and he was wronged in his soul, his possessions, and his faith. The prevalent cause of harm stemming from news is often due to a lack of truthfulness on the part of the person who conveys it. Or, from the perspective of understanding and placing the news [of the Prophet ﷺ], in its correct context, and this matter must be present in the recipient of the news. Two primary elements exist: one is the element of knowledge, and the other is the element of justice. Regarding the element of knowledge, judgment of a thing is a branch stemming from its conception. And in the element of justice, it is to deal with news [or accounts] with a discerning eye, without the eye of contentment obscuring it, so as not to favor it. And neither should the eye of enmity prevent you from justice, even if people were characterized by generosity and nobility. “Many of their afflictions and worries have dissipated because much of the news is not as it appears in its origin.” “Establishing oneself in faith when it is delivered is sufficient to ward off its potential harm if it is a challenging one, and it is a good thing to deliver it smoothly if it is truthful.” And how many companions there were, and how many silent ones about whom things were reported that spread across the lands, and caravans followed them. And he has done well the one who said what they transmitted from me that I did not utter, and the affliction of the narrations is only its narrators. And in the year of the Prophet, peace and blessings of Allah be upon him, there occurred an event that provides a lesson and a moral for what we are discussing. And especially in matters of religion, as is authentically reported in al-Sahihayn [the two major collections of Hadith], the Prophet Muhammad ﷺ… He prayed with his companions a رباعية (four Rak'ah) prayer, consisting of two Rak'ah, then he made *salam* (peace be upon him) and the people hastened out – the most eager among them. He said, “The prayer has been shortened,” and a man known as Dhū al-Yadayn (meaning “the man with the hands”) said, “Did I forget, or was it shortened?” The Prophet ﷺ said, “I have not forgotten, and it has not been cut short. Indeed, I have forgotten.” He performed two rak’ahs, then he made his salaam. So, be mindful of the effect of haste in conveying news. “Indeed, this can lead to a change in the rulings of the religion. And look also at the effect of steadfastness.” How he transformed understanding and conjecture from the shortening of prayer into a matter of oversight and not a new legislation. O My servants, fear Allah, and pray, and send your peace and salutations upon those whom Allah has commanded you to send peace and salutations upon. And He said, Almighty, “O you who submit [to Allah]…” [Qur'an 33:56] Indeed, Allah confers blessing upon the Prophet, and His angels [ask Him to do so]. O you who have believed, ask [Allah to confer] blessing upon him and ask [Allah to grant him] peace. O Allah, send your blessings and peace upon your servant and messenger, Muhammad, and upon his four Caliphs, Abu Bakr, Umar, Osman, and Ali. And about the rest of the Companions of your Prophet Muhammad ﷺ, and about the Successors who followed them with good conduct until the Day of Judgement. And with them, along with them, is Your forgiveness, Your presence, Your generosity, O Most Merciful of the Most Merciful. O Allah, strengthen Islam and the Muslims. O Allah, grant glory to Islam and the Muslims. O Allah, grant glory to Islam and the Muslims, and frustrate the disbelievers and polytheists. O Allah, support Your religion, Your Book. And the practice of your Prophet ﷺ and your servants, the believing ones. O Allah, relieve the sorrow of the distressed Muslims and alleviate the grief of those afflicted. “And settle the affairs of the indebted, heal our patients and the illness of the Muslims with Your mercy, O Most Compassionate of the Compassionate.” O Allah, restore the affairs of Muslims in every place. O Allah, restore the affairs of Muslims in every place. O Allah, restore the affairs of Muslims in every place. O Allah, relieve the oppressed brothers in faith throughout all lands. O You of Majesty and Grace, Allah! Protect us in our homelands and restore our leaders and those who govern us to what is right. And make our rule established among those who fear You, have taqwa of You, and follow Your pleasure, O Lord of the Worlds. O Allah, grant our leader of affairs success in what You love and approve. O you who are Eternal, Alive, and Everlasting, Lord! Mend his inner self, his back, O the One of Majesty and Honor. O Allah, we seek refuge in You from trials and tribulations. [Qur'an 6:151] Say, \"Come, I will recite what your Lord has prohibited to you. [He commands] that you not associate anything with Him, and to parents, good treatment, and do not kill your children out of poverty; We will provide for you and them. And do not approach immoralities - what is apparent of them and what is concealed. And do not kill the soul which Allah has forbidden [to be killed] except by [legal] right. This has He instructed you that you may use reason.\" I desired a trial for Your servants, so please seize us, without being excessive or swayed by desire, O You of Majesty and Generosity. O Allah, grant our souls security and purity. You are the best of those who purify them, You are their protector and their guide. [Qur'an 2:201] But among them is he who says, \"Our Lord, give us in this world [that which is] good and in the Hereafter [that which is] good and protect us from the punishment of the Fire.\" [Qur'an 37:180-181] Exalted is your Lord, the Lord of might, above what they describe. And peace upon the messengers. [Qur'an 10:10] Their call therein will be, \"Exalted are You, O Allah,\" and their greeting therein will be, \"Peace.\" And the last of their call will be, \"Praise to Allah, Lord of the worlds!\"",
+   "ref_start": "Part One Praise is due to Allah. We thank Him, seek His help and forgiveness, and to Him we return in repentance. We seek refuge in Almighty Allahfrom the evils of our souls and from our sinful deeds. He whom Allah guides is the rightly guided; he whom He leaves astray will find none to guide him. I bear witness that there is no deity worth worshipping except Almighty Allah with no associate, and I bear witness that Muhammad is His Servant and Messenger. O you who believe! Fear Allâh (by doing all that He has ordered and by abstaining from all that He has forbidden) as He should be feared. , and die not except in a state of Islâm (as Muslims) with complete submission to Allâh.. O mankind! Be dutiful to your Lord, Who created you froma single person (Adam), and from him (Adam) He created his wife , and from them both He created many men and women and fear Allâh through Whom you demand your mutual (rights), and (do not cut the relations of) the wombs (kinship). Surely, Allâh is Ever an AllWatcher over 2 O you who believe! Keep your duty to Allâh and fear Him, and speak (always) the truth. He will direct you to do righteous good deeds and will forgive you your sins. And whosoever obeys Allâh and His Messenger (SAW) he has indeed achieved a great achievement (i.e. he will be saved from the Hell-fire and made to enter Paradise) Nowthen, O people! Man is naturally predisposed to follow up news and to believe rumoursand fish for them before they actually happen. At the same ti"
+  },
+  {
+   "key": "1435-05-27_حميد",
+   "imam": "حميد",
+   "chunks": 184,
+   "src_words": 2604,
+   "secs": 983.8607087135315,
+   "words_per_s": 2.646716122452859,
+   "chrf": 56.41414738198569,
+   "bleu": 12.362732631533282,
+   "sample": [
+    {
+     "ar": "عز وجل الآن إخوة الإيمان في كل مكان يصعد الإمام الشيخ صالح بن حميد",
+     "en": "Glorified and Exalted be He. Now, brothers in faith everywhere, the Imam, Sheikh Saleh bin Hameed, is ascending."
+    },
+    {
+     "ar": "درجات المنبر ليخطب في المصلين ويأمهم في ركعته صلاة الجمعة ويرفع الأذان الثاني",
+     "en": "“The speaker ascends the pulpit to deliver the khutbah to the worshippers, and he raises his hands in prostration during the second rak’ah of the Friday prayer. ”"
+    },
+    {
+     "ar": "المؤذن فاروق عبد الرحمن حضروي السلام عليكم ورحمة الله وبركاته الله أكبر الله",
+     "en": "Peace be upon you and the grace of Allah, the Most Great Allah."
+    },
+    {
+     "ar": "منتهى الرحمن على العرش استوى له ما في السماوات وما في الأرض وما بينهما وما تحت الثراء وإن تجهر بالقول فإنه يعلم السر وأخفى الله لا إله إلاه له الأسماء والحسنى",
+     "en": "[Qur'an 20:5-8] The Most Merciful [who is] above the Throne established. To Him belongs what is in the heavens and what is on the earth and what is between them and what is under the soil. And if you speak aloud - then indeed, He knows the secret and what is [even] more hidden. Allah - there is no deity except Him. To Him belong the best names."
+    },
+    {
+     "ar": "أحمده سبحانه وأشكره نعمه لا تحصى وجوده لا يستقصى وأشهد أن لا إله إلا الله وحده لا شريك له",
+     "en": "I praise Him, the Exalted, and I thank Him for His countless blessings, whose extent is immeasurable. His presence is beyond description. And I testify that there is no god but Allah, alone, without any partners."
+    },
+    {
+     "ar": "له الحمد في الآخرة والأولى",
+     "en": "[Qur'an 34:1] [All] praise is [due] to Allah, to whom belongs whatever is in the heavens and whatever is in the earth, and to Him belongs [all] praise in the Hereafter. And He is the Wise, the Acquainted."
+    },
+    {
+     "ar": "وأشهد أن سيدنا ونبينا محمدًا عبد الله ورسوله المبعوث بالرحمة والهدى صلى الله وسلم وبرك عليه",
+     "en": "I bear witness that our Lord and Prophet Muhammad is a slave of Allah and His messenger, sent with mercy and guidance, peace and blessings be upon him."
+    },
+    {
+     "ar": "سلم عليه الشجر وسبح بين يديه الحصاء وعلى آله السادة الطيبين الطاهرين النجباء",
+     "en": "Peace be upon the trees, and may the pebbles flow beneath his hands. And peace be upon his righteous family, the pure and eminent Ahl al-Bayt."
+    },
+    {
+     "ar": "وأصحابه الغر الميامين الأصفياء وتابعين ومن تبعهم بإحسان وسار على نهجهم فاهتدى",
+     "en": "And his companions, the most noble and righteous of companions, and those who followed them with goodness, and those who followed in their path and were guided by it."
+    },
+    {
+     "ar": "أما بعد فأوصيكم أيها الناس ونفسي بتقوى الله فاتقوا الله رحمكم الله",
+     "en": "And after there is no doubt, I advise you, O people, and myself, to have taqwa of Allah. May Allah have mercy upon us."
+    },
+    {
+     "ar": "واتقوا يوما ترجعون فيه إلى الله",
+     "en": "[Qur'an 2:281] And fear a Day when you will be returned to Allah. Then every soul will be compensated for what it earned, and they will not be treated unjustly."
+    },
+    {
+     "ar": "إن في القيامة لحسرات وإن في الحشر لزفهرات وإن عند الصراط لعثرات",
+     "en": "Indeed, there are sorrows in the Day of Resurrection, and in the gathering there are joyful announcements, and near the Straight Path there are stumbling blocks."
+    },
+    {
+     "ar": "والظلم يومئذ ظلمات والهول كل الهول حين تعرضوا الحسنات والسيئات",
+     "en": "And oppression will be darkness, and the greatest of horrors, when they turn to good deeds and bad deeds."
+    },
+    {
+     "ar": "فمن زحزح عن النار وهدخل الجنة فقد فاز ونال عالية الدرجات",
+     "en": "[Qur'an 3:185] Every soul will taste death, and you will only be given your [full] compensation on the Day of Resurrection. So he who is drawn away from the Fire and admitted to Paradise has attained [his desire]. And what is the life of this world except the enjoyment of delusion."
+    },
+    {
+     "ar": "اتق الله يا عبدالله فما ثبَّت المواعظ إلا العمل بها",
+     "en": "Fear Allah, O Abdullah, and do not establish the advice (of the Prophet ﷺ) except through its implementation."
+    },
+    {
+     "ar": "ولو أنهم فعلوا ما يعظون به لكان خيراً لهم وأشد تثبيتا وَإِذَا لَآتَيْنَاهُم مِنْ لَدُنَّا أَجْرًا عَظِيمًا وَلَهَدَيْنَاهُم صِرَاطًا مُسْتَقِيمًا وَمَنْ يُطِعِ اللَّهَ وَالرَّسُولِ فَأُولَئِكَ مَعَ الَّذِينَ أَنْعَمَ اللَّهُ عَلَيْهِم مِنَ النَّبِيِّينَ وَالصُّدِّيقِينَ وَالشُّهَدَاءِ وَالصَّالِحِينَ وحسن أولئك رفيقا أيها المسلمون إن الله يغار وإن",
+     "en": "[Qur'an 4:66-70] And if We had decreed upon them, \"Kill yourselves\" or \"Leave your homes,\" they would not have done it, except for a few of them. But if they had done what they were instructed, it would have been better for them and a firmer position [for them in faith]. And then We would have given them from Us a great reward. And We would have guided them to a straight path. And whoever obeys Allah and the Messenger - those will be with the ones upon whom Allah has bestowed favor of the prophets, the steadfast affirmers of truth, the martyrs and the righteous. And excellent are those as companions. That is the bounty from Allah, and sufficient is Allah as Knower."
+    },
+    {
+     "ar": "المؤمن يغار وغيرة الله أن يأتي المؤمن ما حرم الله من أجل ذلك حرم الفوحش",
+     "en": "The believer feels envy, and Allah’s envy is that the believer should approach what Allah has forbidden for him, for that is the essence of shamelessness."
+    },
+    {
+     "ar": "الغيرة وربكم أسماء سمات الرجل الحر الكريم والمرأة الحرة الكريمة فضلاً عن المسلم الصالح الغيور",
+     "en": "Jealousy is a characteristic of your Lord, Allah, and of the names of the noble and generous man and the noble and generous free woman, especially of the righteous Muslim who is devoted to God and full of zeal."
+    },
+    {
+     "ar": "وأين الغيور من الديوث شقع البشرية وتعاستها وفساد المجتمعات وتفككها في ذهاب الغيرة",
+     "en": "And where is the protector against the corruption and misery of humanity, and the decay of societies and their disintegration, when there is a lack of zeal?"
+    },
+    {
+     "ar": "واضمح لا للكرامة نعم عباد الله حينما يكون مجتمع صارماً في نظام أخلاقه",
+     "en": "And yes, to dignity, we say: “O slaves of God, when a community is firm in its moral system…”"
+    },
+    {
+     "ar": "وضوابط سلوكه غيوراً على كرامته وكرامة أمته مؤثراً رضا الله على نوازع شعواته",
+     "en": "His boundaries are devoted to protecting his honor and the honor of his Ummah, prioritizing God’s pleasure in his inclinations and actions."
+    },
+    {
+     "ar": "حينئذ تستقيم في طريق الصلاح مساراته وترتفع في منهج الإصلاح مناراته بصيانة العرض يتجلى صفاء الدين وجمال الإنسانية",
+     "en": "When you are guided on the path of righteousness, your ways become straightened, and your beacons of reform rise, illuminating the way through the preservation of reputation – for the clarity of faith is revealed and the beauty of humanity is manifested."
+    },
+    {
+     "ar": "وبتدريسه وهوانه ينزل الإنسان إلى أحط الحيوانات بهيمية ومن حرم الغيره حرم طهر الحياة",
+     "en": "And he teaches him, and he descends upon him like the lowest of animals, with arrogance, and whoever is deprived of envy, is deprived of the purity of life."
+    },
+    {
+     "ar": "ولا يُمتدح بالغيره إلا كرام الرجال وكرائم النساء معاشر المسلمين لقد ابتلي أهل هذا العصر بانحراف مقيت",
+     "en": "And no praise is given to others except for noble men and noble women who are members of the Muslim community. The people of this age have been afflicted with a corrupting inclination."
+    },
+    {
+     "ar": "يريد تجريد الإنسان من إنسانيته ومن أعلى خصائصه التي أكرمه الله بها",
+     "en": "It seeks to strip humanity from a person – to remove from them their humanity and their highest attributes with which Allah has honored them."
+    },
+    {
+     "ar": "وفضَّله فيها على كثيرٍ ممن خلَق تفضيلًا وإن مما يُخيف ويرعِب مُستوى المُجاهرة في هذا الانحراف",
+     "en": "And He has favored her [referring to the Haram] with a preference over many of those He created, a preference that is frightening and terrifying in its blatant deviation from the established norms."
+    },
+    {
+     "ar": "الذي أصبحت تتبنَّاه منظَّماتٌ وقوانين وتشريعات نسأل الله السلامة والعافية ليُضفوا الشرعية والإباحية على ما حرَّمه الله",
+     "en": "“What you have begun to adopt, organizations and laws and legislations have now formalized, and we ask Allah for safety and wellness. May He add legitimacy and permissibility to what Allah has forbidden.”"
+    },
+    {
+     "ar": "وحرَّمته جميع الديانات وآبته الفطر السليمة والنفوس السوية أتدرون ما المقصود يا عباد الله",
+     "en": "And all religions have forbidden it, and the pure natural inclinations and upright souls know what is meant, O servants of God."
+    },
+    {
+     "ar": "إنه اللواط والسحاق إنه الجنس الثالث والمثليون في أسماء ونعوت يستحي الكريم أن ينفضها",
+     "en": "He refers to the Lu'at and the Saqa'. He speaks of a third gender and homosexuals by name and description – a thing the noble one [the believer] is ashamed to touch upon."
+    },
+    {
+     "ar": "ويأنف ذو المرؤة أن يتفوه بها فضلاً عن أن يؤذي بها الأسماع",
+     "en": "A person of dignity would never utter it, let alone harm ears with it."
+    },
+    {
+     "ar": "فتنة وبلاء وفواحش تستعبد النفوس المريضة يعيشون عيشة الهوان أسرى أهوائهم انحرفوا عن مسالك الرشد وسبيل القصد",
+     "en": "“This is a trial and affliction, and egregious acts that enslave the sick souls. They live a life of humiliation, prisoners of their desires, having strayed from the paths of righteousness and the way of intention.”"
+    },
+    {
+     "ar": "شذوذ يخرج الإنسان عن طبعه إلى طبع لم يطبعه الله عليه حتى الحيوان البهيم لا يسلك هذا المسلك بل هو ذو طبع منكوس",
+     "en": "This deviation causes a person to depart from their nature, to a nature that Allah has not placed upon them, not even upon the mightiest beast; such beasts do not follow this path, but possess a reversed nature."
+    },
+    {
+     "ar": "وإذا انتكس الطبع انتكس القلب والعمل والهدى فيستطيب الخبيث ويفسد حاله وكلامه وعمله",
+     "en": "And if the heart’s character falters, then the heart itself is overturned, along with its actions and guidance. The wicked are then appeased, and its state, speech, and actions become corrupted."
+    },
+    {
+     "ar": "اللي وطع يا ذنب الله يجلب الهم والغم والنفرة من الفاعل والمفعول به",
+     "en": "“Indeed, that sin—it is as if it brings upon one worry and grief, and a separation between the doer and the done-to.”"
+    },
+    {
+     "ar": "ويظلم الصدر ويكسو النفس وحشة يظهر على صاحبه كالعلامة يعرفها من له أدنى في رأسه",
+     "en": "And the heart is darkened, it covers the soul with gloom, and it appears upon its owner like a mark, known to anyone with a little understanding."
+    },
+    {
+     "ar": "بل لقد قال ابن القيم رحمه الله إنه يفسد حان الفاعل والمفعول",
+     "en": "But Ibn al-Qayyim, may Allah have mercy upon him, said that it corrupts when the doer and the recipient are flawed."
+    },
+    {
+     "ar": "فساداً لا يكاد يرجى بعده صلاح إلا أن يشاء الله بالتوبة النصوح",
+     "en": "And there is corruption after it that is scarcely remedied except by God’s acceptance of sincere repentance."
+    },
+    {
+     "ar": "يذهب بالحياء والحياء هو حياته وحياة القلوب ومن فقد الحياء استحسن القبيح",
+     "en": "“He departs with honor, and honor is his life and the life of hearts. Whoever loses honor, he deems the ugly beautiful.”"
+    },
+    {
+     "ar": "واستقبح الحسن وذهب ما هو وجه وحينئذ يستحكم فيه الفساد والانحراف عياذاً بالله من مقت الله",
+     "en": "And He disliked beauty and what is worthy of attention, and when that happened, corruption and deviation became firmly established, praise be to God, from God’s displeasure."
+    },
+    {
+     "ar": "معاسر المسلمين لم يبتل الله سبحانه بهذه الكبيرة قبل قوم لوط",
+     "en": "The trials of the Muslims were not tested with this great affliction before the people of Lut."
+    }
+   ],
+   "fr": [
+    {
+     "ar": "عز وجل الآن إخوة الإيمان في كل مكان يصعد الإمام الشيخ صالح بن حميد",
+     "fr": "Glory be to Him. Now, brothers in faith everywhere, the Imam, Sheikh Saleh bin Hmeid, is ascending."
+    },
+    {
+     "ar": "درجات المنبر ليخطب في المصلين ويأمهم في ركعته صلاة الجمعة ويرفع الأذان الثاني",
+     "fr": "“The speaker ascends the pulpit to deliver the khutbah to the worshippers, and he raises his hands in supplication during the prostration of the second rak’ah of the Friday prayer. ”"
+    },
+    {
+     "ar": "المؤذن فاروق عبد الرحمن حضروي السلام عليكم ورحمة الله وبركاته الله أكبر الله",
+     "fr": "“Peace be upon you and upon the mercy of Allah, the Greatest Allah.”"
+    },
+    {
+     "ar": "منتهى الرحمن على العرش استوى له ما في السماوات وما في الأرض وما بينهما وما تحت الثراء وإن تجهر بالقول فإنه يعلم السر وأخفى الله لا إله إلاه له الأسماء والحسنى",
+     "fr": "[Coran 20:5-8] Le Tout Miséricordieux S'est établi «Istawâ» sur le Trône. A Lui appartient ce qui est dans les cieux, sur la terre, ce qui est entre eux et ce qui est sous le sol humide. Et si tu élèves la voix, Il connaît certes les secrets, même les plus cachés. Allah! Point de divinité que Lui! Il possède les noms les plus beaux."
+    },
+    {
+     "ar": "أحمده سبحانه وأشكره نعمه لا تحصى وجوده لا يستقصى وأشهد أن لا إله إلا الله وحده لا شريك له",
+     "fr": "Je le loue, le Tout-Puissant, et je le remercie de Ses innombrables bienfaits. Sa présence est infinie et ne peut être pleinement comprise. Et je témoigne qu’il n’y a pas d’autre divinité digne d’être adorée qu’Allah, seul, sans associé."
+    },
+    {
+     "ar": "له الحمد في الآخرة والأولى",
+     "fr": "[Coran 34:1] Louange à Allah à qui appartient tout ce qui est dans les cieux et tout ce qui est sur la terre. Et louange à Lui dans l'au-delà. Et c'est Lui le Sage, le Parfaitement Connaisseur."
+    },
+    {
+     "ar": "وأشهد أن سيدنا ونبينا محمدًا عبد الله ورسوله المبعوث بالرحمة والهدى صلى الله وسلم وبرك عليه",
+     "fr": "Je témoigne qu’il est notre Seigneur et notre Prophète Muhammad, serviteur d’Allah et Son messager, envoyé avec la miséricorde et la guidance, la paix et les bénédictions soient sur lui et sur lui."
+    },
+    {
+     "ar": "سلم عليه الشجر وسبح بين يديه الحصاء وعلى آله السادة الطيبين الطاهرين النجباء",
+     "fr": "Peace be upon the trees, and may the pebbles flow beneath his hands. And peace be upon his righteous and pure family, the noble and esteemed Ahl al-Bayt."
+    },
+    {
+     "ar": "وأصحابه الغر الميامين الأصفياء وتابعين ومن تبعهم بإحسان وسار على نهجهم فاهتدى",
+     "fr": "And his companions, the most noble and righteous of the companions, and those who followed them with goodness, and those who followed in their footsteps and were guided by them."
+    },
+    {
+     "ar": "أما بعد فأوصيكم أيها الناس ونفسي بتقوى الله فاتقوا الله رحمكم الله",
+     "fr": "After, I advise you, O people, and myself, to have taqwa of Allah. May Allah have mercy upon us."
+    }
+   ],
+   "hyp_full": "Glorified and Exalted be He. Now, brothers in faith everywhere, the Imam, Sheikh Saleh bin Hameed, is ascending. “The speaker ascends the pulpit to deliver the khutbah to the worshippers, and he raises his hands in prostration during the second rak’ah of the Friday prayer. ” Peace be upon you and the grace of Allah, the Most Great Allah. [Qur'an 20:5-8] The Most Merciful [who is] above the Throne established. To Him belongs what is in the heavens and what is on the earth and what is between them and what is under the soil. And if you speak aloud - then indeed, He knows the secret and what is [even] more hidden. Allah - there is no deity except Him. To Him belong the best names. I praise Him, the Exalted, and I thank Him for His countless blessings, whose extent is immeasurable. His presence is beyond description. And I testify that there is no god but Allah, alone, without any partners. [Qur'an 34:1] [All] praise is [due] to Allah, to whom belongs whatever is in the heavens and whatever is in the earth, and to Him belongs [all] praise in the Hereafter. And He is the Wise, the Acquainted. I bear witness that our Lord and Prophet Muhammad is a slave of Allah and His messenger, sent with mercy and guidance, peace and blessings be upon him. Peace be upon the trees, and may the pebbles flow beneath his hands. And peace be upon his righteous family, the pure and eminent Ahl al-Bayt. And his companions, the most noble and righteous of companions, and those who followed them with goodness, and those who followed in their path and were guided by it. And after there is no doubt, I advise you, O people, and myself, to have taqwa of Allah. May Allah have mercy upon us. [Qur'an 2:281] And fear a Day when you will be returned to Allah. Then every soul will be compensated for what it earned, and they will not be treated unjustly. Indeed, there are sorrows in the Day of Resurrection, and in the gathering there are joyful announcements, and near the Straight Path there are stumbling blocks. And oppression will be darkness, and the greatest of horrors, when they turn to good deeds and bad deeds. [Qur'an 3:185] Every soul will taste death, and you will only be given your [full] compensation on the Day of Resurrection. So he who is drawn away from the Fire and admitted to Paradise has attained [his desire]. And what is the life of this world except the enjoyment of delusion. Fear Allah, O Abdullah, and do not establish the advice (of the Prophet ﷺ) except through its implementation. [Qur'an 4:66-70] And if We had decreed upon them, \"Kill yourselves\" or \"Leave your homes,\" they would not have done it, except for a few of them. But if they had done what they were instructed, it would have been better for them and a firmer position [for them in faith]. And then We would have given them from Us a great reward. And We would have guided them to a straight path. And whoever obeys Allah and the Messenger - those will be with the ones upon whom Allah has bestowed favor of the prophets, the steadfast affirmers of truth, the martyrs and the righteous. And excellent are those as companions. That is the bounty from Allah, and sufficient is Allah as Knower. The believer feels envy, and Allah’s envy is that the believer should approach what Allah has forbidden for him, for that is the essence of shamelessness. Jealousy is a characteristic of your Lord, Allah, and of the names of the noble and generous man and the noble and generous free woman, especially of the righteous Muslim who is devoted to God and full of zeal. And where is the protector against the corruption and misery of humanity, and the decay of societies and their disintegration, when there is a lack of zeal? And yes, to dignity, we say: “O slaves of God, when a community is firm in its moral system…” His boundaries are devoted to protecting his honor and the honor of his Ummah, prioritizing God’s pleasure in his inclinations and actions. When you are guided on the path of righteousness, your ways become straightened, and your beacons of reform rise, illuminating the way through the preservation of reputation – for the clarity of faith is revealed and the beauty of humanity is manifested. And he teaches him, and he descends upon him like the lowest of animals, with arrogance, and whoever is deprived of envy, is deprived of the purity of life. And no praise is given to others except for noble men and noble women who are members of the Muslim community. The people of this age have been afflicted with a corrupting inclination. It seeks to strip humanity from a person – to remove from them their humanity and their highest attributes with which Allah has honored them. And He has favored her [referring to the Haram] with a preference over many of those He created, a preference that is frightening and terrifying in its blatant deviation from the established norms. “What you have begun to adopt, organizations and laws and legislations have now formalized, and we ask Allah for safety and wellness. May He add legitimacy and permissibility to what Allah has forbidden.” And all religions have forbidden it, and the pure natural inclinations and upright souls know what is meant, O servants of God. He refers to the Lu'at and the Saqa'. He speaks of a third gender and homosexuals by name and description – a thing the noble one [the believer] is ashamed to touch upon. A person of dignity would never utter it, let alone harm ears with it. “This is a trial and affliction, and egregious acts that enslave the sick souls. They live a life of humiliation, prisoners of their desires, having strayed from the paths of righteousness and the way of intention.” This deviation causes a person to depart from their nature, to a nature that Allah has not placed upon them, not even upon the mightiest beast; such beasts do not follow this path, but possess a reversed nature. And if the heart’s character falters, then the heart itself is overturned, along with its actions and guidance. The wicked are then appeased, and its state, speech, and actions become corrupted. “Indeed, that sin—it is as if it brings upon one worry and grief, and a separation between the doer and the done-to.” And the heart is darkened, it covers the soul with gloom, and it appears upon its owner like a mark, known to anyone with a little understanding. But Ibn al-Qayyim, may Allah have mercy upon him, said that it corrupts when the doer and the recipient are flawed. And there is corruption after it that is scarcely remedied except by God’s acceptance of sincere repentance. “He departs with honor, and honor is his life and the life of hearts. Whoever loses honor, he deems the ugly beautiful.” And He disliked beauty and what is worthy of attention, and when that happened, corruption and deviation became firmly established, praise be to God, from God’s displeasure. The trials of the Muslims were not tested with this great affliction before the people of Lut. [Qur'an 5:115] Allah said, \"Indeed, I will sent it down to you, but whoever disbelieves afterwards from among you - then indeed will I punish him with a punishment by which I have not punished anyone among the worlds.\" And they faced a punishment unlike any other, one that no one else had inflicted upon them. They were brought together under a variety of punishments – destruction, the turning of homes, robbery, and being stoned from the heavens. And they were afflicted with a punishment [similar to] that which was inflicted upon them, unlike any punishment inflicted upon other nations, due to the great corruption within them and the heinousness of their crime. The Grand Mufti Ibn al-Qubayl رحمه الله said, when the Lutian corruption was the greatest of corruptions. The punishment for her in this world and the Hereafter was one of the greatest punishments, and our Prophet Muhammad ﷺ cursed her. He committed this transgression, and Allah cursed those who imitated the actions of the people of Nût, whom three people uttered. This narration was recorded by Ahmad in his Musnad, al-Nasa’i in his Sunnah, and al-Hakim in his Mustadrak. He stated that the isnad (chain of transmission) is correct and that it was not transmitted by him. And the Prophet, peace and blessings of Allah be upon him, said: “If you find anyone among you working for the people of a *bayt* (household) – that is, a client or master – and you find him engaging in *riba* (interest/usury), then kill him and his master.” May Allah protect us from the evil of those who deliberately distract from the remembrance of Allah.\n\nNarrated by Ahmad, Abu Dawood, An-Nesai, and Ibn Majah, and considered authentic by al-Tirmidhi. Curse upon anyone who deliberately causes distraction. Narrated by Ibn Hibban and others, and its chain of narration is sound according to the standard of al-Bukhaari. This blessed saying is related about our Prophet Muhammad ﷺ, peace and blessings upon him and his family, amongst the beloved friends. Then contemplate this narration about our Prophet Muhammad ﷺ, peace and blessings upon him and his family. Abu Abdullah bin ‘Umar may Allah have mercy on him said: “The Messenger of Allah ﷺ turned towards us.” He said, “O one who is burdened with the difficulties of the immigrants, here are five qualities that you should know if you are afflicted with them; seek refuge in Allah that they should not overtake you: Firstly, do not let corruption (fahsha) appear among a people until they openly declare it.” “Indeed, the discord and accusations they harbor are the most painful, and they were not present in the generations that preceded them.” “You will see what the global statistics say – that the rates of spread of the disease known as AIDS are…” It is evident that among men who lack masculine qualities and among women who lack feminine qualities, the incidence of this affliction – referring to [sexual desire/impurity] – is significantly higher, exceeding twenty times that of others. “As was mentioned, the organization has shown the emergence of a new type of these deviant Loti and Shadhili individuals in many regions of the world.” “The affliction, as it ranges between these individuals – those who are effeminate and those who are lazy – can reach a rate of up to 68%.” “And among the illnesses that these misguided ones are tested with is the hepatic (liver) plague, and the syndrome of the intestines of the deviant ones, and the expansive fever of the cells.” With neurological illnesses, psychological disorders, anxiety, depression, and feelings of inadequacy which may lead to murder and suicide, praise be to Allah. And as for the saying of our Prophet Muhammad ﷺ, peace and blessings upon him, that he said: “Whoever announces this [referring to the blessed news], it is a frightening matter.” Indeed, what is frightening and terrifying is the level of brazenness that is now being adopted by organizations and laws and legislations. We ask Allah for security and well-being, that He may grant legitimacy and permissibility to what Allah has forbidden and forbidden through all religions. And I rejoiced at the pure fasts and the elevated virtues that emerged as a clear and decisive stance against the corrupted teachings. And high morals, expansive horizons, and noble values, some said, that knowledge is that daring to commit heinous sins leads to daring to sever kinship. And wasting one’s parents, earning illicit gain, oppressing others, squandering money and family – this ‘freedom’ signifies boasting, extravagance, and ostentation. *Alhamdulillah, praise be to Allah.* “Through actions that are brazen, deviant, forbidden, and to which great negligence is attributed – it is regrettable that these international organizations entrusted with health around the world…” They did not contemplate or advise on preventing these crimes, but rather focused on finding what they termed “safe methods.” “Which caters to the needs of these deviant, Lutites [referring to individuals with same-sex attraction], while professionally claiming that they were unable to restrain the spread of the virus.” “What is greater in terms of transgression than the one who claims to uphold the rights of humanity while transforming them into beasts, or even lower than beasts?” There is no superiority among them in height regarding the remembrance of Allah – whether male over female. “What protection do these transgressors have? Rather, what rights do those have who violate the sacred boundaries of Allah, kill chastity, and corrupt virtue?” It is the dark paths of the Jahiliyyah, brothers in Allah. And know that one of the causes of falling into such temptations is… And the greatest of sins is to disregard Allah – from someone who knows His Lord and turns His face towards Him with his whole heart. And his affairs were ordered, his affairs were ordered, and his soul was pleased, and his innate disposition was straightened, and his matter was fortified – and one of the causes of falling into deviation and straying is emptiness. And Ibn ‘Uqayl, may Allah have mercy upon him, says: “These are only excesses for those who are idle and wasteful.” And it is rare that a person is occupied with worship, craft, or trade. Indeed, the wise man says, “Bad choice that befalls a soul empty of substance.” And the greatest loss of the heart is the absence of love for Allah, and fear of Him, and the delight of nearness to Him, and the excellence of His worship. The soul does not sit idle and empty; whoever does not occupy it with that which is beneficial, will be occupied with that which harms. And one of the causes of the deviation of media outlets is their significant influence in leading people and souls into the abyss. In its images and words, and its emotions, and its stories, and its series, all of which distance people from modesty, reverence, dignity, chastity, shame, and proper decorum. And there is much of that in some distorted writings, fabricated narrations, the deviant conduct of those who strayed, and unorthodox behaviors. And regarding what they call their emotional adventures and their rebellious behavior, it is necessary to maintain strict uprightness and discipline regarding this deviant media. And not to be lenient in spreading falsehoods about it, or trivializing its significance. And regarding fabricated stories, indecent narratives, and deviant accounts – we ask Allah to grant us protection and well-being. And among the causes of deviation are excessive talkativeness, ostentation, immodesty, and the inclination towards staring and looking with lustful eyes. “Looking is a barrier to impurity, and it is a pillar of the worthless ones [of Satan]. Modesty and covering are not established except through the religion of creation.” “Modesty and covering are consistent with chastity, dignity, and shame, while lustfulness is consistent with exposure and shamelessness. Chastity inspires veiling.” And desire incites to vanity; indeed, they sacrificed jealousy for the pleasure of enticing women, exposing them as unveiled and naked, in exchange for relinquishing their jealousy over their wives, daughters, and sisters. And among the causes of deviation and misuse of communication tools such as phones, networks, and websites, and the harm that results from that, including harmful speech and actions, which lead to negative consequences and undesirable deeds. And after praising Allah, O Muslims, it is a fact that whoever their faith is weak upon, their vigilance regarding it weak, inevitably their vigilance regarding their honor and dignity will also be weak. And they said, “And what a terrible thing they say! That the hijab [headscarf], modesty, and preservation [of oneself] lead to suppression and deprivation.” And they have revealed everything and permitted everything, and that did not increase them except with burning rage and madness in pursuing after desires. And indulging the desires through illicit means, they made what was forbidden lawful for the ascetic and restricted what Allah has made lawful, until they almost said, “We abandon chastity and modesty and dignity.” [Qur'an 7:82] But the answer of his people was only that they said, \"Evict them from your city! Indeed, they are men who keep themselves pure.\" [Qur'an 16:98] So when you recite the Qur'an, [first] seek refuge in Allah from Satan, the expelled [from His mercy]. [Qur'an 29:28-30] And [mention] Lot, when he said to his people, \"Indeed, you commit such immorality as no one has preceded you with from among the worlds. Indeed, you approach men and obstruct the road and commit in your meetings [every] evil.\" And the answer of his people was not but they said, \"Bring us the punishment of Allah, if you should be of the truthful.\" He said, \"My Lord, support me against the corrupting people.\" May Allah benefit us all with the Great Qur’an and with the guidance of Muhammad, peace and blessings be upon him, and this is my saying. And I seek forgiveness from Allah for you all, and my tongue, the tongue of the Muslims, from every sin and error. So seek forgiveness from Him, for He is the Most Forgiving. [Qur'an 6:1] [All] praise is [due] to Allah, who created the heavens and the earth and made the darkness and the light. Then those who disbelieve equate [others] with their Lord. To Allah, the Unique in His perfection of Essence and Attributes, whose knowledge encompasses all beings, I praise Him, the Exalted, and thank Him for the blessings and good things He has bestowed upon us. And I bear witness that there is no god but Allah, alone, without any partners, a testimony that reaches high levels through His favor and grace. And I bear witness that our Lord and our Prophet Muhammad is a slave of Allah and His messenger, full of excellence, honor, and the most noble qualities. May Allah send His blessings and peace upon [Prophet] Muhammad ﷺ and upon his family and his noble, virtuous, and esteemed companions. And we follow those who came after us with goodness, as long as the earth and the heavens endure, and peace be upon him countless times, O Muslims. If you harbor resentment, it is one of the greatest causes of the loss of blessings and the onset of misfortunes. It certainly invites the anger of Allah. And in his disregard for reality, there is a loss – for what good can be hoped for, and what benefit can be expected from a servant upon whom has descended the curse of Allah and His displeasure? And how can the life of one who neglects his Lord and turns away from Him be a life of worship, when slaves of God do not turn away from Him? As for the causes of prevention and safety from these reprehensible acts, their beginning lies in sincerity for Allah, turning to Him in devotion, and seeking refuge with His Messenger, peace and blessings be upon him. And Allah has said about His Prophet Joseph, peace be upon him. [Qur'an 12:24] And she certainly determined [to seduce] him, and he would have inclined to her had he not seen the proof of his Lord. And thus [it was] that We should avert from him evil and immorality. Indeed, he was of Our chosen servants. Sheikh al-Islam Ibn Taymiyah, may Allah have mercy upon him, says that if a servant tastes the flavor of sincerity… He never found anything sweeter, more delightful, more pleasing, or more delightful than that. And Allah turns away from His servant from whatever displeases Him of inclination towards this savagery and its followers, and attachment to it through his devotion to his Lord. And from that is restraining the gaze, for restraining the gaze brings peace and tranquility. It is the Most Exalted One who says this. [Qur'an 24:30] Tell the believing men to reduce [some] of their vision and guard their private parts. That is purer for them. Indeed, Allah is Acquainted with what they do. And making the restraint of the gaze and the preservation of one’s private matters [or, ‘secrecy of one’s intentions’] are the strongest purification of souls, and the purification of souls encompasses the removal of all evil deeds. Among the egregious sins, injustices, polytheism, falsehoods, and other transgressions, some of the Salaf (early generations of Muslims) said, “No one’s eyes have been diverted from what Allah has forbidden.” But Allah will find a light within his heart, and he will find the sweetness of it, and he will guard his gaze, which will inherit him with three virtues. The sweetness of faith was born of it, and the light of the heart, its insight, the strength of the heart and its steadfastness, its courage, and as al-Junayd, may Allah have mercy upon him, said. “Because of what causes one to lose restraint of the eyes, I tell you that Allah’s sight of you is swifter than what you contemplate.” “And among the causes of impediment is the protection of Allah, with His permission and His help, and distancing oneself from the occasions of transgression and their environments, and avoiding creating doubt.” If the body moves away, the heart also moves away, and from that is preoccupation with what benefits one. And if emptiness (or leisure) leads to misfortune. Indeed, preoccupation with that which is beneficial preserves life and bears fruit in virtue and good, and that which is not beneficial does not fall under restriction [or control]. From serving one’s family, seeking sustenance through work, trade, and business, and companionship with good people. And this includes striving diligently in all forms of obedience and worship. And He, may His name be exalted, said, “Prayer forbids immorality and wrongdoing.” And He spoke of Zakat [obligatory charity]… [Qur'an 9:103] Take, [O, Muhammad], from their wealth a charity by which you purify them and cause them increase, and invoke [Allah 's blessings] upon them. Indeed, your invocations are reassurance for them. And Allah is Hearing and Knowing. “Engagement in remembrance of Allah, supplication, seeking forgiveness, and performing worship perfectly, along with adhering to the complete guidance on family cohesion, is of utmost importance.” And to provide even more care and attention to our sons and daughters, and to raise them well and protect them from corrupting environments. And the people of al-Fuhshi and al-Bada’ have striven to change these foul names and abominable titles, adding to them names and promoting their acceptance in order to lessen their impact and celebrate the rejection of them. And upon the scholars of the Ummah, and the hope for thought and opinion, that they speak their word in raising the dignity of the Ummah. Our Ummah needs serious pens, sincere articles, pure ideas, and high spirits and strong determination, along with enlightened speech, and We place our reliance upon Allah, and upon Him we depend. O you pilgrim, and know that speaking of Allah and what pleases Him is a matter of great importance, and it is a characteristic of those who dwell in these lands. In the land of the Noble Sanctuary, the Kingdom of Saudi Arabia, we extend our sincere gratitude to those who visit it – the pilgrims, the worshippers, the tourists, and all Muslims worldwide. “We give thanks to Allah for the security and safety, and the faith, that exists in this blessed land.” Standing firmly upon the Divine Truth, holding fast to His love, and steadfast in preserving this great entity – in its endeavor to raise the banner of Islamic law. And the unity of the homeland and the compassion of the community, as it was bestowed upon us by Allah, and entrusted to a leader who Allah may preserve his glory and steadfastness, may Allah protect him. May Allah grant you wisdom, foresight, and good management and planning – both present and future – in service to the religion of Allah and in upholding the interests of the Ummah, whether in lands or people. His blessed hand has been keen on everything that strengthens the stability of the state and sustains its progress. A balanced march, initiated by legal and systematic and constitutional measures, commencing from the foundation upon which this country was built and established, relying on the speed of Allah. And the interest in the homeland and the unity of the nation is achieved through a smooth style and a spirit of cohesion, which this people and this noble and generous family – this ruling family – and this constitutional council embody. What strengthens the foundations of governance, enhances its power and effectiveness, and increases its interaction and responsiveness, and consolidates the unity and cohesion of the nation. And in light of these objectives and goals and mechanisms, the esteemed choice of the custodian of the Two Holy Mosques was chosen. May Allah bless him and guide him, and may He record good deeds in his hands for the benefit of the good of people and the prosperity of the lands. And he guides this trust and responsibility by none other than fearing Allah, may Allah have mercy upon us, and praising Allah. And be grateful to Him for His blessings and generosity, and for the position He has bestowed upon you, and recognize it, and preserve it with what you have of sound guidance. And peaceful lands, then pray and send your peace to the Gift of Mercy and the bestowed blessing of grace, upon our Prophet ﷺ. [Qur'an 48:29] Muhammad is the Messenger of Allah; and those with him are forceful against the disbelievers, merciful among themselves. You see them bowing and prostrating [in prayer], seeking bounty from Allah and [His] pleasure. Their mark is on their faces from the trace of prostration. That is their description in the Torah. And their description in the Gospel is as a plant which produces its offshoots and strengthens them so they grow firm and stand upon their stalks, delighting the sowers - so that Allah may enrage by them the disbelievers. Allah has promised those who believe and do righteous deeds among them forgiveness and a great reward. And your Lord has commanded you in the Book of Truth, saying, “And He is the Truthful in His statement.” Speak beautifully, O Muslim, for indeed, Allah is the Most High. [Qur'an 33:56] Indeed, Allah confers blessing upon the Prophet, and His angels [ask Him to do so]. O you who have believed, ask [Allah to confer] blessing upon him and ask [Allah to grant him] peace. O Allah, send your blessings, peace and all good upon your servant and messenger, our Prophet Muhammad, the beloved, the rightly guided, and upon the Prophet who is certain (of his mission). And upon their righteous and pure family, and their believing wives, and grant peace to Allah upon the four righteous Caliphs. Abu Bakr, Umar, Osman, Ali, and all the Prophet’s companions – the Sahaabah – and those who followed them with excellence – the Taabi’een – and those who followed them with good deeds. Until the Day of Judgment, and with their support and Your forgiveness, Your presence, and Your kindness, O most generous of the generous – O Allah, Exalt Islam and the Muslims. O Allah, Exalted is Islam and the Muslims! O Allah, Exalted is Islam and the Muslims! And abase the treacherous and the deceitful, and confound the tyrants and the disbelievers, and all enemies of the faith and religion. O Allah, grant us security in our homelands, strengthen our Imams and those in charge of our affairs, and make their guardianship over those who oppose you a means of benefit. And grant us steadfastness. And may your followers be with you, O Lord of the Worlds. O Allah, restore our Imam and protect our leader, with Your grace. Exalt him in obedience to You, and raise his status through the excellence of Your Word. And make it a victory for Islam and the Muslims, clothe him in the garments of health and prosperity, and extend his life in obedience to you. And He guided him and his deputies and brothers and supporters to what He loves and approves of. And take refuge in their alliance, and increase your piety. O Allah, grant our leaders, the Muslim brothers, success in following Your Book and Your Sunnah, ‘La Haiwa Illa Lillah, Muhammadun Rasoolullah ﷺ.’ And gather their words in truth and guidance, O Lord of the Worlds. O Allah, grant ease to the affairs of the Muslims. And fulfill their generosity, grant them their best choices, unite truth, guidance, and the Sunnah in their words, and support them against their enemy and their adversaries. O Allah, grant us protection from anyone who wishes us harm, or wishes harm to our religion, our land, our people, and our allies. Protect our leaders, our scholars, and guide us to generosity, righteousness, and sincere gratitude. And forgive our shortcomings. And our unity of speech was met with evil, O Allah. So He [Satan] manifested himself and made our cunning turn against us, and made our scheming a means of destruction upon us, Lord of the Universe. O Allah, grant that the day of Islam be established with righteousness prevailing among those who obey and guidance for those who disobey. And in it, he promotes what is good and forbids what is bad. [Qur'an 3:26] Say, \"O Allah, Owner of Sovereignty, You give sovereignty to whom You will and You take sovereignty away from whom You will. You honor whom You will and You humble whom You will. In Your hand is [all] good. Indeed, You are over all things competent. “O Allah, grant victory to our brothers, O Allah, grant us victory in Syria, and in Burma, and in Central Africa.” O Allah, grant them victory, O Allah, relieve their distress, hasten their deliverance, and sever the ties that bind their hearts, and extend to them Your help. And they are burdened upon you, and you should support them with your support, O Allah. May you guide us as we walk with them in their victory, comfort, relief, and mercy, and steadfastness. O Allah, soften their hearts, strengthen their resolve, and unite their voices. O Allah, place Your curse upon the tyrants and those who associate with them. O Allah, please disperse their gatherings, sever their bonds of kinship, and tear them apart completely. May You destroy them in their schemes. O Allah, place Your curse upon the Jews. O Allah, place Your curse upon the Jews, the oppressors among the occupiers, for they are not worthy of Your acceptance. O Allah, and let Your punishment descend upon them with Your power that cannot be averted from the necks of criminals. O Allah, we shield ourselves with You in their backs. And We return you from their evils, O Allah. We ask You for the best of their beginnings, the best of their endings, the uppermost, the lowest, the outer, the inner. And we ask You for the stations in Paradise, O Allah. And grant us our religion, which is our safeguard. “And this is our best life in this world, in which we have our sustenance, and this is our best life in the hereafter, to which we will return.” And let life be an increase for us in every good, and death a relief for us from every evil. And make our best end in all matters, grant us reward from the disgrace of this world and the torment of the Hereafter. O Allah, make the last of our good deeds the best of them. And the best of our deeds are their endings, and the best of our days is the day we meet you. [Qur'an 7:23] They said, \"Our Lord, we have wronged ourselves, and if You do not forgive us and have mercy upon us, we will surely be among the losers.\" [Qur'an 2:201] But among them is he who says, \"Our Lord, give us in this world [that which is] good and in the Hereafter [that which is] good and protect us from the punishment of the Fire.\" “Glory to You, O Allah, and vast is Your ocean! I testify that there is no god but You, and I seek forgiveness from You, and I turn to You in awe and reverence.” And peace be upon him and upon his family and his companions all.",
+   "ref_start": "Part One Praise be to Allah! Praise be to Allah, Whose bounteous favours are interminable: The Most Beneficent (Allâh) Istawâ (rose over) the (Mighty) Throne (in a manner that suits His Majesty). To Him belong all that is in the heavens and all that is on the earth, and all that is between them, and all that is under the soil. And if you (O Muhammad SAW) speak (the invocation) aloud, then verily, He knows the secret and that which is yet more hidden. Allâh! Lâ ilâhla illa Huwa (none has the right to be worshipped but He)! To Him belong the Best Names. I do praise Him and thank Him (May He be extolled), for His blessings are countless and His generosity is inexhaustible. I bear witness that there is no deity worthy of worship except Allah, the One, without associate −to Whom we owe gratitude in the herein and the hereafter− and I bear witness that our Master and Prophet Muhammad is the Servant of Allah and His Messenger who is sent to the whole universe to promote compassion and guidance. May Allah send His Salat (Graces, Honours, Mercy), Peace and Blessing upon him −he whom trees greeted and pebbles in his hand (miraculously) glorified Allah− upon his family – the masters, kind-hearted and devout worshippers‒ his Companions, the select elite whose virtue is prominent, the tābi’īn (the contemporaries of the Companions of the Prophet after his death), and all those who righteously follow in their footsteps and thus were guided. المسجد الحرام ٢ Now then, O people, I enjoin you"
+  },
+  {
+   "key": "1435-04-14_خياط",
+   "imam": "خياط",
+   "chunks": 124,
+   "src_words": 1577,
+   "secs": 553.1509304046631,
+   "words_per_s": 2.8509397947614947,
+   "chrf": 55.92638425725227,
+   "bleu": 14.83081990759878,
+   "sample": [
+    {
+     "ar": "محمد صلى الله عليه وسلم شربة هنيئة مريئة لا نضمأ بعدها أبدا",
+     "en": "The Prophet Muhammad ﷺ’s supplications were a precious, soothing draught—we never thirsted again after them."
+    },
+    {
+     "ar": "اللهم إنا نسألك الجنة ونعيمها وما يقربنا إليها من قول أو عمل",
+     "en": "“O Allah, we ask You for Paradise and its bliss, and all that brings us closer to it through our words and actions.”"
+    },
+    {
+     "ar": "ونعوذ بك من النار وما يقربنا إليها من قول أو عمل إخوة الإيمان الآن يصعد فضيلة الشيخ أسامة خياط درجات المنبر",
+     "en": "And we seek refuge with You from Hellfire and from anything that brings us near to it, whether it be a word or an action uttered by the brothers in faith. Now, the distinguished scholar Sheikh Osama Khayyat is ascending the pulpit with elevated virtue."
+    },
+    {
+     "ar": "ليخطب خطبته الجمعة ويرفع لأدن الثاني السلام عليكم ورحمة الله وبركاته الله أكبر الله",
+     "en": "May the speaker deliver his Friday sermon and raise high the blessed name of Allah the Almighty. Peace be upon you all, and Allah’s blessings and salutations. Allah is the Greatest."
+    },
+    {
+     "ar": "أحمد الرسول الله الذي رضي لنا دين الإسلام أحمده سبحانه على تتابع الفضل والإكرام",
+     "en": "Praise be to Allah, the praised Messenger, the one who has pleased for us the religion of Islam. I praise Him, the Exalted, for the continuous blessings and generosity."
+    },
+    {
+     "ar": "وأشهد أن لا إله إلا الله وحده لا شريك له له الأسماء الحسنى والصفات العلا",
+     "en": "And I bear witness that there is no god but Allah, alone without any partners, He possesses the most beautiful names and attributes."
+    },
+    {
+     "ar": "لا تدركه الأبصار ولا تحيط به الأفهام وأشهد أن سيدنا ونبينا محمدًا عبد الله ورسوله",
+     "en": "I cannot fully grasp it with my senses, nor can my understanding encompass it. And I bear witness that our Master and Prophet, Muhammad, is the slave of Allah and His messenger."
+    },
+    {
+     "ar": "وصفوته من خلقه سيد الأنام اللهم صلِّ وسلِّم على عبدك ورسولك محمد",
+     "en": "He is distinguished among his creation, the Master of all beings. O Allah, praise and peace be upon your servant and messenger, Muhammad ﷺ."
+    },
+    {
+     "ar": "وعلى آله وصحبه الأئمة الأبرار الأعلام والتابعين ومن تبعهم بإحسان ما تعاقبت الليالي والأيام",
+     "en": "And to their family, their companions, the noble Imams, the distinguished ones, and those who followed them with excellence, throughout the passing of nights and days."
+    },
+    {
+     "ar": "أما بعد فاتقوا الله عباد الله واذكروا وقوفكم بين يديه",
+     "en": "After, fear Allah, O people of Allah, and remember your standing before Him."
+    },
+    {
+     "ar": "يوم لا ينفع مال ولا منون إلا من أتى الله بقلب سليم",
+     "en": "[Qur'an 26:88-89] The Day when there will not benefit [anyone] wealth or children But only one who comes to Allah with a sound heart.\""
+    },
+    {
+     "ar": "أيها المسلمون لئن كان للناس في سعيهم إلى بلوغ سعادة الدنيا ومعرفة الطريق إليها",
+     "en": "O Muslims, indeed, if people’s striving to reach worldly happiness and knowledge of the path to it is something…"
+    },
+    {
+     "ar": "مذاهب يستمسكون بها وينتصرون لها فإن أولي الألباب يستيقنون أن السبيل إلى ذلك",
+     "en": "“Paths they adhere to and triumph in, and those with the best understanding are certain that the way to that is…”"
+    },
+    {
+     "ar": "إنما هو طريق واحد ينال به رضا الرب وتتحقق به مصالح الخلق",
+     "en": "There is but one path by which to attain the pleasure of the Lord and to achieve the well-being of the people."
+    },
+    {
+     "ar": "وتجتمع به للسالكين سعادة الدنيا والآخرة والحياة الطيبة في العاجلة والآجلة إنه الدين الحق",
+     "en": "And with it, pilgrims gather to attain happiness in this world and the Hereafter, and a good life, both in the immediate and the distant future. It is the true religion."
+    },
+    {
+     "ar": "الذي لا يقبل الله من أحد دينا سواه ولم يكن له قط",
+     "en": "Anyone whose religion Allah does not accept except it, and who has never known anything other than it."
+    },
+    {
+     "ar": "ولا يكون له أبدا دين غيره",
+     "en": "And there will never be a religion for him other than His."
+    },
+    {
+     "ar": "إن الدين عند الله الإسلام وجعله",
+     "en": "[Qur'an 3:19] Indeed, the religion in the sight of Allah is Islam. And those who were given the Scripture did not differ except after knowledge had come to them - out of jealous animosity between themselves. And whoever disbelieves in the verses of Allah, then indeed, Allah is swift in [taking] account."
+    },
+    {
+     "ar": "سبحانه دين جميع الأنبياء والرسل وأتباعهم قال أول الرسل نوح عليه السلام",
+     "en": "Glory be to Him, for He established this religion for all the prophets and messengers and their followers. Indeed, the first of the messengers, Noah, peace be upon him, was given this religion."
+    },
+    {
+     "ar": "فإن توليتم فما سألتكم من أجر إن أجري إلا على الله وأمرت أن أكون من المسلمين",
+     "en": "[Qur'an 10:72] And if you turn away [from my advice] then no payment have I asked of you. My reward is only from Allah, and I have been commanded to be of the Muslims.\""
+    },
+    {
+     "ar": "وقال خليل الله إبراهيم وابنه إسماعيل عليهما السلام",
+     "en": "And Allah’s friend, Ibrahim, and his son Ismail, peace be upon them,"
+    },
+    {
+     "ar": "ربنا واجعلنا مسلمين لك ومن ذريتنا أمة مسلمة لك ووصَّى",
+     "en": "[Qur'an 2:128] Our Lord, and make us Muslims [in submission] to You and from our descendants a Muslim nation [in submission] to You. And show us our rites and accept our repentance. Indeed, You are the Accepting of repentance, the Merciful."
+    },
+    {
+     "ar": "إبراهيم بنيه ويعقوب ويعقوب يا بني إن الله اصطفى لكم الدين فلا تموتن إلا وأنتم مسلمون",
+     "en": "[Qur'an 2:132] And Abraham instructed his sons [to do the same] and [so did] Jacob, [saying], \"O my sons, indeed Allah has chosen for you this religion, so do not die except while you are Muslims.\""
+    },
+    {
+     "ar": "وقال موسى عليه السلام لقومه",
+     "en": "And Moses, peace be upon him, said to his people, “Indeed, if you fear Allah, then do not lower your voice and speak the truth.”"
+    },
+    {
+     "ar": "إن كنتم آمنتم بالله فعليه توكَّلوا إن كنتم مسلمين وقال",
+     "en": "[Qur'an 10:84] And Moses said, \"O my people, if you have believed in Allah, then rely upon Him, if you should be Muslims.\""
+    },
+    {
+     "ar": "عز وجل عن نبيه عيسى عليه السلام فلما أحس عيسى منهم الكفر",
+     "en": "Glorified and Exalted be He, regarding His Messenger, Jesus, peace be upon him. And when Jesus felt the disbelief of those around him…"
+    },
+    {
+     "ar": "فلما أحس عيسى منهم الكفر قال من أنصاري إلى الله قال الحواريون نحن أنصار الله آمنا بالله واشهد بأننا",
+     "en": "[Qur'an 3:52] But when Jesus felt [persistence in] disbelief from them, he said, \"Who are my supporters for [the cause of] Allah?\" The disciples said, \"We are supporters for Allah. We have believed in Allah and testify that we are Muslims [submitting to Him]."
+    },
+    {
+     "ar": "مسلمون وقالت ملكة سبأ",
+     "en": "Muslims and Queen Salma."
+    },
+    {
+     "ar": "رب إني ظلمت نفسي وأسلمت مع سليمان لله رب العالمين",
+     "en": "[Qur'an 27:44] She was told, \"Enter the palace.\" But when she saw it, she thought it was a body of water and uncovered her shins [to wade through]. He said, \"Indeed, it is a palace [whose floor is] made smooth with glass.\" She said, \"My Lord, indeed I have wronged myself, and I submit with Solomon to Allah, Lord of the worlds.\""
+    },
+    {
+     "ar": "وهو الدين الذي رضي الله تعالى لعباده فقال مخاطباً هذه الأمة المحمدية",
+     "en": "And this is the religion that Allah, may He be pleased, has approved for His servants, as He said, addressing this blessed community of the Prophet Muhammad ﷺ."
+    },
+    {
+     "ar": "اليوم أكملت لكم دينكم",
+     "en": "Today, I have completed for you your religion."
+    },
+    {
+     "ar": "اليوم أكملت لكم دينكم وأتممت عليكم نعمتي ورضيت لكم الإسلام دينا",
+     "en": "[Qur'an 5:3] Prohibited to you are dead animals, blood, the flesh of swine, and that which has been dedicated to other than Allah, and [those animals] killed by strangling or by a violent blow or by a head-long fall or by the goring of horns, and those from which a wild animal has eaten, except what you [are able to] slaughter [before its death], and those which are sacrificed on stone altars, and [prohibited is] that you seek decision through divining arrows. That is grave disobedience. This day those who disbelieve have despaired of [defeating] your religion; so fear them not, but fear Me. This day I have perfected for you your religion and completed My favor upon you and have approved for you Islam as religion. But whoever is forced by severe hunger with no inclination to sin - then indeed, Allah is Forgiving and Merciful."
+    },
+    {
+     "ar": "وأخبر سبحانه عن وعده الصادق الذي لا يتخلف بإظهار هذا الدين على كافة الأديان",
+     "en": "And He, Almighty, has informed us of His true promise, which He never fails to fulfill, by revealing this religion upon all religions."
+    },
+    {
+     "ar": "هو الذي أرسل رسوله",
+     "en": "[Qur'an 9:33] It is He who has sent His Messenger with guidance and the religion of truth to manifest it over all religion, although they who associate others with Allah dislike it."
+    },
+    {
+     "ar": "بالهدى ودين الحق",
+     "en": "With guidance and the religion of truth."
+    },
+    {
+     "ar": "بالهدى ودين الحق ليظهره على الدين كله ولو كره المشركون",
+     "en": "[Qur'an 9:33] It is He who has sent His Messenger with guidance and the religion of truth to manifest it over all religion, although they who associate others with Allah dislike it."
+    },
+    {
+     "ar": "وهل ثم تأغلى من دين اغتضاه الله لخلقه وجعله السبيل الموصل إليه",
+     "en": "And what is more precious than a religion that Allah has made most beloved to Him, which He has created for His creation and made the path to attaining it?"
+    },
+    {
+     "ar": "والطريق الوحيد إلى مراتب العزة ومراق الرفعة والنصر والتمكين كما جاء في الحديث",
+     "en": "And the only path to stations of glory, and the attainment of elevation, victory, and empowerment, as it is stated in the Hadith."
+    },
+    {
+     "ar": "الذي أخرجه الإمام أحمد في مسنده وابن حبان في صحيحه والحاكم في مستدركه",
+     "en": "The hadith which was narrated by Imam Ahmad in his Musnad, and Ibn Hibban in his Sahih, and al-Hakim in his Mustadrak."
+    },
+    {
+     "ar": "بإسناج صحيح عن أبي بن كعب رضي الله عنه أنه قال قال رسول الله صلى الله عليه وسلم",
+     "en": "Reliably reported from Abu bin ‘Abba, may Allah be pleased with him, he said that the Messenger of Allah, peace and blessings be upon him, said:"
+    }
+   ],
+   "fr": [
+    {
+     "ar": "محمد صلى الله عليه وسلم شربة هنيئة مريئة لا نضمأ بعدها أبدا",
+     "fr": "The Prophet Muhammad ﷺ drank a precious, soothing draught, and we never thirsted again thereafter."
+    },
+    {
+     "ar": "اللهم إنا نسألك الجنة ونعيمها وما يقربنا إليها من قول أو عمل",
+     "fr": "Allahumma inna nas’aluka al-Jannah wa na’eemaha wa ma yuqarribuna ilayha min qawli aw ‘amalin."
+    },
+    {
+     "ar": "ونعوذ بك من النار وما يقربنا إليها من قول أو عمل إخوة الإيمان الآن يصعد فضيلة الشيخ أسامة خياط درجات المنبر",
+     "fr": "Et nous nous réfugions auprès de Toi contre l’Enfer et ce qui nous en rapproche, les paroles et les actions de nos frères en foi, maintenant que le chaikh Osama Khayyat s’élève sur la tribune, escaladant les degrés de vertu."
+    },
+    {
+     "ar": "ليخطب خطبته الجمعة ويرفع لأدن الثاني السلام عليكم ورحمة الله وبركاته الله أكبر الله",
+     "fr": "Il va prononcer son sermon de vendredi et lever la main droite en signe de paix. « Allahu Akbar, Allah est le plus grand »."
+    },
+    {
+     "ar": "أحمد الرسول الله الذي رضي لنا دين الإسلام أحمده سبحانه على تتابع الفضل والإكرام",
+     "fr": "Praise be to Allah, the praised Messenger, whom Allah granted us the religion of Islam. I praise Him, the Exalted, for the continuous blessings and generosity."
+    },
+    {
+     "ar": "وأشهد أن لا إله إلا الله وحده لا شريك له له الأسماء الحسنى والصفات العلا",
+     "fr": "Je témoigne qu’il n’y a de divinité digne d’être adorée qu’Allah, Seul, sans associé, Lui appartenant les Noms les plus nobles, et Ses attributs sont les plus élevés."
+    },
+    {
+     "ar": "لا تدركه الأبصار ولا تحيط به الأفهام وأشهد أن سيدنا ونبينا محمدًا عبد الله ورسوله",
+     "fr": "I cannot perceive Him with my eyes, nor can my understanding grasp Him. And I bear witness that our Master and Prophet, Muhammad, is the servant of Allah and His messenger."
+    },
+    {
+     "ar": "وصفوته من خلقه سيد الأنام اللهم صلِّ وسلِّم على عبدك ورسولك محمد",
+     "fr": "“We praise Allah, the Lord of the Universe.  And we send blessings and peace upon His Messenger, Muhammad ﷺ, the leader of all mankind. O Allah, send your blessings and peace upon our Master, Muhammad.”"
+    },
+    {
+     "ar": "وعلى آله وصحبه الأئمة الأبرار الأعلام والتابعين ومن تبعهم بإحسان ما تعاقبت الليالي والأيام",
+     "fr": "Et à ses successeurs, les imams pieux, les éminents et les disciples, ainsi qu’à ceux qui les ont suivis avec bonté, au fil des nuits et des jours qui se sont succédés."
+    },
+    {
+     "ar": "أما بعد فاتقوا الله عباد الله واذكروا وقوفكم بين يديه",
+     "fr": "After that, fear Allah, O Muslims, and remember your standing before Him."
+    }
+   ],
+   "hyp_full": "The Prophet Muhammad ﷺ’s supplications were a precious, soothing draught—we never thirsted again after them. “O Allah, we ask You for Paradise and its bliss, and all that brings us closer to it through our words and actions.” And we seek refuge with You from Hellfire and from anything that brings us near to it, whether it be a word or an action uttered by the brothers in faith. Now, the distinguished scholar Sheikh Osama Khayyat is ascending the pulpit with elevated virtue. May the speaker deliver his Friday sermon and raise high the blessed name of Allah the Almighty. Peace be upon you all, and Allah’s blessings and salutations. Allah is the Greatest. Praise be to Allah, the praised Messenger, the one who has pleased for us the religion of Islam. I praise Him, the Exalted, for the continuous blessings and generosity. And I bear witness that there is no god but Allah, alone without any partners, He possesses the most beautiful names and attributes. I cannot fully grasp it with my senses, nor can my understanding encompass it. And I bear witness that our Master and Prophet, Muhammad, is the slave of Allah and His messenger. He is distinguished among his creation, the Master of all beings. O Allah, praise and peace be upon your servant and messenger, Muhammad ﷺ. And to their family, their companions, the noble Imams, the distinguished ones, and those who followed them with excellence, throughout the passing of nights and days. After, fear Allah, O people of Allah, and remember your standing before Him. [Qur'an 26:88-89] The Day when there will not benefit [anyone] wealth or children But only one who comes to Allah with a sound heart.\" O Muslims, indeed, if people’s striving to reach worldly happiness and knowledge of the path to it is something… “Paths they adhere to and triumph in, and those with the best understanding are certain that the way to that is…” There is but one path by which to attain the pleasure of the Lord and to achieve the well-being of the people. And with it, pilgrims gather to attain happiness in this world and the Hereafter, and a good life, both in the immediate and the distant future. It is the true religion. Anyone whose religion Allah does not accept except it, and who has never known anything other than it. And there will never be a religion for him other than His. [Qur'an 3:19] Indeed, the religion in the sight of Allah is Islam. And those who were given the Scripture did not differ except after knowledge had come to them - out of jealous animosity between themselves. And whoever disbelieves in the verses of Allah, then indeed, Allah is swift in [taking] account. Glory be to Him, for He established this religion for all the prophets and messengers and their followers. Indeed, the first of the messengers, Noah, peace be upon him, was given this religion. [Qur'an 10:72] And if you turn away [from my advice] then no payment have I asked of you. My reward is only from Allah, and I have been commanded to be of the Muslims.\" And Allah’s friend, Ibrahim, and his son Ismail, peace be upon them, [Qur'an 2:128] Our Lord, and make us Muslims [in submission] to You and from our descendants a Muslim nation [in submission] to You. And show us our rites and accept our repentance. Indeed, You are the Accepting of repentance, the Merciful. [Qur'an 2:132] And Abraham instructed his sons [to do the same] and [so did] Jacob, [saying], \"O my sons, indeed Allah has chosen for you this religion, so do not die except while you are Muslims.\" And Moses, peace be upon him, said to his people, “Indeed, if you fear Allah, then do not lower your voice and speak the truth.” [Qur'an 10:84] And Moses said, \"O my people, if you have believed in Allah, then rely upon Him, if you should be Muslims.\" Glorified and Exalted be He, regarding His Messenger, Jesus, peace be upon him. And when Jesus felt the disbelief of those around him… [Qur'an 3:52] But when Jesus felt [persistence in] disbelief from them, he said, \"Who are my supporters for [the cause of] Allah?\" The disciples said, \"We are supporters for Allah. We have believed in Allah and testify that we are Muslims [submitting to Him]. Muslims and Queen Salma. [Qur'an 27:44] She was told, \"Enter the palace.\" But when she saw it, she thought it was a body of water and uncovered her shins [to wade through]. He said, \"Indeed, it is a palace [whose floor is] made smooth with glass.\" She said, \"My Lord, indeed I have wronged myself, and I submit with Solomon to Allah, Lord of the worlds.\" And this is the religion that Allah, may He be pleased, has approved for His servants, as He said, addressing this blessed community of the Prophet Muhammad ﷺ. Today, I have completed for you your religion. [Qur'an 5:3] Prohibited to you are dead animals, blood, the flesh of swine, and that which has been dedicated to other than Allah, and [those animals] killed by strangling or by a violent blow or by a head-long fall or by the goring of horns, and those from which a wild animal has eaten, except what you [are able to] slaughter [before its death], and those which are sacrificed on stone altars, and [prohibited is] that you seek decision through divining arrows. That is grave disobedience. This day those who disbelieve have despaired of [defeating] your religion; so fear them not, but fear Me. This day I have perfected for you your religion and completed My favor upon you and have approved for you Islam as religion. But whoever is forced by severe hunger with no inclination to sin - then indeed, Allah is Forgiving and Merciful. And He, Almighty, has informed us of His true promise, which He never fails to fulfill, by revealing this religion upon all religions. [Qur'an 9:33] It is He who has sent His Messenger with guidance and the religion of truth to manifest it over all religion, although they who associate others with Allah dislike it. With guidance and the religion of truth. [Qur'an 9:33] It is He who has sent His Messenger with guidance and the religion of truth to manifest it over all religion, although they who associate others with Allah dislike it. And what is more precious than a religion that Allah has made most beloved to Him, which He has created for His creation and made the path to attaining it? And the only path to stations of glory, and the attainment of elevation, victory, and empowerment, as it is stated in the Hadith. The hadith which was narrated by Imam Ahmad in his Musnad, and Ibn Hibban in his Sahih, and al-Hakim in his Mustadrak. Reliably reported from Abu bin ‘Abba, may Allah be pleased with him, he said that the Messenger of Allah, peace and blessings be upon him, said: Tell this Ummah, tell this nation, of bounty, of faith, and of elevation in this world. For whoever among them does an action for the Hereafter, it will be for their benefit in this world. There was no share for him in the Hereafter, and as is cited in Sahih Muslim and other authentic collections, the Prophet Muhammad ﷺ said… Allah says, “Indeed, if I were to erase myself, or if I were to abolish My creation, I would indeed do so.” [Qur'an 7:137] And We caused the people who had been oppressed to inherit the eastern regions of the land and the western ones, which We had blessed. And the good word of your Lord was fulfilled for the Children of Israel because of what they had patiently endured. And We destroyed [all] that Pharaoh and his people were producing and what they had been building. And the dominion of my Ummah will reach what was withheld from it from me – for Islam is submission, obedience, and acceptance of God’s command. For the Command of Allah and the Command of His Messenger, peace and blessings of Allah be upon him, obligates the singling out of the worshipped God. It is obligatory to dedicate all forms of worship – completely and solely – to Allah, Exalted is He, with sincerity and devotion. And following the Prophet’s ﷺ example, may Allah’s blessings and peace be upon him, is a necessity, and it leads to purity from disbelief and its companions. “And it is a denigration of the Lord, the Exalted and Glorified, that its originator leads to a psychological and spiritual decline, plunging them into the lowest depths.” Instead, he elevated his worship, raised himself with his sincerity, and honored himself through his servitude. [Qur'an 10:10] Their call therein will be, \"Exalted are You, O Allah,\" and their greeting therein will be, \"Peace.\" And the last of their call will be, \"Praise to Allah, Lord of the worlds!\" [Qur'an 22:31] Inclining [only] to Allah, not associating [anything] with Him. And he who associates with Allah - it is as though he had fallen from the sky and was snatched by the birds or the wind carried him down into a remote place. And the sin that is not forgiven for the one who dies upon it is… [Qur'an 4:48] Indeed, Allah does not forgive association with Him, but He forgives what is less than that for whom He wills. And he who associates others with Allah has certainly fabricated a tremendous sin. The blessed and noble religion of Islam, in accordance with the sound nature and pure intellect, and the religion that elevated Allah’s commands and restrictions, removing chains and shackles. And the shackles that were placed upon our predecessors were a mercy from Him, an act of generosity and kindness, as Allah says. [Qur'an 7:157] Those who follow the Messenger, the unlettered prophet, whom they find written in what they have of the Torah and the Gospel, who enjoins upon them what is right and forbids them what is wrong and makes lawful for them the good things and prohibits for them the evil and relieves them of their burden and the shackles which were upon them. So they who have believed in him, honored him, supported him and followed the light which was sent down with him - it is those who will be the successful. [Qur'an 7:157] Those who follow the Messenger, the unlettered prophet, whom they find written in what they have of the Torah and the Gospel, who enjoins upon them what is right and forbids them what is wrong and makes lawful for them the good things and prohibits for them the evil and relieves them of their burden and the shackles which were upon them. So they who have believed in him, honored him, supported him and followed the light which was sent down with him - it is those who will be the successful. With these are the foundations of a cohesive social system, like the structure that supports itself, as it is reported in the Hadith. The hadith narrated by al-Bukhari and Muslim in their Sahihs from ‘Umnah ibn Bashir may Allah be pleased with him. The Prophet, peace and blessings of Allah be upon him, said, “The believers are like a single body; they care for each other’s needs.” “Just as the body, when one of its parts suffers, sends a call to the rest of the body with restlessness and fever.” And also in the authentic narrations from Abu Musa al-Ash’ari, may Allah be pleased with him, the Prophet ﷺ said: The believer is for another believer like a building’s beams – they strengthen each other. And it is a religion that Allah has inscribed within hearts, souls, money, intellects, and reputations. When killing was forbidden. [Qur'an 25:68] And those who do not invoke with Allah another deity or kill the soul which Allah has forbidden [to be killed], except by right, and do not commit unlawful sexual intercourse. And whoever should do that will meet a penalty. “The Sacred Mosque is being violated – there is defilement of the floors, and when intoxicants are consumed, threatening the safety of minds.” “And [prohibits] intoxicants [alcohol], and drugs, and gambling, and [prohibits] the consumption of others’ wealth unjustly, in all its forms and manifestations.” Preserve for every person their right, and make it clear to them a fundamental right, a unique legal right. The Prophet ﷺ preceded all that was created alongside him in legislation – the laws humans have established to safeguard human rights, elevate their dignity, and protect their honor. And this is a religion that Allah sent with the foundations of justice between all of His creation, all of His Muslim people, and all of his non-Muslim people, both Arabs and non-Arabs. “They made them all black and white, men and women, young and old, and established the fear of Allah as the basis of distinction among them.” O people, We created you. [Qur'an 49:13] O mankind, indeed We have created you from male and female and made you peoples and tribes that you may know one another. Indeed, the most noble of you in the sight of Allah is the most righteous of you. Indeed, Allah is Knowing and Acquainted. The knowledgeable One – it is not surprising that this religion has some of its virtues: elevation, loftiness, prominence, and success in the land. It is incumbent upon the Muslims to sincerely dedicate their religion to Allah, and to respond to Him and to His Messenger ﷺ when He calls them to what revives them. [Qur'an 3:103] And hold firmly to the rope of Allah all together and do not become divided. And remember the favor of Allah upon you - when you were enemies and He brought your hearts together and you became, by His favor, brothers. And you were on the edge of a pit of the Fire, and He saved you from it. Thus does Allah make clear to you His verses that you may be guided. That they may have dominion, leadership, and dignity – the dignity that Allah has written for His believing servants. [Qur'an 63:8] They say, \"If we return to al-Madinah, the more honored [for power] will surely expel therefrom the more humble.\" And to Allah belongs [all] honor, and to His Messenger, and to the believers, but the hypocrites do not know. May Allah benefit us all with the guidance of His Book and the Sunnah of His Prophet, peace and blessings be upon him. And I seek forgiveness from Allah the Great and Exalted, for Myself and for you all, and for all Muslims, from every sin. He is indeed the Most Forgiving and the Most Merciful. All praise is for Allah, we praise Him, we seek His help and forgiveness, and we ask Him to protect us from the evils of our own souls and the wickedness of our deeds. Whoever Allah guides, there is no misguidance for him; and whoever He misleads, there is no one to guide him. And I bear witness that there is no god but Allah, alone without partners, and I bear witness that Muhammad is His slave and messenger. I bear witness that Muhammad is his servant and his messenger. O Allah, bless and grant peace to Your servant and messenger, Muhammad. And grant Your blessings upon his family, his companions, and all those who followed him with goodness, O Allah. After this, fear Allah, O Muslims. Indeed, there is in authentic Sunnah of the Prophet ﷺ blessed news of victory, exaltation, and empowerment for this religion. From it is that which al-Bukhaari narrated in his Saheeh from Abu Huraira, may Allah have mercy on him. He said, “I was sent with comprehensive teachings.” And I was victorious through terror, while I was sleeping, I came with the keys of the treasures of the earth, and I placed them in my hand. And in the authentic narrations from Muawiyah ibn Abi Sufyan al-Layth, may Allah be pleased with him, from his father, Muawiyah ibn Abi Sufyan, may Allah be pleased with him, he reported: He said, and while he was delivering the Khutbah, I heard the Messenger of Allah, peace and blessings of Allah upon him, saying. They continue to be a people of the nation, standing firm in the command of Allah. Nothing will harm them because of those who take their side, nor because of those who oppose them. Until God’s command is fulfilled upon them while they are steadfast in that, and Imam Ahmad recorded it in his Musnad, and Ibn Hibban recorded it in his Sahih. With a sound chain of narration from Abu Bin ‘Abbas (may Allah be pleased with him), it is reported that the Prophet ﷺ said: Be assured, O Muslim nation, of honor, faith, and elevation in this world, and know, O servants of God, that your arrival is a blessed and fortunate occurrence. Verily, convey this from the Truthful and Trustworthy, who does not speak except by the Decree of Allah, peace and blessings of Allah upon him. Take care, may Allah have mercy on you, to seize the opportunity of the good promise found in staying up at night to fulfill the commands of Allah and hold fast to the religion of Allah. Be among the successful and fortunate ones, and always remember that Allah, may He be exalted, has commanded you to pray and make peace (salawat and salam) upon our beloved Prophet Muhammad ﷺ, the Seal of the Prophets. And the leader of Messengers and the Mercy of Allah to the worlds, He said, سبحانه in the Clear Book, [Qur'an 33:56] Indeed, Allah confers blessing upon the Prophet, and His angels [ask Him to do so]. O you who have believed, ask [Allah to confer] blessing upon him and ask [Allah to grant him] peace. O Allah, send your blessings and peace upon your servant and messenger, Muhammad, and be pleased with (grant him acceptance of) his four rightly guided Caliphs: Abu Bakr, Umar, ‘Uthman, and Ali. And with all their descendants, the companions, and those who followed them with good character, until the Day of Judgment, we are with them in Your forgiveness, Your generosity, and Your kindness. O Most Generous of the Generous, Lord! Exalt Islam and the Muslims. O Allah, Exalt Islam and the Muslims. Protect the stronghold of the religion. And destroy the enemies of religion and all the tyrants and corrupt individuals, and unite the hearts of the Muslims and unify their ranks, and correct their leaders. And gather their words in truth, O Lord of the Worlds. O Allah, grant victory to Your religion, Your Book, and the Sunnah of Your Prophet Muhammad, peace and blessings be upon him. And your worshippers, the faithful Mujahideen, truthful ones. O Allah, grant us security in our lands, and correct our leaders and those who govern us. And support your leader, our Imam and protector, and provide him with righteous counsel, and guide him according to what He loves and approves. O You Who Heareth the Supplication, O Allah! Guide our leader, his brother companions, to what is good for the Islamic nation and the Muslims. And to what is good for the people and the lands, O you to whom the return will be on the Day of Gathering. O Allah, sadden our end in all matters, and guide us away from the temptations of this world and the torment of the Hereafter. O Allah, restore for us our religion, safeguard our affairs, and restore for us this world in which we find our sustenance. And establish for us an end [of life] that in which we shall return, and make life a bounty for us in every good. And death is a relief for us from all evil. O Allah, we ask You to do good deeds and abstain from wrongdoing. And love the poor and needy, and forgive us and have mercy upon us, and if you wish to cause a people to be afflicted, then bury us with you, unbewitched and unbewildered. O Allah, protect us from our enemies and the enemies of others, as You will, O Lord of the Universe. O Allah, protect us from our enemies and the enemies of others, as You will, O Lord of the Universe. O Allah, protect us from our enemies and the enemies that are against us, as You will, O Lord of the Universe. O Allah, we make You our refuge in the face of our enemies and those who are against us. And we seek refuge in You from their evils, O Allah. Please protect the Muslims in all their lands and possessions. O Allah, unite their hearts and reconcile their differences. O Allah, repel from them trials. O Allah, guide them away from the greatest of trials, both manifest and hidden. O Allah, quench their blood, O Allah, quench their blood, and protect their wealth and honor, and give them victory over their enemies and their enemies, Lord of the Universe. O Allah, heal our sick, have mercy on our deceased, and fulfill our hopes in a way that pleases You, and close our deeds with good deeds. [Qur'an 7:23] They said, \"Our Lord, we have wronged ourselves, and if You do not forgive us and have mercy upon us, we will surely be among the losers.\" [Qur'an 2:201] But among them is he who says, \"Our Lord, give us in this world [that which is] good and in the Hereafter [that which is] good and protect us from the punishment of the Fire.\" O Allah, send peace and blessings upon our Prophet Muhammad ﷺ and upon all his companions, in completeness. [Qur'an 37:182] And praise to Allah, Lord of the worlds.",
+   "ref_start": "Part One Praise be to Allah Who has accepted Islam for us as our faith. I do praise His profuse favours and blessings (Glory be to Him). I bear witness that there is no deity worthy of worship except Allah alone with no associate; to Him belong the Most Beautiful Names and the Most Sublime Attributes; He is not accessible to ocular perception, nor can human intellect grasp His essence. I equally bear witness that our Master and Prophet, Muhammad, is Allah’s Servant, Messenger, Select Creature, and Master of all Humankind. O Allah, send Your Salat and Peace upon Your Servant and Messenger, Muhammad, his family, his Companions – the pious leaders and eminent Muslim personalities, his tabi'īn (the contemporaries of the Companions of the Prophet after his death), and all those who follow them in righteousness as long as days and nights keep alternating (till Doomsday). Now then, Observe taqwa vis-à-vis Allah and fear the instant you shall appear before Him (to account for your deeds), the Day whereon neither wealth nor sons will avail, except him who brings to Allâh a clean heart.1 O Muslims! In their pursuit of happiness in the herein −and in their tracking of the avenues leading thereto− people in general adopt diverse ways which they strongly champion and adhere to, judicious minds have the certitude that there is only one way which is conducive to gaining divine satisfaction, realising people’s objectives, combining worldly happiness with eternal bliss in the hereafter, and e"
+  }
+ ]
+}
