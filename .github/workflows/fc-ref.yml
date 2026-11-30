@@ -1,0 +1,22 @@
+# Référence NeMo pour valider le traitement audio FastConformer dans l'app -> branche fc-ref
+name: fc-ref
+on:
+  workflow_dispatch: {}
+  push: { paths: ['.github/workflows/fc-ref.yml', 'tools/khutbah/fc_ref.py'] }
+permissions: { contents: write }
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          (which ffmpeg || (sudo apt-get update -qq && sudo apt-get -qq install -y ffmpeg)) >/dev/null
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "nemo_toolkit[asr]" soundfile && pip install -q -U "protobuf>=6.31.1"
+          mkdir -p ref && python3 tools/khutbah/fc_ref.py
+          cd ref && git init -q -b fc-ref && git add -A && git -c user.name=ci -c user.email=ci@x commit -qm ref
+          git push -f https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} fc-ref
