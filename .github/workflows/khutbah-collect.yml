@@ -1,0 +1,16 @@
+# Rassemble le jeu de test khutbah (audio archive.org + textes officiels arabe/anglais) -> branche khutbah-data
+name: khutbah-collect
+on: { workflow_dispatch: {}, push: { paths: ['.github/workflows/khutbah-collect.yml', 'tools/khutbah/collect.py'] } }
+permissions: { contents: write }
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get -qq install -y poppler-utils antiword >/dev/null
+          pip install -q hijridate pymupdf python-docx
+          python3 tools/khutbah/collect.py out
+          cd out && git init -q -b khutbah-data && git add -A && git -c user.name=ci -c user.email=ci@x commit -qm data
+          git push -f https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} khutbah-data
