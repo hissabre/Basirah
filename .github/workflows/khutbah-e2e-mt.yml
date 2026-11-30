@@ -14,7 +14,6 @@ jobs:
         include:
           - { model: llm-gemma3-4b, n: 4 }
           - { model: llm-qwen3-4b, n: 4 }
-          - { model: llm-qwen2.5-7b, n: 3 }
           - { model: llm-gemma3-12b, n: 2 }
     steps:
       - uses: actions/checkout@v4
@@ -36,8 +35,8 @@ jobs:
           esac
       - env:
           QURAN: '1'
-        run: python3 tools/khutbah/bench_mt.py ${{ matrix.model }} kdata e2e-mt-${{ matrix.model }}.json ${{ matrix.n }} res/e2e-asr.json
+        run: python3 tools/khutbah/bench_mt.py ${{ matrix.model }} kdata e2e2-mt-${{ matrix.model }}.json ${{ matrix.n }} res/e2e-asr.json
       - if: always()
         env:
           GH_TOKEN: ${{ github.token }}
-        run: bash tools/khutbah/push_result.sh e2e-mt-${{ matrix.model }}.json
+        run: bash tools/khutbah/push_result.sh e2e2-mt-${{ matrix.model }}.json

@@ -134,7 +134,7 @@ def make(model):
                     'Use the usual Islamic terms (Allah, the Prophet ﷺ, Qur\'an, Sunnah, taqwa may be glossed). '
                     'The Arabic may contain small transcription errors: translate the intended meaning. Output only the translation.')
             for x in xs:
-                u = (f'(Previous passage, for context only, do not translate it:)\n{prev}\n\n' if prev else '') + f'Translate this passage:\n{x}'
+                u = f'Translate this passage (one piece of a longer sermon, translate only this piece):\n{x}'
                 msgs = [{'role': 'system', 'content': sysm}, {'role': 'user', 'content': u}]
                 if model.startswith('llm-qwen3') or model.startswith('llm-qwen2'): pass
                 out.append(re.sub(r'<think>.*?</think>', '', ask(msgs), flags=re.S).strip()); prev = x

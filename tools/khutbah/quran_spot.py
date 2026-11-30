@@ -19,6 +19,7 @@ class Quran:
         for i, (_, _, t) in enumerate(vs):
             sk = skel(t); parts.append(sk); self.owner += [i] * len(sk)
         self.text = ''.join(parts); self.k = k; self.vlen = [len(x) for x in parts]
+        self.vwords = [set(skel(w) for w in t.split()) for _, _, t in vs]
         self.idx = {}
         for p in range(len(self.text) - k + 1): self.idx.setdefault(self.text[p:p + k], []).append(p)
         self.tr = {}
@@ -50,7 +51,8 @@ class Quran:
                     r = matched / max(end_a, end_b)
                     if r >= min_ratio: good = (end_a, end_b, matched, r)
                 if good[0] and (not best or good[2] > best[3]): best = (q, good[0], good[1], good[2], good[3])
-            if best and best[1] >= min_chars:
+            short_ok = best and best[1] >= 11 and best[4] >= 0.97   # short exact quote (words checked below)
+            if best and (best[1] >= min_chars or short_ok):
                 q, la, lb, m, r = best
                 i0, i1 = self.owner[q], self.owner[min(q + lb, len(self.text)) - 1]
                 cov = lambda i: sum(1 for c in range(q, q + lb) if self.owner[c] == i)
@@ -60,7 +62,11 @@ class Quran:
                 kept = sum(1 for c in range(q, q + lb) if i0 <= self.owner[c] <= i1)
                 lead = sum(1 for c in range(q, q + lb) if self.owner[c] < i0)
                 a0 = p + int(lead * la / max(lb, 1)); a1 = p + int((lead + kept) * la / max(lb, 1))
-                out.append((wof[min(a0, len(sk) - 1)], wof[max(a0, min(a1, len(sk)) - 1)] + 1, i0, i1, r))
+                w0, w1 = wof[min(a0, len(sk) - 1)], wof[max(a0, min(a1, len(sk)) - 1)] + 1
+                if best[1] < min_chars:  # short quote: at least 3 words, (nearly) all of them words of the verse
+                    vw = set().union(*self.vwords[i0:i1 + 1]); ws = [skel(x) for x in words[w0:w1]]
+                    if len(ws) < 3 or sum(x in vw for x in ws) < len(ws) - (1 if len(ws) >= 5 else 0): p += 1; continue
+                out.append((w0, w1, i0, i1, r))
                 p += la
             else: p += 1
         return out
