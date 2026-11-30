@@ -1,0 +1,22 @@
+# Exporte FastConformer arabe (NVIDIA) en ONNX int8 pour l'app -> branche fc-model (fichiers découpés)
+name: fc-export
+on:
+  workflow_dispatch: {}
+  push: { paths: ['.github/workflows/fc-export.yml', 'tools/khutbah/export_fc.py'] }
+permissions: { contents: write }
+jobs:
+  e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "nemo_toolkit[asr]" onnx onnxruntime && pip install -q -U "protobuf>=6.31.1"
+          python3 tools/khutbah/export_fc.py
+          cd fc && split -b 45m -d model.int8.onnx model.int8.onnx.part && rm model.int8.onnx && ls -la
+          git init -q -b fc-model && git add -A && git -c user.name=ci -c user.email=ci@x commit -qm fc
+          git push -f https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} fc-model
