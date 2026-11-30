@@ -1,6 +1,6 @@
 # Vérifie quelles sources de khutbahs (audio + textes officiels) sont téléchargeables depuis les serveurs GitHub.
 name: khutbah-discover
-on: { workflow_dispatch: {}, push: { paths: ['.github/workflows/khutbah-discover.yml', 'tools/khutbah/discover.py'] } }
+on: { workflow_dispatch: {}, push: { paths: ['.github/workflows/khutbah-discover.yml', 'tools/khutbah/probe.sh'] } }
 permissions: { contents: write }
 jobs:
   d:
@@ -8,6 +8,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          mkdir -p out && cd out && python3 ../tools/khutbah/discover.py
+          mkdir -p out && cd out && bash ../tools/khutbah/probe.sh
           git init -q -b khutbah-discover && git add -A && git -c user.name=ci -c user.email=ci@x commit -qm log
           git push -f https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} khutbah-discover
