@@ -1,0 +1,44 @@
+# Bout en bout : transcription Whisper-turbo -> repérage du Coran -> traduction -> comparaison avec la traduction officielle
+name: khutbah-e2e-mt
+on:
+  workflow_dispatch: {}
+  push: { paths: ['.github/workflows/khutbah-e2e-mt.yml', 'tools/khutbah/quran_spot.py'] }
+permissions: { contents: write }
+jobs:
+  mt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { model: nllb-1.3b, n: 4 }
+          - { model: llm-gemma3-4b, n: 4 }
+          - { model: llm-qwen3-4b, n: 4 }
+          - { model: llm-qwen2.5-7b, n: 3 }
+          - { model: llm-gemma3-12b, n: 2 }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: khutbah-data
+          path: data
+      - uses: actions/checkout@v4
+        with:
+          ref: khutbah-results
+          path: res
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pip install -q sacrebleu sentencepiece
+          case "${{ matrix.model }}" in
+            llm-*) gh api 'repos/ggml-org/llama.cpp/releases?per_page=8' -q '.[].assets[]|.name+" "+.browser_download_url' > /tmp/assets.txt; U=$(grep -iE '(ubuntu|linux)[^ ]*x64' /tmp/assets.txt | grep -viE 'vulkan|cuda|rocm|sycl|openvino|hip|musa|kompute|arm' | head -1 | cut -d' ' -f2); mkdir -p /tmp/ll && cd /tmp/ll && curl -fsSL -o pkg "$U" && (unzip -q pkg 2>/dev/null || tar xzf pkg) && B=$(dirname $(find /tmp/ll -name llama-server -type f | head -1)) && echo "$B" >> $GITHUB_PATH && echo "LD_LIBRARY_PATH=$B" >> $GITHUB_ENV ;;
+            *) pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q transformers sacremoses ;;
+          esac
+      - env:
+          QURAN: '1'
+        run: python3 tools/khutbah/bench_mt.py ${{ matrix.model }} data e2e-mt-${{ matrix.model }}.json ${{ matrix.n }} res/e2e-asr.json
+      - if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tools/khutbah/push_result.sh e2e-mt-${{ matrix.model }}.json

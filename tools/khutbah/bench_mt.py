@@ -5,7 +5,7 @@ source = path to an ASR result json from bench_e2e (hyp per key) : end-to-end
 Scores: chrF++ and BLEU (sacrebleu) on the whole khutbah body against the official English; speed in words/s.
 Also writes French for the first passages (no official French reference: shown side by side for reading)."""
 import json, os, re, subprocess, sys, time, urllib.request
-sys.path.insert(0, os.path.dirname(__file__))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from arfix import Fixer
 import sacrebleu
 
@@ -48,6 +48,35 @@ while len(sel) < NDOC and any(by.values()):
     for k in sorted(by):
         if by[k] and len(sel) < NDOC: sel.append(by[k].pop(len(by[k]) // 3))
 e2e = json.load(open(SOURCE)) if SOURCE != 'text' else None
+QURAN = os.environ.get('QURAN') == '1'
+if QURAN:
+    from quran_spot import Quran
+    Q = Quran()
+
+def pipeline_units(item, max_words=40):
+    """ASR transcript -> ordered units: ('mt', arabic_chunk) or ('q', label, ar) using Whisper segments as sentence hints."""
+    words, bounds = [], set()
+    for seg in item['segments']:
+        words += seg[2].split(); bounds.add(len(words))
+    spans = Q.find(words) if QURAN else []
+    units, i = [], 0
+    def flush(a, b):
+        cur = []
+        for j in range(a, b):
+            cur.append(words[j])
+            if (j + 1 in bounds and len(cur) >= 12) or len(cur) >= max_words: units.append(('mt', ' '.join(cur))); cur = []
+        if cur: units.append(('mt', ' '.join(cur)))
+    for (a, b, i0, i1, r) in spans:
+        if a > i: flush(i, a)
+        units.append(('q', (i0, i1), ' '.join(words[a:b]))); i = b
+    flush(i, len(words))
+    # bribes de 1-2 mots collées à un verset (« يا », dernier mot du verset) : rattachées au verset
+    out = []
+    for k, u in enumerate(units):
+        if u[0] == 'mt' and len(u[1].split()) <= 2 and ((k + 1 < len(units) and units[k + 1][0] == 'q') or (out and out[-1][0] == 'q')):
+            continue
+        out.append(u)
+    return out
 
 # ---------------- model wrappers: f(list[str], tgt) -> list[str] ----------------
 def make(model):
@@ -121,18 +150,29 @@ for d in sel:
         if d['key'] not in e2e: continue
         src = e2e[d['key']]['text']
     else: src = fixer.fix(body_ar(open(os.path.join(DATA, d['key'], 'ar.txt')).read()))
-    xs = chunks(src)
-    t0 = time.time(); hyp = tr(xs, 'en'); dt = time.time() - t0
+    if e2e and QURAN:
+        units = pipeline_units(e2e[d['key']])
+        xs = [u[1] for u in units if u[0] == 'mt']
+        t0 = time.time(); mt = iter(tr(xs, 'en')); dt = time.time() - t0
+        hyp = [next(mt) if u[0] == 'mt' else f"[Qur'an {Q.label(*u[1])}] {Q.translation(*u[1], 'en')}" for u in units]
+        xs = [u[1] if u[0] == 'mt' else u[2] for u in units]
+    else:
+        xs = chunks(src)
+        t0 = time.time(); hyp = tr(xs, 'en'); dt = time.time() - t0
     full = ' '.join(hyp)
     chrf = sacrebleu.corpus_chrf([full], [[ref]], word_order=2).score
     bleu = sacrebleu.corpus_bleu([full], [[ref]]).score
-    t1 = time.time(); fr = tr(xs[:6], 'fr'); dfr = time.time() - t1
+    if e2e and QURAN:
+        u8 = units[:10]; frm = iter(tr([u[1] for u in u8 if u[0] == 'mt'], 'fr'))
+        fr = [next(frm) if u[0] == 'mt' else f"[Coran {Q.label(*u[1])}] {Q.translation(*u[1], 'fr')}" for u in u8]
+    else: fr = tr(xs[:6], 'fr')
     rows.append({'key': d['key'], 'imam': d['imam'], 'chunks': len(xs), 'src_words': len(src.split()), 'secs': dt, 'words_per_s': len(src.split()) / dt,
-                 'chrf': chrf, 'bleu': bleu, 'sample': [{'ar': a, 'en': e} for a, e in zip(xs[:8], hyp[:8])], 'fr': [{'ar': a, 'fr': f} for a, f in zip(xs[:6], fr)],
+                 'chrf': chrf, 'bleu': bleu, 'sample': [{'ar': a, 'en': e} for a, e in zip(xs[:40], hyp[:40])], 'fr': [{'ar': a, 'fr': f} for a, f in zip(xs, fr)], 'hyp_full': full,
                  'ref_start': ref[:1500]})
     print(f"{d['key']}: chrF++ {chrf:.1f} BLEU {bleu:.1f} {len(src.split()) / dt:.1f} w/s", flush=True)
 import statistics as st
-summary = {'model': MODEL, 'source': 'text' if not e2e else 'asr', 'docs': len(rows), 'chrf': st.mean(r['chrf'] for r in rows), 'bleu': st.mean(r['bleu'] for r in rows),
+summary = {'model': MODEL, 'source': 'text' if not e2e else ('asr+quran' if QURAN else 'asr'), 'docs': len(rows), 'chrf': st.mean(r['chrf'] for r in rows), 'bleu': st.mean(r['bleu'] for r in rows),
            'words_per_s': st.mean(r['words_per_s'] for r in rows), 'load_s': load_s, 'cpu': os.cpu_count()}
 print(json.dumps(summary))
 json.dump({'summary': summary, 'rows': rows}, open(OUT, 'w'), ensure_ascii=False, indent=1)
+
