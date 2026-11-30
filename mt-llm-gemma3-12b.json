@@ -1,0 +1,156 @@
+{
+ "summary": {
+  "model": "llm-gemma3-12b",
+  "source": "text",
+  "docs": 2,
+  "chrf": 57.98059827218496,
+  "bleu": 16.38523006940768,
+  "words_per_s": 0.9037025953803264,
+  "load_s": 35.584688663482666,
+  "cpu": 4
+ },
+ "rows": [
+  {
+   "key": "1435-03-22_x",
+   "imam": null,
+   "chunks": 67,
+   "src_words": 2542,
+   "secs": 2909.584985733032,
+   "words_per_s": 0.8736641178946613,
+   "chrf": 61.196292112940206,
+   "bleu": 18.296162817043697,
+   "sample": [
+    {
+     "ar": "الحياة الإيمانية والحياة المادية .د صالح بن حميد / / ه - - الحياة الإيمانية والحياة المادية ألقى فضيلة الشيخ صالح بن عبد الله بن حميد- حفظه الله- \" :خطبة الجمعة بعنوان الحياة الإيمانية والحياة المادية \"، والتي تحدث فيها عن مق ارنة بين الحياة",
+     "en": "**The Faithful Life and the Material Life**\n\nHis Eminence Sheikh Saleh bin Abdullah bin Hamid – may Allah protect him – delivered the Friday sermon, titled \"The Faithful Life and the Material Life,\" in which he spoke about a comparison between..."
+    },
+    {
+     "ar": "في ظل الإيمان والعمل واألخالق والقيم، والحياة في ظل الماديات والأنانية وحب الذات مع فصل الدين عن حياة الناس، وبين أن الحياة الإيمانية هي الهدف الأسمى من خلق الإنسان وإيجاده في هذه الدنيا، حاثا على تعلم العلوم المعاصرة والتقدم في ها مع اعتبار األخالق والقيم فيها.",
+     "en": "Under the umbrella of faith, work, morals, and values, life flourishes. Conversely, life under the shadow of materialism, selfishness, and self-love, alongside the separation of religion from people's lives, is a different reality. He explained that a life of faith is the ultimate goal of human creation and existence in this world, and urged everyone to learn contemporary sciences and progress in them, while upholding morals and values within them."
+    },
+    {
+     "ar": "الخطبة الأولى ،الحمد لله ذل كل شيء لعزته، وتواضع كل شيء لعظمته، لا إله إلا هو، يجري كل شيء بقدره وقدرته أحمده- سبحانه - ،وأشكره عمنا بجوده وفضله ونعمته، ووعد الشاكرين من فضله بزيادته وأشهد أن لا إله إ ،لا الله وحده لا شريك له",
+     "en": "First Khutbah: All praise is due to Allah, to whose majesty everything is humbled, and to whose greatness everything is subdued. There is no deity worthy of worship except Him; everything occurs by His decree and power. I praise Him – exalted is He – and I thank Him for His generosity, favor, and blessings. He has promised the grateful an increase in His grace. And I bear witness that there is no deity worthy of worship except Allah, He is alone, without any partners."
+    },
+    {
+     "ar": "لا شريك له في أسمائه وصفاته، وفي ربوبيته وأولوهيته وأشهد أن سي د نا ونبي نا ،محمدا عبد الله ورسوله من علينا ببعثته، وجعل خاتمة الرسالات في رسالته صلى الله وسل م وبارك،عليه وعلى أصحابه وعترته، والتابعين ومن تب عهم بإحسان والتزم نهجه وسار على سنته، وسلم تسليما كثيرا.",
+     "en": "He has no partner in His Names and Attributes, nor in His Lordship and divinity. And I bear witness that our master and Prophet, Muhammad, is the servant of Allah and His Messenger, who blessed us with his message, and made his message the final of the messages, may Allah send peace, blessings, and salutations upon him, and upon his companions and his family, and those who follow them with good deeds, adhere to his guidance, and follow his way, and grant him abundant peace."
+    },
+    {
+     "ar": ":أما بعد فأوصيكم- أيها الناس- ونفسي بتقوى الله، فاتقوا الله- رحمكم الله - .",
+     "en": "Now, after this, I advise you – O people – and myself with taqwa of Allah. So, fear Allah – may Allah have mercy on you."
+    },
+    {
+     "ar": "نال السعادة من بات معافى في بدنه، آمنا في سربه، عنده قوت يومه، عابدا لرب ه، وبلغ السيادة م.ن كان غناه في قلبه، راضيا بكسبه الحياة الإيمانية والحياة المادية .د صالح بن حميد / / ه - - علم أن الدنيا غرارة خداعة، لا تساوي هم ساعة، فجعلها لرب ه عملا وطاعة.",
+     "en": "He who sleeps sound and healthy in his body, safe on his way, and has enough to sustain him for the day, and is a worshiper of his Lord – has attained happiness. And he who achieves true leadership is he whose wealth is in his heart, and who is content with what he earns. This is the path to a blessed life, both in faith and in material well-being.\n\nSalih bin Hamid [said] – May Allah reward us all with good – that the world is fleeting and deceptive, not worth a moment’s worry. Therefore, let us make it an act of devotion and obedience to Allah."
+    },
+    {
+     "ar": "له قلب قانع بالعطاء، ونفس مطمئنة بالقضاء، لم يكن صاحب هوى فت نه هواه، ولا صاحب دنيا أهمته دنياه، غلب حلمه جهله، وصبره ،شهوته أمن هو قانت آناء الليل ساجدا وقائما يحذر الخرة وي رجو رحمة رب ه قل هل يستوي الذين ي علمون والذين لا ي علمون إنما ي تذكر أولو الألباب :",
+     "en": "He possesses a heart content with what is given, and a soul at peace with divine decree. He was not a slave to desire, which consumed his desires, nor was he attached to the world, which troubled him with worldly concerns. His forbearance overcame his ignorance, and his patience conquered his desires. He is one who stands, devoted in prayer, throughout the night, fearing the Hereafter and hoping for the mercy of his Lord. “Is it equal, [Allah asks], those who know and those who do not know?” Only those possessed of understanding remember."
+    },
+    {
+     "ar": ".",
+     "en": "He possesses a heart content with giving, and a soul at peace with divine decree. He was not a slave to desire, nor was he consumed by worldly concerns. His forbearance overcame his ignorance, and his patience subdued his desires. He was devoted in prayer throughout the night, standing and prostrating, fearing the punishment and hoping for the mercy of his Lord. [Allah says in the Qur'an], \"Are those who know equal to those who do not know?\" Only people of understanding remember."
+    }
+   ],
+   "fr": [
+    {
+     "ar": "الحياة الإيمانية والحياة المادية .د صالح بن حميد / / ه - - الحياة الإيمانية والحياة المادية ألقى فضيلة الشيخ صالح بن عبد الله بن حميد- حفظه الله- \" :خطبة الجمعة بعنوان الحياة الإيمانية والحياة المادية \"، والتي تحدث فيها عن مق ارنة بين الحياة",
+     "fr": "La vie spirituelle et la vie matérielle. Cheikh Saleh ben Hamid / / ه - - La vie spirituelle et la vie matérielle. Son Excellence Cheikh Saleh ben Abdullah ben Hamid – qu’Allah le préserve – a prononcé le sermon du vendredi intitulé « La vie spirituelle et la vie matérielle », dans lequel il a exposé une comparaison entre la vie…"
+    },
+    {
+     "ar": "في ظل الإيمان والعمل واألخالق والقيم، والحياة في ظل الماديات والأنانية وحب الذات مع فصل الدين عن حياة الناس، وبين أن الحياة الإيمانية هي الهدف الأسمى من خلق الإنسان وإيجاده في هذه الدنيا، حاثا على تعلم العلوم المعاصرة والتقدم في ها مع اعتبار األخالق والقيم فيها.",
+     "fr": "Sous l'égide de la foi, de l'action, de la moralité et des valeurs, la vie est florissante. En revanche, une vie sous l'influence du matérialisme, de l'égoïsme et de l'amour de soi, avec une séparation de la religion de la vie des gens, est une vie dénuée de sens. Il a souligné que la vie spirituelle est le but ultime de la création de l'être humain et de son existence dans ce monde, et a exhorté à l'acquisition des sciences contemporaines et au progrès dans ce domaine, tout en tenant compte de la moralité et des valeurs."
+    },
+    {
+     "ar": "الخطبة الأولى ،الحمد لله ذل كل شيء لعزته، وتواضع كل شيء لعظمته، لا إله إلا هو، يجري كل شيء بقدره وقدرته أحمده- سبحانه - ،وأشكره عمنا بجوده وفضله ونعمته، ووعد الشاكرين من فضله بزيادته وأشهد أن لا إله إ ،لا الله وحده لا شريك له",
+     "fr": "Première partie du sermon : Louange à Allah, dont la grandeur domine toute chose et dont l'immensité humilie toute chose. Il n’y a de divinité digne d’être adorée que Lui, car tout se déroule selon Son décret et Sa puissance. Je Le loue – Gloire à Lui – et je Le remercie pour Sa générosité, Sa magnificence, Ses bienfaits, et Sa promesse aux reconnaissants d’augmenter leur reconnaissance. Je témoigne qu’il n’y a de divinité digne d’être adorée qu’Allah, seul, sans associé."
+    },
+    {
+     "ar": "لا شريك له في أسمائه وصفاته، وفي ربوبيته وأولوهيته وأشهد أن سي د نا ونبي نا ،محمدا عبد الله ورسوله من علينا ببعثته، وجعل خاتمة الرسالات في رسالته صلى الله وسل م وبارك،عليه وعلى أصحابه وعترته، والتابعين ومن تب عهم بإحسان والتزم نهجه وسار على سنته، وسلم تسليما كثيرا.",
+     "fr": "Il n’a point d’associé dans Ses noms et Ses attributs, dans Sa Seigneurie et Sa divinité. Et je témoigne que notre Seigneur et notre Prophète, Muhammad, est l’esclave d’Allah et Son messager, qui nous a guidés par Son envoi, et a fait de sa mission le sceau des messages, paix, salut et bénédictions soient sur lui, sur ses compagnons, sa famille, les suivants [des Prophètes], ceux qui l’ont imité avec bienveillance, qui se sont engagés à suivre sa voie et qui ont marché sur sa Sunnah, et qu’il est sain et sauf, de manière abondante."
+    },
+    {
+     "ar": ":أما بعد فأوصيكم- أيها الناس- ونفسي بتقوى الله، فاتقوا الله- رحمكم الله - .",
+     "fr": "Après cela, je vous recommande – ô vous, gens – et moi-même de craindre Allah, et craignez Allah – qu’Allah ait pitié de vous – ."
+    },
+    {
+     "ar": "نال السعادة من بات معافى في بدنه، آمنا في سربه، عنده قوت يومه، عابدا لرب ه، وبلغ السيادة م.ن كان غناه في قلبه، راضيا بكسبه الحياة الإيمانية والحياة المادية .د صالح بن حميد / / ه - - علم أن الدنيا غرارة خداعة، لا تساوي هم ساعة، فجعلها لرب ه عملا وطاعة.",
+     "fr": "Quiconque s’est endormi en bonne santé, en sécurité sur son chemin, ayant juste de quoi se nourrir pour la journée, et adorant son Seigneur, a atteint le bonheur. Et celui qui a trouvé l’indépendance est celui dont la richesse se trouve dans son cœur, et qui est satisfait de ses revenus. La vie spirituelle et la vie matérielle sont deux aspects d'une même réalité.\n\n(Salih bin Hamid)\n\nIl a compris que ce monde est trompeur et illusoire, qu’il ne vaut pas la peine de s’en soucier une seule heure, et il en a fait un acte d’adoration et d’obéissance à son Seigneur."
+    }
+   ],
+   "ref_start": "Part One Praise be to Allah to whose glory everything submits and to whose greatness everything succumbs. There is no other deity except Him. He causes things to proceed in accordance with what He has predestined and with His infinite might. I praise Him (May He be extolled) and I thank Him as He bestowed his bounty and grace on us, and promised the thankful more of them. I bear witness that there is no other deity worth worshipping except Allah alone with no associate in His Names and Attributes and in His Divinity and Sovereignty. I also bear witness that our Master and Prophet, Muhammad, is the Servant and Messenger of Allah Almighty Who bestowed upon us the favour of sending him to us as the last Prophet and made his Message the last of all Messages. May Allah send his bounteous Salat (Graces, Honours, and Mercy), Peace and Blessing upon him, his Companions, family and tabi’in (the contemporaries of the Companions of the Prophet after his death), and upon all those who righteously followed in their footsteps, heeded his guidance and adopted his Sunnah (tradition). Now then O people! I counsel you and myself to abide by taqwa (fear) of Allah Almighty. Observe taqwa –May Allah have mercy upon you! Happy is the one who is in a good health, feels secure at heart, has enough food for the day, and worships his Lord in peace. Glory will he have achieved he whose wealth is rather in his heart and is content with his earnings. Such a man certainly knows that life in the herein is "
+  },
+  {
+   "key": "1435-04-07_الشريم",
+   "imam": "الشريم",
+   "chunks": 52,
+   "src_words": 1916,
+   "secs": 2051.960715532303,
+   "words_per_s": 0.9337410728659915,
+   "chrf": 54.76490443142972,
+   "bleu": 14.474297321771664,
+   "sample": [
+    {
+     "ar": "الشائعات وآثارىا السيئة على الفرد والمجتمع د.",
+     "en": "Rumors and their negative effects on the individual and society."
+    },
+    {
+     "ar": "سعود الشريم / / ه - - الشائعات وآثارىا السيئة على الفرد والمجتمع ألقى فضيلة الشيخ سعود الشريم - حفظه الله - \" :خطبة الجمعة بعنوان الشائعات وآثارىا السيئة على الفرد والمجتمع \"، ولا تي تحدث فيها عن الشائعات وآثارىا السيئة على الفرد والمجتمع ، وحذر من مغبة تناقل الأخبار بلا تثبت ، مبي نا الواجب على المسلمين عموما والصحفيين واإلعالميين خصوصا نحو الأخبار والتأكد منها قبل إذاعتها.",
+     "en": "Sheikh Saud Ash-Shuraim – may Allah protect him – delivered the Friday sermon, titled \"Rumors and Their Negative Effects on the Individual and Society.\" In it, he spoke about rumors and their negative effects on the individual and society, and warned against the consequences of spreading news without verification. He explained the obligation upon Muslims in general, and journalists and media professionals in particular, to investigate and confirm news before broadcasting it."
+    },
+    {
+     "ar": "الخطبة الأولى إن الحمد لله نحمده ونستعينه، ونستغفره ونتوب إليه، ونعوذ بالله من شرور أنفسنا ومن سيئات أعمالنا، من ،يهده الله فلا مضل لو، ومن يضلل فلا هادي لو وأشهد أن لا إله إلا الله وحده لا شريك لو، وأشهد أن محمدا عبد الله ورسوله.",
+     "en": "First Sermon:\n\nAll praise is due to Allah. We praise Him, seek His help, and ask for His forgiveness. We repent to Him and turn to Him in obedience. We seek refuge in Allah from the evils of our own selves and from our bad deeds. He who guides us is on the right path, and he whom Allah misleads, there is no guide for him. I bear witness that there is no deity worthy of worship except Allah, alone, without partners. And I bear witness that Muhammad is His servant and His Messenger."
+    },
+    {
+     "ar": "يا أي ها الذين آمنوا ات قوا الله حق ت ق اتو ولا تموتن إلا وأن تم مسلمون .",
+     "en": "O you who believe, have taqwa of Allah in the way He deserves to be feared, and do not die except as Muslims."
+    },
+    {
+     "ar": "يا أي ها الناس ات قوا ربكم الذي خلقكم من ن فس واحدة وخلق من ها زوجها وبث من هما رجالا كثيرا ونساء وات قوا الله الذي ت ساءلون به والأرحام إن الله كان عليكم رقيبا .",
+     "en": "O you people, have taqwa of your Lord, Who created you from one soul, and created from that soul its mate, and from them both scattered countless men and women. Have taqwa of Allah, whom you ask of Him, and [maintain] ties of kinship. Indeed, Allah is, over you, an Observer."
+    },
+    {
+     "ar": "يا أي ها الذين آمنوا ات قوا الله وقولوا ق ولا سديدا يصلح لكم أعمالكم وي غفر لكم ذنوبكم ومن يطع الله ورسو لو ف قد فاز ف وزا عظيما . أما بعد ، فيا أيها الناس: الشائعات وآثارىا السيئة على الفرد والمجتمع د.",
+     "en": "O you who have attained to faith, fear Allah and speak words that are correct and true. This will make your deeds righteous and He will forgive your sins. And whoever obeys Allah and His Messenger ﷺ, then he has attained a great victory.\n\nNow, O people: Rumors and their negative effects on the individual and the community…"
+    },
+    {
+     "ar": "سعود الشريم / / ه - - للبشر ولع فطري بتلمس الأخبار وقبول الشائعات، واصطيادىا في الهواء قبل وقوعها، في حين أنهم قد اعتادوا الكسل المفرط عن التثبت والأناة والت ؤدة والتبين.",
+     "en": "Saud Ash-Shuraim – [pause] – Humans have an innate inclination to seek out news and accept rumors, grasping at things in the air before they even occur. While they are prone to excessive laziness in verifying, reflecting, deliberating, and clarifying."
+    },
+    {
+     "ar": "هكذا معظ م الناس.، إلا من رحم الله، وقليل ما هم :ولقد صدق الله{ خلق الإنسان من عجل} ، { وكان الإنسان عجوال} . إن من المقرر عقلا وشرعا :",
+     "en": "This is how most people are, except for those whom Allah has shown mercy, and they are few. Indeed, Allah has spoken the truth: “He created man in haste,” and “Man was created hasty.” It is established both rationally and according to religious teachings:"
+    }
+   ],
+   "fr": [
+    {
+     "ar": "الشائعات وآثارىا السيئة على الفرد والمجتمع د.",
+     "fr": "Les rumeurs et leurs mauvais effets sur l'individu et la société."
+    },
+    {
+     "ar": "سعود الشريم / / ه - - الشائعات وآثارىا السيئة على الفرد والمجتمع ألقى فضيلة الشيخ سعود الشريم - حفظه الله - \" :خطبة الجمعة بعنوان الشائعات وآثارىا السيئة على الفرد والمجتمع \"، ولا تي تحدث فيها عن الشائعات وآثارىا السيئة على الفرد والمجتمع ، وحذر من مغبة تناقل الأخبار بلا تثبت ، مبي نا الواجب على المسلمين عموما والصحفيين واإلعالميين خصوصا نحو الأخبار والتأكد منها قبل إذاعتها.",
+     "fr": "Le respectable Sheikh Saoud al-Charim – qu’Allah le préserve – a prononcé le sermon du vendredi sous le titre : « Les rumeurs et leurs effets néfastes sur l’individu et la société ». Il y a abordé les rumeurs et leurs effets néfastes sur l’individu et la société, et a mis en garde contre les conséquences de la propagation de nouvelles sans vérification. Il a rappelé les obligations générales des musulmans, et en particulier des journalistes et des médias, de vérifier les informations avant de les diffuser."
+    },
+    {
+     "ar": "الخطبة الأولى إن الحمد لله نحمده ونستعينه، ونستغفره ونتوب إليه، ونعوذ بالله من شرور أنفسنا ومن سيئات أعمالنا، من ،يهده الله فلا مضل لو، ومن يضلل فلا هادي لو وأشهد أن لا إله إلا الله وحده لا شريك لو، وأشهد أن محمدا عبد الله ورسوله.",
+     "fr": "Première partie de la prêche : Louange à Allah, nous Le louons, nous Le recherchons pour l'aide, nous implorons Son pardon et nous nous repentons vers Lui. Nous nous réfugions auprès d'Allah contre le mal de nos propres âmes et contre les méfaits de nos actions. Quiconque Allah guide, nul ne peut le perdre, et quiconque Allah égare, nul ne peut le guider. Je témoigne qu'il n'y a de divinité qu'Allah, seul, sans associé, et je témoigne que Muhammad est Son serviteur et Son messager."
+    },
+    {
+     "ar": "يا أي ها الذين آمنوا ات قوا الله حق ت ق اتو ولا تموتن إلا وأن تم مسلمون .",
+     "fr": "Ô vous qui avez cru, craignez Allah, avec la crainte qui s’impose, et ne mourrez point إلا en étant des musulmans."
+    },
+    {
+     "ar": "يا أي ها الناس ات قوا ربكم الذي خلقكم من ن فس واحدة وخلق من ها زوجها وبث من هما رجالا كثيرا ونساء وات قوا الله الذي ت ساءلون به والأرحام إن الله كان عليكم رقيبا .",
+     "fr": "Ô vous, gens croyants, craignez votre Seigneur, qui vous a créés à partir d'une seule âme, et qui a créé de cette âme son conjoint, et qui a répandu d'eux un grand nombre d'hommes et de femmes. Craignez Allah, à qui vous demandez [des faveurs] et [respectez] les liens du sang. Car Allah est Observateur sur vous."
+    },
+    {
+     "ar": "يا أي ها الذين آمنوا ات قوا الله وقولوا ق ولا سديدا يصلح لكم أعمالكم وي غفر لكم ذنوبكم ومن يطع الله ورسو لو ف قد فاز ف وزا عظيما . أما بعد ، فيا أيها الناس: الشائعات وآثارىا السيئة على الفرد والمجتمع د.",
+     "fr": "Ô vous qui avez cru, craignez Allah et prononcez une parole juste. Cela corrigera vos œuvres et vous pardonnera vos fautes. Quiconque obéit à Allah et à Son Messager ﷺ aura remporté un immense succès.\n\nAprès, ô vous les gens : les rumeurs et les mauvaises influences ont des effets néfastes sur l'individu et sur la société."
+    }
+   ],
+   "ref_start": "Part One Praise is due to Allah. We thank Him, seek His help and forgiveness, and to Him we return in repentance. We seek refuge in Almighty Allahfrom the evils of our souls and from our sinful deeds. He whom Allah guides is the rightly guided; he whom He leaves astray will find none to guide him. I bear witness that there is no deity worth worshipping except Almighty Allah with no associate, and I bear witness that Muhammad is His Servant and Messenger. O you who believe! Fear Allâh (by doing all that He has ordered and by abstaining from all that He has forbidden) as He should be feared. , and die not except in a state of Islâm (as Muslims) with complete submission to Allâh.. O mankind! Be dutiful to your Lord, Who created you froma single person (Adam), and from him (Adam) He created his wife , and from them both He created many men and women and fear Allâh through Whom you demand your mutual (rights), and (do not cut the relations of) the wombs (kinship). Surely, Allâh is Ever an AllWatcher over 2 O you who believe! Keep your duty to Allâh and fear Him, and speak (always) the truth. He will direct you to do righteous good deeds and will forgive you your sins. And whosoever obeys Allâh and His Messenger (SAW) he has indeed achieved a great achievement (i.e. he will be saved from the Hell-fire and made to enter Paradise) Nowthen, O people! Man is naturally predisposed to follow up news and to believe rumoursand fish for them before they actually happen. At the same ti"
+  }
+ ]
+}
