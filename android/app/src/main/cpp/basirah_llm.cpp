@@ -11,7 +11,7 @@ static std::once_flag g_init;
 BlModel *bl_load(const char *path, int n_threads, std::string &err) {
   std::call_once(g_init, [] { llama_backend_init(); });
   llama_model_params mp = llama_model_default_params();
-  mp.n_gpu_layers = 0; mp.use_mmap = true;
+  mp.n_gpu_layers = 0;
   llama_model *model = llama_model_load_from_file(path, mp);
   if (!model) { err = "modèle illisible"; return nullptr; }
   llama_context_params cp = llama_context_default_params();

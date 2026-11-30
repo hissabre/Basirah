@@ -1,0 +1,95 @@
+package app.basirah.glasses;
+
+import android.app.Activity;
+import android.webkit.JavascriptInterface;
+import android.webkit.WebView;
+import org.json.JSONObject;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
+/**
+ * Traducteur hors ligne du mode Khutbah : Gemma 3n E2B (GGUF, ≈ 3 Go) exécuté sur le téléphone par llama.cpp (libbasirah_llm).
+ * Exposé à la page sous le nom « BasirahLlm » : llmState(), llmDownload(), llmCancel(), llmDelete(), llmChat(id, système, texte, max).
+ * Les réponses reviennent par window.__llmDone(id, texte, erreur). Le téléchargement reprend là où il s'est arrêté.
+ */
+public class Llm {
+  static final String URL_MODEL = "https://huggingface.co/unsloth/gemma-3n-E2B-it-GGUF/resolve/main/gemma-3n-E2B-it-Q4_K_M.gguf";
+  static final String NAME = "gemma-3n-E2B-it-Q4_K_M.gguf";
+  static boolean libOk;
+  static { try { System.loadLibrary("basirah_llm"); libOk = true; } catch (Throwable t) { libOk = false; } }
+  static native long nLoad(String path, int threads, String[] err);
+  static native String nChat(long h, String sys, String user, int max, String[] err);
+  static native void nFree(long h);
+
+  private final Activity act; private final WebView web; private final File dir;
+  private final ExecutorService work = Executors.newSingleThreadExecutor(), dl = Executors.newSingleThreadExecutor();
+  private volatile String state = "absent", error = ""; private volatile long done = 0, total = 0; private volatile boolean cancel = false;
+  private long handle = 0;
+
+  Llm(Activity a, WebView w) {
+    act = a; web = w; File d = a.getExternalFilesDir("models"); dir = d != null ? d : new File(a.getFilesDir(), "models"); dir.mkdirs();
+    if (!libOk) { state = "error"; error = "bibliothèque du traducteur absente sur cet appareil"; }
+    else if (model().exists() && !part().exists()) state = "ready";
+  }
+  private File model() { return new File(dir, NAME); }
+  private File part() { return new File(dir, NAME + ".part"); }
+
+  @JavascriptInterface public String llmState() {
+    try { JSONObject o = new JSONObject(); o.put("state", state); if (!error.isEmpty()) o.put("err", error);
+      if (state.equals("downloading") && total > 0) o.put("pct", (int) (100 * done / total));
+      if (model().exists()) o.put("size", model().length()); o.put("free", dir.getUsableSpace()); return o.toString(); }
+    catch (Exception e) { return "{\"state\":\"error\"}"; }
+  }
+
+  @JavascriptInterface public void llmDownload() {
+    if (!libOk || state.equals("downloading") || state.equals("ready")) return;
+    cancel = false; state = "downloading"; error = "";
+    dl.execute(() -> {
+      try {
+        File p = part(); long have = p.exists() ? p.length() : 0;
+        HttpURLConnection c = (HttpURLConnection) new URL(URL_MODEL).openConnection(); c.setInstanceFollowRedirects(true);
+        c.setConnectTimeout(20000); c.setReadTimeout(60000); if (have > 0) c.setRequestProperty("Range", "bytes=" + have + "-");
+        int code = c.getResponseCode(); if (code != 200 && code != 206) throw new Exception("serveur : HTTP " + code);
+        if (code == 200) have = 0;
+        long len = c.getContentLengthLong(); total = len > 0 ? len + have : 0; done = have;
+        if (total > 0 && dir.getUsableSpace() < total - have + 200_000_000L) throw new Exception("espace insuffisant (" + (total - have) / 1_000_000_000.0 + " Go nécessaires)");
+        try (InputStream in = c.getInputStream(); FileOutputStream out = new FileOutputStream(p, have > 0)) {
+          byte[] b = new byte[1 << 16]; int n;
+          while ((n = in.read(b)) > 0) { if (cancel) throw new Exception("annulé"); out.write(b, 0, n); done += n; }
+        }
+        if (total > 0 && p.length() != total) throw new Exception("téléchargement incomplet");
+        if (!p.renameTo(model())) throw new Exception("enregistrement impossible");
+        state = "ready";
+      } catch (Exception e) { state = "absent"; error = String.valueOf(e.getMessage()); }
+    });
+  }
+  @JavascriptInterface public void llmCancel() { cancel = true; }
+  @JavascriptInterface public void llmDelete() {
+    work.execute(() -> { if (handle != 0) { nFree(handle); handle = 0; } model().delete(); part().delete(); state = "absent"; error = ""; });
+  }
+
+  @JavascriptInterface public void llmChat(final int id, final String sys, final String user, final int max) {
+    work.execute(() -> {
+      String[] err = new String[1]; String out = "";
+      try {
+        if (!state.equals("ready")) err[0] = "traducteur hors ligne non installé";
+        else {
+          if (handle == 0) {
+            int th = Math.max(2, Math.min(6, Runtime.getRuntime().availableProcessors() - 2));
+            handle = nLoad(model().getAbsolutePath(), th, err);
+            if (handle == 0 && err[0] == null) err[0] = "chargement impossible (mémoire insuffisante ?)";
+          }
+          if (handle != 0) out = nChat(handle, sys, user, max, err);
+        }
+      } catch (Throwable t) { err[0] = String.valueOf(t.getMessage()); }
+      final String js = "window.__llmDone&&window.__llmDone(" + id + "," + JSONObject.quote(out == null ? "" : out) + "," + JSONObject.quote(err[0] == null ? "" : err[0]) + ")";
+      act.runOnUiThread(() -> { try { web.evaluateJavascript(js, null); } catch (Exception ignored) {} });
+    });
+  }
+  void close() { work.execute(() -> { if (handle != 0) { nFree(handle); handle = 0; } }); }
+}

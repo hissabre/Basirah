@@ -12,6 +12,20 @@ android {
     targetSdk 34
     versionCode = Integer.parseInt(System.getenv('GITHUB_RUN_NUMBER') ?: '1')
     versionName = '0.1.' + (System.getenv('GITHUB_RUN_NUMBER') ?: '0')
+    if (!project.hasProperty('noNative')) {
+      ndk { abiFilters 'arm64-v8a', 'x86_64' }
+      externalNativeBuild {
+        cmake {
+          arguments '-DLLAMA_TAG=b12859', '-DCMAKE_BUILD_TYPE=Release', '-DANDROID_STL=c++_static'
+          cppFlags '-O3'
+        }
+      }
+    }
+  }
+
+  // Traducteur hors ligne (llama.cpp) pour le mode Khutbah ; -PnoNative = APK sans traducteur (repli si la compilation échoue)
+  if (!project.hasProperty('noNative')) {
+    externalNativeBuild { cmake { path 'src/main/cpp/CMakeLists.txt' } }
   }
 
   // Clé de la version BÊTA (dans le dépôt) : les mises à jour s'installent par-dessus. À remplacer avant une diffusion publique.
@@ -58,7 +72,7 @@ android {
   }
 
   androidResources {
-    noCompress += ['onnx', 'wasm', 'txt', 'json', 'html', 'js', 'mjs']
+    noCompress += ['onnx', 'wasm', 'txt', 'json', 'html', 'js', 'mjs', 'part00', 'part01', 'part02']
   }
 }
 

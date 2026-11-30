@@ -18,7 +18,7 @@ const LNAME: Record<string, string> = { en: 'English', fr: 'French', ur: 'Urdu',
 
 // ───────────────────────── traduction ─────────────────────────
 type NativeLlm = { llmState?: () => string; llmChat?: (id: number, sys: string, user: string, max: number) => void; llmDownload?: () => void; llmCancel?: () => void };
-const N = (): NativeLlm | null => (window as unknown as { Native?: NativeLlm }).Native ?? null;
+const N = (): NativeLlm | null => (window as unknown as { BasirahLlm?: NativeLlm }).BasirahLlm ?? null;
 let llmId = 0; const llmWait = new Map<number, (r: { text?: string; err?: string }) => void>();
 (window as unknown as { __llmDone: (id: number, text: string, err: string) => void }).__llmDone = (id, text, err) => { const f = llmWait.get(id); llmWait.delete(id); f?.({ text, err }); };
 export function llmState(): { state: string; pct?: number; size?: number; err?: string } | null {

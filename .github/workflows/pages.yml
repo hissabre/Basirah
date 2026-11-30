@@ -21,6 +21,15 @@ jobs:
           mkdir -p public/models/quran-asr-tiny
           for f in model.int8.onnx tokens.txt; do curl -fsSL --retry 3 -o public/models/quran-asr-tiny/$f https://huggingface.co/Abdou/quran-asr-tiny/resolve/main/$f; done
           ls -la public/models/quran-asr-tiny; head -40 public/models/quran-asr-tiny/tokens.txt
+      # Modèle Khutbah (NVIDIA FastConformer arabe, CC-BY-4.0, int8, 132 Mo en 3 parties) : branche fc-model + configuration de l'app
+      - name: Embarquer le modèle Khutbah
+        continue-on-error: true
+        run: |
+          mkdir -p public/models/fc-ar && cp app/models/fc-ar/config.json public/models/fc-ar/
+          git clone -q -b fc-model --depth 1 https://github.com/${{ github.repository }} /tmp/fc
+          cp /tmp/fc/model.int8.onnx.part* public/models/fc-ar/
+          python3 -c "import os,json;d='public/models/fc-ar';p=sorted(f for f in os.listdir(d) if '.part' in f);json.dump({'parts':p,'size':sum(os.path.getsize(d+'/'+f) for f in p)},open(d+'/model.parts.json','w'))"
+          ls -la public/models/fc-ar
       # ONNX Runtime Web publié avec l'application (même origine : fonctionne hors ligne, même si le CDN est bloqué).
       - name: Embarquer ONNX Runtime Web 1.27.0
         continue-on-error: true
@@ -39,7 +48,7 @@ jobs:
           mkdir -p android/app/src/main/assets/www
           cp public/glasses.html public/app.html android/app/src/main/assets/www/
           cp -r public/models public/vendor android/app/src/main/assets/www/
-          gradle -p android assembleGlassesRelease assemblePhoneRelease --no-daemon -q
+          gradle -p android assembleGlassesRelease assemblePhoneRelease --no-daemon -q || { echo "::warning::traducteur natif : compilation impossible, APK sans traducteur hors ligne"; gradle -p android clean assembleGlassesRelease assemblePhoneRelease --no-daemon -q -PnoNative; }
           cp android/app/build/outputs/apk/glasses/release/app-glasses-release.apk public/basirah-glasses.apk
           cp android/app/build/outputs/apk/phone/release/app-phone-release.apk public/basirah-phone.apk
           ls -la public/*.apk

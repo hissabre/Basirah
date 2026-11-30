@@ -479,7 +479,7 @@ installHud();
 function installKhOpt(dr: HTMLElement) {
   const box = document.createElement('div'); box.id = 'khOpt'; const hb = document.getElementById('hudOpt');
   if (hb && hb.parentNode) hb.parentNode.insertBefore(box, hb.nextSibling); else dr.appendChild(box);
-  const N = (window as unknown as { Native?: { llmDownload?: () => void; llmCancel?: () => void; llmDelete?: () => void } }).Native;
+  const N = (window as unknown as { BasirahLlm?: { llmDownload?: () => void; llmCancel?: () => void; llmDelete?: () => void } }).BasirahLlm;
   const draw = () => {
     const s = llmState();
     let body = '';

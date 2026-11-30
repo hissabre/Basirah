@@ -23,7 +23,7 @@ import java.util.Map;
 
 /** Basirah pour lunettes : la page (assets/www) est servie en https local, micro autorisé, anneau → commandes de la page. */
 public class MainActivity extends Activity {
-  private WebView web; private PermissionRequest pending;
+  private WebView web; private PermissionRequest pending; private Llm llm;
   private static final String HOST = "appassets.androidplatform.net";
 
   @Override protected void onCreate(Bundle b) {
@@ -55,6 +55,7 @@ public class MainActivity extends Activity {
     });
     if (Build.VERSION.SDK_INT >= 23 && checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED)
       requestPermissions(new String[]{ Manifest.permission.RECORD_AUDIO }, 6);
+    llm = new Llm(this, web); web.addJavascriptInterface(llm, "BasirahLlm");
     web.loadUrl(getString(R.string.start_url));
   }
   private static String mime(String p) {
@@ -94,5 +95,5 @@ public class MainActivity extends Activity {
     js("window.basirahKey&&window.basirahKey('" + a + "')"); return true;
   }
   private void js(String s) { web.evaluateJavascript(s, null); }
-  @Override protected void onDestroy() { try { if (web != null) web.destroy(); } catch (Exception ignored) {} super.onDestroy(); }
+  @Override protected void onDestroy() { try { if (llm != null) llm.close(); if (web != null) web.destroy(); } catch (Exception ignored) {} super.onDestroy(); }
 }
