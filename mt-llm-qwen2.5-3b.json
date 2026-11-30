@@ -1,0 +1,298 @@
+{
+ "summary": {
+  "model": "llm-qwen2.5-3b",
+  "source": "text",
+  "docs": 4,
+  "chrf": 54.39643688921389,
+  "bleu": 11.625188538109768,
+  "words_per_s": 5.59420308204269,
+  "load_s": 7.5084638595581055,
+  "cpu": 4
+ },
+ "rows": [
+  {
+   "key": "1435-03-22_x",
+   "imam": null,
+   "chunks": 67,
+   "src_words": 2542,
+   "secs": 465.15293550491333,
+   "words_per_s": 5.464869306351286,
+   "chrf": 58.46577763023056,
+   "bleu": 13.069502755640782,
+   "sample": [
+    {
+     "ar": "الحياة الإيمانية والحياة المادية .د صالح بن حميد / / ه - - الحياة الإيمانية والحياة المادية ألقى فضيلة الشيخ صالح بن عبد الله بن حميد- حفظه الله- \" :خطبة الجمعة بعنوان الحياة الإيمانية والحياة المادية \"، والتي تحدث فيها عن مق ارنة بين الحياة",
+     "en": "The Imān Life and the Material Life\nDelivered by Shaykh Salih ibn Abdullah ibn Hammad - may Allah protect him - \"Friday Khutbah titled The Imān Life and the Material Life\" in which he discussed the distinction between the two lives."
+    },
+    {
+     "ar": "في ظل الإيمان والعمل واألخالق والقيم، والحياة في ظل الماديات والأنانية وحب الذات مع فصل الدين عن حياة الناس، وبين أن الحياة الإيمانية هي الهدف الأسمى من خلق الإنسان وإيجاده في هذه الدنيا، حاثا على تعلم العلوم المعاصرة والتقدم في ها مع اعتبار األخالق والقيم فيها.",
+     "en": "In the realm of faith and action and the moral and values, and in the world of materialism and selfishness and love of self, separating religion from the lives of people, and that the life of faith is the highest goal of human creation and existence in this world, urging the learning of modern sciences and advancement in them while considering their morals and values."
+    },
+    {
+     "ar": "الخطبة الأولى ،الحمد لله ذل كل شيء لعزته، وتواضع كل شيء لعظمته، لا إله إلا هو، يجري كل شيء بقدره وقدرته أحمده- سبحانه - ،وأشكره عمنا بجوده وفضله ونعمته، ووعد الشاكرين من فضله بزيادته وأشهد أن لا إله إ ،لا الله وحده لا شريك له",
+     "en": "Praise be to Allah for all things, out of His greatness, and for His humility out of His grandeur. There is no god but He. Everything moves according to His power and His might. I praise Him - Glory be to Him - and I thank Him for His bounty and His grace and His blessings. And I declare that those who are grateful will be rewarded with more from Him. I bear witness that there is no god but Allah, Allah is One, there is no partner to Him."
+    },
+    {
+     "ar": "لا شريك له في أسمائه وصفاته، وفي ربوبيته وأولوهيته وأشهد أن سي د نا ونبي نا ،محمدا عبد الله ورسوله من علينا ببعثته، وجعل خاتمة الرسالات في رسالته صلى الله وسل م وبارك،عليه وعلى أصحابه وعترته، والتابعين ومن تب عهم بإحسان والتزم نهجه وسار على سنته، وسلم تسليما كثيرا.",
+     "en": "Praise be to Allah, for all is by His glory, and all is in His humility for His grandeur. There is no god but He, Who guides all things by His power and might, and I praise Him - Exalted is He - , and I thank Him for His bounty and His grace and His blessings, and He has promised the grateful ones with more of His bounty, and I bear witness that there is no god but He, there is no god but He, alone, with no partner. He has no partners in His names and His attributes, and He has no partners in His lordship and His divinity, and I bear witness that He is our Book and our Messenger, Muhammad, the servant of Allah and His Messenger, sent to us with His mission, and He made his mission the culmination of the messengership, and I bear witness that He is upon us with His mission, and I praise and glorify Him, and I follow his path and I adhere to his Sunnah, and I seek His forgiveness, and I ask for His mercy, and I seek refuge with Him from Satan and his deeds, and I seek refuge with Allah, the Exalted, from the misguidance and from the evil of the deeds. Peace and blessings be upon Him and His family and his Companions, and those who followed them in goodness, and I seek refuge with Allah from the evil of my own deeds."
+    },
+    {
+     "ar": ":أما بعد فأوصيكم- أيها الناس- ونفسي بتقوى الله، فاتقوا الله- رحمكم الله - .",
+     "en": "And after this, I advise you, O people, and myself by the fear of Allah. Fear Allah, for He has mercy on you."
+    },
+    {
+     "ar": "نال السعادة من بات معافى في بدنه، آمنا في سربه، عنده قوت يومه، عابدا لرب ه، وبلغ السيادة م.ن كان غناه في قلبه، راضيا بكسبه الحياة الإيمانية والحياة المادية .د صالح بن حميد / / ه - - علم أن الدنيا غرارة خداعة، لا تساوي هم ساعة، فجعلها لرب ه عملا وطاعة.",
+     "en": "May you be pleased with Allah, O people! And I myself by the strength of Allah. So fear Allah, He has favored you. You are healthy in your body, you are secure in your community, you have enough for your daily life, you are a worshipper of Allah, and you have attained sovereignty over your life. He was rich in his heart, content with his livelihood. D. Saleh bin Humaid / said: He realized that this world is a deceptive gift, not worth even a moment's worry. So he made it a work and a worship for Allah."
+    },
+    {
+     "ar": "له قلب قانع بالعطاء، ونفس مطمئنة بالقضاء، لم يكن صاحب هوى فت نه هواه، ولا صاحب دنيا أهمته دنياه، غلب حلمه جهله، وصبره ،شهوته أمن هو قانت آناء الليل ساجدا وقائما يحذر الخرة وي رجو رحمة رب ه قل هل يستوي الذين ي علمون والذين لا ي علمون إنما ي تذكر أولو الألباب :",
+     "en": "He has a content heart and a tranquil soul, not one who follows his whims, nor one who is preoccupied with worldly matters. His dreams are guided by his wisdom, and his patience is strong. His desires are satisfied, and he stands all night in prayer, prostrating and standing, wary of sin and hoping for the mercy of Allah. Has Allah made those who believe and those who do not believe equal? Indeed, those who are of clear understanding are preferred over those who do not believe."
+    },
+    {
+     "ar": ".",
+     "en": "He has a heart content with giving, and a tranquil soul with fulfilling obligations. He was not someone who followed his whims, nor someone who valued his worldly life more than his hereafter. His dream prevailed over his ignorance, and his patience over his desires. His vigilance during the night, prostrating and standing, to avoid sins, and his hope for the mercy of the Lord: \"O Allah, are those who believe and do righteous deeds equal to those who are disbelievers, having no knowledge? Indeed, those who have knowledge are in a state of greater piety and righteousness.\""
+    }
+   ],
+   "fr": [
+    {
+     "ar": "الحياة الإيمانية والحياة المادية .د صالح بن حميد / / ه - - الحياة الإيمانية والحياة المادية ألقى فضيلة الشيخ صالح بن عبد الله بن حميد- حفظه الله- \" :خطبة الجمعة بعنوان الحياة الإيمانية والحياة المادية \"، والتي تحدث فيها عن مق ارنة بين الحياة",
+     "fr": "La vie émergente et la vie matérielle. Par Sheikh Salih bin Hamed / / - La vie émergente et la vie matérielle. Le Sheikh Salih bin Abdullah bin Hamed- qui Allah le garde- a prononcé une khutbah de la prière du vendredi intitulée \"La vie émergente et la vie matérielle\". Il a discuté de la contradiction entre ces deux vies."
+    },
+    {
+     "ar": "في ظل الإيمان والعمل واألخالق والقيم، والحياة في ظل الماديات والأنانية وحب الذات مع فصل الدين عن حياة الناس، وبين أن الحياة الإيمانية هي الهدف الأسمى من خلق الإنسان وإيجاده في هذه الدنيا، حاثا على تعلم العلوم المعاصرة والتقدم في ها مع اعتبار األخالق والقيم فيها.",
+     "fr": "Em face de l'immanence et du travail et des lois et des valeurs, et la vie em face des matérialismes et de l'egoïsme et du désir de soi, et séparant le religion de la vie des gens, entre que la vie imanente est le but le plus élevé de la création de l'homme et de son existence dans cette terre, exhortant à apprendre les sciences contemporaines et au progrès en elles en tenant compte des lois et des valeurs dans celles."
+    },
+    {
+     "ar": "الخطبة الأولى ،الحمد لله ذل كل شيء لعزته، وتواضع كل شيء لعظمته، لا إله إلا هو، يجري كل شيء بقدره وقدرته أحمده- سبحانه - ،وأشكره عمنا بجوده وفضله ونعمته، ووعد الشاكرين من فضله بزيادته وأشهد أن لا إله إ ،لا الله وحده لا شريك له",
+     "fr": "Praise be to Allah for all things, out of His greatness, and for His humility out of His grandeur. There is no god but He. Everything moves according to His power and His might. I praise Him- Exalted is He-, and I thank Him for His bounty and His grace and His blessings. And He has promised the grateful ones from His bounty with more. I bear witness that there is no god but He, Allah, the One, with no partner."
+    },
+    {
+     "ar": "لا شريك له في أسمائه وصفاته، وفي ربوبيته وأولوهيته وأشهد أن سي د نا ونبي نا ،محمدا عبد الله ورسوله من علينا ببعثته، وجعل خاتمة الرسالات في رسالته صلى الله وسل م وبارك،عليه وعلى أصحابه وعترته، والتابعين ومن تب عهم بإحسان والتزم نهجه وسار على سنته، وسلم تسليما كثيرا.",
+     "fr": "Praise be to Allah, for all is by His glory, and all is in His humility, there is no god but Him, He guides all things by His power and might, I praise Him - Glory be to Him -, and I thank Him for His generosity, His blessings, and His favors, and He has promised the grateful ones with His favors, increasing them, and I bear witness that there is no god but Him, there is no god but Him, and I bear witness that He is my Lord and my Messenger, Muhammad, the servant of Allah and His Messenger, sent to us with His mission, and He made his mission the culmination of the messengership, I praise Him and bless Him and bestow upon Him, and I bear witness that he is our master and our Prophet, and I follow his path and adhere to his Sunnah, and I seek His forgiveness, and I ask for His mercy, and I seek refuge with Him from Satan the accursed, and I seek refuge with Him from my own evil deeds."
+    },
+    {
+     "ar": ":أما بعد فأوصيكم- أيها الناس- ونفسي بتقوى الله، فاتقوا الله- رحمكم الله - .",
+     "fr": "Por favor, soignez-vous avec la taqwa de Allah, je vous en prie. Taquinez-vous Allah, il vous a mis sous son bonheur."
+    },
+    {
+     "ar": "نال السعادة من بات معافى في بدنه، آمنا في سربه، عنده قوت يومه، عابدا لرب ه، وبلغ السيادة م.ن كان غناه في قلبه، راضيا بكسبه الحياة الإيمانية والحياة المادية .د صالح بن حميد / / ه - - علم أن الدنيا غرارة خداعة، لا تساوي هم ساعة، فجعلها لرب ه عملا وطاعة.",
+     "fr": "Be happy, O people, and I myself with your good intentions before Allah. Fear Allah, He has mercy on you. Be with Allah in good health, believe in His community, have enough for your daily sustenance, worship the Lord of the universe, and reach the pinnacle of your power. He was rich in his heart, content with his life of faith and material life. D. Saleh bin Hammad / said: He realized that this world is a deceptive gift, not worth even a moment's worry. So he made it a work and a worship for the Lord of the universe."
+    }
+   ],
+   "ref_start": "Part One Praise be to Allah to whose glory everything submits and to whose greatness everything succumbs. There is no other deity except Him. He causes things to proceed in accordance with what He has predestined and with His infinite might. I praise Him (May He be extolled) and I thank Him as He bestowed his bounty and grace on us, and promised the thankful more of them. I bear witness that there is no other deity worth worshipping except Allah alone with no associate in His Names and Attributes and in His Divinity and Sovereignty. I also bear witness that our Master and Prophet, Muhammad, is the Servant and Messenger of Allah Almighty Who bestowed upon us the favour of sending him to us as the last Prophet and made his Message the last of all Messages. May Allah send his bounteous Salat (Graces, Honours, and Mercy), Peace and Blessing upon him, his Companions, family and tabi’in (the contemporaries of the Companions of the Prophet after his death), and upon all those who righteously followed in their footsteps, heeded his guidance and adopted his Sunnah (tradition). Now then O people! I counsel you and myself to abide by taqwa (fear) of Allah Almighty. Observe taqwa –May Allah have mercy upon you! Happy is the one who is in a good health, feels secure at heart, has enough food for the day, and worships his Lord in peace. Glory will he have achieved he whose wealth is rather in his heart and is content with his earnings. Such a man certainly knows that life in the herein is "
+  },
+  {
+   "key": "1435-04-07_الشريم",
+   "imam": "الشريم",
+   "chunks": 52,
+   "src_words": 1916,
+   "secs": 314.719131231308,
+   "words_per_s": 6.0879680002414736,
+   "chrf": 53.14777660133348,
+   "bleu": 10.400427998998593,
+   "sample": [
+    {
+     "ar": "الشائعات وآثارىا السيئة على الفرد والمجتمع د.",
+     "en": "Slander and its bad effects on individuals and society. Dr."
+    },
+    {
+     "ar": "سعود الشريم / / ه - - الشائعات وآثارىا السيئة على الفرد والمجتمع ألقى فضيلة الشيخ سعود الشريم - حفظه الله - \" :خطبة الجمعة بعنوان الشائعات وآثارىا السيئة على الفرد والمجتمع \"، ولا تي تحدث فيها عن الشائعات وآثارىا السيئة على الفرد والمجتمع ، وحذر من مغبة تناقل الأخبار بلا تثبت ، مبي نا الواجب على المسلمين عموما والصحفيين واإلعالميين خصوصا نحو الأخبار والتأكد منها قبل إذاعتها.",
+     "en": "Dr. Saudi Al-Sherim / / H - - The rumors and their bad effects on the individual and society Sheikh Saud Al-Sherim - may Allah protect him - delivered the Friday sermon titled \"Rumors and their bad effects on the individual and society\". In it, he did not talk about rumors and their bad effects on the individual and society, but warned against the danger of spreading news without verification. He emphasized the obligation on Muslims in general, journalists, and especially internationalists towards news and verifying them before broadcasting them."
+    },
+    {
+     "ar": "الخطبة الأولى إن الحمد لله نحمده ونستعينه، ونستغفره ونتوب إليه، ونعوذ بالله من شرور أنفسنا ومن سيئات أعمالنا، من ،يهده الله فلا مضل لو، ومن يضلل فلا هادي لو وأشهد أن لا إله إلا الله وحده لا شريك لو، وأشهد أن محمدا عبد الله ورسوله.",
+     "en": "Praise be to Allah, we praise Him, seek His help, ask for His forgiveness, and turn to Him in repentance. We seek refuge with Allah from our own evil actions and from the evil of our deeds. Whoever He guides, he will not be misled, and whoever He misguides, he will not find a way out. I bear witness that there is no deity except Allah, the One, with no partner, and I bear witness that Muhammad is His servant and His messenger."
+    },
+    {
+     "ar": "يا أي ها الذين آمنوا ات قوا الله حق ت ق اتو ولا تموتن إلا وأن تم مسلمون .",
+     "en": "O you who have believed, fulfill (your) obligations to Allah, fulfill (your) vows, and do not neglect anything of the charity you have pledged."
+    },
+    {
+     "ar": "يا أي ها الناس ات قوا ربكم الذي خلقكم من ن فس واحدة وخلق من ها زوجها وبث من هما رجالا كثيرا ونساء وات قوا الله الذي ت ساءلون به والأرحام إن الله كان عليكم رقيبا .",
+     "en": "O people who have believed, strive for the sake of Allah with sincerity. Do not die except as Muslims. And obey Allah in whom you call. And your parents and those who support you and those who are close to you. Indeed Allah is watching over you."
+    },
+    {
+     "ar": "يا أي ها الذين آمنوا ات قوا الله وقولوا ق ولا سديدا يصلح لكم أعمالكم وي غفر لكم ذنوبكم ومن يطع الله ورسو لو ف قد فاز ف وزا عظيما . أما بعد ، فيا أيها الناس: الشائعات وآثارىا السيئة على الفرد والمجتمع د.",
+     "en": "O you who have believed, fulfill (your) obligations to Allah and say \"Ash-hadu ana la ilaha illa Allah\" and say \"Ash-hadu ana Muhammadur rasulu Allah\". Indeed Allah is Witness to what you do. And fulfill (your) obligations to parents, and to the poor who ask and to the near of kin. And Allah was Witness between you when you entered the house, and whoever takes a pledge or makes a promise, then fulfill (your) obligations. And Allah was Witness over all things."
+    },
+    {
+     "ar": "سعود الشريم / / ه - - للبشر ولع فطري بتلمس الأخبار وقبول الشائعات، واصطيادىا في الهواء قبل وقوعها، في حين أنهم قد اعتادوا الكسل المفرط عن التثبت والأناة والت ؤدة والتبين.",
+     "en": "Brothers, those who have believed, fulfill your pledge to Allah and speak the truth. And make your deeds acceptable to Him, and forgive you sins. And whoever obeys Allah and His Messenger, indeed, he has succeeded. O people, rumors and their harmful effects on individuals and society. Beware of accepting rumors before they happen. For they have become accustomed to excessive laziness in verifying and being cautious and thorough and certain."
+    },
+    {
+     "ar": "هكذا معظ م الناس.، إلا من رحم الله، وقليل ما هم :ولقد صدق الله{ خلق الإنسان من عجل} ، { وكان الإنسان عجوال} . إن من المقرر عقلا وشرعا :",
+     "en": "Thus, most people. Except those whom Allah has mercy upon, and they are few. Indeed, Allah speaks the truth: {He created man from a single soul}, {And he was a single self}. Indeed, it is a matter of reason and religion that:"
+    }
+   ],
+   "fr": [
+    {
+     "ar": "الشائعات وآثارىا السيئة على الفرد والمجتمع د.",
+     "fr": "The false news and my bad deeds affect both the individual and the society. Sheikh."
+    },
+    {
+     "ar": "سعود الشريم / / ه - - الشائعات وآثارىا السيئة على الفرد والمجتمع ألقى فضيلة الشيخ سعود الشريم - حفظه الله - \" :خطبة الجمعة بعنوان الشائعات وآثارىا السيئة على الفرد والمجتمع \"، ولا تي تحدث فيها عن الشائعات وآثارىا السيئة على الفرد والمجتمع ، وحذر من مغبة تناقل الأخبار بلا تثبت ، مبي نا الواجب على المسلمين عموما والصحفيين واإلعالميين خصوصا نحو الأخبار والتأكد منها قبل إذاعتها.",
+     "fr": "Dr. Saudi Al-Sherim / / H - - The rumors and their bad effects on the individual and society Sheikh Saud Al-Sherim - may Allah protect him - delivered the Friday sermon titled \"Rumors and their bad effects on the individual and society\". In it, he did not talk about rumors and their bad effects on the individual and society, but warned against the danger of spreading news without verification. He emphasized the obligation on Muslims in general, journalists, and especially international experts towards news and the need to verify them before broadcasting them."
+    },
+    {
+     "ar": "الخطبة الأولى إن الحمد لله نحمده ونستعينه، ونستغفره ونتوب إليه، ونعوذ بالله من شرور أنفسنا ومن سيئات أعمالنا، من ،يهده الله فلا مضل لو، ومن يضلل فلا هادي لو وأشهد أن لا إله إلا الله وحده لا شريك لو، وأشهد أن محمدا عبد الله ورسوله.",
+     "fr": "Praise be to Allah, we praise Him, seek His help, ask for His forgiveness, and turn to Him in repentance. We seek refuge with Allah from the evil of our souls and from the bad of our deeds. Whoever He guides, he will not be misled, and whoever He misguides, he will not find a way. I bear witness that there is no deity except Allah alone, to Whom there is no partner, and I bear witness that Muhammad is the Messenger of Allah."
+    },
+    {
+     "ar": "يا أي ها الذين آمنوا ات قوا الله حق ت ق اتو ولا تموتن إلا وأن تم مسلمون .",
+     "fr": "O vous qui croyez, soyez fidèles à Allah de manière complète, ne restez pas en dehors, et ne meurtes pas qu'ainsi vous soyez en vérité des croyants."
+    },
+    {
+     "ar": "يا أي ها الناس ات قوا ربكم الذي خلقكم من ن فس واحدة وخلق من ها زوجها وبث من هما رجالا كثيرا ونساء وات قوا الله الذي ت ساءلون به والأرحام إن الله كان عليكم رقيبا .",
+     "fr": "Ya oh les croyants, attenez-vous à Allah de manière juste, vous ne meurtrez que pour être revenus à la foi. Et attenez-vous à Allah, à qui vous demandez, et aux parents, et aux frères et aux sœurs et aux voisins de votre tribu. Certes, Allah est témoin de ce que vous faites."
+    },
+    {
+     "ar": "يا أي ها الذين آمنوا ات قوا الله وقولوا ق ولا سديدا يصلح لكم أعمالكم وي غفر لكم ذنوبكم ومن يطع الله ورسو لو ف قد فاز ف وزا عظيما . أما بعد ، فيا أيها الناس: الشائعات وآثارىا السيئة على الفرد والمجتمع د.",
+     "fr": "Oh, you people of faith, be steadfast in your faith in the One who created you from a single soul and then created from that soul a mate and from the two of them, many men and women. Be steadfast in Allah, about whom you ask, and in your relatives, for Allah is watching over you."
+    }
+   ],
+   "ref_start": "Part One Praise is due to Allah. We thank Him, seek His help and forgiveness, and to Him we return in repentance. We seek refuge in Almighty Allahfrom the evils of our souls and from our sinful deeds. He whom Allah guides is the rightly guided; he whom He leaves astray will find none to guide him. I bear witness that there is no deity worth worshipping except Almighty Allah with no associate, and I bear witness that Muhammad is His Servant and Messenger. O you who believe! Fear Allâh (by doing all that He has ordered and by abstaining from all that He has forbidden) as He should be feared. , and die not except in a state of Islâm (as Muslims) with complete submission to Allâh.. O mankind! Be dutiful to your Lord, Who created you froma single person (Adam), and from him (Adam) He created his wife , and from them both He created many men and women and fear Allâh through Whom you demand your mutual (rights), and (do not cut the relations of) the wombs (kinship). Surely, Allâh is Ever an AllWatcher over 2 O you who believe! Keep your duty to Allâh and fear Him, and speak (always) the truth. He will direct you to do righteous good deeds and will forgive you your sins. And whosoever obeys Allâh and His Messenger (SAW) he has indeed achieved a great achievement (i.e. he will be saved from the Hell-fire and made to enter Paradise) Nowthen, O people! Man is naturally predisposed to follow up news and to believe rumoursand fish for them before they actually happen. At the same ti"
+  },
+  {
+   "key": "1435-05-27_حميد",
+   "imam": "حميد",
+   "chunks": 77,
+   "src_words": 3061,
+   "secs": 590.5662755966187,
+   "words_per_s": 5.183160851688711,
+   "chrf": 51.80573811257264,
+   "bleu": 8.167573640025543,
+   "sample": [
+    {
+     "ar": "خطورة الجرائم الخيليقية د .صالح بن عبد الله بن حميد / / ق - - خطورة الجرائم الخيليقية ألقى فضيلة الشيخ صالح بن عبد الله بن حميد- حفظه الله- \" :خطبة الجمعة بعنواف خطورة الجرائم الخيليقية \"، كالتي تحدث فيها عن الجرائم الخيليقية كالفواحش التي",
+     "en": "The peril of noble crimes Dr. Saleh bin Abdullah bin Hammad / / - The peril of noble crimes Dr. Saleh bin Abdullah bin Hammad - may Allah protect him - delivered a Friday sermon titled \"The Peril of Noble Crimes,\" as he spoke about noble crimes such as licentiousness."
+    },
+    {
+     "ar": "ابتيلي بها أىلي هذا الزماف، كخص بالذكر اللواطى كالسحاؽ كما إلى ذلك، كبين حقارة هذه القاذكرات، كذكر أسباب الوقوع فيها، مع تحذيره الشديد بإيراد كسائل العلاج كالمنع من االنحدار في تلك الميستنقعات، كما نبو إلى أف ذىاب الغيرة من قلوب الكثيرين أدل إلى ظهور مثل هذه الجرائم.",
+     "en": "The sins of the elite were delivered by the scholar Saleh bin Abdullah bin Hammad - may Allah preserve him - in the Friday sermon titled \"The Severity of Elite Sins\", as he spoke about these elite sins, such as fornication and adultery, as he mentioned their disgrace, warned about the causes leading to them, and called for a strong remedy like prevention, as a means to avoid falling into those swamps. He also emphasized the vigilance of many people against such sins, as a sign of their emergence."
+    },
+    {
+     "ar": "الخطبة األكلى الحمد لله، الحمد لله ليس لفضلو مينتهى، الرحمىني عىلىى العىرش استػىوىل لىوي مىا في السمىاكىات كىمىا في األىرض كىمىا بػىيػنػىهيمىا كىمىا تىحتى الثػرىل كىإف تى جهىر بالقىوؿ فىإنوي يػىعلىمي السر كىأىخفىى اللوي الى إلىوى إلا ىيوى لىوي األىسمىاءي الحيسنىى ، أحمده- سبحانه -",
+     "en": "The sermon begins with praise to Allah, praising Allah whose glory has no limits. He is merciful upon His throne, and He is in the heavens and on earth, and He is in every place, and He is above all. He is the one who reveals the secret, and He alone conceals it, except to whom He pleases, to the one who is aware of the name of the Merciful. He praises Him, Glory be to Him."
+    },
+    {
+     "ar": "كأشكريه ،نعميو لا تيحصىى، كجوديه لا ييستقصىى كأشهد أف لا إله إلا الله كحده لا شريك لو، لو الحمدي في الآخر ة كاألكلى، كأشهد أف سي دى نا كنبي نا محمدنا عبدي الله كرسولي و المبعوثي بالرحمة كالهيدل، صلى الله كسل م كبارىؾ عليه، سلم عليه الشجر، كسبح بين يدىيو الحصىى، كعلى آله ،السادة الطيبين النجبىاء ك أصحابه الغير الميامين الأصفياء ، ك التابعين كمن تبعىه م بإحسافو كسارى على نهجهم فاىتدىل.",
+     "en": "I give thanks, indeed there is no count of it, and his generosity is not measured. I bear witness that there is no god but Allah, and I bear witness that He has no partner. I bear witness that Muhammad is my slave, my servant, and my messenger with mercy from Allah, may Allah bless him and grant him peace, and send blessings upon him. I bear witness that he is the last of the prophets, and I bear witness that Allah is the Lord, the noblest of the noble, the purest of the pure, the guardian of the weak, the helper of the helpless, the one who gives life and takes it, the one who brings blessings and removes them, and I bear witness that the believers are the helpers of one another."
+    },
+    {
+     "ar": ":أما بعد خطورة الجرائم الخيليقية د .صالح بن عبد الله بن حميد / / ق - - فأيكصيكم- أيها الناس- كنفسي بتقول الله، فاتقوا الله- رحمكم الله -، كىاتػقيوا يػىومنا تػيرجىعيوفى فيه إلىى الله .",
+     "en": "After this, regarding the serious sins of hypocrisy, by Dr. Saleh bin Abdullah bin Hmid / / Q - / - I ask you, O people, to say in your hearts: \"God\", and be wary of God - may He have mercy on you - and be wary of hypocrisy among us, for it may lead you to God."
+    },
+    {
+     "ar": "إف في القيامة لحسىرات، كإف في الحشر لزفىرات، كإف عند الصراط لعثىرات ، كالظ لمي يومئذو ظيليمات، كالهوؿي كل الهوؿ حين تيعرض الحسناتي كالسيئاتي، فمن زيحزح عن النار كأيدخل الجنة فقد فازى كناؿى عاليى الدرجات. فاتق الله - يا عبد الله- ،؛",
+     "en": "After the gravity of the noble crimes, Dr. Saleh bin Abdullah bin Hammad / / said: \"O people, say in your speech, 'God, be afraid of God - He has mercy on you, and be righteous among us, so that we do not enter in it to be judged by God.\""
+    },
+    {
+     "ar": "فما ثبت المواعظى إلا العملي بها كىلىو أىنػهيم فػىعىليوا مىا ييوعىظيوفى به لىكىافى رنا خىيػ لىهيم كىأىشىد تػىثبيتنا كىإذنا آلى تػىيػنىاىيم من لىدينا أىجرنا عىظيمنا كىلىهىدىيػنىاىيم صرىاطنا ميستىقيمنا كىمىن ييطع اللوى كىالرسيوؿى فىأيكلىئكى مىعى الذينى أىنػعىمى اللوي عىلىيهم منى النبيينى كىالص ديقينى كىالشهىدىاء كىالصالحينى كىحىسينى أيكلىئكى رىفيقنا .",
+     "en": "None of the sermons have been conveyed except through practical application here, as you will see in their entirety. We will strengthen our faith in this life, as you will see in our lives, as we continue to convey the teachings of Allah to you. We will not be able to enter Paradise unless we have prepared ourselves for it, as you will see in our lives, as we strive to fulfill our duties to Allah. We will not be able to enter Paradise unless we have prepared ourselves for it, as you will see in our lives, as we strive to fulfill our duties to Allah. We will not be able to enter Paradise unless we have prepared ourselves for it, as you will see in our lives, as we strive to fulfill our duties to Allah. We will not be able to enter Paradise unless we have prepared ourselves for it, as you will see in our lives, as we strive to fulfill our duties to Allah. We will not be able to enter Paradise unless we have prepared ourselves for it, as you will see in our lives, as we strive to fulfill our duties to Allah. We will not be able to enter Paradise unless we have prepared ourselves for it, as you will see in our lives, as we strive to fulfill our duties to Allah. We will not be able to enter Paradise unless we have prepared ourselves for it, as you will see in our lives, as we strive to fulfill our duties to Allah. We will not be able to enter Paradise unless we have prepared ourselves for it, as you will see in our lives, as we strive to fulfill our duties to Allah. We will not be able to enter Paradise unless we have prepared ourselves for it, as you will see in our lives, as we strive to fulfill our duties to Allah. We will not be able to enter Paradise unless we have prepared ourselves for it, as you will see in our lives, as we strive to fulfill our duties to Allah. We will not be able to enter Paradise unless"
+    },
+    {
+     "ar": ":أيها المسلموف .إف الله يغار، كإف المؤمن يغار، كغيرةي الله أف يأتي المؤمني ما حر الله، من أجل ذلك حر الفواحش الغيرةي- كربكم - أسمىى سمات الرجل الحير الكر ،يم كالمرأة الحيرة الكريمة، فضالن عن الميسلم الصالح الغىيور !كأف الغىيور من الديوث؟",
+     "en": "O Muslim, for Allah is indeed jealous, as the believer is jealous. For the believer, Allah indeed comes to the aid of the believer, for that reason, jealousy is the highest of a man's qualities, it is nobility. It is like the noble woman's jealousy, who is lost in the righteous and the pious one who is vigilant! For what is the pious one from the devils?"
+    }
+   ],
+   "fr": [
+    {
+     "ar": "خطورة الجرائم الخيليقية د .صالح بن عبد الله بن حميد / / ق - - خطورة الجرائم الخيليقية ألقى فضيلة الشيخ صالح بن عبد الله بن حميد- حفظه الله- \" :خطبة الجمعة بعنواف خطورة الجرائم الخيليقية \"، كالتي تحدث فيها عن الجرائم الخيليقية كالفواحش التي",
+     "fr": "The danger of noble crimes Dr. Saleh bin Abdullah bin Hammad / / - The danger of noble crimes Dr. Saleh bin Abdullah bin Hammad - may Allah protect him - delivered in the Friday sermon, as he spoke about noble crimes such as vices."
+    },
+    {
+     "ar": "ابتيلي بها أىلي هذا الزماف، كخص بالذكر اللواطى كالسحاؽ كما إلى ذلك، كبين حقارة هذه القاذكرات، كذكر أسباب الوقوع فيها، مع تحذيره الشديد بإيراد كسائل العلاج كالمنع من االنحدار في تلك الميستنقعات، كما نبو إلى أف ذىاب الغيرة من قلوب الكثيرين أدل إلى ظهور مثل هذه الجرائم.",
+     "fr": "La gravité des crimes élitiques, par Dr. Saleh bin Abdullah bin Hammad / / Q - La gravité des crimes élitiques, il a prononcé la Fréquentation de la Fréquentation de la Fréquentation de la Fréquentation de la Fréquentation de la Fréquentation de la Fréquentation de la Fréquentation de la Fréquentation de la Fréquentation de la Fréquentation de la Fréquentation de la Fréquentation de la Fréquentation de la Fréquentation de la Fréquentation de la Fréquentation de la Fréquentation de la Fréquentation de la Fréquentation de la Fréquentation de la Fréquentation de la Fréquentation de la Fréquentation de la Fréquentation de la Fréquentation de la Fréquentation de la Fréquentation de la Fréquentation de la Fréquentation de la Fréquentation de la Fréquentation de la Fréquentation de la Fréquentation de la Fréquentation de la Fréquentation de la Fréquentation de la Fréquentation de la Fréquentation de la Fréquentation de la Fréquentation de la Fréquentation de la Fréquentation de la Fréquentation de la Fréquentation de la Fréquentation de la Fréquentation de la Fréquentation de la Fréquentation de la Fréquentation de la Fréquentation de la Fréquentation de la Fréquentation de la Fréquentation de la Fréquentation de la Fréquentation de la Fréquentation de la Fréquentation de la Fréquentation de la Fréquentation de la Fréquent"
+    },
+    {
+     "ar": "الخطبة األكلى الحمد لله، الحمد لله ليس لفضلو مينتهى، الرحمىني عىلىى العىرش استػىوىل لىوي مىا في السمىاكىات كىمىا في األىرض كىمىا بػىيػنػىهيمىا كىمىا تىحتى الثػرىل كىإف تى جهىر بالقىوؿ فىإنوي يػىعلىمي السر كىأىخفىى اللوي الى إلىوى إلا ىيوى لىوي األىسمىاءي الحيسنىى ، أحمده- سبحانه -",
+     "fr": "The sermon begins: \"All praise is for Allah, who has no limits to His glory. We seek refuge in Allah on the throne of power, in the heavens and on earth, in all that is hidden, in all that is revealed, in the future, in the unseen, in the secrets that are kept hidden, except that He reveals them to whom He pleases, to those who have faith.\""
+    },
+    {
+     "ar": "كأشكريه ،نعميو لا تيحصىى، كجوديه لا ييستقصىى كأشهد أف لا إله إلا الله كحده لا شريك لو، لو الحمدي في الآخر ة كاألكلى، كأشهد أف سي دى نا كنبي نا محمدنا عبدي الله كرسولي و المبعوثي بالرحمة كالهيدل، صلى الله كسل م كبارىؾ عليه، سلم عليه الشجر، كسبح بين يدىيو الحصىى، كعلى آله ،السادة الطيبين النجبىاء ك أصحابه الغير الميامين الأصفياء ، ك التابعين كمن تبعىه م بإحسافو كسارى على نهجهم فاىتدىل.",
+     "fr": "Je suis reconnaissant, oui Allah n'a pas de limites, et il est sur le trône de miséricorde. Il est dans le ciel et sur la terre, il est dans tout ce qui existe, jusqu'à la fin des temps. Je le loue, par la force de Sa puissance, Allah n'a pas de partenaire, Allah est unique. Allah est unique, Allah est le Seigneur, Allah est le Messager, Allah est notre Seigneur et envoyé, Allah est notre Guide, Allah est notre Prophète, Muhammad, Allah est notre Serviteur, Allah est notre Messager, Allah est notre Envoyé, Allah est notre Messager, Allah est notre Envoyé, Allah est notre Messager, Allah est notre Envoyé, Allah est notre Messager, Allah est notre Envoyé, Allah est notre Messager, Allah est notre Envoyé, Allah est notre Messager, Allah est notre Envoyé, Allah est notre Messager, Allah est notre Envoyé, Allah est notre Messager, Allah est notre Envoyé, Allah est notre Messager, Allah est notre Envoyé, Allah est notre Messager, Allah est notre Envoyé, Allah est notre Messager, Allah est notre Envoyé, Allah est notre Messager, Allah est notre Envoyé, Allah est notre Messager, Allah est notre Envoyé, Allah est notre Messager, Allah est notre Envoyé, Allah est notre Messager, Allah est notre Envoyé, Allah est notre Messager, Allah est notre Envoyé, Allah est notre Messager, Allah est notre Envoyé, Allah est notre Messager, Allah est notre Envoyé, Allah est notre Messager, Allah est notre Envoyé, Allah est notre Messager, Allah est notre Envoyé, Allah est notre Messager, Allah est notre Envoyé, Allah"
+    },
+    {
+     "ar": ":أما بعد خطورة الجرائم الخيليقية د .صالح بن عبد الله بن حميد / / ق - - فأيكصيكم- أيها الناس- كنفسي بتقول الله، فاتقوا الله- رحمكم الله -، كىاتػقيوا يػىومنا تػيرجىعيوفى فيه إلىى الله .",
+     "fr": "Qu'après, la gravité des crimes de lèse-majesté, Dr. Saleh bin Abdullah bin Hmid / / Q - - Qu'avez-vous à dire à vous, ô gens, Allah, et craignez Allah - vous l'avez mis à l'ombre - , protégez-vous de ceux parmi nous qui pourraient vous conduire à Allah ."
+    },
+    {
+     "ar": "إف في القيامة لحسىرات، كإف في الحشر لزفىرات، كإف عند الصراط لعثىرات ، كالظ لمي يومئذو ظيليمات، كالهوؿي كل الهوؿ حين تيعرض الحسناتي كالسيئاتي، فمن زيحزح عن النار كأيدخل الجنة فقد فازى كناؿى عاليى الدرجات. فاتق الله - يا عبد الله- ،؛",
+     "fr": "After the gravity of the noble crimes, Dr. Saleh bin Abdullah bin Hammad / / said: \"O people, say in your speech what Allah says, and fear Allah - He has mercy on you - so that you may be among those who are gathered on the Day of Gathering, and among those who are gathered on the Day of Resurrection, and among those who are gathered on the Day of Judgment. Like the gathering of the winds on the Day of Resurrection, like the gathering of the clouds on the Day of Judgment, like the gathering of the stars on the Day of Judgment, like the gathering of the souls on the Day of Judgment, like the gathering of the good deeds on the Day of Judgment, and like the gathering of the bad deeds on the Day of Judgment. Whoever is removed from the fire as if entering the Garden has succeeded. Whoever reaches the high levels of Paradise has succeeded. Fear Allah, O Abdullah."
+    }
+   ],
+   "ref_start": "Part One Praise be to Allah! Praise be to Allah, Whose bounteous favours are interminable: The Most Beneficent (Allâh) Istawâ (rose over) the (Mighty) Throne (in a manner that suits His Majesty). To Him belong all that is in the heavens and all that is on the earth, and all that is between them, and all that is under the soil. And if you (O Muhammad SAW) speak (the invocation) aloud, then verily, He knows the secret and that which is yet more hidden. Allâh! Lâ ilâhla illa Huwa (none has the right to be worshipped but He)! To Him belong the Best Names. I do praise Him and thank Him (May He be extolled), for His blessings are countless and His generosity is inexhaustible. I bear witness that there is no deity worthy of worship except Allah, the One, without associate −to Whom we owe gratitude in the herein and the hereafter− and I bear witness that our Master and Prophet Muhammad is the Servant of Allah and His Messenger who is sent to the whole universe to promote compassion and guidance. May Allah send His Salat (Graces, Honours, Mercy), Peace and Blessing upon him −he whom trees greeted and pebbles in his hand (miraculously) glorified Allah− upon his family – the masters, kind-hearted and devout worshippers‒ his Companions, the select elite whose virtue is prominent, the tābi’īn (the contemporaries of the Companions of the Prophet after his death), and all those who righteously follow in their footsteps and thus were guided. المسجد الحرام ٢ Now then, O people, I enjoin you"
+  },
+  {
+   "key": "1435-04-14_خياط",
+   "imam": "خياط",
+   "chunks": 44,
+   "src_words": 1771,
+   "secs": 313.96176981925964,
+   "words_per_s": 5.640814169889292,
+   "chrf": 54.16645521271888,
+   "bleu": 14.863249757774156,
+   "sample": [
+    {
+     "ar": "فضائل ومحاسن دين اإلسالم د .أسامة بن عبد الله خياط ٔٗ /ٗ /ٖٔٗ٘ ه - - فضائل ومحاسن دين اإلسالم ألقى فضيلة الشيخ أسامة بن عبد الله خياط- حفظه الله- خطبة الجمعة بعنوان:",
+     "en": "Fruits and Virtues of the Islamic Religion. Sheikh Abdullah Khayat - may Allah protect him - delivered the Friday sermon with the title: Fruits and Virtues of the Islamic Religion."
+    },
+    {
+     "ar": "\"فضائل ومحاسن دين اإلسالم\"، والتي تحدث فيه ا عن دين اإلسالم وأنه الدين الحق الذي أرسل الله به رسله وأنبياءه، وهو الطريق الوحيد الموصل إلى مرضاته، وذكر شيئا من محاسنو وفضائلو، مبي نا بعض البشارات الواردة في التمكين لو وألىلو على مر العصور واألزمان مهما",
+     "en": "\" virtues and beauties of the Islamic faith\", in which he talked about the Islamic faith, which is the true religion that Allah sent with His messengers and prophets, and it is the only path leading to His mercy, and mentioned some of its scholars and virtuous individuals, mentioning some of the promises mentioned in the empowerment to whoever Allah wills to lead until the end of times and eras."
+    },
+    {
+     "ar": "نزلت بهم النوازل، وألم.ت بهم الملمات الخطبة الأولى الحمد لله الذي رضي لنا دين اإلسالم، أحمده- سبحانه- على تتابع الفضل والإكرام، وأشهد أن لا إله إلا الله وحده لا شريك لو، لو األسماء الحسنى والصفات العلى لا تدركو الأبصار ولا تحيط به الأفهام، وأشهد أن",
+     "en": "The first sermon: Glory and beauties of the Islamic faith, in which he spoke about the Islamic faith and that it is the true faith sent by Allah through His messengers and prophets, and it is the only path leading to His pleasure. He mentioned some of its scholars and virtuous individuals. I bear witness that there is no deity except Allah, the One without partner, to Whom belong the most beautiful names and sublime attributes, whose glory is not comprehended by the vision and whose descriptions are not fathomable by the mind, and I bear witness that"
+    },
+    {
+     "ar": "سيدنا ونبينا محمدا عبد الله ورسوله وصفوتو من خلقه سيد الأنام، اللهم صل وسلم على عبدك ورسولك .محمد، وعلى آله وصحبه الأئمة الأبرار األعالم، والتابعين ومن تبعهم بإحسان ما تعاق بت الليالي والأيام :أما بعد فاتقوا الله- عباد الله-، واذكروا وق.وفكم بين يديه يوم لا",
+     "en": "Praise be to Allah who has made our religion Islam acceptable to us, He praises Allah - Exalted and Glorious - for the continuous bestowal of favors and the honor. I bear witness that none has the right to be worshiped but Allah, the One and Only, Allah, the Eternal, the Incomparable. I bear witness that Muhammad is the Messenger of Allah. As for the believers, they are brethren. I seek refuge with Allah from the evil of the self and from neglecting the meeting with Him. And I seek refuge with Allah from the evil of my soul while I live. O Allah, bless and keep Muhammad, Your servant and Messenger, and his family, and his Companions, the upright leaders of the world, and the followers who followed them in goodness. And whoever follows them will be among them. Indeed, this is a reminder for people who have faith. O Allah, protect us in this world and the Hereafter, and save us from the punishment of the Fire."
+    },
+    {
+     "ar": "ينفع مال ولا بنون إلا من أتى الله بقلب سليم :أيها المسلمون فضائل ومحاسن دين اإلسالم د .أسامة بن عبد الله خياط ٔٗ /ٗ /ٖٔٗ٘ ه - - لئن كان للناس في سعيهم إلى بلوغ سعادة الدنيا ومعرفة الطريق إليها مذاىب يستمسكون بها، وينتصرون لها؛",
+     "en": "O Messenger of Allah, Muhammad, servant of Allah and His Messenger, the most honorable of Allah's creation. O Allah, bless and have mercy upon Your servant and Messenger, Muhammad, and upon his family and Companions, the upright leaders of the world, and the followers who followed them with good intentions. May Allah count them among those who have passed the nights and days. Indeed, after you, O people, fear Allah - O people of Allah - and remember and prepare yourselves between Your hands on the Day when nothing will benefit its possessor except a sound heart, whoever believes in Allah and the Last Day. O Muslims, the virtues and beauties of the religion of Islam. As-Sa'adah bin Abdullah Al-Khair, 8 / 10 / 1320 H - If indeed, for people in their striving to reach the happiness of this world and to know its path, there are pitfalls they cling to and fight for."
+    },
+    {
+     "ar": "فإن أولي الألباب يستيقنون أن السبيل إلى ذلك إنما هو طريق واحد ينال به رضا الرب، وتتحقق به مصالح .الخلق، وتجتمع به للسالكين سعادة الدنيا والآخرة، والحياة الطيبة في العاجلة واآلجلة ،إن الدين الحق الذي لا يقبل الله من أحد دينا سواه، ولم يكن لو قط ولا يكون لو أبدا دين غيره إن الدين عند الله اإلسالم .",
+     "en": "Indeed, those with insight are convinced that the path to that is one single path that leads to the satisfaction of the Lord, achieves the benefits of creation, and brings happiness in the present life and the hereafter, and a good life in the immediate and distant future. The true religion that Allah does not accept any other religion from anyone, and it was never and will never be any other religion than Islam. The religion in the sight of Allah is Islam."
+    },
+    {
+     "ar": "وجعله- سبحانه- دين جميع الأنبياء والرسل وأتباعهم، قال أول الرسل نوح- عليه السلام- : فإن ت وليتم فما سألتكم من أجر إن أجري إلا على الله وأمرت أن أكون من المسلمين .",
+     "en": "He made it- Glory be to Him- the religion of all the prophets and messengers and their followers. The first of the messengers, Noah- upon him be peace- said: If you choose to follow, I ask you for no wage, for my wage is with Allah, and I have been commanded to be of the Muslims."
+    },
+    {
+     "ar": "وقال خليل الله إبراهيم وابنه إسماعيل- عليهما السلام- :رب نا واجعلنا مسلمين لك ومن ذريتنا أمة مسلمة لك ،ووصى بها إب راىيم بنيو وي عقوب يا بني إ ن الله اصطفى لكم الدين فلا تموتن إلا وأن تم مسلمون .",
+     "en": "And He made it, سبحانه, the religion of all the prophets and messengers and their followers. The first of the messengers was Noah- upon him be peace- who said: \"If you choose to follow, I ask you for no reward, except from Allah, and I have been commanded to be of the Muslims.\n\nThen said Abraham and his son Ishmael- upon them be peace-: \"Our Lord, make us Muslims for You and our offspring a nation of Muslims, and appoint this as your religion. And be witness over them, Abraham, my offspring, for Allah has chosen you for the religion, so do not die except as Muslims.\""
+    }
+   ],
+   "fr": [
+    {
+     "ar": "فضائل ومحاسن دين اإلسالم د .أسامة بن عبد الله خياط ٔٗ /ٗ /ٖٔٗ٘ ه - - فضائل ومحاسن دين اإلسالم ألقى فضيلة الشيخ أسامة بن عبد الله خياط- حفظه الله- خطبة الجمعة بعنوان:",
+     "fr": "Faiscales et beaux traits du Dine d'islam. Le Sheikh Asmaa ben Abdallah Khayat- may Allah preserve his soul- a livré une khutbah de la prière du samedi intitulée: Faiscales et beaux traits du Dine d'islam."
+    },
+    {
+     "ar": "\"فضائل ومحاسن دين اإلسالم\"، والتي تحدث فيه ا عن دين اإلسالم وأنه الدين الحق الذي أرسل الله به رسله وأنبياءه، وهو الطريق الوحيد الموصل إلى مرضاته، وذكر شيئا من محاسنو وفضائلو، مبي نا بعض البشارات الواردة في التمكين لو وألىلو على مر العصور واألزمان مهما",
+     "fr": "\"Faites savoir et admirer la religion de l'Islam\", dans laquelle il a parlé de la religion d'Islam, qui est la religion qui a été envoyée par Dieu par ses messagers et prophètes, et qui est le seul chemin menant à son bonheur, et a mentionné quelque chose de ses savants et de ses excellents, mentionnant quelques promesses mentionnées dans la conquête, qui ont été accordées à ceux qui ont obéi à Allah et qui ont été mis en place pour tous les siècles et les époques, qu'ils soient."
+    },
+    {
+     "ar": "نزلت بهم النوازل، وألم.ت بهم الملمات الخطبة الأولى الحمد لله الذي رضي لنا دين اإلسالم، أحمده- سبحانه- على تتابع الفضل والإكرام، وأشهد أن لا إله إلا الله وحده لا شريك لو، لو األسماء الحسنى والصفات العلى لا تدركو الأبصار ولا تحيط به الأفهام، وأشهد أن",
+     "fr": "Félicitations et beaux traits du religion d'islam, dans laquelle il a parlé du religion d'islam et qu'il est la religion droite que Dieu l'a envoyé avec ses messagers et prophètes, c'est le chemin unique menant à ses miséricordes, et il a mentionné quelque chose de ses prophètes et de ses excellences.\n\nLa première prédication, le louange à Allah qui a satisfait pour nous la religion d'islam, il l'a loué- Subhanahu- sur la suite du bénéfice et l'émancipation, et je déclare que il n'y a pas d'Allah que Dieu seul sans associé, et je déclare que les noms excellents et les qualités supérieures ne peuvent pas être compris par les yeux ni par les esprits, et je déclare que"
+    },
+    {
+     "ar": "سيدنا ونبينا محمدا عبد الله ورسوله وصفوتو من خلقه سيد الأنام، اللهم صل وسلم على عبدك ورسولك .محمد، وعلى آله وصحبه الأئمة الأبرار األعالم، والتابعين ومن تبعهم بإحسان ما تعاق بت الليالي والأيام :أما بعد فاتقوا الله- عباد الله-، واذكروا وق.وفكم بين يديه يوم لا",
+     "fr": "Praise be to Allah who has made our religion Islam acceptable to us, He praises Allah - Exalted and Glorious - for the continuous bestowal of favors and the abundant grace. I bear witness that none has the right to be worshipped but Allah, the One and Only, Allah, the Eternal, the Incomparable. I bear witness that Muhammad is the Messenger of Allah. I testify that Allah has elevated him and his offspring above all creation, the best of all creation. And I bear witness that Allah has made him the Lord of the angels and the creatures. O Allah, bless and grant peace upon my master and Messenger, Muhammad, and upon his offspring and companions, the noble leaders of the world, and the followers who followed them with good intentions. May Allah count them among those who were patient through the nights and days. O Muslims, fear Allah, O Muslims, remember and prepare yourselves for the Day when there will be no need for friends and relatives, and no wealth and children will be of any benefit. This is after you."
+    },
+    {
+     "ar": "ينفع مال ولا بنون إلا من أتى الله بقلب سليم :أيها المسلمون فضائل ومحاسن دين اإلسالم د .أسامة بن عبد الله خياط ٔٗ /ٗ /ٖٔٗ٘ ه - - لئن كان للناس في سعيهم إلى بلوغ سعادة الدنيا ومعرفة الطريق إليها مذاىب يستمسكون بها، وينتصرون لها؛",
+     "fr": "Ourselves and our Messenger Muhammad, servant of Allah and His Messenger, the most honorable of Allah's creation. Allah, grant peace and blessings upon my servant and Messenger, Muhammad, and upon his family and Companions, the upright leaders of the world, and the Followers and those who follow them in goodness. May Allah count them among those who have passed the nights and days. O Muslims, fear Allah, O servants of Allah. Remember and seek refuge with Him before Him on the Day when nothing will benefit a person except the piety of his own heart. O Muslims, the virtues and beauties of the religion of Islam. As-Sa'adah bin Abdullah Khayyat ٔٗ /ٗ /ٖٔٗ٘ H - If indeed people seek in their striving for happiness in this world and knowledge of its path, they will cling to them and strive for them."
+    },
+    {
+     "ar": "فإن أولي الألباب يستيقنون أن السبيل إلى ذلك إنما هو طريق واحد ينال به رضا الرب، وتتحقق به مصالح .الخلق، وتجتمع به للسالكين سعادة الدنيا والآخرة، والحياة الطيبة في العاجلة واآلجلة ،إن الدين الحق الذي لا يقبل الله من أحد دينا سواه، ولم يكن لو قط ولا يكون لو أبدا دين غيره إن الدين عند الله اإلسالم .",
+     "fr": "Then those with insight will be convinced that the way to that is the only way that leads to the pleasure of the Lord, that it achieves the benefits of creation, and that it unites the travelers in the happiness of this world and the hereafter, the good life in the immediate and the distant future. The true religion that Allah does not accept any other religion from anyone, and it was never and will never be any other religion than Islam. The religion in the sight of Allah is Islam."
+    }
+   ],
+   "ref_start": "Part One Praise be to Allah Who has accepted Islam for us as our faith. I do praise His profuse favours and blessings (Glory be to Him). I bear witness that there is no deity worthy of worship except Allah alone with no associate; to Him belong the Most Beautiful Names and the Most Sublime Attributes; He is not accessible to ocular perception, nor can human intellect grasp His essence. I equally bear witness that our Master and Prophet, Muhammad, is Allah’s Servant, Messenger, Select Creature, and Master of all Humankind. O Allah, send Your Salat and Peace upon Your Servant and Messenger, Muhammad, his family, his Companions – the pious leaders and eminent Muslim personalities, his tabi'īn (the contemporaries of the Companions of the Prophet after his death), and all those who follow them in righteousness as long as days and nights keep alternating (till Doomsday). Now then, Observe taqwa vis-à-vis Allah and fear the instant you shall appear before Him (to account for your deeds), the Day whereon neither wealth nor sons will avail, except him who brings to Allâh a clean heart.1 O Muslims! In their pursuit of happiness in the herein −and in their tracking of the avenues leading thereto− people in general adopt diverse ways which they strongly champion and adhere to, judicious minds have the certitude that there is only one way which is conducive to gaining divine satisfaction, realising people’s objectives, combining worldly happiness with eternal bliss in the hereafter, and e"
+  }
+ ]
+}
