@@ -12,9 +12,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { model: opus-mt, n: 4 }
-          - { model: nllb-600m, n: 4 }
-          - { model: nllb-1.3b, n: 4 }
           - { model: llm-qwen2.5-3b, n: 4 }
           - { model: llm-qwen3-4b, n: 4 }
           - { model: llm-gemma3-4b, n: 4 }
@@ -31,7 +28,7 @@ jobs:
         run: |
           pip install -q sacrebleu sentencepiece
           case "${{ matrix.model }}" in
-            llm-*) gh release download -R ggml-org/llama.cpp --pattern '*bin-ubuntu-x64*' -D /tmp/ll && cd /tmp/ll && ls && (for f in *.zip; do [ -f "$f" ] && unzip -q "$f"; done; for f in *.tar.gz; do [ -f "$f" ] && tar xzf "$f"; done; true) && B=$(dirname $(find /tmp/ll -name llama-server -type f | head -1)) && echo "$B" >> $GITHUB_PATH && echo "LD_LIBRARY_PATH=$B" >> $GITHUB_ENV ;;
+            llm-*) N=$(gh release view -R ggml-org/llama.cpp --json assets -q '.assets[].name' | tee /tmp/assets.txt | grep -iE '(ubuntu|linux).*x64' | grep -viE 'vulkan|cuda|rocm|sycl|openvino|hip|musa|kompute' | head -1); echo "asset: $N"; cat /tmp/assets.txt | head -40; gh release download -R ggml-org/llama.cpp --pattern "$N" -D /tmp/ll && cd /tmp/ll && (for f in *.zip; do [ -f "$f" ] && unzip -q "$f"; done; for f in *.tar.gz; do [ -f "$f" ] && tar xzf "$f"; done; true) && B=$(dirname $(find /tmp/ll -name llama-server -type f | head -1)) && echo "$B" >> $GITHUB_PATH && echo "LD_LIBRARY_PATH=$B" >> $GITHUB_ENV ;;
             *) pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q transformers sacremoses ;;
           esac
       - run: python3 tools/khutbah/bench_mt.py ${{ matrix.model }} data mt-${{ matrix.model }}.json ${{ matrix.n }} text

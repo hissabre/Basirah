@@ -10,9 +10,12 @@ jobs:
     timeout-minutes: 300
     strategy:
       fail-fast: false
-      matrix: { model: [whisper-small, whisper-medium, whisper-turbo, whisper-large-v3, moonshine-tiny-ar, moonshine-base-ar, nemo-fastconformer-ar] }
+      matrix: { model: [nemo-fastconformer-ar] }
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
       - uses: actions/checkout@v4
         with:
           ref: khutbah-data
@@ -22,7 +25,7 @@ jobs:
           pip install -q faster-whisper soundfile
           case "${{ matrix.model }}" in
             moonshine-*) pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q "transformers>=4.48" ;;
-            nemo-*) pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q "nemo_toolkit[asr]" ;;
+            nemo-*) pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q "nemo_toolkit[asr]" && pip install -q -U "protobuf>=6.31.1" ;;
           esac
       - run: python3 tools/khutbah/bench_asr.py ${{ matrix.model }} data asr-${{ matrix.model }}.json 60 300 8
       - if: always()
