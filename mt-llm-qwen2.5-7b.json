@@ -1,0 +1,227 @@
+{
+ "summary": {
+  "model": "llm-qwen2.5-7b",
+  "source": "text",
+  "docs": 3,
+  "chrf": 56.061832704150504,
+  "bleu": 11.887320241431171,
+  "words_per_s": 2.512123761711852,
+  "load_s": 20.40525984764099,
+  "cpu": 4
+ },
+ "rows": [
+  {
+   "key": "1435-03-22_x",
+   "imam": null,
+   "chunks": 67,
+   "src_words": 2542,
+   "secs": 1024.4621422290802,
+   "words_per_s": 2.4813020366657756,
+   "chrf": 59.59547779736242,
+   "bleu": 14.96947706914486,
+   "sample": [
+    {
+     "ar": "الحياة الإيمانية والحياة المادية .د صالح بن حميد / / ه - - الحياة الإيمانية والحياة المادية ألقى فضيلة الشيخ صالح بن عبد الله بن حميد- حفظه الله- \" :خطبة الجمعة بعنوان الحياة الإيمانية والحياة المادية \"، والتي تحدث فيها عن مق ارنة بين الحياة",
+     "en": "The Spiritual Life and the Material Life. Sheikh Saleh bin Abdulrahman bin Humaid, may Allah preserve him, delivered the Friday sermon with the title \"The Spiritual Life and the Material Life.\" In his sermon, he spoke about the comparison between the spiritual life and the material life."
+    },
+    {
+     "ar": "في ظل الإيمان والعمل واألخالق والقيم، والحياة في ظل الماديات والأنانية وحب الذات مع فصل الدين عن حياة الناس، وبين أن الحياة الإيمانية هي الهدف الأسمى من خلق الإنسان وإيجاده في هذه الدنيا، حاثا على تعلم العلوم المعاصرة والتقدم في ها مع اعتبار األخالق والقيم فيها.",
+     "en": "In the context of faith and action, and creation and values, versus the life of materialism, selfishness, and love of oneself with the separation of religion from people's lives, he explained that the life of faith is the highest goal of humanity's creation and existence in this world. He urged people to learn modern sciences and progress in them while considering the Creator and values within them."
+    },
+    {
+     "ar": "الخطبة الأولى ،الحمد لله ذل كل شيء لعزته، وتواضع كل شيء لعظمته، لا إله إلا هو، يجري كل شيء بقدره وقدرته أحمده- سبحانه - ،وأشكره عمنا بجوده وفضله ونعمته، ووعد الشاكرين من فضله بزيادته وأشهد أن لا إله إ ،لا الله وحده لا شريك له",
+     "en": "The first sermon: Praise be to Allah, Who has made everything subservient to His might, and has humbled everything before His greatness. There is no god but Him; everything runs according to His will and power. I praise Him, the Exalted, and thank Him for His bounty, favor, and blessings. He has promised those who are grateful with more of His favors. And I bear witness that there is no god but Allah, the One and Only, with no partners."
+    },
+    {
+     "ar": "لا شريك له في أسمائه وصفاته، وفي ربوبيته وأولوهيته وأشهد أن سي د نا ونبي نا ،محمدا عبد الله ورسوله من علينا ببعثته، وجعل خاتمة الرسالات في رسالته صلى الله وسل م وبارك،عليه وعلى أصحابه وعترته، والتابعين ومن تب عهم بإحسان والتزم نهجه وسار على سنته، وسلم تسليما كثيرا.",
+     "en": "There is no partner for Him in His names and attributes, in His Lordship and His sovereignty. I bear witness that Muhammad is our Messenger, the servant of Allah and His messenger, upon whom Allah sent His blessings and chose His message. He is the seal of the prophets. May Allah bless him and grant him peace, and bless him with his companions and his descendants, and those who follow them with goodness, and who adhere to his path and follow his way. May much peace be upon him."
+    },
+    {
+     "ar": ":أما بعد فأوصيكم- أيها الناس- ونفسي بتقوى الله، فاتقوا الله- رحمكم الله - .",
+     "en": "After that, I advise you, O people, and myself, to fear Allah. Fear Allah, may He have mercy on you."
+    },
+    {
+     "ar": "نال السعادة من بات معافى في بدنه، آمنا في سربه، عنده قوت يومه، عابدا لرب ه، وبلغ السيادة م.ن كان غناه في قلبه، راضيا بكسبه الحياة الإيمانية والحياة المادية .د صالح بن حميد / / ه - - علم أن الدنيا غرارة خداعة، لا تساوي هم ساعة، فجعلها لرب ه عملا وطاعة.",
+     "en": "The one who attains happiness is he who wakes up healthy in his body, safe in his home, with the means to sustain himself, and worships his Lord. And he reaches excellence, whether his wealth is in his heart, content with his earnings, both in terms of faith and material life. \n\nKnow that this world is deceptive and fleeting, not worth a moment's thought. Therefore, dedicate it to your Lord in worship and obedience."
+    },
+    {
+     "ar": "له قلب قانع بالعطاء، ونفس مطمئنة بالقضاء، لم يكن صاحب هوى فت نه هواه، ولا صاحب دنيا أهمته دنياه، غلب حلمه جهله، وصبره ،شهوته أمن هو قانت آناء الليل ساجدا وقائما يحذر الخرة وي رجو رحمة رب ه قل هل يستوي الذين ي علمون والذين لا ي علمون إنما ي تذكر أولو الألباب :",
+     "en": "He has a contented heart with what he is given, and a tranquil soul with the decree of Allah. He was not a slave to his desires, nor was he captivated by the world, for patience overcame his ignorance, and endurance subdued his desires. He would worship Allah, prostrating and standing, fearing slipping and hoping for the mercy of Allah. He would reflect: Are those who know equal to those who do not know? Indeed, only the wise remember this."
+    },
+    {
+     "ar": ".",
+     "en": "He has a contented heart with regard to giving, and a tranquil soul with respect to what is decreed. He is not a follower of his desires, nor is he preoccupied with worldly affairs. Patience overcame his ignorance, and endurance subdued his desires. He prays quietly and stands in prayer at night, fearing slipping and hoping for the mercy of his Lord. Indeed, the knowledgeable are not like those who do not know. Only those with understanding reflect on this."
+    }
+   ],
+   "fr": [
+    {
+     "ar": "الحياة الإيمانية والحياة المادية .د صالح بن حميد / / ه - - الحياة الإيمانية والحياة المادية ألقى فضيلة الشيخ صالح بن عبد الله بن حميد- حفظه الله- \" :خطبة الجمعة بعنوان الحياة الإيمانية والحياة المادية \"، والتي تحدث فيها عن مق ارنة بين الحياة",
+     "fr": "La vie spirituelle et la vie matérielle. Sheikh Saleh bin Abdulrahman bin Humaid, que Allah le protège, a prononcé la prière du vendredi sur le thème \"La vie spirituelle et la vie matérielle\". Il a parlé de la comparaison entre ces deux types de vie."
+    },
+    {
+     "ar": "في ظل الإيمان والعمل واألخالق والقيم، والحياة في ظل الماديات والأنانية وحب الذات مع فصل الدين عن حياة الناس، وبين أن الحياة الإيمانية هي الهدف الأسمى من خلق الإنسان وإيجاده في هذه الدنيا، حاثا على تعلم العلوم المعاصرة والتقدم في ها مع اعتبار األخالق والقيم فيها.",
+     "fr": "Face à l'existence spirituelle et morale et à la vie matérielle et égoïste, l'imam Saleh bin Hamid, que Allah le protège, a prononcé la prière du vendredi sur le thème \"La vie spirituelle et morale et la vie matérielle\". Il a comparé la vie dans le cadre de la foi et des actions, des valeurs et de la création, avec la vie dans un contexte matériel, égoïste et centré sur soi, où le lien entre la religion et la vie des gens est rompu. Il a souligné que la vie spirituelle et morale est le but suprême de la création de l'homme et de son existence dans ce monde, en encourageant à apprendre les sciences modernes et à progresser dans celles-ci tout en tenant compte de la création et des valeurs qui s'y rapportent."
+    },
+    {
+     "ar": "الخطبة الأولى ،الحمد لله ذل كل شيء لعزته، وتواضع كل شيء لعظمته، لا إله إلا هو، يجري كل شيء بقدره وقدرته أحمده- سبحانه - ،وأشكره عمنا بجوده وفضله ونعمته، ووعد الشاكرين من فضله بزيادته وأشهد أن لا إله إ ،لا الله وحده لا شريك له",
+     "fr": "La première prière : Louange à Allah, qui a abaissé tout ce qui existe par sa grandeur, et qui a fait humblement tout ce qui existe par sa majesté. Il n'y a d'autre dieu que Lui, qui dirige tout par sa volonté et sa puissance. Je le loue - le Très-Haut - et je le remercie pour sa bonté, sa grâce et ses bénédictions envers nous. Il a promis d'accroître les bénédictions de ceux qui sont reconnaissants de sa grâce. Et je témoigne qu'il n'y a d'autre dieu que Lui, Allah seul, sans partage."
+    },
+    {
+     "ar": "لا شريك له في أسمائه وصفاته، وفي ربوبيته وأولوهيته وأشهد أن سي د نا ونبي نا ،محمدا عبد الله ورسوله من علينا ببعثته، وجعل خاتمة الرسالات في رسالته صلى الله وسل م وبارك،عليه وعلى أصحابه وعترته، والتابعين ومن تب عهم بإحسان والتزم نهجه وسار على سنته، وسلم تسليما كثيرا.",
+     "fr": "Il n'a pas de partenaire dans ses noms et ses attributs, dans sa souveraineté et sa Providence. Et j'atteste que Dieu est notre Dieu, et que Muhammad est notre prophète. Il nous a été envoyé avec sa mission, et il est la dernière des missions dans sa mission. Que Dieu l'embrasse, le bénisse, et lui accorde la paix, sur lui, et sur ses compagnons et sa descendance, et sur ceux qui suivent leur voie avec bonheur, et qui se soumettent à son chemin et suivent sa voie. Que la paix innombrable lui soit accordée."
+    },
+    {
+     "ar": ":أما بعد فأوصيكم- أيها الناس- ونفسي بتقوى الله، فاتقوا الله- رحمكم الله - .",
+     "fr": "Voici la traduction en français :\n\nAprès cela, je vous exhorte, ô gens du monde, et moi-même, à la crainte de Dieu. Craignez Dieu, que Dieu vous accorde Sa miséricorde."
+    },
+    {
+     "ar": "نال السعادة من بات معافى في بدنه، آمنا في سربه، عنده قوت يومه، عابدا لرب ه، وبلغ السيادة م.ن كان غناه في قلبه، راضيا بكسبه الحياة الإيمانية والحياة المادية .د صالح بن حميد / / ه - - علم أن الدنيا غرارة خداعة، لا تساوي هم ساعة، فجعلها لرب ه عملا وطاعة.",
+     "fr": "Celui qui a trouvé le bonheur est celui qui a passé la nuit en bonne santé, en sécurité, avec ce dont il a besoin pour son jour, en serviteur de son Seigneur, et qui a atteint la suprématie, peu importe s'il était riche dans son cœur, satisfait de son travail, que ce soit dans la vie spirituelle ou la vie matérielle. Comme le dit Saïd b. Humaid : Sachez que ce monde est trompeur et trompeuse, ne valant pas le temps d'un instant, alors faites-en ce que vous pouvez pour votre Seigneur en œuvres et en obéissance."
+    }
+   ],
+   "ref_start": "Part One Praise be to Allah to whose glory everything submits and to whose greatness everything succumbs. There is no other deity except Him. He causes things to proceed in accordance with what He has predestined and with His infinite might. I praise Him (May He be extolled) and I thank Him as He bestowed his bounty and grace on us, and promised the thankful more of them. I bear witness that there is no other deity worth worshipping except Allah alone with no associate in His Names and Attributes and in His Divinity and Sovereignty. I also bear witness that our Master and Prophet, Muhammad, is the Servant and Messenger of Allah Almighty Who bestowed upon us the favour of sending him to us as the last Prophet and made his Message the last of all Messages. May Allah send his bounteous Salat (Graces, Honours, and Mercy), Peace and Blessing upon him, his Companions, family and tabi’in (the contemporaries of the Companions of the Prophet after his death), and upon all those who righteously followed in their footsteps, heeded his guidance and adopted his Sunnah (tradition). Now then O people! I counsel you and myself to abide by taqwa (fear) of Allah Almighty. Observe taqwa –May Allah have mercy upon you! Happy is the one who is in a good health, feels secure at heart, has enough food for the day, and worships his Lord in peace. Glory will he have achieved he whose wealth is rather in his heart and is content with his earnings. Such a man certainly knows that life in the herein is "
+  },
+  {
+   "key": "1435-04-07_الشريم",
+   "imam": "الشريم",
+   "chunks": 52,
+   "src_words": 1916,
+   "secs": 685.897866487503,
+   "words_per_s": 2.7934188071058963,
+   "chrf": 54.027453316154364,
+   "bleu": 11.611953188845234,
+   "sample": [
+    {
+     "ar": "الشائعات وآثارىا السيئة على الفرد والمجتمع د.",
+     "en": "Gossip and its harmful effects on individuals and society. Dr."
+    },
+    {
+     "ar": "سعود الشريم / / ه - - الشائعات وآثارىا السيئة على الفرد والمجتمع ألقى فضيلة الشيخ سعود الشريم - حفظه الله - \" :خطبة الجمعة بعنوان الشائعات وآثارىا السيئة على الفرد والمجتمع \"، ولا تي تحدث فيها عن الشائعات وآثارىا السيئة على الفرد والمجتمع ، وحذر من مغبة تناقل الأخبار بلا تثبت ، مبي نا الواجب على المسلمين عموما والصحفيين واإلعالميين خصوصا نحو الأخبار والتأكد منها قبل إذاعتها.",
+     "en": "Saud Al-Shuraim delivered a Friday sermon titled \"The Rumors and Their Harmful Effects on Individuals and Society.\" He spoke about rumors and their harmful effects on individuals and society, warning against the dangers of spreading unverified news. He emphasized the obligation on Muslims, and especially journalists and the media, to verify information before sharing it."
+    },
+    {
+     "ar": "الخطبة الأولى إن الحمد لله نحمده ونستعينه، ونستغفره ونتوب إليه، ونعوذ بالله من شرور أنفسنا ومن سيئات أعمالنا، من ،يهده الله فلا مضل لو، ومن يضلل فلا هادي لو وأشهد أن لا إله إلا الله وحده لا شريك لو، وأشهد أن محمدا عبد الله ورسوله.",
+     "en": "The first sermon: Praise be to Allah, we praise Him, seek His aid, repent to Him, and seek refuge in Him from the evils of our souls and the bad consequences of our deeds. Indeed, whoever guides by His permission, there is no guide for him; and whoever He causes to err, there is no one to guide him. I bear witness that there is no god but Allah, He alone with no partners, and I bear witness that Muhammad is His slave and messenger."
+    },
+    {
+     "ar": "يا أي ها الذين آمنوا ات قوا الله حق ت ق اتو ولا تموتن إلا وأن تم مسلمون .",
+     "en": "O you who have believed, guard yourselves against Allah with the proper guarding. Do not die except while you are Muslims."
+    },
+    {
+     "ar": "يا أي ها الناس ات قوا ربكم الذي خلقكم من ن فس واحدة وخلق من ها زوجها وبث من هما رجالا كثيرا ونساء وات قوا الله الذي ت ساءلون به والأرحام إن الله كان عليكم رقيبا .",
+     "en": "O people, fear your Lord who created you from a single soul and created from it its mate, and spread from the two of them many men and women. Fear Allah in whose name you ask for favors, and fear the relations. Indeed, Allah is ever Watchful over you."
+    },
+    {
+     "ar": "يا أي ها الذين آمنوا ات قوا الله وقولوا ق ولا سديدا يصلح لكم أعمالكم وي غفر لكم ذنوبكم ومن يطع الله ورسو لو ف قد فاز ف وزا عظيما . أما بعد ، فيا أيها الناس: الشائعات وآثارىا السيئة على الفرد والمجتمع د.",
+     "en": "O you who believe, fear Allah and say \"No\" and \"Yes\" properly; this will make your deeds correct and forgive your sins. And whoever obeys Allah and His Messenger, he has indeed achieved a great achievement. After that, O people: Rumors and the evil consequences thereof are harmful to the individual and society."
+    },
+    {
+     "ar": "سعود الشريم / / ه - - للبشر ولع فطري بتلمس الأخبار وقبول الشائعات، واصطيادىا في الهواء قبل وقوعها، في حين أنهم قد اعتادوا الكسل المفرط عن التثبت والأناة والت ؤدة والتبين.",
+     "en": "Saud Al-Shereim / / H - - Humans have a natural inclination to seek out news and believe in rumors, catching them in the air before they occur, while they are accustomed to excessive laziness in verifying, being patient, and thoroughly investigating."
+    },
+    {
+     "ar": "هكذا معظ م الناس.، إلا من رحم الله، وقليل ما هم :ولقد صدق الله{ خلق الإنسان من عجل} ، { وكان الإنسان عجوال} . إن من المقرر عقلا وشرعا :",
+     "en": "Most people are like this, except for those whom Allah has mercy on, and they are few in number. Indeed, Allah has said, \"He created man from a drop of fluid\" and \"And indeed, man was created in haste.\" It is established by reason and Sharia that:"
+    }
+   ],
+   "fr": [
+    {
+     "ar": "الشائعات وآثارىا السيئة على الفرد والمجتمع د.",
+     "fr": "Les ragots et leurs effets négatifs sur l'individu et la société Dr."
+    },
+    {
+     "ar": "سعود الشريم / / ه - - الشائعات وآثارىا السيئة على الفرد والمجتمع ألقى فضيلة الشيخ سعود الشريم - حفظه الله - \" :خطبة الجمعة بعنوان الشائعات وآثارىا السيئة على الفرد والمجتمع \"، ولا تي تحدث فيها عن الشائعات وآثارىا السيئة على الفرد والمجتمع ، وحذر من مغبة تناقل الأخبار بلا تثبت ، مبي نا الواجب على المسلمين عموما والصحفيين واإلعالميين خصوصا نحو الأخبار والتأكد منها قبل إذاعتها.",
+     "fr": "Les rumeurs et leurs effets néfastes sur l'individu et la société. Le sheikh Saudi al-Shuraim, que Allah le protège, a prononcé la khutba du vendredi sur le thème \"Les rumeurs et leurs effets néfastes sur l'individu et la société\". Il a parlé des rumeurs et de leurs effets néfastes sur l'individu et la société, et a averti contre les dangers de la propagation des nouvelles sans vérification. Il a souligné le devoir des musulmans en général et des journalistes et des intellectuels en particulier de s'assurer de l'authenticité des informations avant de les diffuser."
+    },
+    {
+     "ar": "الخطبة الأولى إن الحمد لله نحمده ونستعينه، ونستغفره ونتوب إليه، ونعوذ بالله من شرور أنفسنا ومن سيئات أعمالنا، من ،يهده الله فلا مضل لو، ومن يضلل فلا هادي لو وأشهد أن لا إله إلا الله وحده لا شريك لو، وأشهد أن محمدا عبد الله ورسوله.",
+     "fr": "La première prière : Nous louons Allah, nous le louons, nous nous appuyons sur lui, nous nous repentons à son égard et nous nous réfugions auprès de lui du mal de nos âmes et des méfaits de nos œuvres. Si Allah nous guide, il n'y a pas de guide après lui ; et si Allah nous laisse égarés, il n'y a pas de guide qui nous guide. Et je témoigne qu'il n'y a pas d'autre dieu que Allah, unique, sans partage. Et je témoigne que Muhammad est son serviteur et son messager."
+    },
+    {
+     "ar": "يا أي ها الذين آمنوا ات قوا الله حق ت ق اتو ولا تموتن إلا وأن تم مسلمون .",
+     "fr": "Ô vous qui croyez, craignez Allah en vous conformant à Sa volonté, et ne mourrez que lorsque vous serez musulmans."
+    },
+    {
+     "ar": "يا أي ها الناس ات قوا ربكم الذي خلقكم من ن فس واحدة وخلق من ها زوجها وبث من هما رجالا كثيرا ونساء وات قوا الله الذي ت ساءلون به والأرحام إن الله كان عليكم رقيبا .",
+     "fr": "Ô vous les gens, craignez votre Seigneur qui a créé l'humanité d'un seul être masculin, puis a créé son épouse, et a éparpillé parmi vous des hommes nombreux et des femmes. Craignez Allah, auquel vous interrogez, et craignez le lien de parenté. Car Allah était un surveillant sur vous."
+    },
+    {
+     "ar": "يا أي ها الذين آمنوا ات قوا الله وقولوا ق ولا سديدا يصلح لكم أعمالكم وي غفر لكم ذنوبكم ومن يطع الله ورسو لو ف قد فاز ف وزا عظيما . أما بعد ، فيا أيها الناس: الشائعات وآثارىا السيئة على الفرد والمجتمع د.",
+     "fr": "Ô vous qui croyez, craignez Allah et dites la vérité. Cela vous rendra vos œuvres parfaites et effacera vos péchés. Celui qui obéit à Allah et au Messager a acquis un gain immense. Ensuite, ô hommes : les rumeurs et les mauvaises nouvelles ont de mauvais effets sur l'individu et la société."
+    }
+   ],
+   "ref_start": "Part One Praise is due to Allah. We thank Him, seek His help and forgiveness, and to Him we return in repentance. We seek refuge in Almighty Allahfrom the evils of our souls and from our sinful deeds. He whom Allah guides is the rightly guided; he whom He leaves astray will find none to guide him. I bear witness that there is no deity worth worshipping except Almighty Allah with no associate, and I bear witness that Muhammad is His Servant and Messenger. O you who believe! Fear Allâh (by doing all that He has ordered and by abstaining from all that He has forbidden) as He should be feared. , and die not except in a state of Islâm (as Muslims) with complete submission to Allâh.. O mankind! Be dutiful to your Lord, Who created you froma single person (Adam), and from him (Adam) He created his wife , and from them both He created many men and women and fear Allâh through Whom you demand your mutual (rights), and (do not cut the relations of) the wombs (kinship). Surely, Allâh is Ever an AllWatcher over 2 O you who believe! Keep your duty to Allâh and fear Him, and speak (always) the truth. He will direct you to do righteous good deeds and will forgive you your sins. And whosoever obeys Allâh and His Messenger (SAW) he has indeed achieved a great achievement (i.e. he will be saved from the Hell-fire and made to enter Paradise) Nowthen, O people! Man is naturally predisposed to follow up news and to believe rumoursand fish for them before they actually happen. At the same ti"
+  },
+  {
+   "key": "1435-05-27_حميد",
+   "imam": "حميد",
+   "chunks": 77,
+   "src_words": 3061,
+   "secs": 1353.4363861083984,
+   "words_per_s": 2.2616504413638845,
+   "chrf": 54.56256699893473,
+   "bleu": 9.080530466303419,
+   "sample": [
+    {
+     "ar": "خطورة الجرائم الخيليقية د .صالح بن عبد الله بن حميد / / ق - - خطورة الجرائم الخيليقية ألقى فضيلة الشيخ صالح بن عبد الله بن حميد- حفظه الله- \" :خطبة الجمعة بعنواف خطورة الجرائم الخيليقية \"، كالتي تحدث فيها عن الجرائم الخيليقية كالفواحش التي",
+     "en": "The Danger of Abominable Crimes\nSheikh Saleh bin Abdullah bin Humaid, may Allah preserve him, delivered the Friday sermon on the topic \"The Danger of Abominable Crimes,\" as he spoke about abominable crimes such as fornication and other similar sins."
+    },
+    {
+     "ar": "ابتيلي بها أىلي هذا الزماف، كخص بالذكر اللواطى كالسحاؽ كما إلى ذلك، كبين حقارة هذه القاذكرات، كذكر أسباب الوقوع فيها، مع تحذيره الشديد بإيراد كسائل العلاج كالمنع من االنحدار في تلك الميستنقعات، كما نبو إلى أف ذىاب الغيرة من قلوب الكثيرين أدل إلى ظهور مثل هذه الجرائم.",
+     "en": "The danger of shameful crimes, Dr. Saleh bin Abdullah bin Humaid delivered the Friday sermon with the title \"The Danger of Shameful Crimes.\" He spoke about shameful crimes such as those committed by some people, mentioning the specific sin of sodomy as an example, along with the abhorrence of such acts. He explained the causes of falling into these sins and strongly warned against them, mentioning remedies such as avoiding descending into these dangerous mires. He also noted that the jealousy of many hearts can lead to the appearance of such crimes."
+    },
+    {
+     "ar": "الخطبة األكلى الحمد لله، الحمد لله ليس لفضلو مينتهى، الرحمىني عىلىى العىرش استػىوىل لىوي مىا في السمىاكىات كىمىا في األىرض كىمىا بػىيػنػىهيمىا كىمىا تىحتى الثػرىل كىإف تى جهىر بالقىوؿ فىإنوي يػىعلىمي السر كىأىخفىى اللوي الى إلىوى إلا ىيوى لىوي األىسمىاءي الحيسنىى ، أحمده- سبحانه -",
+     "en": "The greatest praise is for Allah, the Praiseworthy. His glory is beyond all limits. He has mercy upon us, exalted is He, for He has encompassed all that is in the heavens, all that is on the earth, all that is beneath the surface, and all that is hidden within the earth. He has revealed the secrets of the heavens and concealed the secrets of the earth, except for what He wills to reveal. I praise Him, exalted is He."
+    },
+    {
+     "ar": "كأشكريه ،نعميو لا تيحصىى، كجوديه لا ييستقصىى كأشهد أف لا إله إلا الله كحده لا شريك لو، لو الحمدي في الآخر ة كاألكلى، كأشهد أف سي دى نا كنبي نا محمدنا عبدي الله كرسولي و المبعوثي بالرحمة كالهيدل، صلى الله كسل م كبارىؾ عليه، سلم عليه الشجر، كسبح بين يدىيو الحصىى، كعلى آله ،السادة الطيبين النجبىاء ك أصحابه الغير الميامين الأصفياء ، ك التابعين كمن تبعىه م بإحسافو كسارى على نهجهم فاىتدىل.",
+     "en": "I praise Him, indeed His favors cannot be counted, and His generosity cannot be measured. I bear witness that there is no god but Allah, He has no partner. The praise of Him is the greatest. I bear witness that Muhammad is His slave and messenger, sent with mercy for all of mankind. May Allah exalt his mention, may peace be upon him, may the trees bear witness to his praise, and may peace be upon his family, the noble and pure, and upon his Companions, the steadfast helpers, and upon those who followed them with sincerity, following their path, guiding others."
+    },
+    {
+     "ar": ":أما بعد خطورة الجرائم الخيليقية د .صالح بن عبد الله بن حميد / / ق - - فأيكصيكم- أيها الناس- كنفسي بتقول الله، فاتقوا الله- رحمكم الله -، كىاتػقيوا يػىومنا تػيرجىعيوفى فيه إلىى الله .",
+     "en": "After that, O people, the severity of criminal acts is great. I seek refuge in Allah. Fear Allah, may He have mercy on you. Guard yourselves from these sins, for they may lead you to the displeasure of Allah."
+    },
+    {
+     "ar": "إف في القيامة لحسىرات، كإف في الحشر لزفىرات، كإف عند الصراط لعثىرات ، كالظ لمي يومئذو ظيليمات، كالهوؿي كل الهوؿ حين تيعرض الحسناتي كالسيئاتي، فمن زيحزح عن النار كأيدخل الجنة فقد فازى كناؿى عاليى الدرجات. فاتق الله - يا عبد الله- ،؛",
+     "en": "On the Day of Resurrection, the sinners will be like those in the gathering, and like those on the bridge, and like those under the shade, just as the shadows will be on that day like the oppressors' shadows, and like the wind that blows over the hot springs. Each will be like the one who presents his good deeds as if they were evil deeds. So, whoever is pushed away from the fire will enter Paradise; he has indeed succeeded and reached high ranks. Fear Allah, O servant of Allah."
+    },
+    {
+     "ar": "فما ثبت المواعظى إلا العملي بها كىلىو أىنػهيم فػىعىليوا مىا ييوعىظيوفى به لىكىافى رنا خىيػ لىهيم كىأىشىد تػىثبيتنا كىإذنا آلى تػىيػنىاىيم من لىدينا أىجرنا عىظيمنا كىلىهىدىيػنىاىيم صرىاطنا ميستىقيمنا كىمىن ييطع اللوى كىالرسيوؿى فىأيكلىئكى مىعى الذينى أىنػعىمى اللوي عىلىيهم منى النبيينى كىالص ديقينى كىالشهىدىاء كىالصالحينى كىحىسينى أيكلىئكى رىفيقنا .",
+     "en": "But only those sermons that are followed by action will be effective, as they will be tested. In the Hereafter, they will be like those who were tested in this life. Just as we have promised those who were patient and righteous, they will be among the highest ranks. Fear Allah, O servant of Allah; for those who are saved from the fire and enter Paradise have indeed succeeded. We have promised this to those who were patient and righteous, guiding them to our path, so that they will enter the noble ranks, following those who obey Allah and His Messenger, among the companions of Paradise."
+    },
+    {
+     "ar": ":أيها المسلموف .إف الله يغار، كإف المؤمن يغار، كغيرةي الله أف يأتي المؤمني ما حر الله، من أجل ذلك حر الفواحش الغيرةي- كربكم - أسمىى سمات الرجل الحير الكر ،يم كالمرأة الحيرة الكريمة، فضالن عن الميسلم الصالح الغىيور !كأف الغىيور من الديوث؟",
+     "en": "O Muslims! Allah is jealous, as a believer is jealous. The jealousy of Allah is like the jealousy of a believer. Allah has forbidden what He has forbidden for the sake of which He has made the forbidden things forbidden. Therefore, the jealousy that brings you distress is one of the highest qualities of a noble man, just as the jealousy of a noble woman is. Much more so for the righteous Muslim who is jealous! Is the jealousy of a noble woman more noble than that?"
+    }
+   ],
+   "fr": [
+    {
+     "ar": "خطورة الجرائم الخيليقية د .صالح بن عبد الله بن حميد / / ق - - خطورة الجرائم الخيليقية ألقى فضيلة الشيخ صالح بن عبد الله بن حميد- حفظه الله- \" :خطبة الجمعة بعنواف خطورة الجرائم الخيليقية \"، كالتي تحدث فيها عن الجرائم الخيليقية كالفواحش التي",
+     "fr": "La gravité des crimes ignominieux, docteur Saïd bin Abou Bakr bin Hamid / / C - - La gravité des crimes ignominieux. Le sheikh Saïd bin Abou Bakr bin Hamid, que Dieu le préserve, a prononcé la prière du vendredi sur le thème \"La gravité des crimes ignominieux\", en parlant notamment de ces crimes ignominieux tels que les forfaits."
+    },
+    {
+     "ar": "ابتيلي بها أىلي هذا الزماف، كخص بالذكر اللواطى كالسحاؽ كما إلى ذلك، كبين حقارة هذه القاذكرات، كذكر أسباب الوقوع فيها، مع تحذيره الشديد بإيراد كسائل العلاج كالمنع من االنحدار في تلك الميستنقعات، كما نبو إلى أف ذىاب الغيرة من قلوب الكثيرين أدل إلى ظهور مثل هذه الجرائم.",
+     "fr": "La gravité des crimes ignominieux, docteur Saleh bin Abdullah bin Humaid a prononcé la khutba du vendredi sur le thème \"La gravité des crimes ignominieux\". Il a parlé des crimes ignominieux tels que les forfaits commis dans cette époque, en se concentrant sur le lésion, comme il a spécifiquement mentionné. Il a souligné la bassesse de ces actes, en énumérant les causes de leur commission, tout en mettant en garde vigoureusement en mentionnant les remèdes possibles, tels que l'interdiction de sombrer dans ces marécages. Il a également noté que l'émotion de la pudeur chez de nombreux cœurs peut conduire à l'apparition de tels crimes."
+    },
+    {
+     "ar": "الخطبة األكلى الحمد لله، الحمد لله ليس لفضلو مينتهى، الرحمىني عىلىى العىرش استػىوىل لىوي مىا في السمىاكىات كىمىا في األىرض كىمىا بػىيػنػىهيمىا كىمىا تىحتى الثػرىل كىإف تى جهىر بالقىوؿ فىإنوي يػىعلىمي السر كىأىخفىى اللوي الى إلىوى إلا ىيوى لىوي األىسمىاءي الحيسنىى ، أحمده- سبحانه -",
+     "fr": "La prière la plus haute : Louange à Allah, louange à Allah qui n'a pas de pareil dans l'univers. Ô mon Seigneur, accorde-moi ta protection sur le trône. Il n'y a rien dans les cieux qui ne soit pas mentionné, rien sur la terre qui ne soit pas mentionné, rien caché qui ne soit pas mentionné, rien caché qui ne soit pas connu, que ce soit au-dessus du trône ou en dessous du trône, ou ce qui est évident dans le ciel. Louange à Allah."
+    },
+    {
+     "ar": "كأشكريه ،نعميو لا تيحصىى، كجوديه لا ييستقصىى كأشهد أف لا إله إلا الله كحده لا شريك لو، لو الحمدي في الآخر ة كاألكلى، كأشهد أف سي دى نا كنبي نا محمدنا عبدي الله كرسولي و المبعوثي بالرحمة كالهيدل، صلى الله كسل م كبارىؾ عليه، سلم عليه الشجر، كسبح بين يدىيو الحصىى، كعلى آله ،السادة الطيبين النجبىاء ك أصحابه الغير الميامين الأصفياء ، ك التابعين كمن تبعىه م بإحسافو كسارى على نهجهم فاىتدىل.",
+     "fr": "Puisque je le remercie, car sa bonté ne peut être comptée, sa générosité ne peut être mesurée. Je témoigne qu'il n'y a d'autre dieu que Dieu, unique sans partage. Sa louange est la plus grande dans l'Au-delà, comme dans ce monde. Je témoigne que Seul Dieu est digne d'être adoré, et que Muhammad est Son serviteur et Son messager, envoyé avec la miséricorde pour l'ensemble des mondes. Que Dieu béncisse Muhammad, et que la paix soit sur lui. Que l'on loue entre Ses mains, le prophète, les arbres en témoignent. Sur ses compagnons, les nobles, les saints, les parfaits, et sur ceux qui les suivirent avec une sincérité, et ceux qui se sont engagés sur leur voie."
+    },
+    {
+     "ar": ":أما بعد خطورة الجرائم الخيليقية د .صالح بن عبد الله بن حميد / / ق - - فأيكصيكم- أيها الناس- كنفسي بتقول الله، فاتقوا الله- رحمكم الله -، كىاتػقيوا يػىومنا تػيرجىعيوفى فيه إلىى الله .",
+     "fr": "Après la salutation, la gravité des crimes héréditaires, docteur Saleh bin Abdullah bin Hamid, nous incite à remercier Allah, que Allah nous protège, et à craindre Allah, que Allah vous épargne. Priez Allah pour nous et faites-leur parvenir vos prières."
+    },
+    {
+     "ar": "إف في القيامة لحسىرات، كإف في الحشر لزفىرات، كإف عند الصراط لعثىرات ، كالظ لمي يومئذو ظيليمات، كالهوؿي كل الهوؿ حين تيعرض الحسناتي كالسيئاتي، فمن زيحزح عن النار كأيدخل الجنة فقد فازى كناؿى عاليى الدرجات. فاتق الله - يا عبد الله- ،؛",
+     "fr": "Les péchés commis en vieillesse seront jugés comme les péchés commis au moment de l'appel, comme les péchés commis lors du passage sur le pont d'As-Sirāt seront jugés comme les péchés commis en cachette, comme les péchés commis en cachette seront jugés comme les péchés visibles, comme l'ombre sera jugée comme la lumière. Le bienfaits seront jugés comme les maux, et le malfaits seront jugés comme les bienfaits. Celui qui est déplacé loin de l'enfer entrera au paradis, et c'est là un grand gain. Allez donc craignez Allah, ô serviteur d'Allah."
+    }
+   ],
+   "ref_start": "Part One Praise be to Allah! Praise be to Allah, Whose bounteous favours are interminable: The Most Beneficent (Allâh) Istawâ (rose over) the (Mighty) Throne (in a manner that suits His Majesty). To Him belong all that is in the heavens and all that is on the earth, and all that is between them, and all that is under the soil. And if you (O Muhammad SAW) speak (the invocation) aloud, then verily, He knows the secret and that which is yet more hidden. Allâh! Lâ ilâhla illa Huwa (none has the right to be worshipped but He)! To Him belong the Best Names. I do praise Him and thank Him (May He be extolled), for His blessings are countless and His generosity is inexhaustible. I bear witness that there is no deity worthy of worship except Allah, the One, without associate −to Whom we owe gratitude in the herein and the hereafter− and I bear witness that our Master and Prophet Muhammad is the Servant of Allah and His Messenger who is sent to the whole universe to promote compassion and guidance. May Allah send His Salat (Graces, Honours, Mercy), Peace and Blessing upon him −he whom trees greeted and pebbles in his hand (miraculously) glorified Allah− upon his family – the masters, kind-hearted and devout worshippers‒ his Companions, the select elite whose virtue is prominent, the tābi’īn (the contemporaries of the Companions of the Prophet after his death), and all those who righteously follow in their footsteps and thus were guided. المسجد الحرام ٢ Now then, O people, I enjoin you"
+  }
+ ]
+}
