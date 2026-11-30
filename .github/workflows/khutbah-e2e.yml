@@ -1,0 +1,24 @@
+# Test bout en bout : khutbah complet -> Whisper-turbo -> transcription (branche khutbah-results/e2e-asr.json)
+name: khutbah-e2e
+on:
+  workflow_dispatch: {}
+  push: { paths: ['.github/workflows/khutbah-e2e.yml', 'tools/khutbah/transcribe_full.py'] }
+permissions: { contents: write }
+jobs:
+  asr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: khutbah-data
+          path: data
+      - run: |
+          (which ffmpeg || (sudo apt-get update -qq && sudo apt-get -qq install -y ffmpeg)) >/dev/null
+          pip install -q faster-whisper
+          python3 tools/khutbah/transcribe_full.py data e2e-asr.json 4
+      - if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tools/khutbah/push_result.sh e2e-asr.json

@@ -38,7 +38,9 @@ def chunks(ar, max_words=45):
     if cur: out.append(' '.join(cur))
     return out
 
-docs = [m for m in man if m.get('en') and m['ar_src'] == 'islamland']
+docs, _seen = [], set()
+for m in man:
+    if m.get('en') and m['ar_src'] == 'islamland' and m['en'] not in _seen: _seen.add(m['en']); docs.append(m)
 by = {}
 for m in docs: by.setdefault(m['imam'] or 'x', []).append(m)
 sel = []
@@ -116,7 +118,9 @@ t0 = time.time(); tr = make(MODEL); load_s = time.time() - t0
 rows = []
 for d in sel:
     ref = body_en(open(os.path.join(DATA, d['key'], 'en.txt')).read())
-    if e2e: src = e2e[d['key']]
+    if e2e:
+        if d['key'] not in e2e: continue
+        src = e2e[d['key']]['text']
     else: src = fixer.fix(body_ar(open(os.path.join(DATA, d['key'], 'ar.txt')).read()))
     xs = chunks(src)
     t0 = time.time(); hyp = tr(xs, 'en'); dt = time.time() - t0
