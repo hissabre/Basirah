@@ -24,6 +24,7 @@ import { mkdirSync } from 'node:fs'; mkdirSync('public/installer', { recursive: 
 {
   const bjs = execFileSync(ES, ['app/legacy/bridge.ts', '--bundle', '--format=iife', '--target=es2020', '--minify'], { maxBuffer: 1 << 26 }).toString();
   const ui = readFileSync('app/legacy/basirah-ui.html', 'utf8'), i = ui.lastIndexOf('</body>');
-  const out = ui.slice(0, i) + '<script>' + bjs.replace(/<\/script/g, '<\\/script') + '</script>\n' + ui.slice(i);
+  const logo = readFileSync('app/legacy/logo-gold.b64', 'utf8').trim();
+  const out = ui.slice(0, i) + '<script>const LOGO_GOLD="' + logo + '";' + bjs.replace(/<\/script/g, '<\\/script') + '</script>\n' + ui.slice(i);
   writeFileSync('public/app.html', out); console.log('public/app.html', (out.length / 1e6).toFixed(2), 'Mo');
 }

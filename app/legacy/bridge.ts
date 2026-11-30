@@ -10,6 +10,7 @@ import { AudioCapture } from '../../src/audio/capture.ts';
 import { QuranCtcEngine, spawnClassicWorker } from '../../src/engine/quran-ctc.ts';
 import { QURAN_CTC_WORKER_SRC } from '../../src/engine/quran-ctc-worker-src.ts';
 import { rasmLetters } from '../../src/quran/letters.ts';
+import { startOnboarding, onboardingSeen } from './onboarding.ts';
 
 // Globales de l'interface (scripts classiques de la page)
 declare let V: ({ n: number; a: number; ar: string; w: string[]; name: string; bsm?: string } & Record<string, unknown>)[];
@@ -365,4 +366,11 @@ body.sg #mlv{bottom:1.6vh}`;
   }
 }
 installHud();
+// Présentation au premier lancement (téléphone ; pas sur les lunettes), juste après l'animation du logo
+if (!GLASSES) {
+  const t = setInterval(() => { if (document.getElementById('splash')) return; clearInterval(t); if (!onboardingSeen()) startOnboarding(); }, 300);
+  setTimeout(() => clearInterval(t), 30000);
+  const box = document.getElementById('hudOpt');
+  if (box) { const b = document.createElement('button'); b.type = 'button'; b.className = 'pk'; b.style.cssText = 'margin:10px 0;width:100%;min-height:44px'; b.textContent = 'Revoir la présentation'; b.onclick = () => { $('dx2')?.click(); startOnboarding(); }; box.prepend(b); }
+}
 (window as unknown as { __phTest: (h: string, s?: number, a?: number) => string | null }).__phTest = (h, s, a) => { phShown = null; let r: string | null = null; const o = showPhrase; try { (globalThis as any).__noShow = 1; } catch {} const ok = checkPhrase(h, s ? { surah: s, ayah: a ?? 1 } : null); r = ok ? (phShown as any)?.id ?? null : null; return r; };
