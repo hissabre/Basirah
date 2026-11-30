@@ -72,7 +72,7 @@ function load(): Promise<void> {
       }
       if (p) {
         const e = eOf(p.surah, p.ayah, p.word);
-        if (e >= 0 && e !== last && steady(e, p.surah, p.ayah)) { ourLast = e; render(e); }
+        if (e >= 0 && e !== last && steady(e, p.surah, p.ayah)) { phActive = false; ourLast = e; lastVerseKey = p.surah + ':' + p.ayah; if (lastVerseKey === '1:7') fatihaEndAt = performance.now(); render(e); }
         st('');
       } else st(v.live ? 'Recherche de la position…' : 'À l’écoute… récitez');
     });
@@ -83,7 +83,7 @@ function load(): Promise<void> {
 }
 // Anti-scintillement : un retour en arrière de quelques mots doit se confirmer deux fois ; en Prière, 16:98 (texte de
 // l'istiʿādha) et 27:30 (basmala) ne s'affichent qu'après 1,5 s, le temps que la formule de prière soit reconnue.
-let backCand = -1, holdKey = '', holdAt = 0;
+let backCand = -1, holdKey = '', holdAt = 0, lastVerseKey = '', fatihaEndAt = 0;
 function steady(e: number, s: number, a: number): boolean {
 
   if (last >= 0 && e < last && last - e < 40) { if (backCand === e) { backCand = -1; return true; } backCand = e; return false; }
@@ -234,9 +234,10 @@ install();
 // ═══ Formules de prière (takbīr, tasmīʿ, taḥmīd, rukūʿ, sujūd, tashahhud, ṣalawāt, taslīm, qunūt, āmīn…) ═══
 // Repérées dans les LETTRES entendues par le moteur (même modèle), comparées aux formules de l'interface (PH).
 interface PhL { p: (typeof PH)[number]; L: number[][] }
-let PHL: PhL[] | null = null, phShown: { id: string; at: number; p?: (typeof PH)[number]; heard?: string; gone?: boolean } | null = null, phTimer = 0;
+let PHL: PhL[] | null = null, phShown: { id: string; at: number; p?: (typeof PH)[number]; heard?: string; gone?: boolean } | null = null, phTimer = 0, phActive = false;
 function addPrayerExtras() {
   const t = PH.find(p => p.id === 'tasmi'); if (t) t.nm = 'Tasmīʿ (en se relevant)';
+  const am = PH.find(p => p.ctx); if (am) am.v = ['امين', 'ءامين', 'اامين', 'ءاامين'];
   const ia = PH.find(p => p.id === 'istiadha'); if (ia) ia.v = ['أعوذ بالله من الشيطان الرجيم', 'أعوذ بالله السميع العليم من الشيطان الرجيم'];
   if (!PH.some(p => p.id === 'basmala')) PH.push({ id: 'basmala', nm: 'Basmala', ar: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ', fr: 'Au nom d’Allah, le Tout Miséricordieux, le Très Miséricordieux.', en: 'In the name of Allah, the Entirely Merciful, the Especially Merciful.' });
   if (!PH.some(p => p.id === 'qunut')) PH.push(
@@ -268,26 +269,27 @@ function checkPhrase(heard: string, pos: { surah: number; ayah: number } | null,
   const H = [...heard]; if (H.length < 4) return false;
   let best: { p: PhL['p']; r: number; n: number } | null = null;
   for (const x of phLetters()) {
-    if (x.p.ctx && !(pos && pos.surah === 1 && pos.ayah === 7)) continue; // āmīn : seulement après la Fātiḥa
+    const afterFatiha = (lastVerseKey === '1:7' && performance.now() - fatihaEndAt < 8000) || (pos && pos.surah === 1 && pos.ayah === 7);
+    if (x.p.ctx && !afterFatiha) continue; // āmīn : seulement après la Fātiḥa
     for (const P of x.L) {
       if (P.length < 4 || H.length < Math.min(P.length, 12)) continue;
       // longues formules (qunūt, tashahhud…) : seulement quand aucun verset n'est suivi, sur 24 lettres, peu d'erreurs
       if (P.length > 28 && (tracking || H.length < 24)) continue;
-      const { c, n } = phCost(H, P), r = c / n, tol = P.length < 7 ? 0 : P.length < 12 ? 0.15 : P.length > 28 ? 0.13 : 0.22;
+      const { c, n } = phCost(H, P), r = c / n, tol = x.p.ctx ? 0 : P.length < 7 ? 0 : P.length < 12 ? 0.15 : P.length > 28 ? 0.13 : 0.22;
       if (r <= tol && (!best || r < best.r || (r === best.r && n > best.n))) best = { p: x.p, r, n };
     }
   }
   if (!best) { if (phShown) phShown.gone = true; return false; }
   const now = performance.now();
   // même formule, rien de nouveau entendu (pause) : on ne la relance pas (sinon elle cacherait le verset suivant)
-  if (phShown && phShown.id === best.p.id && !phShown.gone) return now - phShown.at < 4500; // la même formule n'est relancée qu'après avoir été suivie d'autre chose
+  if (phShown && phShown.id === best.p.id && !phShown.gone) return true; // la même formule n'est relancée qu'après avoir été suivie d'autre chose
   phShown = { id: best.p.id, at: now, p: best.p, heard }; showPhrase(best.p);
   if (best.p.id !== 'basmala') try { session?.forgetHeard(); } catch { /* */ } // (la basmala fait partie de la sourate qui suit : on garde le contexte) la formule n'est pas du Coran : le suivi repart de zéro (évite 16:98 après l'istiʿādha)
   return true;
 }
 function showPhrase(p: (typeof PH)[number]) {
-  if (document.body.classList.contains('sg')) hudPhrase(p); else { try { renderPh({ p, j: 999, L: 1 }); } catch { /* */ } }
-  clearTimeout(phTimer); phTimer = window.setTimeout(() => { phShown = null; if (last >= 0) render(last); else { const h = document.getElementById('hud'); if (h) h.innerHTML = '<div class="idle"></div>'; } }, 4500);
+  phActive = true; if (document.body.classList.contains('sg')) hudPhrase(p); else { try { renderPh({ p, j: 999, L: 1 }); } catch { /* */ } }
+  phActive = true; clearTimeout(phTimer); // reste affichée jusqu'au prochain verset reconnu ou à la prochaine formule
 }
 
 // ═══ Affichage tête haute (lunettes) : verset précédent / en cours / suivant, traduction d'abord ═══
@@ -302,7 +304,8 @@ function hudVerse(e: number) {
   const w = W[e], k = w.k, v = V[k], trFirst = LSg('hudOrder', 'tr') === 'tr' && !!lang(), nb = LSg('hudNb', '1') === '1';
   const pv = k > 0 && V[k - 1].n === v.n ? k - 1 : -1, nx = k + 1 < V.length && V[k + 1].n === v.n ? k + 1 : -1;
   const side = (kk: number, cls: string) => kk < 0 ? `<div class="bh-${cls}"></div>` : `<div class="bh-${cls}"><span class="bh-n">${V[kk].a}</span> ${trFirst ? escH(trOf(kk)) : `<span class="bh-ar">${escH(V[kk].ar)}</span>`}</div>`;
-  const tr = trOf(k), arH = `<div class="bh-ar ${trFirst ? 'small' : 'big'}">${arOf(k, w.j)}</div>`, trH = tr ? `<div class="bh-tr ${trFirst ? 'big' : 'small'}">${escH(tr)}</div>` : '';
+  const num = `<span class="bh-n">${v.a}</span> `;
+  const tr = trOf(k), arH = `<div class="bh-ar ${trFirst ? 'small' : 'big'}">${trFirst || !tr ? '' : ''}${!trFirst || !tr ? num : ''}${arOf(k, w.j)}</div>`, trH = tr ? `<div class="bh-tr ${trFirst ? 'big' : 'small'}">${trFirst ? num : ''}${escH(tr)}</div>` : '';
   hud.innerHTML = `<div class="bh"><div class="bh-ref">${escH(v.name)} · ${v.n}:${v.a}</div>${nb ? side(pv, 'pv') : ''}<div class="bh-cur">${trFirst ? trH + arH : arH + trH}</div>${nb ? side(nx, 'nx') : ''}</div>`;
   fit(hud);
 }
@@ -325,7 +328,7 @@ function installHud() {
   const g = window as unknown as { render: (e: number) => void };
   const prev = g.render; g.render = function (e: number) {
     prev(e);
-    const ph = phShown && performance.now() - phShown.at < 4500 ? phShown.p : null; // une formule reste affichée 4,5 s
+    const ph = phActive && phShown ? phShown.p : null; // une formule reste affichée jusqu'au prochain verset reconnu
     if (ph) { if (document.body.classList.contains('sg')) hudPhrase(ph); else { try { renderPh({ p: ph, j: 999, L: 1 }); } catch { /* */ } } return; }
     if (document.body.classList.contains('sg')) hudVerse(e);
   };
@@ -335,17 +338,17 @@ body.sg #hud{position:fixed!important;left:0!important;right:0!important;top:0!i
 body.sg .bh{width:100%;display:flex;flex-direction:column;justify-content:center;gap:2.2vh;text-align:center;color:var(--sgc,#7dffa8);min-width:0}
 body.sg .bh-ref{position:fixed;top:2.2vh;left:0;right:0;font:600 min(3vh,2vw) system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
 body.sg .bh-pv,body.sg .bh-nx{font-size:min(4.2vh,2.7vw);line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:92vw;margin:0 auto}
-body.sg .bh-pv{opacity:.32}body.sg .bh-nx{opacity:.42}
+body.sg .bh-pv{opacity:.6}body.sg .bh-nx{opacity:.66}
 body.sg .bh-pv:empty,body.sg .bh-nx:empty{display:none}
-body.sg .bh-n{font-size:.75em;opacity:.8;border:1px solid currentColor;border-radius:1em;padding:0 .45em;margin-inline-end:.35em;vertical-align:.1em}
+body.sg .bh-n{display:inline-block;direction:ltr;font-family:system-ui,sans-serif;font-size:.62em;opacity:.8;border:1px solid currentColor;border-radius:1em;padding:0 .45em;margin-inline-end:.35em;vertical-align:.1em}
 body.sg .bh-pv .bh-ar,body.sg .bh-nx .bh-ar{font-family:var(--qf,"Amiri Quran","Amiri",serif);direction:rtl;font-size:min(5.4vh,3.4vw)}
 body.sg .bh-cur{display:flex;flex-direction:column;gap:1.6vh}
-body.sg .bh-tr.big{font-size:calc(min(9vh,5vw)*var(--fit,1));line-height:1.22;font-weight:500;max-width:96vw;margin:0 auto}
+body.sg .bh-tr.big{font-size:calc(min(8.3vh,4.6vw)*var(--fit,1));line-height:1.22;font-weight:500;max-width:96vw;margin:0 auto}
 body.sg .bh-tr.small{font-size:calc(min(5vh,3.2vw)*var(--fit,1));line-height:1.3;opacity:.88}
 body.sg .bh-ar{font-family:var(--qf,"Amiri Quran","Amiri",serif);direction:rtl;line-height:1.7}
-body.sg .bh-ar.big{font-size:calc(min(13vh,7.5vw)*var(--fit,1))}
-body.sg .bh-ar.small{font-size:calc(min(7vh,4.4vw)*var(--fit,1));opacity:.92}
-body.sg .bh-ar span{opacity:.55}body.sg .bh-ar span.d{opacity:1}body.sg .bh-ar span.c{text-shadow:0 0 .7vh currentColor}
+body.sg .bh-ar.big{font-size:calc(min(12vh,6.9vw)*var(--fit,1))}
+body.sg .bh-ar.small{font-size:calc(min(6.5vh,4.05vw)*var(--fit,1));opacity:.92}
+body.sg .bh-ar.big .bh-n{font-size:.36em;vertical-align:.5em}body.sg .bh-ar.small .bh-n{font-size:.5em}body.sg .bh-ar span:not(.bh-n){opacity:.55}body.sg .bh-ar span.d{opacity:1}body.sg .bh-ar span.c{text-shadow:0 0 .7vh currentColor}
 body.sg .bh.ph .bh-ref{opacity:1}
 body.sg #st{top:auto!important;bottom:5vh!important;font-size:2vh!important}
 body.sg #mlv{bottom:1.6vh}`;
