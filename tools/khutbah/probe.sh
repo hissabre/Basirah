@@ -1,9 +1,14 @@
 set +e
-sudo apt-get -qq install -y poppler-utils antiword >/dev/null 2>&1
-for id in 52512 53376 52137 56243 47992; do for l in ar en fr; do
-  code=$(curl -s -A 'Mozilla/5.0' -o $id-$l.pdf -w '%{http_code}' https://www.islamland.com/uploads/articles/$id-$l.pdf); echo "$id-$l $code $(stat -c%s $id-$l.pdf)"
-  [ "$code" = 200 ] && pdftotext -layout $id-$l.pdf - | head -40 > $id-$l.txt && pdftotext $id-$l.pdf - | sed -n '20,45p' > $id-$l.raw.txt
-done; done > probe.txt
-curl -s -A 'Mozilla/5.0' "https://d1.islamhouse.com/data/ar/ih_articles/chain/Khotabol_Haramain_eshrefain/" | head -c 3000 > ih_dir.txt
-curl -s -A 'Mozilla/5.0' -o ih.doc "https://d1.islamhouse.com/data/ar/ih_articles/chain/Khotabol_Haramain_eshrefain/ar_Positive_reality_in_Muslim_societies.doc"; antiword -m UTF-8.txt ih.doc 2>&1 | head -60 > ih_doc.txt
-rm -f *.pdf ih.doc
+pip install -q pymupdf
+curl -s -A 'Mozilla/5.0' -o a.pdf https://www.islamland.com/uploads/articles/52512-ar.pdf
+python3 - <<'PY' > mupdf.txt
+import fitz, unicodedata
+d = fitz.open('a.pdf')
+for p in d.pages(0, 2):
+    t = p.get_text('text')
+    print('=== RAW'); print(t[:1500])
+    print('=== NFKC'); print(unicodedata.normalize('NFKC', t)[:1500])
+PY
+for u in "https://api3.islamhouse.com/v3/paV29H2gm56kvLPy/main/get-item/2792/ar/json" "https://api3.islamhouse.com/v3/paV29H2gm56kvLPy/main/sitecontent/ar/ar/json"; do echo "## $u"; curl -s -A 'Mozilla/5.0' "$u" | head -c 1500; echo; done > ihapi.txt
+curl -s -A 'Mozilla/5.0' "https://islamhouse.com/ar/articles/" | grep -o 'href="[^"]*' | head -30 >> ihapi.txt
+rm -f a.pdf
