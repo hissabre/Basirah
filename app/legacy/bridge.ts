@@ -289,7 +289,7 @@ function checkPhrase(heard: string, pos: { surah: number; ayah: number } | null,
   return true;
 }
 function showPhrase(p: (typeof PH)[number]) {
-  phActive = true; { const md = document.body.dataset.mode || 'salah'; if (document.body.classList.contains('sg') || md === 'salah' || md === 'study') hudPhrase(p); else { try { renderPh({ p, j: 999, L: 1 }); } catch { /* */ } } }
+  phActive = true; { const md = document.body.dataset.mode || 'salah'; if (document.body.classList.contains('sg')) hudPhrase(p); else if (md === 'salah' || md === 'study') phonePhrase(p); else { try { renderPh({ p, j: 999, L: 1 }); } catch { /* */ } } }
   phActive = true; clearTimeout(phTimer); // reste affichée jusqu'au prochain verset reconnu ou à la prochaine formule
 }
 
@@ -325,14 +325,77 @@ function hudPhrase(p: (typeof PH)[number]) {
   if (document.body.classList.contains('sg')) queueMicrotask(() => fit(hud));
   hud.innerHTML = `<div class="bh ph"><div class="bh-ref">${escH(p.nm)} · formule de prière</div><div class="bh-pv"></div><div class="bh-cur">${trFirst ? trH + arH : arH + trH}</div><div class="bh-nx"></div></div>`;
 }
+/* ---------- Téléphone : cartes et défilement ---------- */
+let bpUserAt = 0, bpKey = '';
+function bpBox(): HTMLElement {
+  let b = document.getElementById('bpv');
+  if (!b) {
+    b = document.createElement('div'); b.id = 'bpv'; document.body.appendChild(b);
+    const u = () => { bpUserAt = Date.now(); };
+    b.addEventListener('touchstart', u, { passive: true }); b.addEventListener('wheel', u, { passive: true }); b.addEventListener('pointerdown', u);
+  }
+  return b;
+}
+function bpCard(kk: number, cls: string, trFirst: boolean, ar: string) {
+  const v = V[kk], tr = trOf(kk);
+  const trH = tr ? `<div class="bp-tr">${escH(tr)}</div>` : '', arH = `<div class="bp-ar">${ar}</div>`;
+  return `<div class="bp-card ${cls}" data-k="${kk}"><div class="bp-ref">${escH(v.name)} · ${v.n}:${v.a}</div>${trFirst ? trH + arH : arH + trH}</div>`;
+}
+function bpScroll(box: HTMLElement, frac: number, instant = false) {
+  const cur = box.querySelector('.bp-card.bp-cur') as HTMLElement | null; if (!cur) return;
+  const room = box.clientHeight - 30, beh: ScrollBehavior = instant ? 'auto' : 'smooth';
+  if (!cur.classList.contains('bp-long') && cur.offsetHeight > room) { cur.classList.add('bp-long'); cur.style.height = room + 'px'; }
+  if (cur.classList.contains('bp-long')) { // verset long : la carte reste à l'écran, traduction et arabe avancent ensemble
+    const tr = cur.querySelector('.bp-tr') as HTMLElement | null, ar = cur.querySelector('.bp-ar') as HTMLElement | null;
+    const wd = cur.querySelector('.bp-ar span.bw-c') as HTMLElement | null;
+    if (Date.now() - bpUserAt >= 4000) {
+      if (tr) tr.scrollTo({ top: Math.max(0, (tr.scrollHeight - tr.clientHeight) * Math.max(0, Math.min(1, frac))), behavior: beh });
+      if (ar && wd) ar.scrollTo({ top: Math.max(0, wd.offsetTop - ar.clientHeight * 0.3), behavior: beh });
+      box.scrollTo({ top: Math.max(0, cur.offsetTop - 12), behavior: beh });
+    }
+    return;
+  }
+  if (Date.now() - bpUserAt < 4000) return; // l'utilisateur fait défiler lui-même : on attend
+  const pv = cur.previousElementSibling as HTMLElement | null;
+  let top = cur.offsetTop - 12;
+  if (pv && pv.classList.contains('bp-nb')) top -= cur.offsetHeight + pv.offsetHeight + 24 <= room ? pv.offsetHeight + 12 : 34;
+  box.scrollTo({ top: Math.max(0, top), behavior: beh });
+}
+function phoneVerse(e: number) {
+  const box = bpBox(), w = W[e], k = w.k, v = V[k], trFirst = LSg('hudOrder', 'tr') === 'tr' && !!lang(), nb = LSg('hudNb', '1') === '1';
+  const key = [k, trFirst, nb, lang()].join('|'), frac = v.w.length > 1 ? w.j / (v.w.length - 1) : 0;
+  bpSet(true);
+  if (key === bpKey && box.querySelector('.bp-card.bp-cur')) { // même verset : on ne met à jour que les mots
+    box.querySelectorAll('.bp-card.bp-cur .bp-ar span').forEach((sp, i) => { sp.className = i < w.j ? 'bw-d' : i === w.j ? 'bw-d bw-c' : ''; });
+    bpScroll(box, frac); return;
+  }
+  const oldCur = box.querySelector('.bp-card.bp-cur') as HTMLElement | null, oldK = oldCur ? +oldCur.dataset.k! : -9, oldY = oldCur ? oldCur.offsetTop - box.scrollTop : 0;
+  const pv = k > 0 && V[k - 1].n === v.n ? k - 1 : -1, nx = k + 1 < V.length && V[k + 1].n === v.n ? k + 1 : -1;
+  box.innerHTML = `<div class="bp ${trFirst ? 'bp-o-tr' : 'bp-o-ar'}">${nb && pv >= 0 ? bpCard(pv, 'bp-nb bp-pv', trFirst, escH(V[pv].ar)) : ''}${bpCard(k, 'bp-cur', trFirst, arOf(k, w.j))}${nb && nx >= 0 ? bpCard(nx, 'bp-nb bp-nx', trFirst, escH(V[nx].ar)) : ''}</div>`;
+  bpKey = key;
+  const same = box.querySelector(`.bp-card[data-k="${oldK}"]`) as HTMLElement | null; // l'ancien verset reste à sa place, puis tout glisse
+  if (same) box.scrollTop = Math.max(0, same.offsetTop - oldY);
+  requestAnimationFrame(() => bpScroll(box, frac, !same));
+}
+function phonePhrase(p: (typeof PH)[number]) {
+  const box = bpBox(), l = lang().slice(0, 2), tr = l ? String((p as Record<string, unknown>)[l] ?? p.en ?? '') : '', trFirst = LSg('hudOrder', 'tr') === 'tr' && !!tr;
+  const trH = tr ? `<div class="bp-tr">${escH(tr)}</div>` : '', arH = `<div class="bp-ar"><span>${escH(p.ar)}</span></div>`;
+  bpSet(true); bpKey = '';
+  box.innerHTML = `<div class="bp ${trFirst ? 'bp-o-tr' : 'bp-o-ar'}"><div class="bp-card bp-cur bp-ph"><div class="bp-ref">${escH(p.nm)} · formule de prière</div>${trFirst ? trH + arH : arH + trH}</div></div>`;
+  box.scrollTo({ top: 0, behavior: 'auto' });
+}
+function bpSet(on: boolean) { if (document.body.classList.contains('bpOn') !== on) document.body.classList.toggle('bpOn', on); }
+function bpSync() { const md = document.body.dataset.mode || 'salah'; if (document.body.classList.contains('sg') || !(md === 'salah' || md === 'study')) bpSet(false); else if (document.getElementById('bpv')?.childElementCount) bpSet(true); }
+if (document.body) new MutationObserver(bpSync).observe(document.body, { attributes: true, attributeFilter: ['class', 'data-mode'] });
+
 function installHud() {
   const g = window as unknown as { render: (e: number) => void };
   const prev = g.render; g.render = function (e: number) {
     prev(e);
     const ph = phActive && phShown ? phShown.p : null; // une formule reste affichée jusqu'au prochain verset reconnu
     const sgOn = document.body.classList.contains('sg'), md = document.body.dataset.mode || 'salah', phoneNew = !sgOn && (md === 'salah' || md === 'study');
-    if (ph) { if (sgOn || phoneNew) hudPhrase(ph); else { try { renderPh({ p: ph, j: 999, L: 1 }); } catch { /* */ } } return; }
-    if (sgOn || phoneNew) hudVerse(e); // téléphone : même présentation (Prière, Lecture) ; Hifz garde son affichage (mots masqués)
+    if (ph) { if (sgOn) hudPhrase(ph); else if (phoneNew) phonePhrase(ph); else { try { renderPh({ p: ph, j: 999, L: 1 }); } catch { /* */ } } return; }
+    if (sgOn) hudVerse(e); else if (phoneNew && e >= 0 && W[e]) phoneVerse(e); // téléphone : même présentation (Prière, Lecture) ; Hifz garde son affichage (mots masqués)
   };
   const css = document.createElement('style');
   css.textContent = `
@@ -353,22 +416,36 @@ body.sg .bh-ar.small{font-size:calc(min(6.5vh,4.05vw)*var(--fit,1));opacity:.92}
 body.sg .bh-ar.big .bh-n{font-size:.36em;vertical-align:.5em}body.sg .bh-ar.small .bh-n{font-size:.5em}body.sg .bh-ar span:not(.bh-n){opacity:.55}body.sg .bh-ar span.bw-d{opacity:1}body.sg .bh-ar span.bw-c{text-shadow:0 0 .7vh currentColor}
 body.sg .bh.ph .bh-ref{opacity:1}
 body.sg #st{top:auto!important;bottom:5vh!important;font-size:2vh!important}
-/* Téléphone (Prière, Lecture) */
-body:not(.sg) .bh{display:flex;flex-direction:column;gap:14px;text-align:center;padding:6px 2px 18px;min-width:0}
-body:not(.sg) .bh-ref{font:700 12px system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold,#e6c36a);opacity:.95}
-body:not(.sg) .bh-pv,body:not(.sg) .bh-nx{font-size:16px;line-height:1.45;color:var(--fg);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-body:not(.sg) .bh-pv{opacity:.62}body:not(.sg) .bh-nx{opacity:.7}
-body:not(.sg) .bh-pv:empty,body:not(.sg) .bh-nx:empty{display:none}
-body:not(.sg) .bh-pv .bh-ar,body:not(.sg) .bh-nx .bh-ar{font-family:var(--qf,"Amiri Quran","Amiri",serif);direction:rtl;font-size:22px;line-height:1.7}
-body:not(.sg) .bh-cur{display:flex;flex-direction:column;gap:10px;padding:16px 14px;border-radius:18px;background:var(--card,#141b19);border:1px solid var(--line,#24302c)}
-body:not(.sg) .bh-tr.big{font-size:clamp(20px,6vw,30px);line-height:1.35;font-weight:500;color:var(--fg)}
-body:not(.sg) .bh-tr.small{font-size:16px;line-height:1.45;opacity:.85}
-body:not(.sg) .bh-ar{font-family:var(--qf,"Amiri Quran","Amiri",serif);direction:rtl;line-height:1.9;color:var(--fg)}
-body:not(.sg) .bh-ar.big{font-size:clamp(28px,8.5vw,44px)}body:not(.sg) .bh-ar.small{font-size:clamp(22px,6.2vw,32px)}
-body:not(.sg) .bh-ar span:not(.bh-n){opacity:.6}body:not(.sg) .bh-ar span.bw-d{opacity:1;color:var(--gold,#e6c36a)}body:not(.sg) #mlv{display:none}
-body:not(.sg) .bh-n{display:inline-block;direction:ltr;font:600 .62em system-ui,sans-serif;border:1px solid currentColor;border-radius:1em;padding:0 .5em;margin-inline-end:.35em;vertical-align:.12em;opacity:.8}
-body:not(.sg) .bh-ar.big .bh-n{font-size:.4em}body:not(.sg) .bh-ar.small .bh-n{font-size:.5em}
-body:not(.sg) .bh.ph .bh-ref{color:var(--acc,#3fb58a)}
+/* Fond uni (comme la présentation) */
+body:not(.sg){background:var(--bg)!important}body:not(.sg)::before{display:none!important}
+/* Téléphone (Prière, Lecture) : cartes précédent · actuel · suivant, défilement doux */
+body.bpOn #hud{visibility:hidden!important}
+#bpv{display:none}body.bpOn #mlv{display:none!important}
+body.bpOn #bpv{display:block;position:fixed;z-index:2;left:0;right:0;top:104px;bottom:calc(var(--navh,84px) + 56px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;
+ padding:10px max(16px,env(safe-area-inset-right,0px)) 30vh max(16px,env(safe-area-inset-left,0px));
+ -webkit-mask-image:linear-gradient(transparent,#000 14px,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(transparent,#000 14px,#000 calc(100% - 26px),transparent)}
+#bpv::-webkit-scrollbar{display:none}
+.bp{display:flex;flex-direction:column;gap:12px;max-width:640px;margin:0 auto;text-align:center}
+.bp-card{border-radius:18px;background:var(--card,#141b19);border:1px solid var(--line,#24302c);padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px;transition:opacity .35s,transform .35s}
+.bp-card.bp-cur{border-color:color-mix(in srgb,var(--acc,#3fb58a) 45%,var(--line,#24302c));box-shadow:0 0 0 1px color-mix(in srgb,var(--acc,#3fb58a) 12%,transparent),0 10px 30px rgba(0,0,0,.35)}
+.bp-card.bp-nb{opacity:.72;padding:10px 14px 12px;gap:6px;font-size:.84em}
+.bp-ref{display:flex;align-items:center;gap:10px;font:700 11px system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold,#e6c36a)}
+.bp-ref::before,.bp-ref::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--gold,#e6c36a) 45%,transparent))}
+.bp-ref::after{transform:scaleX(-1)}
+.bp-card.bp-ph .bp-ref{color:var(--acc,#3fb58a)}
+.bp-tr{color:var(--fg);font-size:clamp(18px,5.3vw,24px);line-height:1.4;font-weight:500}
+.bp-ar{font-family:var(--qf,"Amiri Quran","Amiri",serif);direction:rtl;color:var(--fg);font-size:clamp(22px,6.4vw,30px);line-height:1.95}
+.bp-o-ar .bp-ar{font-size:clamp(28px,8vw,38px)}.bp-o-ar .bp-tr{font-size:clamp(15px,4.3vw,19px);opacity:.85;font-weight:400}
+.bp-card.bp-cur .bp-ar span{opacity:.55;transition:opacity .2s,color .2s}.bp-card.bp-cur .bp-ar span.bw-d{opacity:1;color:var(--gold,#e6c36a)}
+.bp-card.bp-ph .bp-ar span{opacity:1;color:var(--gold,#e6c36a)}
+.bp-card.bp-nb .bp-tr{font-size:clamp(15px,4.3vw,19px);font-weight:400;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bp-card.bp-nb .bp-ar{font-size:clamp(19px,5.4vw,25px);line-height:1.8;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.bp-card.bp-nb .bp-ref{font-size:10px}
+.bp-card.bp-long{overflow:hidden}
+.bp-card.bp-long .bp-tr,.bp-card.bp-long .bp-ar{position:relative;overflow-y:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(transparent,#000 12px,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(transparent,#000 12px,#000 calc(100% - 18px),transparent);padding:6px 0}
+.bp-card.bp-long .bp-tr::-webkit-scrollbar,.bp-card.bp-long .bp-ar::-webkit-scrollbar{display:none}
+.bp-card.bp-long.bp-o-tr-c .bp-tr,.bp-o-tr .bp-card.bp-long .bp-tr{flex:0 0 38%}.bp-o-tr .bp-card.bp-long .bp-ar{flex:1 1 0;min-height:0}
+.bp-o-ar .bp-card.bp-long .bp-ar{flex:0 0 58%}.bp-o-ar .bp-card.bp-long .bp-tr{flex:1 1 0;min-height:0}
 body.sg #mlv{bottom:1.6vh}`;
   document.head.appendChild(css);
   // Réglages (panneau) : ordre traduction/arabe et versets voisins
@@ -391,3 +468,4 @@ if (!GLASSES) {
   if (box) { const b = document.createElement('button'); b.type = 'button'; b.className = 'pk'; b.style.cssText = 'margin:10px 0;width:100%;min-height:44px'; b.textContent = 'Revoir la présentation'; b.onclick = () => { $('dx2')?.click(); startOnboarding(); }; box.prepend(b); }
 }
 (window as unknown as { __phTest: (h: string, s?: number, a?: number) => string | null }).__phTest = (h, s, a) => { phShown = null; let r: string | null = null; const o = showPhrase; try { (globalThis as any).__noShow = 1; } catch {} const ok = checkPhrase(h, s ? { surah: s, ayah: a ?? 1 } : null); r = ok ? (phShown as any)?.id ?? null : null; return r; };
+(window as unknown as { __renderAt: (s: number, a: number, f: number) => void }).__renderAt = (s, a, f) => { const k = V.findIndex(v => v.n === s && v.a === a); if (k < 0) return; const j = Math.round(f * (V[k].w.length - 1)); const e = W.findIndex(w => w.k === k && w.j === j); if (e >= 0) (window as unknown as { render: (e: number) => void }).render(e); };
