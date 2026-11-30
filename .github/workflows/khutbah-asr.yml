@@ -1,0 +1,28 @@
+# Banc reconnaissance vocale sur khutbahs du Haram (texte officiel = référence) -> branche khutbah-results
+name: khutbah-asr
+on:
+  workflow_dispatch: {}
+  push: { paths: ['.github/workflows/khutbah-asr.yml', 'tools/khutbah/bench_asr.py', 'tools/khutbah/textnorm.py'] }
+permissions: { contents: write }
+jobs:
+  asr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix: { model: [whisper-small, whisper-medium, whisper-turbo, whisper-large-v3, moonshine-tiny-ar, moonshine-base-ar, nemo-fastconformer-ar] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: khutbah-data, path: data }
+      - run: |
+          sudo apt-get -qq install -y ffmpeg >/dev/null
+          pip install -q faster-whisper soundfile
+          case "${{ matrix.model }}" in
+            moonshine-*) pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q "transformers>=4.48" ;;
+            nemo-*) pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q "nemo_toolkit[asr]" ;;
+          esac
+      - run: python3 tools/khutbah/bench_asr.py ${{ matrix.model }} data asr-${{ matrix.model }}.json 60 300 8
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: asr-${{ matrix.model }}, path: asr-${{ matrix.model }}.json, if-no-files-found: ignore }
