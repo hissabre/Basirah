@@ -289,7 +289,7 @@ function checkPhrase(heard: string, pos: { surah: number; ayah: number } | null,
   return true;
 }
 function showPhrase(p: (typeof PH)[number]) {
-  phActive = true; if (document.body.classList.contains('sg')) hudPhrase(p); else { try { renderPh({ p, j: 999, L: 1 }); } catch { /* */ } }
+  phActive = true; { const md = document.body.dataset.mode || 'salah'; if (document.body.classList.contains('sg') || md === 'salah' || md === 'study') hudPhrase(p); else { try { renderPh({ p, j: 999, L: 1 }); } catch { /* */ } } }
   phActive = true; clearTimeout(phTimer); // reste affichée jusqu'au prochain verset reconnu ou à la prochaine formule
 }
 
@@ -299,7 +299,7 @@ const LSs = (k: string, v: string) => { try { localStorage.setItem(k, v); } catc
 const escH = (t: string) => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
 function lang(): string { return (document.getElementById('lang') as HTMLSelectElement | null)?.value || ''; }
 function trOf(k: number) { const l = lang(); return l ? String(V[k]?.[l] ?? '') : ''; }
-function arOf(k: number, j: number) { const v = V[k]; return v.w.map((x, i) => `<span class="${i < j ? 'd' : i === j ? 'd c' : ''}">${escH(x)}</span>`).join(' '); }
+function arOf(k: number, j: number) { const v = V[k]; return v.w.map((x, i) => `<span class="${i < j ? 'bw-d' : i === j ? 'bw-d bw-c' : ''}">${escH(x)}</span>`).join(' '); }
 function hudVerse(e: number) {
   const hud = document.getElementById('hud'); if (!hud) return;
   const w = W[e], k = w.k, v = V[k], trFirst = LSg('hudOrder', 'tr') === 'tr' && !!lang(), nb = LSg('hudNb', '1') === '1';
@@ -308,7 +308,7 @@ function hudVerse(e: number) {
   const num = `<span class="bh-n">${v.a}</span> `;
   const tr = trOf(k), arH = `<div class="bh-ar ${trFirst ? 'small' : 'big'}">${trFirst || !tr ? '' : ''}${!trFirst || !tr ? num : ''}${arOf(k, w.j)}</div>`, trH = tr ? `<div class="bh-tr ${trFirst ? 'big' : 'small'}">${trFirst ? num : ''}${escH(tr)}</div>` : '';
   hud.innerHTML = `<div class="bh"><div class="bh-ref">${escH(v.name)} · ${v.n}:${v.a}</div>${nb ? side(pv, 'pv') : ''}<div class="bh-cur">${trFirst ? trH + arH : arH + trH}</div>${nb ? side(nx, 'nx') : ''}</div>`;
-  fit(hud);
+  if (document.body.classList.contains('sg')) fit(hud);
 }
 /** Versets longs : on retire d'abord les voisins, puis on réduit le texte jusqu'à ce que tout tienne à l'écran. */
 function fit(hud: HTMLElement) {
@@ -321,8 +321,8 @@ function fit(hud: HTMLElement) {
 function hudPhrase(p: (typeof PH)[number]) {
   const hud = document.getElementById('hud'); if (!hud) return;
   const l = lang().slice(0, 2), tr = l ? String((p as Record<string, unknown>)[l] ?? p.en ?? '') : '', trFirst = LSg('hudOrder', 'tr') === 'tr' && !!tr;
-  const arH = `<div class="bh-ar ${trFirst ? 'small' : 'big'}"><span class="d">${escH(p.ar)}</span></div>`, trH = tr ? `<div class="bh-tr ${trFirst ? 'big' : 'small'}">${escH(tr)}</div>` : '';
-  queueMicrotask(() => fit(hud));
+  const arH = `<div class="bh-ar ${trFirst ? 'small' : 'big'}"><span class="bw-d">${escH(p.ar)}</span></div>`, trH = tr ? `<div class="bh-tr ${trFirst ? 'big' : 'small'}">${escH(tr)}</div>` : '';
+  if (document.body.classList.contains('sg')) queueMicrotask(() => fit(hud));
   hud.innerHTML = `<div class="bh ph"><div class="bh-ref">${escH(p.nm)} · formule de prière</div><div class="bh-pv"></div><div class="bh-cur">${trFirst ? trH + arH : arH + trH}</div><div class="bh-nx"></div></div>`;
 }
 function installHud() {
@@ -330,8 +330,9 @@ function installHud() {
   const prev = g.render; g.render = function (e: number) {
     prev(e);
     const ph = phActive && phShown ? phShown.p : null; // une formule reste affichée jusqu'au prochain verset reconnu
-    if (ph) { if (document.body.classList.contains('sg')) hudPhrase(ph); else { try { renderPh({ p: ph, j: 999, L: 1 }); } catch { /* */ } } return; }
-    if (document.body.classList.contains('sg')) hudVerse(e);
+    const sgOn = document.body.classList.contains('sg'), md = document.body.dataset.mode || 'salah', phoneNew = !sgOn && (md === 'salah' || md === 'study');
+    if (ph) { if (sgOn || phoneNew) hudPhrase(ph); else { try { renderPh({ p: ph, j: 999, L: 1 }); } catch { /* */ } } return; }
+    if (sgOn || phoneNew) hudVerse(e); // téléphone : même présentation (Prière, Lecture) ; Hifz garde son affichage (mots masqués)
   };
   const css = document.createElement('style');
   css.textContent = `
@@ -349,16 +350,32 @@ body.sg .bh-tr.small{font-size:calc(min(5vh,3.2vw)*var(--fit,1));line-height:1.3
 body.sg .bh-ar{font-family:var(--qf,"Amiri Quran","Amiri",serif);direction:rtl;line-height:1.7}
 body.sg .bh-ar.big{font-size:calc(min(12vh,6.9vw)*var(--fit,1))}
 body.sg .bh-ar.small{font-size:calc(min(6.5vh,4.05vw)*var(--fit,1));opacity:.92}
-body.sg .bh-ar.big .bh-n{font-size:.36em;vertical-align:.5em}body.sg .bh-ar.small .bh-n{font-size:.5em}body.sg .bh-ar span:not(.bh-n){opacity:.55}body.sg .bh-ar span.d{opacity:1}body.sg .bh-ar span.c{text-shadow:0 0 .7vh currentColor}
+body.sg .bh-ar.big .bh-n{font-size:.36em;vertical-align:.5em}body.sg .bh-ar.small .bh-n{font-size:.5em}body.sg .bh-ar span:not(.bh-n){opacity:.55}body.sg .bh-ar span.bw-d{opacity:1}body.sg .bh-ar span.bw-c{text-shadow:0 0 .7vh currentColor}
 body.sg .bh.ph .bh-ref{opacity:1}
 body.sg #st{top:auto!important;bottom:5vh!important;font-size:2vh!important}
+/* Téléphone (Prière, Lecture) */
+body:not(.sg) .bh{display:flex;flex-direction:column;gap:14px;text-align:center;padding:6px 2px 18px;min-width:0}
+body:not(.sg) .bh-ref{font:700 12px system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold,#e6c36a);opacity:.95}
+body:not(.sg) .bh-pv,body:not(.sg) .bh-nx{font-size:16px;line-height:1.45;color:var(--fg);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+body:not(.sg) .bh-pv{opacity:.62}body:not(.sg) .bh-nx{opacity:.7}
+body:not(.sg) .bh-pv:empty,body:not(.sg) .bh-nx:empty{display:none}
+body:not(.sg) .bh-pv .bh-ar,body:not(.sg) .bh-nx .bh-ar{font-family:var(--qf,"Amiri Quran","Amiri",serif);direction:rtl;font-size:22px;line-height:1.7}
+body:not(.sg) .bh-cur{display:flex;flex-direction:column;gap:10px;padding:16px 14px;border-radius:18px;background:var(--card,#141b19);border:1px solid var(--line,#24302c)}
+body:not(.sg) .bh-tr.big{font-size:clamp(20px,6vw,30px);line-height:1.35;font-weight:500;color:var(--fg)}
+body:not(.sg) .bh-tr.small{font-size:16px;line-height:1.45;opacity:.85}
+body:not(.sg) .bh-ar{font-family:var(--qf,"Amiri Quran","Amiri",serif);direction:rtl;line-height:1.9;color:var(--fg)}
+body:not(.sg) .bh-ar.big{font-size:clamp(28px,8.5vw,44px)}body:not(.sg) .bh-ar.small{font-size:clamp(22px,6.2vw,32px)}
+body:not(.sg) .bh-ar span:not(.bh-n){opacity:.6}body:not(.sg) .bh-ar span.bw-d{opacity:1;color:var(--gold,#e6c36a)}body:not(.sg) #mlv{display:none}
+body:not(.sg) .bh-n{display:inline-block;direction:ltr;font:600 .62em system-ui,sans-serif;border:1px solid currentColor;border-radius:1em;padding:0 .5em;margin-inline-end:.35em;vertical-align:.12em;opacity:.8}
+body:not(.sg) .bh-ar.big .bh-n{font-size:.4em}body:not(.sg) .bh-ar.small .bh-n{font-size:.5em}
+body:not(.sg) .bh.ph .bh-ref{color:var(--acc,#3fb58a)}
 body.sg #mlv{bottom:1.6vh}`;
   document.head.appendChild(css);
   // Réglages (panneau) : ordre traduction/arabe et versets voisins
   const dr = document.getElementById('dr2');
   if (dr && !document.getElementById('hudOpt')) {
     const box = document.createElement('div'); box.id = 'hudOpt';
-    box.innerHTML = `<h4>Lunettes (affichage tête haute)</h4>
+    box.innerHTML = `<h4>Affichage du verset (téléphone et lunettes)</h4>
       <label>Ordre <select id="hudOrder"><option value="tr">Traduction d'abord (grande), arabe en dessous</option><option value="ar">Arabe d'abord (grand), traduction en dessous</option></select></label>
       <label>Versets voisins <select id="hudNb"><option value="1">Afficher le précédent et le suivant (estompés)</option><option value="0">Masquer</option></select></label>`;
     const h = dr.querySelector('h4'); if (h && h.parentNode) h.parentNode.insertBefore(box, h); else dr.appendChild(box);
