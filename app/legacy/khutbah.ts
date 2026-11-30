@@ -67,11 +67,11 @@ export function createKhutbah(ctx: KhCtx) {
       if (u.kind === 'q') {
         const V = ctx.V(), v0 = V[u.i0!], v1 = V[u.i1!], ref = v0.n + ':' + v0.a + (u.i1! > u.i0! ? '-' + v1.a : '');
         let tr = ''; for (let i = u.i0!; i <= u.i1!; i++) tr += (tr ? ' ' : '') + String(V[i]?.[ctx.lang()] ?? '');
-        return `<div class="kh-card kh-q${last ? ' kh-cur' : ''}"><div class="kh-ref">${lg === 'fr' ? 'Coran' : 'Qurʾān'} · ${esc(v0.name)} ${ref}</div>`
+        return `<div class="kh-card kh-q${last ? ' kh-cur' : ''}${tr.length > 230 ? ' kh-long' : ''}"><div class="kh-ref">${lg === 'fr' ? 'Coran' : 'Qurʾān'} · ${esc(v0.name)} ${ref}</div>`
           + (tr ? `<div class="kh-tr">${esc(tr)}</div>` : '') + `<div class="kh-ar" dir="rtl" lang="ar">${esc(u.ar)}</div></div>`;
       }
       const t = u.tr ? `<div class="kh-tr">${esc(u.tr)}</div>` : (lg ? `<div class="kh-tr kh-wait">${u.err ? '⚠ ' + esc(u.err) : '…'}</div>` : '');
-      return `<div class="kh-card${last ? ' kh-cur' : ''}">${t}<div class="kh-ar" dir="rtl" lang="ar">${esc(u.ar)}</div></div>`;
+      return `<div class="kh-card${last ? ' kh-cur' : ''}${u.tr.length > 230 ? ' kh-long' : ''}">${t}<div class="kh-ar" dir="rtl" lang="ar">${esc(u.ar)}</div></div>`;
     };
     const via = lg ? (lastVia ? 'Traduction : ' + lastVia : lastErr ? 'Traduction indisponible : ' + lastErr : '') : 'Choisissez une langue de traduction dans les réglages';
     b.innerHTML = `<div class="kh">${show.map((u, i) => card(u, i === show.length - 1)).join('')}`
@@ -172,6 +172,8 @@ body.sg.khOn #khv{top:0;bottom:0;padding:6vh 4vw;display:flex;align-items:center
 body.sg #khv .kh{max-width:none;width:100%;gap:2.4vh;color:var(--sgc,#7dffa8)}
 body.sg #khv .kh-card{background:none;border:0;padding:0;opacity:.62}body.sg #khv .kh-card.kh-cur{opacity:1}
 body.sg #khv .kh-tr{color:inherit;font-size:min(6.4vh,3.7vw);line-height:1.3}body.sg #khv .kh-card:not(.kh-cur) .kh-tr{font-size:min(4.3vh,2.6vw)}
+body.sg #khv .kh-card:not(.kh-cur) .kh-tr{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+body.sg #khv .kh-cur.kh-long .kh-tr{font-size:min(4.6vh,2.7vw)}body.sg #khv .kh-cur.kh-long .kh-ar{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
 body.sg #khv .kh-ar{color:inherit;font-size:min(5vh,3vw);opacity:.75}body.sg #khv .kh-card:not(.kh-cur) .kh-ar{display:none}
 body.sg #khv .kh-ref{color:inherit;font-size:min(2.8vh,1.8vw)}body.sg #khv .kh-live{color:inherit;font-size:min(4vh,2.5vw)}
 `;
