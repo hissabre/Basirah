@@ -44,16 +44,18 @@ class Quran:
                 sm = SequenceMatcher(None, sk[p:p + L], self.text[q:q + L], autojunk=False)
                 blocks = [b for b in sm.get_matching_blocks() if b.size]
                 # keep the longest prefix chain where the matched fraction stays high
-                matched, end_a, end_b, good = 0, 0, 0, (0, 0, 0, 0)
+                matched, end_a, end_b, good = 0, 0, 0, (0, 0, 0, -1)
                 for b in blocks:
                     if b.a - end_a > 6 or b.b - end_b > 6: break
                     matched += b.size; end_a, end_b = b.a + b.size, b.b + b.size
                     r = matched / max(end_a, end_b)
-                    if r >= min_ratio: good = (end_a, end_b, matched, r)
-                if good[0] and (not best or good[2] > best[3]): best = (q, good[0], good[1], good[2], good[3])
+                    sc = matched - 3 * (max(end_a, end_b) - matched)
+                    if r >= min_ratio and sc >= good[3] - 0: good = (end_a, end_b, matched, sc)
+                if good[0] and (not best or good[3] > best[5]):   # score: matched letters, minus 3 per difference
+                    best = (q, good[0], good[1], good[2], good[2] / max(good[0], good[1]), good[3])
             short_ok = best and best[1] >= 11 and best[4] >= 0.97   # short exact quote (words checked below)
             if best and (best[1] >= min_chars or short_ok):
-                q, la, lb, m, r = best
+                q, la, lb, m, r, _ = best
                 i0, i1 = self.owner[q], self.owner[min(q + lb, len(self.text)) - 1]
                 cov = lambda i: sum(1 for c in range(q, q + lb) if self.owner[c] == i)
                 vlen = lambda i: self.owner.count(i) if False else self.vlen[i]
