@@ -1,25 +1,13 @@
 # Vérifie quelles sources de khutbahs (audio + textes officiels) sont téléchargeables depuis les serveurs GitHub.
 name: khutbah-discover
-on: { workflow_dispatch: {}, push: { paths: ['.github/workflows/khutbah-discover.yml'] } }
+on: { workflow_dispatch: {}, push: { paths: ['.github/workflows/khutbah-discover.yml', 'tools/khutbah/discover.py'] } }
 permissions: { contents: write }
 jobs:
   d:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - run: |
-          set +e
-          mkdir -p out && cd out
-          for q in "khutbah+shuraim" "khutbah+talib" "khutbah+sudais" "khutbah+humaid" "khutbah+haram" "%D8%AE%D8%B7%D8%A8%D8%A9+%D8%A7%D9%84%D9%85%D8%B3%D8%AC%D8%AF+%D8%A7%D9%84%D8%AD%D8%B1%D8%A7%D9%85" "khutab+haram"; do
-            curl -s "https://archive.org/advancedsearch.php?q=$q&fl[]=identifier&fl[]=title&rows=80&output=json" | python3 -c "import sys,json;[print(d['identifier'],'|',d.get('title')) for d in json.load(sys.stdin)['response']['docs']]" ; done | sort -u > ia_items.txt
-          grep -iv "irshadmedia\|rabie" ia_items.txt | head -150 > ia_k.txt
-          for id in $(cut -d' ' -f1 ia_k.txt | head -60); do echo "## $id"; curl -s "https://archive.org/metadata/$id/files" | python3 -c "import sys,json;[print('  ',f['name'],f.get('size'),f.get('length')) for f in json.load(sys.stdin).get('result',[]) if f['name'].lower().endswith(('.mp3','.ogg','.m4a','.wav','.pdf','.txt','.doc','.docx'))][:0] or None; d=json.load(open('/dev/stdin')) if False else None" ; curl -s "https://archive.org/metadata/$id/files" | python3 -c "
-import sys,json
-for f in json.load(sys.stdin).get('result',[]):
-  n=f['name']
-  if n.lower().endswith(('.mp3','.ogg','.m4a','.wav','.pdf','.txt','.doc','.docx')): print('  ',n,f.get('size'),f.get('length'))" | head -25; done > ia_files.txt
-          curl -s "https://data.mendeley.com/public-api/datasets/fnz5bt24st/files?folder_id=root&version=1" | python3 -c "
-          import sys,json
-          for f in json.load(sys.stdin): print(f['filename'], f.get('size'), (f.get('content_details') or {}).get('download_url'))" > mendeley.txt 2>&1
-          for u in "https://www.alukah.net/sharia/0/5121/" "https://islamland.com/" "https://www.islamland.com/uploads/articles/56243-en.pdf"; do echo "$u $(curl -s -A 'Mozilla/5.0' -o /dev/null -w '%{http_code}' $u)"; done > web.txt
-          cd .. && git -C out init -q -b khutbah-discover && cd out && git add -A && git -c user.name=ci -c user.email=ci@x commit -qm log
+          mkdir -p out && cd out && python3 ../tools/khutbah/discover.py
+          git init -q -b khutbah-discover && git add -A && git -c user.name=ci -c user.email=ci@x commit -qm log
           git push -f https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} khutbah-discover
