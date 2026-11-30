@@ -1,0 +1,43 @@
+# Banc traduction arabe -> anglais/français sur khutbahs du Haram (traduction officielle = référence)
+name: khutbah-mt
+on:
+  workflow_dispatch: {}
+  push: { paths: ['.github/workflows/khutbah-mt.yml', 'tools/khutbah/bench_mt.py', 'tools/khutbah/arfix.py'] }
+permissions: { contents: write }
+jobs:
+  mt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { model: opus, n: 4 }
+          - { model: nllb-600m, n: 4 }
+          - { model: nllb-1.3b, n: 4 }
+          - { model: llm-qwen2.5-3b, n: 4 }
+          - { model: llm-qwen3-4b, n: 4 }
+          - { model: llm-gemma3-4b, n: 4 }
+          - { model: llm-qwen2.5-7b, n: 3 }
+          - { model: llm-gemma3-12b, n: 2 }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: khutbah-data
+          path: data
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pip install -q sacrebleu sentencepiece
+          case "${{ matrix.model }}" in
+            llm-*) gh release download -R ggml-org/llama.cpp --pattern '*bin-ubuntu-x64.zip' -D /tmp/ll && cd /tmp/ll && unzip -q *.zip && B=$(dirname $(find /tmp/ll -name llama-server -type f | head -1)) && echo "$B" >> $GITHUB_PATH && echo "LD_LIBRARY_PATH=$B" >> $GITHUB_ENV ;;
+            *) pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q transformers sacremoses ;;
+          esac
+      - run: python3 tools/khutbah/bench_mt.py ${{ matrix.model }} data mt-${{ matrix.model }}.json ${{ matrix.n }} text
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mt-${{ matrix.model }}
+          path: mt-${{ matrix.model }}.json
+          if-no-files-found: ignore
