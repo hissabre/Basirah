@@ -10,11 +10,17 @@ import { RingBuffer } from './ringbuffer.ts';
 
 const WORKLET = `
 class Cap extends AudioWorkletProcessor {
-  constructor(o){super();this.ratio=sampleRate/16000;this.acc=[];this.pos=0;this.n=0;this.sumsq=0;this.peak=0;this.cnt=0;}
+  constructor(o){super();this.ratio=sampleRate/16000;this.acc=[];this.pos=0;this.n=0;this.sumsq=0;this.peak=0;this.cnt=0;
+    // filtre anti-repliement (sinc fenêtré, 31 coefficients, coupure 7,2 kHz) avant la décimation : sans lui, tout ce qui
+    // dépasse 8 kHz se replie dans la bande de la voix et dégrade la reconnaissance
+    const M=31,fc=7200/sampleRate;this.h=new Float32Array(M);let s=0;for(let i=0;i<M;i++){const k=i-(M-1)/2,w=0.42-0.5*Math.cos(2*Math.PI*i/(M-1))+0.08*Math.cos(4*Math.PI*i/(M-1));this.h[i]=(k===0?2*fc:Math.sin(2*Math.PI*fc*k)/(Math.PI*k))*w;s+=this.h[i]}for(let i=0;i<M;i++)this.h[i]/=s;
+    this.hist=new Float32Array(M-1);this.lp=this.ratio>1.01;}
   process(inp){
-    const x=inp[0]&&inp[0][0]; if(!x) return true;
+    let x=inp[0]&&inp[0][0]; if(!x) return true;
     for(let i=0;i<x.length;i++){const v=x[i];this.sumsq+=v*v;const a=Math.abs(v);if(a>this.peak)this.peak=a;this.cnt++;}
-    // rééchantillonnage linéaire vers 16 kHz
+    if(this.lp){const M=this.h.length,b=new Float32Array(M-1+x.length);b.set(this.hist);b.set(x,M-1);const y=new Float32Array(x.length);
+      for(let i=0;i<x.length;i++){let s=0;for(let k=0;k<M;k++)s+=this.h[k]*b[i+k];y[i]=s}this.hist=b.slice(x.length);x=y}
+    // rééchantillonnage linéaire vers 16 kHz (après filtrage)
     for(let p=this.pos;p<x.length;p+=this.ratio){const i=Math.floor(p),f=p-i,y=(x[i]*(1-f))+((x[i+1]!==undefined?x[i+1]:x[i])*f);this.acc.push(y);}
     this.pos=((this.pos+ (Math.ceil((x.length-this.pos)/this.ratio))*this.ratio) - x.length);
     if(this.acc.length>=1600){const out=Float32Array.from(this.acc);this.acc=[];

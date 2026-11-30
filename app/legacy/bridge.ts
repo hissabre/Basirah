@@ -11,6 +11,7 @@ import { QuranCtcEngine, spawnClassicWorker } from '../../src/engine/quran-ctc.t
 import { QURAN_CTC_WORKER_SRC } from '../../src/engine/quran-ctc-worker-src.ts';
 import { rasmLetters } from '../../src/quran/letters.ts';
 import { startOnboarding, onboardingSeen } from './onboarding.ts';
+import { createKhutbah, KHUTBAH_CSS, llmState } from './khutbah.ts';
 
 // Globales de l'interface (scripts classiques de la page)
 declare let V: ({ n: number; a: number; ar: string; w: string[]; name: string; bsm?: string } & Record<string, unknown>)[];
@@ -40,8 +41,19 @@ function agc(p: Float32Array, m: number): Float32Array {
   const o = new Float32Array(p.length); for (let i = 0; i < p.length; i++) { const v = p[i] * gain; o[i] = v > 0.98 ? 0.98 : v < -0.98 ? -0.98 : v; }
   return o;
 }
-const cap = new AudioCapture({ onChunk: (p, t) => { let m = 0; for (let i = 0; i < p.length; i += 2) { const a = Math.abs(p[i]); if (a > m) m = a; } micPeak = Math.max(m, micPeak * 0.7); micChunks++; lastChunkAt = performance.now(); if (m > 0.002) everHeard = true; const q = agc(p, m); if (on) engine?.pushAudio(q, t); }, onStatus: (s, w) => { if (s === 'interrupted' && on) st('Micro interrompu : ' + w); } });
+const cap = new AudioCapture({ onChunk: (p, t) => { let m = 0; for (let i = 0; i < p.length; i += 2) { const a = Math.abs(p[i]); if (a > m) m = a; } micPeak = Math.max(m, micPeak * 0.7); micChunks++; lastChunkAt = performance.now(); if (m > 0.002) everHeard = true; const q = agc(p, m); if (on) { if (kh.active) kh.push(q); else engine?.pushAudio(q, t); } }, onStatus: (s, w) => { if (s === 'interrupted' && on) st('Micro interrompu : ' + w); } });
 
+// Mode Khutbah hors ligne (parole libre : khutbah, cours, rappels)
+const kh = createKhutbah({ V: () => V as never, lang: () => lang(), base, st: (x: string) => st(x) });
+(window as unknown as { __kh: unknown }).__kh = kh;
+async function startKh() {
+  micChunks = 0; micPeak = 0; quietSince = 0; everHeard = false; agcRef = 0.05; gain = 1;
+  const wb = $('wb');
+  try {
+    await waitQuran(); await kh.start(); await cap.start(); on = true; wb.classList.add('rec'); wb.setAttribute('aria-label', 'Arrêter');
+    try { await (navigator as unknown as { wakeLock?: { request(t: string): Promise<unknown> } }).wakeLock?.request('screen'); } catch { /* */ }
+  } catch (e) { on = false; kh.stop(); wb.classList.remove('rec'); st('Micro refusé ou moteur Khutbah indisponible : ' + ((e as Error).message || e)); }
+}
 function waitQuran(): Promise<void> {
   return new Promise(res => { const t = setInterval(() => { try { if (V.length === 6236 && W.length) { clearInterval(t); res(); } } catch { /* pas encore */ } }, 150); });
 }
@@ -120,7 +132,7 @@ async function start() {
     try { await (navigator as unknown as { wakeLock?: { request(t: string): Promise<unknown> } }).wakeLock?.request('screen'); } catch { /* */ }
   } catch (e) { on = false; wb.classList.remove('rec'); st('Micro refusé ou moteur indisponible : ' + ((e as Error).message || e)); }
 }
-async function stop() { on = false; try { await cap.stop(); } catch { /* */ } const wb = $('wb'); wb.classList.remove('rec'); wb.setAttribute('aria-label', 'Écouter'); st(''); }
+async function stop() { on = false; if (kh.active) kh.stop(); try { await cap.stop(); } catch { /* */ } const wb = $('wb'); wb.classList.remove('rec'); wb.setAttribute('aria-label', 'Écouter'); st(''); }
 
 function install() {
   const hudCss = document.createElement('style');
@@ -144,13 +156,14 @@ function install() {
   }
   const setEg = () => { (window as unknown as { __eg: string }).__eg = 'Basirah hors ligne'; const e = $('engs'); if (e) e.textContent = '🔒 Moteur Basirah : reconnaissance sur l’appareil, hors ligne. Aucun son n’est envoyé.'; (window as unknown as { __paint?: () => void }).__paint?.(); };
   wb.onclick = (ev: MouseEvent) => {
-    const mode = document.body.dataset.mode || 'salah', online = mode === 'trad' || eng?.value === 'browser';
+    const mode = document.body.dataset.mode || 'salah', online = eng?.value === 'browser';
     if (on) { void stop(); return; }
+    if (mode === 'trad' && !online && !wb.classList.contains('rec')) { setEg(); void startKh(); return; } // Khutbah hors ligne
     if (online || (wb.classList.contains('rec'))) return orig?.call(wb, ev); // parole libre (Khutbah) ou moteur en ligne choisi
     setEg(); void start();
   };
   // changement de mode
-  new MutationObserver(() => { syncMode(); }).observe(document.body, { attributes: true, attributeFilter: ['data-mode'] });
+  new MutationObserver(() => { syncMode(); if ((document.body.dataset.mode || 'salah') !== 'trad') { if (kh.active) void stop(); kh.leave(); } }).observe(document.body, { attributes: true, attributeFilter: ['data-mode'] });
   // l'utilisateur choisit une position (flèches, mushaf, reprise) : le moteur repart de là
   setInterval(() => { try { if (on && session && last >= 0 && last !== ourLast) { const w = W[last], v = V[w.k]; ourLast = last; session.goto(v.n, v.a, w.j); } } catch { /* */ } }, 400);
   setEg(); void load();
@@ -458,8 +471,29 @@ body.sg #mlv{bottom:1.6vh}`;
     const h = dr.querySelector('h4'); if (h && h.parentNode) h.parentNode.insertBefore(box, h); else dr.appendChild(box);
     for (const id of ['hudOrder', 'hudNb']) { const sel = document.getElementById(id) as HTMLSelectElement; sel.value = LSg(id, id === 'hudOrder' ? 'tr' : '1'); sel.onchange = () => { LSs(id, sel.value); if (last >= 0) render(last); }; }
   }
+  if (dr && !document.getElementById('khOpt')) installKhOpt(dr);
 }
 installHud();
+{ const c = document.createElement('style'); c.textContent = KHUTBAH_CSS; document.head.appendChild(c); }
+/** Réglages : traducteur hors ligne pour le mode Khutbah (application Android uniquement). */
+function installKhOpt(dr: HTMLElement) {
+  const box = document.createElement('div'); box.id = 'khOpt'; const hb = document.getElementById('hudOpt');
+  if (hb && hb.parentNode) hb.parentNode.insertBefore(box, hb.nextSibling); else dr.appendChild(box);
+  const N = (window as unknown as { Native?: { llmDownload?: () => void; llmCancel?: () => void; llmDelete?: () => void } }).Native;
+  const draw = () => {
+    const s = llmState();
+    let body = '';
+    if (!s) body = '<p class="sm">Dans le navigateur, la traduction utilise le traducteur intégré de Chrome (sur l’appareil) s’il est disponible, sinon un service en ligne. Le traducteur hors ligne Basirah (Gemma) est disponible dans l’application Android.</p>';
+    else if (s.state === 'ready') body = `<p class="sm">✓ Traducteur hors ligne installé (Gemma 3n E2B, ${((s.size ?? 0) / 1e9).toFixed(1)} Go). La traduction des khutbahs fonctionne sans internet.</p><button id="khDel" class="pk">Supprimer le traducteur</button>`;
+    else if (s.state === 'downloading') body = `<p class="sm">Téléchargement du traducteur hors ligne : ${s.pct ?? 0} %. Restez en Wi-Fi.</p><button id="khCan" class="pk">Annuler</button>`;
+    else body = `<p class="sm">Pour traduire les khutbahs <b>sans internet</b>, installez le traducteur hors ligne (Gemma 3n E2B, ≈ 3 Go, une seule fois, en Wi-Fi). Il faut un téléphone avec au moins 6 à 8 Go de mémoire.${s.err ? '<br>⚠ ' + s.err.replace(/[<>&]/g, '') : ''}</p><button id="khDl" class="pk">Télécharger le traducteur (3 Go)</button>`;
+    box.innerHTML = '<h4>Khutbah : traduction hors ligne</h4>' + body;
+    (box.querySelector('#khDl') as HTMLElement | null)?.addEventListener('click', () => { N?.llmDownload?.(); setTimeout(draw, 500); });
+    (box.querySelector('#khCan') as HTMLElement | null)?.addEventListener('click', () => { N?.llmCancel?.(); setTimeout(draw, 500); });
+    (box.querySelector('#khDel') as HTMLElement | null)?.addEventListener('click', () => { N?.llmDelete?.(); setTimeout(draw, 500); });
+  };
+  draw(); setInterval(() => { if (llmState()?.state === 'downloading' || box.dataset.s !== llmState()?.state) { box.dataset.s = llmState()?.state ?? ''; draw(); } }, 1500);
+}
 // Présentation au premier lancement (téléphone ; pas sur les lunettes), juste après l'animation du logo
 if (!GLASSES) {
   const t = setInterval(() => { if (document.getElementById('splash')) return; clearInterval(t); if (!onboardingSeen()) startOnboarding(); }, 300);
