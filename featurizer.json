@@ -1,0 +1,15 @@
+{
+ "preemph": "0.97",
+ "n_fft": "512",
+ "win_length": "400",
+ "hop_length": "160",
+ "normalize": "per_feature",
+ "log_zero_guard_type": "add",
+ "log_zero_guard_value": "5.960464477539063e-08",
+ "mag_power": "2.0",
+ "exact_pad": "False",
+ "stft_pad_amount": "None",
+ "pad_value": "0",
+ "mel_norm": "None",
+ "log": "True"
+}
