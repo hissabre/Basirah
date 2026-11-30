@@ -12,8 +12,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { model: llm-gemma3n-e4b, n: 4 }
-          - { model: llm-gemma3n-e2b, n: 4 }
+          - { model: llm-gemma4-e2b, n: 4 }
+          - { model: llm-gemma4-e4b, n: 4 }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
@@ -39,3 +39,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash tools/khutbah/push_result.sh e2e2-mt-${{ matrix.model }}.json
+  sizes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/khutbah/sizes.py
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tools/khutbah/push_result.sh sizes.json

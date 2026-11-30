@@ -116,9 +116,12 @@ def make(model):
             'llm-gemma3-12b': 'https://huggingface.co/ggml-org/gemma-3-12b-it-GGUF/resolve/main/gemma-3-12b-it-Q4_K_M.gguf',
             'llm-gemma3n-e4b': 'https://huggingface.co/unsloth/gemma-3n-E4B-it-GGUF/resolve/main/gemma-3n-E4B-it-Q4_K_M.gguf',
             'llm-gemma3n-e2b': 'https://huggingface.co/unsloth/gemma-3n-E2B-it-GGUF/resolve/main/gemma-3n-E2B-it-Q4_K_M.gguf',
+            'llm-gemma4-e2b': 'https://huggingface.co/unsloth/gemma-4-E2B-it-GGUF/resolve/main/gemma-4-E2B-it-Q4_K_M.gguf',
+            'llm-gemma4-e4b': 'https://huggingface.co/unsloth/gemma-4-E4B-it-GGUF/resolve/main/gemma-4-E4B-it-Q4_K_M.gguf',
         }[model]
         path = '/tmp/model.gguf'
         if not os.path.exists(path): urllib.request.urlretrieve(gguf, path)
+        globals()['MODEL_MB'] = os.path.getsize(path) / 1e6
         srv = subprocess.Popen(['llama-server', '-m', path, '-c', '4096', '-t', str(os.cpu_count()), '--port', '8089', '-np', '1'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         for _ in range(240):
             try:
@@ -174,7 +177,7 @@ for d in sel:
     print(f"{d['key']}: chrF++ {chrf:.1f} BLEU {bleu:.1f} {len(src.split()) / dt:.1f} w/s", flush=True)
 import statistics as st
 summary = {'model': MODEL, 'source': 'text' if not e2e else ('asr+quran' if QURAN else 'asr'), 'docs': len(rows), 'chrf': st.mean(r['chrf'] for r in rows), 'bleu': st.mean(r['bleu'] for r in rows),
-           'words_per_s': st.mean(r['words_per_s'] for r in rows), 'load_s': load_s, 'cpu': os.cpu_count()}
+           'words_per_s': st.mean(r['words_per_s'] for r in rows), 'load_s': load_s, 'cpu': os.cpu_count(), 'model_mb': globals().get('MODEL_MB')}
 print(json.dumps(summary))
 json.dump({'summary': summary, 'rows': rows}, open(OUT, 'w'), ensure_ascii=False, indent=1)
 
