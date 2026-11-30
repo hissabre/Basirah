@@ -1,0 +1,298 @@
+{
+ "summary": {
+  "model": "nllb-1.3b",
+  "source": "text",
+  "docs": 4,
+  "chrf": 43.75614095188483,
+  "bleu": 11.360186780701488,
+  "words_per_s": 2.857633107843067,
+  "load_s": 38.81732702255249,
+  "cpu": 4
+ },
+ "rows": [
+  {
+   "key": "1435-03-22_x",
+   "imam": null,
+   "chunks": 67,
+   "src_words": 2542,
+   "secs": 773.5933530330658,
+   "words_per_s": 3.2859641180129775,
+   "chrf": 46.981941090274645,
+   "bleu": 12.144253503989795,
+   "sample": [
+    {
+     "ar": "الحياة الإيمانية والحياة المادية .د صالح بن حميد / / ه - - الحياة الإيمانية والحياة المادية ألقى فضيلة الشيخ صالح بن عبد الله بن حميد- حفظه الله- \" :خطبة الجمعة بعنوان الحياة الإيمانية والحياة المادية \"، والتي تحدث فيها عن مق ارنة بين الحياة",
+     "en": "Faithful life and material life .Saleh bin Hamid / / H - - Faithful life and material life gave the virtue of Shaykh Saleh bin Abdullah bin Hamid - Save him Allah - \" Friday's sermon entitled Faithful life and material life, in which he spoke about a gap between life and death."
+    },
+    {
+     "ar": "في ظل الإيمان والعمل واألخالق والقيم، والحياة في ظل الماديات والأنانية وحب الذات مع فصل الدين عن حياة الناس، وبين أن الحياة الإيمانية هي الهدف الأسمى من خلق الإنسان وإيجاده في هذه الدنيا، حاثا على تعلم العلوم المعاصرة والتقدم في ها مع اعتبار األخالق والقيم فيها.",
+     "en": "Under faith, work, creativity and values, life under materialism, selfishness and self-love with separation of religion from people's lives, and showing that the life of faith is the highest goal of creating man and finding him in this world, urging to learn contemporary science and progress in it with consideration of creativity and values in it."
+    },
+    {
+     "ar": "الخطبة الأولى ،الحمد لله ذل كل شيء لعزته، وتواضع كل شيء لعظمته، لا إله إلا هو، يجري كل شيء بقدره وقدرته أحمده- سبحانه - ،وأشكره عمنا بجوده وفضله ونعمته، ووعد الشاكرين من فضله بزيادته وأشهد أن لا إله إ ،لا الله وحده لا شريك له",
+     "en": "Praise be to God, all things are humble to His glory, and all things are humble to His greatness, there is no god but He, all things are in His power and power, and I thank Him for His goodness and His grace and His grace, and I promise to increase His grace to the thankful, and I testify that there is no god but He, and that God alone has no partner."
+    },
+    {
+     "ar": "لا شريك له في أسمائه وصفاته، وفي ربوبيته وأولوهيته وأشهد أن سي د نا ونبي نا ،محمدا عبد الله ورسوله من علينا ببعثته، وجعل خاتمة الرسالات في رسالته صلى الله وسل م وبارك،عليه وعلى أصحابه وعترته، والتابعين ومن تب عهم بإحسان والتزم نهجه وسار على سنته، وسلم تسليما كثيرا.",
+     "en": "There is no partner in His Names and attributes, in His Lordship and Divinity and I testify that S. D. Na and Prophet Na, Mohammad Abd Allah and His Messenger from us by his mission, and make the conclusion of the messages in his message, Allah, peace and blessings be upon him, and upon his companions and his companions, and the followers and those who follow them with kindness and commitment his approach and went on his Sunnah, and submitted much."
+    },
+    {
+     "ar": ":أما بعد فأوصيكم- أيها الناس- ونفسي بتقوى الله، فاتقوا الله- رحمكم الله - .",
+     "en": "So I admonish you, and I myself admonish you, to fear Allah. So fear Allah."
+    },
+    {
+     "ar": "نال السعادة من بات معافى في بدنه، آمنا في سربه، عنده قوت يومه، عابدا لرب ه، وبلغ السيادة م.ن كان غناه في قلبه، راضيا بكسبه الحياة الإيمانية والحياة المادية .د صالح بن حميد / / ه - - علم أن الدنيا غرارة خداعة، لا تساوي هم ساعة، فجعلها لرب ه عملا وطاعة.",
+     "en": "He got happiness from being healthy in his body, believing in himself, having the strength of his day, worshipping the Lord, and reaching sovereignty. He was rich in his heart, content with earning the life of faith and the material life."
+    },
+    {
+     "ar": "له قلب قانع بالعطاء، ونفس مطمئنة بالقضاء، لم يكن صاحب هوى فت نه هواه، ولا صاحب دنيا أهمته دنياه، غلب حلمه جهله، وصبره ،شهوته أمن هو قانت آناء الليل ساجدا وقائما يحذر الخرة وي رجو رحمة رب ه قل هل يستوي الذين ي علمون والذين لا ي علمون إنما ي تذكر أولو الألباب :",
+     "en": "He is the one who spends the hours of the night prostrating himself and standing, warning others and hoping for the mercy of his Lord. Say, \"Are those who know equal to those who do not know?"
+    },
+    {
+     "ar": ".",
+     "en": "It 's ..."
+    }
+   ],
+   "fr": [
+    {
+     "ar": "الحياة الإيمانية والحياة المادية .د صالح بن حميد / / ه - - الحياة الإيمانية والحياة المادية ألقى فضيلة الشيخ صالح بن عبد الله بن حميد- حفظه الله- \" :خطبة الجمعة بعنوان الحياة الإيمانية والحياة المادية \"، والتي تحدث فيها عن مق ارنة بين الحياة",
+     "fr": "La vie religieuse et la vie matérielle .D. Saleh ben Hamid / / H - - La vie religieuse et la vie matérielle a prononcé la vertu du Cheikh Saleh ben Abdallah ben Hamid - Hafsah Allah - \" : discours du vendredi intitulé La vie religieuse et la vie matérielle \", dans lequel il parle d'un rapprochement entre la vie"
+    },
+    {
+     "ar": "في ظل الإيمان والعمل واألخالق والقيم، والحياة في ظل الماديات والأنانية وحب الذات مع فصل الدين عن حياة الناس، وبين أن الحياة الإيمانية هي الهدف الأسمى من خلق الإنسان وإيجاده في هذه الدنيا، حاثا على تعلم العلوم المعاصرة والتقدم في ها مع اعتبار األخالق والقيم فيها.",
+     "fr": "Sous la foi, l'œuvre, les créatures et les valeurs, la vie sous les choses matérielles, l'égoïsme et l'amour de soi avec la séparation de la religion de la vie des gens, et montrant que la vie de foi est le but suprême de la création de l'homme et de sa découverte dans ce monde, pour encourager l'apprentissage des sciences contemporaines et le progrès en la considérant les créatures et les valeurs."
+    },
+    {
+     "ar": "الخطبة الأولى ،الحمد لله ذل كل شيء لعزته، وتواضع كل شيء لعظمته، لا إله إلا هو، يجري كل شيء بقدره وقدرته أحمده- سبحانه - ،وأشكره عمنا بجوده وفضله ونعمته، ووعد الشاكرين من فضله بزيادته وأشهد أن لا إله إ ،لا الله وحده لا شريك له",
+     "fr": "Le premier discours, Louange à Allah, tout est humble à Sa gloire, et toute chose est humble à Sa grandeur, il n'y a pas d'autre Dieu que Lui, toutes choses se déroulent selon Sa puissance et Sa capacité."
+    },
+    {
+     "ar": "لا شريك له في أسمائه وصفاته، وفي ربوبيته وأولوهيته وأشهد أن سي د نا ونبي نا ،محمدا عبد الله ورسوله من علينا ببعثته، وجعل خاتمة الرسالات في رسالته صلى الله وسل م وبارك،عليه وعلى أصحابه وعترته، والتابعين ومن تب عهم بإحسان والتزم نهجه وسار على سنته، وسلم تسليما كثيرا.",
+     "fr": "Il n'a pas d'associé dans ses noms et ses attributs, dans sa souveraineté et sa divinité et je témoigne que S. D. N. et notre Prophète N. , Mohammad Abd Allah et son messager de nous par sa mission, et de conclure les messages dans son message."
+    },
+    {
+     "ar": ":أما بعد فأوصيكم- أيها الناس- ونفسي بتقوى الله، فاتقوا الله- رحمكم الله - .",
+     "fr": "Je vous exhorte, moi aussi, à craindre Allah. Craignez donc Allah."
+    },
+    {
+     "ar": "نال السعادة من بات معافى في بدنه، آمنا في سربه، عنده قوت يومه، عابدا لرب ه، وبلغ السيادة م.ن كان غناه في قلبه، راضيا بكسبه الحياة الإيمانية والحياة المادية .د صالح بن حميد / / ه - - علم أن الدنيا غرارة خداعة، لا تساوي هم ساعة، فجعلها لرب ه عملا وطاعة.",
+     "fr": "Il a trouvé le bonheur en devenant sain dans son corps, en croyant en lui, en ayant la force de sa journée, en adorant le Seigneur, et en atteignant la souveraineté. M.N. était riche dans son cœur, satisfait de gagner la vie fidèle et la vie matérielle."
+    }
+   ],
+   "ref_start": "Part One Praise be to Allah to whose glory everything submits and to whose greatness everything succumbs. There is no other deity except Him. He causes things to proceed in accordance with what He has predestined and with His infinite might. I praise Him (May He be extolled) and I thank Him as He bestowed his bounty and grace on us, and promised the thankful more of them. I bear witness that there is no other deity worth worshipping except Allah alone with no associate in His Names and Attributes and in His Divinity and Sovereignty. I also bear witness that our Master and Prophet, Muhammad, is the Servant and Messenger of Allah Almighty Who bestowed upon us the favour of sending him to us as the last Prophet and made his Message the last of all Messages. May Allah send his bounteous Salat (Graces, Honours, and Mercy), Peace and Blessing upon him, his Companions, family and tabi’in (the contemporaries of the Companions of the Prophet after his death), and upon all those who righteously followed in their footsteps, heeded his guidance and adopted his Sunnah (tradition). Now then O people! I counsel you and myself to abide by taqwa (fear) of Allah Almighty. Observe taqwa –May Allah have mercy upon you! Happy is the one who is in a good health, feels secure at heart, has enough food for the day, and worships his Lord in peace. Glory will he have achieved he whose wealth is rather in his heart and is content with his earnings. Such a man certainly knows that life in the herein is "
+  },
+  {
+   "key": "1435-04-07_الشريم",
+   "imam": "الشريم",
+   "chunks": 52,
+   "src_words": 1916,
+   "secs": 888.5546095371246,
+   "words_per_s": 2.156310911490407,
+   "chrf": 44.02659445842595,
+   "bleu": 10.738938752847181,
+   "sample": [
+    {
+     "ar": "الشائعات وآثارىا السيئة على الفرد والمجتمع د.",
+     "en": "Rumours and bad effects on the individual and society."
+    },
+    {
+     "ar": "سعود الشريم / / ه - - الشائعات وآثارىا السيئة على الفرد والمجتمع ألقى فضيلة الشيخ سعود الشريم - حفظه الله - \" :خطبة الجمعة بعنوان الشائعات وآثارىا السيئة على الفرد والمجتمع \"، ولا تي تحدث فيها عن الشائعات وآثارىا السيئة على الفرد والمجتمع ، وحذر من مغبة تناقل الأخبار بلا تثبت ، مبي نا الواجب على المسلمين عموما والصحفيين واإلعالميين خصوصا نحو الأخبار والتأكد منها قبل إذاعتها.",
+     "en": "Saud al-Sharif - The virtue of Sheikh Saud al-Sharif - God save him - delivered a Friday sermon titled \"Rumors and Bad Effects on the Individual and Society\", in which he spoke about rumors and bad effects on the individual and society, and warned against the falsehood of the transmission of news without proof."
+    },
+    {
+     "ar": "الخطبة الأولى إن الحمد لله نحمده ونستعينه، ونستغفره ونتوب إليه، ونعوذ بالله من شرور أنفسنا ومن سيئات أعمالنا، من ،يهده الله فلا مضل لو، ومن يضلل فلا هادي لو وأشهد أن لا إله إلا الله وحده لا شريك لو، وأشهد أن محمدا عبد الله ورسوله.",
+     "en": "All praise is due to Allah, to Whom we give thanks, to Whom we ask forgiveness, to Whom we turn in repentance, and to Whom we seek refuge from the evils of our souls and from the evils of our deeds. Whomever Allah guides, there is no misleader for him, and whomever He sends astray, there is no guide for him."
+    },
+    {
+     "ar": "يا أي ها الذين آمنوا ات قوا الله حق ت ق اتو ولا تموتن إلا وأن تم مسلمون .",
+     "en": "O you who have believed , fear Allah with the truth , and do not die except as Muslims ."
+    },
+    {
+     "ar": "يا أي ها الناس ات قوا ربكم الذي خلقكم من ن فس واحدة وخلق من ها زوجها وبث من هما رجالا كثيرا ونساء وات قوا الله الذي ت ساءلون به والأرحام إن الله كان عليكم رقيبا .",
+     "en": "O mankind ! Be careful of (your duty to) your Lord , Who created you from a single soul , and created from it its mate , and from them dispersed many men and women ."
+    },
+    {
+     "ar": "يا أي ها الذين آمنوا ات قوا الله وقولوا ق ولا سديدا يصلح لكم أعمالكم وي غفر لكم ذنوبكم ومن يطع الله ورسو لو ف قد فاز ف وزا عظيما . أما بعد ، فيا أيها الناس: الشائعات وآثارىا السيئة على الفرد والمجتمع د.",
+     "en": "O you who have believed , fear Allah , so that He may amend for you your deeds and forgive you your sins . And whoever obeys Allah and does good , then indeed , he has attained a great success ."
+    },
+    {
+     "ar": "سعود الشريم / / ه - - للبشر ولع فطري بتلمس الأخبار وقبول الشائعات، واصطيادىا في الهواء قبل وقوعها، في حين أنهم قد اعتادوا الكسل المفرط عن التثبت والأناة والت ؤدة والتبين.",
+     "en": "Humans have an innate obsession with touching news and accepting rumors, and catching up in the air before they happen, while they have become accustomed to excessive laziness about fixation, ego, and gossip."
+    },
+    {
+     "ar": "هكذا معظ م الناس.، إلا من رحم الله، وقليل ما هم :ولقد صدق الله{ خلق الإنسان من عجل} ، { وكان الإنسان عجوال} . إن من المقرر عقلا وشرعا :",
+     "en": "That is the advice of most people, except those on whom Allah has mercy, and they are few."
+    }
+   ],
+   "fr": [
+    {
+     "ar": "الشائعات وآثارىا السيئة على الفرد والمجتمع د.",
+     "fr": "Les rumeurs et les effets néfastes sur l'individu et la société."
+    },
+    {
+     "ar": "سعود الشريم / / ه - - الشائعات وآثارىا السيئة على الفرد والمجتمع ألقى فضيلة الشيخ سعود الشريم - حفظه الله - \" :خطبة الجمعة بعنوان الشائعات وآثارىا السيئة على الفرد والمجتمع \"، ولا تي تحدث فيها عن الشائعات وآثارىا السيئة على الفرد والمجتمع ، وحذر من مغبة تناقل الأخبار بلا تثبت ، مبي نا الواجب على المسلمين عموما والصحفيين واإلعالميين خصوصا نحو الأخبار والتأكد منها قبل إذاعتها.",
+     "fr": "Saoud Al-Sharif a prononcé le discours du vendredi intitulé \" Les rumeurs et les mauvaises répercussions sur l'individu et la société \" et a mis en garde contre la propagation erronée des nouvelles sans preuve, en soulignant le devoir des musulmans en général, des journalistes et des spécialistes du monde, en particulier, envers les nouvelles et en s'assurant qu'elles sont diffusées."
+    },
+    {
+     "ar": "الخطبة الأولى إن الحمد لله نحمده ونستعينه، ونستغفره ونتوب إليه، ونعوذ بالله من شرور أنفسنا ومن سيئات أعمالنا، من ،يهده الله فلا مضل لو، ومن يضلل فلا هادي لو وأشهد أن لا إله إلا الله وحده لا شريك لو، وأشهد أن محمدا عبد الله ورسوله.",
+     "fr": "Louange à Allah, c'est à Lui que nous rendons grâce, c'est à Lui que nous demandons pardon, c'est à Lui que nous nous tournons, c'est à Lui que nous demandons protection contre nos maux et contre les maux de nos actions."
+    },
+    {
+     "ar": "يا أي ها الذين آمنوا ات قوا الله حق ت ق اتو ولا تموتن إلا وأن تم مسلمون .",
+     "fr": "O vous qui avez cru ! Craignez Allah en toute vérité et ne mourez pas sans être Musulmans ."
+    },
+    {
+     "ar": "يا أي ها الناس ات قوا ربكم الذي خلقكم من ن فس واحدة وخلق من ها زوجها وبث من هما رجالا كثيرا ونساء وات قوا الله الذي ت ساءلون به والأرحام إن الله كان عليكم رقيبا .",
+     "fr": "O hommes ! Craignez votre Seigneur qui vous a créés d'un seul être et a créé de celui-ci son épouse , et a répandu d'eux beaucoup d'hommes et de femmes . Et craignez Celui que vous invoquez ."
+    },
+    {
+     "ar": "يا أي ها الذين آمنوا ات قوا الله وقولوا ق ولا سديدا يصلح لكم أعمالكم وي غفر لكم ذنوبكم ومن يطع الله ورسو لو ف قد فاز ف وزا عظيما . أما بعد ، فيا أيها الناس: الشائعات وآثارىا السيئة على الفرد والمجتمع د.",
+     "fr": "O les croyants ! Craignez Allah , Il réparera pour vous vos œuvres et vous pardonnera vos péchés ."
+    }
+   ],
+   "ref_start": "Part One Praise is due to Allah. We thank Him, seek His help and forgiveness, and to Him we return in repentance. We seek refuge in Almighty Allahfrom the evils of our souls and from our sinful deeds. He whom Allah guides is the rightly guided; he whom He leaves astray will find none to guide him. I bear witness that there is no deity worth worshipping except Almighty Allah with no associate, and I bear witness that Muhammad is His Servant and Messenger. O you who believe! Fear Allâh (by doing all that He has ordered and by abstaining from all that He has forbidden) as He should be feared. , and die not except in a state of Islâm (as Muslims) with complete submission to Allâh.. O mankind! Be dutiful to your Lord, Who created you froma single person (Adam), and from him (Adam) He created his wife , and from them both He created many men and women and fear Allâh through Whom you demand your mutual (rights), and (do not cut the relations of) the wombs (kinship). Surely, Allâh is Ever an AllWatcher over 2 O you who believe! Keep your duty to Allâh and fear Him, and speak (always) the truth. He will direct you to do righteous good deeds and will forgive you your sins. And whosoever obeys Allâh and His Messenger (SAW) he has indeed achieved a great achievement (i.e. he will be saved from the Hell-fire and made to enter Paradise) Nowthen, O people! Man is naturally predisposed to follow up news and to believe rumoursand fish for them before they actually happen. At the same ti"
+  },
+  {
+   "key": "1435-03-23_حميد",
+   "imam": "حميد",
+   "chunks": 67,
+   "src_words": 2542,
+   "secs": 744.4319632053375,
+   "words_per_s": 3.414684115731389,
+   "chrf": 46.981941090274645,
+   "bleu": 12.144253503989795,
+   "sample": [
+    {
+     "ar": "الحياة الإيمانية والحياة المادية .د صالح بن حميد / / ه - - الحياة الإيمانية والحياة المادية ألقى فضيلة الشيخ صالح بن عبد الله بن حميد- حفظه الله- \" :خطبة الجمعة بعنوان الحياة الإيمانية والحياة المادية \"، والتي تحدث فيها عن مق ارنة بين الحياة",
+     "en": "Faithful life and material life .Saleh bin Hamid / / H - - Faithful life and material life gave the virtue of Shaykh Saleh bin Abdullah bin Hamid - Save him Allah - \" Friday's sermon entitled Faithful life and material life, in which he spoke about a gap between life and death."
+    },
+    {
+     "ar": "في ظل الإيمان والعمل واألخالق والقيم، والحياة في ظل الماديات والأنانية وحب الذات مع فصل الدين عن حياة الناس، وبين أن الحياة الإيمانية هي الهدف الأسمى من خلق الإنسان وإيجاده في هذه الدنيا، حاثا على تعلم العلوم المعاصرة والتقدم في ها مع اعتبار األخالق والقيم فيها.",
+     "en": "Under faith, work, creativity and values, life under materialism, selfishness and self-love with separation of religion from people's lives, and showing that the life of faith is the highest goal of creating man and finding him in this world, urging to learn contemporary science and progress in it with consideration of creativity and values in it."
+    },
+    {
+     "ar": "الخطبة الأولى ،الحمد لله ذل كل شيء لعزته، وتواضع كل شيء لعظمته، لا إله إلا هو، يجري كل شيء بقدره وقدرته أحمده- سبحانه - ،وأشكره عمنا بجوده وفضله ونعمته، ووعد الشاكرين من فضله بزيادته وأشهد أن لا إله إ ،لا الله وحده لا شريك له",
+     "en": "Praise be to God, all things are humble to His glory, and all things are humble to His greatness, there is no god but He, all things are in His power and power, and I thank Him for His goodness and His grace and His grace, and I promise to increase His grace to the thankful, and I testify that there is no god but He, and that God alone has no partner."
+    },
+    {
+     "ar": "لا شريك له في أسمائه وصفاته، وفي ربوبيته وأولوهيته وأشهد أن سي د نا ونبي نا ،محمدا عبد الله ورسوله من علينا ببعثته، وجعل خاتمة الرسالات في رسالته صلى الله وسل م وبارك،عليه وعلى أصحابه وعترته، والتابعين ومن تب عهم بإحسان والتزم نهجه وسار على سنته، وسلم تسليما كثيرا.",
+     "en": "There is no partner in His Names and attributes, in His Lordship and Divinity and I testify that S. D. Na and Prophet Na, Mohammad Abd Allah and His Messenger from us by his mission, and make the conclusion of the messages in his message, Allah, peace and blessings be upon him, and upon his companions and his companions, and the followers and those who follow them with kindness and commitment his approach and went on his Sunnah, and submitted much."
+    },
+    {
+     "ar": ":أما بعد فأوصيكم- أيها الناس- ونفسي بتقوى الله، فاتقوا الله- رحمكم الله - .",
+     "en": "So I admonish you, and I myself admonish you, to fear Allah. So fear Allah."
+    },
+    {
+     "ar": "نال السعادة من بات معافى في بدنه، آمنا في سربه، عنده قوت يومه، عابدا لرب ه، وبلغ السيادة م.ن كان غناه في قلبه، راضيا بكسبه الحياة الإيمانية والحياة المادية .د صالح بن حميد / / ه - - علم أن الدنيا غرارة خداعة، لا تساوي هم ساعة، فجعلها لرب ه عملا وطاعة.",
+     "en": "He got happiness from being healthy in his body, believing in himself, having the strength of his day, worshipping the Lord, and reaching sovereignty. He was rich in his heart, content with earning the life of faith and the material life."
+    },
+    {
+     "ar": "له قلب قانع بالعطاء، ونفس مطمئنة بالقضاء، لم يكن صاحب هوى فت نه هواه، ولا صاحب دنيا أهمته دنياه، غلب حلمه جهله، وصبره ،شهوته أمن هو قانت آناء الليل ساجدا وقائما يحذر الخرة وي رجو رحمة رب ه قل هل يستوي الذين ي علمون والذين لا ي علمون إنما ي تذكر أولو الألباب :",
+     "en": "He is the one who spends the hours of the night prostrating himself and standing, warning others and hoping for the mercy of his Lord. Say, \"Are those who know equal to those who do not know?"
+    },
+    {
+     "ar": ".",
+     "en": "It 's ..."
+    }
+   ],
+   "fr": [
+    {
+     "ar": "الحياة الإيمانية والحياة المادية .د صالح بن حميد / / ه - - الحياة الإيمانية والحياة المادية ألقى فضيلة الشيخ صالح بن عبد الله بن حميد- حفظه الله- \" :خطبة الجمعة بعنوان الحياة الإيمانية والحياة المادية \"، والتي تحدث فيها عن مق ارنة بين الحياة",
+     "fr": "La vie religieuse et la vie matérielle .D. Saleh ben Hamid / / H - - La vie religieuse et la vie matérielle a prononcé la vertu du Cheikh Saleh ben Abdallah ben Hamid - Hafsah Allah - \" : discours du vendredi intitulé La vie religieuse et la vie matérielle \", dans lequel il parle d'un rapprochement entre la vie"
+    },
+    {
+     "ar": "في ظل الإيمان والعمل واألخالق والقيم، والحياة في ظل الماديات والأنانية وحب الذات مع فصل الدين عن حياة الناس، وبين أن الحياة الإيمانية هي الهدف الأسمى من خلق الإنسان وإيجاده في هذه الدنيا، حاثا على تعلم العلوم المعاصرة والتقدم في ها مع اعتبار األخالق والقيم فيها.",
+     "fr": "Sous la foi, l'œuvre, les créatures et les valeurs, la vie sous les choses matérielles, l'égoïsme et l'amour de soi avec la séparation de la religion de la vie des gens, et montrant que la vie de foi est le but suprême de la création de l'homme et de sa découverte dans ce monde, pour encourager l'apprentissage des sciences contemporaines et le progrès en la considérant les créatures et les valeurs."
+    },
+    {
+     "ar": "الخطبة الأولى ،الحمد لله ذل كل شيء لعزته، وتواضع كل شيء لعظمته، لا إله إلا هو، يجري كل شيء بقدره وقدرته أحمده- سبحانه - ،وأشكره عمنا بجوده وفضله ونعمته، ووعد الشاكرين من فضله بزيادته وأشهد أن لا إله إ ،لا الله وحده لا شريك له",
+     "fr": "Le premier discours, Louange à Allah, tout est humble à Sa gloire, et toute chose est humble à Sa grandeur, il n'y a pas d'autre Dieu que Lui, toutes choses se déroulent selon Sa puissance et Sa capacité."
+    },
+    {
+     "ar": "لا شريك له في أسمائه وصفاته، وفي ربوبيته وأولوهيته وأشهد أن سي د نا ونبي نا ،محمدا عبد الله ورسوله من علينا ببعثته، وجعل خاتمة الرسالات في رسالته صلى الله وسل م وبارك،عليه وعلى أصحابه وعترته، والتابعين ومن تب عهم بإحسان والتزم نهجه وسار على سنته، وسلم تسليما كثيرا.",
+     "fr": "Il n'a pas d'associé dans ses noms et ses attributs, dans sa souveraineté et sa divinité et je témoigne que S. D. N. et notre Prophète N. , Mohammad Abd Allah et son messager de nous par sa mission, et de conclure les messages dans son message."
+    },
+    {
+     "ar": ":أما بعد فأوصيكم- أيها الناس- ونفسي بتقوى الله، فاتقوا الله- رحمكم الله - .",
+     "fr": "Je vous exhorte, moi aussi, à craindre Allah. Craignez donc Allah."
+    },
+    {
+     "ar": "نال السعادة من بات معافى في بدنه، آمنا في سربه، عنده قوت يومه، عابدا لرب ه، وبلغ السيادة م.ن كان غناه في قلبه، راضيا بكسبه الحياة الإيمانية والحياة المادية .د صالح بن حميد / / ه - - علم أن الدنيا غرارة خداعة، لا تساوي هم ساعة، فجعلها لرب ه عملا وطاعة.",
+     "fr": "Il a trouvé le bonheur en devenant sain dans son corps, en croyant en lui, en ayant la force de sa journée, en adorant le Seigneur, et en atteignant la souveraineté. M.N. était riche dans son cœur, satisfait de gagner la vie fidèle et la vie matérielle."
+    }
+   ],
+   "ref_start": "Part One Praise be to Allah to whose glory everything submits and to whose greatness everything succumbs. There is no other deity except Him. He causes things to proceed in accordance with what He has predestined and with His infinite might. I praise Him (May He be extolled) and I thank Him as He bestowed his bounty and grace on us, and promised the thankful more of them. I bear witness that there is no other deity worth worshipping except Allah alone with no associate in His Names and Attributes and in His Divinity and Sovereignty. I also bear witness that our Master and Prophet, Muhammad, is the Servant and Messenger of Allah Almighty Who bestowed upon us the favour of sending him to us as the last Prophet and made his Message the last of all Messages. May Allah send his bounteous Salat (Graces, Honours, and Mercy), Peace and Blessing upon him, his Companions, family and tabi’in (the contemporaries of the Companions of the Prophet after his death), and upon all those who righteously followed in their footsteps, heeded his guidance and adopted his Sunnah (tradition). Now then O people! I counsel you and myself to abide by taqwa (fear) of Allah Almighty. Observe taqwa –May Allah have mercy upon you! Happy is the one who is in a good health, feels secure at heart, has enough food for the day, and worships his Lord in peace. Glory will he have achieved he whose wealth is rather in his heart and is content with his earnings. Such a man certainly knows that life in the herein is "
+  },
+  {
+   "key": "1435-04-14_خياط",
+   "imam": "خياط",
+   "chunks": 44,
+   "src_words": 1771,
+   "secs": 688.1482682228088,
+   "words_per_s": 2.5735732861374943,
+   "chrf": 37.034087168564085,
+   "bleu": 10.413301361979183,
+   "sample": [
+    {
+     "ar": "فضائل ومحاسن دين اإلسالم د .أسامة بن عبد الله خياط ٔٗ /ٗ /ٖٔٗ٘ ه - - فضائل ومحاسن دين اإلسالم ألقى فضيلة الشيخ أسامة بن عبد الله خياط- حفظه الله- خطبة الجمعة بعنوان:",
+     "en": "The virtues and virtues of the religion of Islam d. Osama bin Abdullahi Khwayat ٔٗ /ٗ /ٖٔٗ٘ ه - The virtues and virtues of the religion of Islam gave the virtue of Sheikh Osama bin Abdullahi Khwayat-Safa'ah-Hadith Friday entitled:"
+    },
+    {
+     "ar": "\"فضائل ومحاسن دين اإلسالم\"، والتي تحدث فيه ا عن دين اإلسالم وأنه الدين الحق الذي أرسل الله به رسله وأنبياءه، وهو الطريق الوحيد الموصل إلى مرضاته، وذكر شيئا من محاسنو وفضائلو، مبي نا بعض البشارات الواردة في التمكين لو وألىلو على مر العصور واألزمان مهما",
+     "en": "\"The virtues and virtues of the religion of Islam\", in which he talks about the religion of Islam and that it is the true religion in which Allah sent His messengers and prophets, the only way to His pleasure, and mentioned some of his virtues and virtues, explaining some of the good news contained in the empowerment of Lo and Aleluya through the ages and important obligations"
+    },
+    {
+     "ar": "نزلت بهم النوازل، وألم.ت بهم الملمات الخطبة الأولى الحمد لله الذي رضي لنا دين اإلسالم، أحمده- سبحانه- على تتابع الفضل والإكرام، وأشهد أن لا إله إلا الله وحده لا شريك لو، لو األسماء الحسنى والصفات العلى لا تدركو الأبصار ولا تحيط به الأفهام، وأشهد أن",
+     "en": "I bear witness that there is no god but Allah, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One, the One,"
+    },
+    {
+     "ar": "سيدنا ونبينا محمدا عبد الله ورسوله وصفوتو من خلقه سيد الأنام، اللهم صل وسلم على عبدك ورسولك .محمد، وعلى آله وصحبه الأئمة الأبرار األعالم، والتابعين ومن تبعهم بإحسان ما تعاق بت الليالي والأيام :أما بعد فاتقوا الله- عباد الله-، واذكروا وق.وفكم بين يديه يوم لا",
+     "en": "Our Lord and Prophet Muhammad and his messenger, and your words from his creation, are the master of dreams, Allah's peace and blessings be upon your servant and your messenger Muhammad, and upon Allah and his companions, the righteous imams of the worlds, and the followers and those who follow them with goodness, that which hinders them by night and day: so fear Allah, and remember your standing in His hands on the Day of Judgment."
+    },
+    {
+     "ar": "ينفع مال ولا بنون إلا من أتى الله بقلب سليم :أيها المسلمون فضائل ومحاسن دين اإلسالم د .أسامة بن عبد الله خياط ٔٗ /ٗ /ٖٔٗ٘ ه - - لئن كان للناس في سعيهم إلى بلوغ سعادة الدنيا ومعرفة الطريق إليها مذاىب يستمسكون بها، وينتصرون لها؛",
+     "en": "Neither wealth nor children will benefit anyone except those who have come to God with a sound heart: O Muslims, virtues and virtues of the religion of peace d. Osama bin Abdullahi Khayyat ٔٗ /ٗ /ٔٗ٘ h. - If people were in their quest to attain worldly happiness and to know the way to it, they would hold on to it, and they would be victorious over it;"
+    },
+    {
+     "ar": "فإن أولي الألباب يستيقنون أن السبيل إلى ذلك إنما هو طريق واحد ينال به رضا الرب، وتتحقق به مصالح .الخلق، وتجتمع به للسالكين سعادة الدنيا والآخرة، والحياة الطيبة في العاجلة واآلجلة ،إن الدين الحق الذي لا يقبل الله من أحد دينا سواه، ولم يكن لو قط ولا يكون لو أبدا دين غيره إن الدين عند الله اإلسالم .",
+     "en": "If the people of Al-A'baab are certain that this path is only one path to Allah's pleasure, and that the benefits of creation are achieved by it, and that the good of this world and the Hereafter and the good life in the Hereafter meet therein, then this is the true religion which Allah accepts from none of us except Him, and there was never and will never be any religion other than this. The religion with Allah is peace."
+    },
+    {
+     "ar": "وجعله- سبحانه- دين جميع الأنبياء والرسل وأتباعهم، قال أول الرسل نوح- عليه السلام- : فإن ت وليتم فما سألتكم من أجر إن أجري إلا على الله وأمرت أن أكون من المسلمين .",
+     "en": "He said, \"I have not asked you for any reward. My reward is only from Allah, and I have been commanded to be of the Muslims\"."
+    },
+    {
+     "ar": "وقال خليل الله إبراهيم وابنه إسماعيل- عليهما السلام- :رب نا واجعلنا مسلمين لك ومن ذريتنا أمة مسلمة لك ،ووصى بها إب راىيم بنيو وي عقوب يا بني إ ن الله اصطفى لكم الدين فلا تموتن إلا وأن تم مسلمون .",
+     "en": "And Abraham and Ishmael said , \" Our Lord , and make us Muslims and our descendants a Muslim nation . \""
+    }
+   ],
+   "fr": [
+    {
+     "ar": "فضائل ومحاسن دين اإلسالم د .أسامة بن عبد الله خياط ٔٗ /ٗ /ٖٔٗ٘ ه - - فضائل ومحاسن دين اإلسالم ألقى فضيلة الشيخ أسامة بن عبد الله خياط- حفظه الله- خطبة الجمعة بعنوان:",
+     "fr": "Les vertus et les bienfaits de la religion d'Issalam d.Oussama ben Abdullahi Khyait ٔٗ /ٗ /ٖٔٗ٘ h - - les vertus et les bienfaits de la religion d'Issalam a prononcé la vertu du Cheikh Osama ben Abdullahi Khyait- حفظه الله- le discours du vendredi intitulé:"
+    },
+    {
+     "ar": "\"فضائل ومحاسن دين اإلسالم\"، والتي تحدث فيه ا عن دين اإلسالم وأنه الدين الحق الذي أرسل الله به رسله وأنبياءه، وهو الطريق الوحيد الموصل إلى مرضاته، وذكر شيئا من محاسنو وفضائلو، مبي نا بعض البشارات الواردة في التمكين لو وألىلو على مر العصور واألزمان مهما",
+     "fr": "\"Les vertus et les mérites de la religion de l'Islam\", dans lequel il parle de la religion de l'Islam et qu'elle est la vraie religion par laquelle Dieu a envoyé ses messagers et ses prophètes, qui est le seul chemin qui mène à ses satisfactions, et il a mentionné quelques-uns de ses vertus et ses mérites, nous expliquant certaines des bonnes nouvelles contenues dans l'empowerment de Lou et Aleluya à travers les âges et les obligations importantes."
+    },
+    {
+     "ar": "نزلت بهم النوازل، وألم.ت بهم الملمات الخطبة الأولى الحمد لله الذي رضي لنا دين اإلسالم، أحمده- سبحانه- على تتابع الفضل والإكرام، وأشهد أن لا إله إلا الله وحده لا شريك لو، لو األسماء الحسنى والصفات العلى لا تدركو الأبصار ولا تحيط به الأفهام، وأشهد أن",
+     "fr": "Je témoigne qu'il n'y a pas d'autre divinité qu'Allah, le Seul, et qu'il n'y a pas d'autre divinité que Lui."
+    },
+    {
+     "ar": "سيدنا ونبينا محمدا عبد الله ورسوله وصفوتو من خلقه سيد الأنام، اللهم صل وسلم على عبدك ورسولك .محمد، وعلى آله وصحبه الأئمة الأبرار األعالم، والتابعين ومن تبعهم بإحسان ما تعاق بت الليالي والأيام :أما بعد فاتقوا الله- عباد الله-، واذكروا وق.وفكم بين يديه يوم لا",
+     "fr": "Notre Seigneur et notre Prophète Mohammad Abd Allah et son messager et votre voix de sa création Maître des rêves, Allah et sa paix soient sur ton serviteur et ton messager Muhammad, et sur Allah et ses compagnons les imams justes, les mondes, les adeptes et ceux qui les suivent dans la bienfaisance ce qui empêche la nuit et le jour: craignez Allah, et rappelez-vous votre position dans ses mains un jour où il n'y aura pas de jugement."
+    },
+    {
+     "ar": "ينفع مال ولا بنون إلا من أتى الله بقلب سليم :أيها المسلمون فضائل ومحاسن دين اإلسالم د .أسامة بن عبد الله خياط ٔٗ /ٗ /ٖٔٗ٘ ه - - لئن كان للناس في سعيهم إلى بلوغ سعادة الدنيا ومعرفة الطريق إليها مذاىب يستمسكون بها، وينتصرون لها؛",
+     "fr": "Les biens et les enfants ne profitent qu'à celui à qui Allah a apporté un cœur sain: ô musulmans, les vertus et les bienfaits de la religion d'Issalam d.Oussama ben Abdallah Khyâtat ٔٗ /ٗ /ٔٗ٘ h - car si les gens cherchaient à atteindre le bonheur du monde et à connaître le chemin vers lequel ils vont, ils les saisiraient, et ils y viendraient en vainqueurs;"
+    },
+    {
+     "ar": "فإن أولي الألباب يستيقنون أن السبيل إلى ذلك إنما هو طريق واحد ينال به رضا الرب، وتتحقق به مصالح .الخلق، وتجتمع به للسالكين سعادة الدنيا والآخرة، والحياة الطيبة في العاجلة واآلجلة ،إن الدين الحق الذي لا يقبل الله من أحد دينا سواه، ولم يكن لو قط ولا يكون لو أبدا دين غيره إن الدين عند الله اإلسالم .",
+     "fr": "Il n'y a pas d'autre religion que celle d'Allah. La religion auprès d'Allah est la religion la plus saine."
+    }
+   ],
+   "ref_start": "Part One Praise be to Allah Who has accepted Islam for us as our faith. I do praise His profuse favours and blessings (Glory be to Him). I bear witness that there is no deity worthy of worship except Allah alone with no associate; to Him belong the Most Beautiful Names and the Most Sublime Attributes; He is not accessible to ocular perception, nor can human intellect grasp His essence. I equally bear witness that our Master and Prophet, Muhammad, is Allah’s Servant, Messenger, Select Creature, and Master of all Humankind. O Allah, send Your Salat and Peace upon Your Servant and Messenger, Muhammad, his family, his Companions – the pious leaders and eminent Muslim personalities, his tabi'īn (the contemporaries of the Companions of the Prophet after his death), and all those who follow them in righteousness as long as days and nights keep alternating (till Doomsday). Now then, Observe taqwa vis-à-vis Allah and fear the instant you shall appear before Him (to account for your deeds), the Day whereon neither wealth nor sons will avail, except him who brings to Allâh a clean heart.1 O Muslims! In their pursuit of happiness in the herein −and in their tracking of the avenues leading thereto− people in general adopt diverse ways which they strongly champion and adhere to, judicious minds have the certitude that there is only one way which is conducive to gaining divine satisfaction, realising people’s objectives, combining worldly happiness with eternal bliss in the hereafter, and e"
+  }
+ ]
+}
