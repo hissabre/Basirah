@@ -12,10 +12,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { model: llm-qwen2.5-3b, n: 4 }
-          - { model: llm-qwen3-4b, n: 4 }
           - { model: llm-gemma3-4b, n: 4 }
-          - { model: llm-qwen2.5-7b, n: 3 }
           - { model: llm-gemma3-12b, n: 2 }
     steps:
       - uses: actions/checkout@v4
