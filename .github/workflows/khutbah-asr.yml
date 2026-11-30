@@ -14,7 +14,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
-        with: { ref: khutbah-data, path: data }
+        with:
+          ref: khutbah-data
+          path: data
       - run: |
           sudo apt-get -qq install -y ffmpeg >/dev/null
           pip install -q faster-whisper soundfile
@@ -25,4 +27,7 @@ jobs:
       - run: python3 tools/khutbah/bench_asr.py ${{ matrix.model }} data asr-${{ matrix.model }}.json 60 300 8
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: asr-${{ matrix.model }}, path: asr-${{ matrix.model }}.json, if-no-files-found: ignore }
+        with:
+          name: asr-${{ matrix.model }}
+          path: asr-${{ matrix.model }}.json
+          if-no-files-found: ignore
