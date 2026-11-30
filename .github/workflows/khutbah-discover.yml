@@ -1,0 +1,32 @@
+# Vérifie quelles sources de khutbahs (audio + textes officiels) sont téléchargeables depuis les serveurs GitHub.
+name: khutbah-discover
+on: { workflow_dispatch: {}, push: { paths: ['.github/workflows/khutbah-discover.yml'] } }
+permissions: { contents: write }
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          set +e
+          pip install -q -U yt-dlp
+          mkdir -p out && cd out
+          echo "== YouTube search ==" | tee -a log.txt
+          yt-dlp --flat-playlist --print "%(id)s | %(channel)s | %(duration)s | %(title)s" "ytsearch15:خطبة الجمعة المسجد الحرام 1448" >> log.txt 2>&1
+          yt-dlp --flat-playlist --print "%(id)s | %(channel)s | %(duration)s | %(title)s" "ytsearch10:Masjid al Haram Friday khutbah English translation" >> log.txt 2>&1
+          echo "== YouTube subtitles of first result ==" >> log.txt
+          ID=$(yt-dlp --flat-playlist --print "%(id)s" "ytsearch1:خطبة الجمعة المسجد الحرام 1448" 2>/dev/null | head -1)
+          yt-dlp --list-subs "https://youtu.be/$ID" >> log.txt 2>&1
+          yt-dlp -f bestaudio -x --audio-format mp3 --download-sections "*0-60" -o "yt_test.%(ext)s" "https://youtu.be/$ID" >> log.txt 2>&1
+          ls -la yt_test* >> log.txt 2>&1
+          echo "== archive.org ==" >> log.txt
+          curl -s "https://archive.org/advancedsearch.php?q=%D8%AE%D8%B7%D8%A8%D8%A9+%D8%A7%D9%84%D8%AD%D8%B1%D9%85&fl[]=identifier&fl[]=title&rows=30&output=json" | python3 -c "import sys,json;[print(d['identifier'],'|',d.get('title')) for d in json.load(sys.stdin)['response']['docs']]" >> log.txt 2>&1
+          curl -s "https://archive.org/advancedsearch.php?q=khutbah+haram+makkah&fl[]=identifier&fl[]=title&rows=30&output=json" | python3 -c "import sys,json;[print(d['identifier'],'|',d.get('title')) for d in json.load(sys.stdin)['response']['docs']]" >> log.txt 2>&1
+          echo "== Mendeley SAT ==" >> log.txt
+          curl -s "https://data.mendeley.com/public-api/datasets/fnz5bt24st/files?folder_id=root&version=1" | head -c 3000 >> log.txt 2>&1
+          echo >> log.txt; echo "== manarat ==" >> log.txt
+          curl -s -o /dev/null -w "%{http_code}\n" https://manaratalharamain.gov.sa/ >> log.txt 2>&1
+          curl -s -o /dev/null -w "%{http_code}\n" https://www.alukah.net/hogail/1220/ >> log.txt 2>&1
+          cat log.txt
+          rm -f yt_test*
+          git init -q -b khutbah-discover && git add -A && git -c user.name=ci -c user.email=ci@x commit -qm log
+          git push -f https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} khutbah-discover
