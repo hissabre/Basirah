@@ -2,7 +2,7 @@
 name: khutbah-asr
 on:
   workflow_dispatch: {}
-  push: { paths: ['.github/workflows/khutbah-asr.yml', 'tools/khutbah/bench_asr.py', 'tools/khutbah/textnorm.py'] }
+  push: { paths: ['.github/workflows/khutbah-asr.yml', 'tools/khutbah/bench_asr.py'] }
 permissions: { contents: write }
 jobs:
   asr:
@@ -25,6 +25,10 @@ jobs:
             nemo-*) pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q "nemo_toolkit[asr]" ;;
           esac
       - run: python3 tools/khutbah/bench_asr.py ${{ matrix.model }} data asr-${{ matrix.model }}.json 60 300 8
+      - if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tools/khutbah/push_result.sh asr-${{ matrix.model }}.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:

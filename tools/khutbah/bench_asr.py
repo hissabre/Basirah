@@ -12,7 +12,7 @@ W0 = float(sys.argv[4]) if len(sys.argv) > 4 else 60.0
 WL = float(sys.argv[5]) if len(sys.argv) > 5 else 300.0
 MAXN = int(sys.argv[6]) if len(sys.argv) > 6 else 8
 SR = 16000
-man_all = [m for m in json.load(open(os.path.join(DATA, 'manifest.json'))) if m['ar_src'] == 'islamhouse']
+man_all = [m for m in list({m['key']: m for m in json.load(open(os.path.join(DATA, 'manifest.json')))}.values()) if m['ar_src'] == 'islamhouse']
 # diversité : un khutbah par imam à tour de rôle
 by = {}
 for m in man_all: by.setdefault(m['imam'] or 'x', []).append(m)

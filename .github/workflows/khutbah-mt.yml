@@ -35,6 +35,10 @@ jobs:
             *) pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q transformers sacremoses ;;
           esac
       - run: python3 tools/khutbah/bench_mt.py ${{ matrix.model }} data mt-${{ matrix.model }}.json ${{ matrix.n }} text
+      - if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tools/khutbah/push_result.sh mt-${{ matrix.model }}.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:

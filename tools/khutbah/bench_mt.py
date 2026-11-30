@@ -12,7 +12,7 @@ import sacrebleu
 MODEL, DATA, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
 NDOC = int(sys.argv[4]) if len(sys.argv) > 4 else 4
 SOURCE = sys.argv[5] if len(sys.argv) > 5 else 'text'
-man = json.load(open(os.path.join(DATA, 'manifest.json')))
+man = list({m['key']: m for m in json.load(open(os.path.join(DATA, 'manifest.json')))}.values())
 fixer = Fixer([open(os.path.join(DATA, m['key'], 'ar.txt')).read() for m in man if m['ar_src'] == 'islamhouse'])
 
 def body_ar(t):
