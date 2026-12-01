@@ -1,124 +1,124 @@
-pid 4653
+pid 4811
 ECHEC: pas de WebView débogable
 
 === LOGCAT (erreurs / plantages) ===
-12-01 04:14:28.692 W/libc    ( 1137): Access denied finding property "ro.vendor.aware_available"
-12-01 04:14:28.956 W/libc    ( 1137): Access denied finding property "ro.vendor.aware_available"
-12-01 04:14:29.243 W/libc    ( 1137): Access denied finding property "ro.vendor.aware_available"
-12-01 04:14:29.246 W/libc    ( 1137): Access denied finding property "ro.vendor.aware_available"
-12-01 04:14:29.623 D/nativeloader( 5346): InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libselinux.so:libsync.so:libvndksupport.so:libvulkan.so
-12-01 04:14:29.623 D/nativeloader( 5346): InitVndkspLibrariesProduct: android.hardware.common-V2-ndk.so:android.hardware.common.fmq-V1-ndk.so:android.hardware.graphics.allocator-V2-ndk.so:android.hardware.graphics.common-V4-ndk.so:android.hardware.graphics.common@1.0.so:android.hardware.graphics.common@1.1.so:android.hardware.graphics.common@1.2.so:android.hardware.graphics.composer3-V1-ndk.so:android.hardware.graphics.mapper@2.0.so:android.hardware.graphics.mapper@2.1.so:android.hardware.graphics.mapper@3.0.so:android.hardware.graphics.mapper@4.0.so:android.hardware.renderscript@1.0.so:android.hidl.memory.token@1.0.so:android.hidl.memory@1.0-impl.so:android.hidl.memory@1.0.so:android.hidl.safe_union@1.0.so:libRSCpuRef.so:libRSDriver.so:libRS_internal.so:libbase.so:libbcinfo.so:libblas.so:libc++.so:libcompiler_rt.so:libcutils.so:libdmabufheap.so:libgralloctypes.so:libhardware.so:libhidlbase.so:libhidlmemory.so:libion.so:libjsoncpp.so:liblzma.so:libprocessgroup.so:libunwindstack.so:libutils.so:libutilscallstack.so:libz.so
-12-01 04:14:29.887 I/ActivityManager(  544): Process com.google.android.gms.persistent (pid 1513) has died: fg  BTOP
-12-01 04:14:29.898 I/ActivityManager(  544): Process com.google.android.gms (pid 1578) has died: fg  TRNB
-12-01 04:14:30.129 W/libc    ( 1137): Access denied finding property "ro.vendor.aware_available"
-12-01 04:14:30.195 D/nativeloader( 5390): InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libselinux.so:libsync.so:libvndksupport.so:libvulkan.so
-12-01 04:14:30.196 D/nativeloader( 5390): InitVndkspLibrariesProduct: android.hardware.common-V2-ndk.so:android.hardware.common.fmq-V1-ndk.so:android.hardware.graphics.allocator-V2-ndk.so:android.hardware.graphics.common-V4-ndk.so:android.hardware.graphics.common@1.0.so:android.hardware.graphics.common@1.1.so:android.hardware.graphics.common@1.2.so:android.hardware.graphics.composer3-V1-ndk.so:android.hardware.graphics.mapper@2.0.so:android.hardware.graphics.mapper@2.1.so:android.hardware.graphics.mapper@3.0.so:android.hardware.graphics.mapper@4.0.so:android.hardware.renderscript@1.0.so:android.hidl.memory.token@1.0.so:android.hidl.memory@1.0-impl.so:android.hidl.memory@1.0.so:android.hidl.safe_union@1.0.so:libRSCpuRef.so:libRSDriver.so:libRS_internal.so:libbase.so:libbcinfo.so:libblas.so:libc++.so:libcompiler_rt.so:libcutils.so:libdmabufheap.so:libgralloctypes.so:libhardware.so:libhidlbase.so:libhidlmemory.so:libion.so:libjsoncpp.so:liblzma.so:libprocessgroup.so:libunwindstack.so:libutils.so:libutilscallstack.so:libz.so
-12-01 04:14:30.744 I/ActivityManager(  544): Process com.google.android.gms.ui (pid 5005) has died: fg  SVC 
-12-01 04:14:31.053 D/nativeloader( 5478): InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libselinux.so:libsync.so:libvndksupport.so:libvulkan.so
-12-01 04:14:31.057 D/nativeloader( 5478): InitVndkspLibrariesProduct: android.hardware.common-V2-ndk.so:android.hardware.common.fmq-V1-ndk.so:android.hardware.graphics.allocator-V2-ndk.so:android.hardware.graphics.common-V4-ndk.so:android.hardware.graphics.common@1.0.so:android.hardware.graphics.common@1.1.so:android.hardware.graphics.common@1.2.so:android.hardware.graphics.composer3-V1-ndk.so:android.hardware.graphics.mapper@2.0.so:android.hardware.graphics.mapper@2.1.so:android.hardware.graphics.mapper@3.0.so:android.hardware.graphics.mapper@4.0.so:android.hardware.renderscript@1.0.so:android.hidl.memory.token@1.0.so:android.hidl.memory@1.0-impl.so:android.hidl.memory@1.0.so:android.hidl.safe_union@1.0.so:libRSCpuRef.so:libRSDriver.so:libRS_internal.so:libbase.so:libbcinfo.so:libblas.so:libc++.so:libcompiler_rt.so:libcutils.so:libdmabufheap.so:libgralloctypes.so:libhardware.so:libhidlbase.so:libhidlmemory.so:libion.so:libjsoncpp.so:liblzma.so:libprocessgroup.so:libunwindstack.so:libutils.so:libutilscallstack.so:libz.so
-12-01 04:14:31.848 D/nativeloader( 5603): InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libselinux.so:libsync.so:libvndksupport.so:libvulkan.so
-12-01 04:14:31.851 D/nativeloader( 5603): InitVndkspLibrariesProduct: android.hardware.common-V2-ndk.so:android.hardware.common.fmq-V1-ndk.so:android.hardware.graphics.allocator-V2-ndk.so:android.hardware.graphics.common-V4-ndk.so:android.hardware.graphics.common@1.0.so:android.hardware.graphics.common@1.1.so:android.hardware.graphics.common@1.2.so:android.hardware.graphics.composer3-V1-ndk.so:android.hardware.graphics.mapper@2.0.so:android.hardware.graphics.mapper@2.1.so:android.hardware.graphics.mapper@3.0.so:android.hardware.graphics.mapper@4.0.so:android.hardware.renderscript@1.0.so:android.hidl.memory.token@1.0.so:android.hidl.memory@1.0-impl.so:android.hidl.memory@1.0.so:android.hidl.safe_union@1.0.so:libRSCpuRef.so:libRSDriver.so:libRS_internal.so:libbase.so:libbcinfo.so:libblas.so:libc++.so:libcompiler_rt.so:libcutils.so:libdmabufheap.so:libgralloctypes.so:libhardware.so:libhidlbase.so:libhidlmemory.so:libion.so:libjsoncpp.so:liblzma.so:libprocessgroup.so:libunwindstack.so:libutils.so:libutilscallstack.so:libz.so
-12-01 04:14:32.366 W/libc    ( 5478): Access denied finding property "ro.hardware.chipname"
-12-01 04:14:33.302 W/libc    ( 2924): Access denied finding property "persist.adb.tls_server.enable"
-12-01 04:14:33.306 W/libc    ( 2924): Access denied finding property "service.adb.tls.port"
-12-01 04:14:36.039 E/RecoverySnapshotStorage(  544): 	at libcore.io.IoBridge.open(IoBridge.java:574)
-12-01 04:14:36.039 E/RecoverySnapshotStorage(  544): 	at libcore.io.Linux.open(Native Method)
-12-01 04:14:36.039 E/RecoverySnapshotStorage(  544): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
-12-01 04:14:36.039 E/RecoverySnapshotStorage(  544): 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
-12-01 04:14:36.039 E/RecoverySnapshotStorage(  544): 	at libcore.io.IoBridge.open(IoBridge.java:560)
-12-01 04:14:36.636 W/libc    ( 2924): Access denied finding property "persist.adb.tls_server.enable"
-12-01 04:14:36.637 W/libc    ( 2924): Access denied finding property "service.adb.tls.port"
-12-01 04:14:36.654 W/libc    ( 5478): Access denied finding property "ro.hardware.chipname"
-12-01 04:14:37.075 I/SemanticLocation( 5390): 	at libcore.io.IoBridge.open(IoBridge.java:574)
-12-01 04:14:37.075 I/SemanticLocation( 5390): 	at libcore.io.Linux.open(Native Method)
-12-01 04:14:37.075 I/SemanticLocation( 5390): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
-12-01 04:14:37.075 I/SemanticLocation( 5390): 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
-12-01 04:14:37.075 I/SemanticLocation( 5390): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
-12-01 04:14:37.075 I/SemanticLocation( 5390): 	at libcore.io.IoBridge.open(IoBridge.java:560)
-12-01 04:14:37.097 I/SemanticLocation( 5390): 	at libcore.io.IoBridge.open(IoBridge.java:574)
-12-01 04:14:37.097 I/SemanticLocation( 5390): 	at libcore.io.Linux.open(Native Method)
-12-01 04:14:37.097 I/SemanticLocation( 5390): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
-12-01 04:14:37.097 I/SemanticLocation( 5390): 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
-12-01 04:14:37.097 I/SemanticLocation( 5390): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
-12-01 04:14:37.097 I/SemanticLocation( 5390): 	at libcore.io.IoBridge.open(IoBridge.java:560)
-12-01 04:14:37.383 W/libc    ( 2924): Access denied finding property "persist.adb.tls_server.enable"
-12-01 04:14:37.383 W/libc    ( 2924): Access denied finding property "service.adb.tls.port"
-12-01 04:14:39.552 W/libc    ( 2924): Access denied finding property "persist.adb.tls_server.enable"
-12-01 04:14:39.559 W/libc    ( 2924): Access denied finding property "service.adb.tls.port"
-12-01 04:14:42.508 I/SemanticLocation( 5390): 	at libcore.io.IoBridge.open(IoBridge.java:574)
-12-01 04:14:42.508 I/SemanticLocation( 5390): 	at libcore.io.Linux.open(Native Method)
-12-01 04:14:42.508 I/SemanticLocation( 5390): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
-12-01 04:14:42.508 I/SemanticLocation( 5390): 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
-12-01 04:14:42.508 I/SemanticLocation( 5390): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
-12-01 04:14:42.508 I/SemanticLocation( 5390): 	at libcore.io.IoBridge.open(IoBridge.java:560)
-12-01 04:14:42.534 I/SemanticLocation( 5390): 	at libcore.io.IoBridge.open(IoBridge.java:574)
-12-01 04:14:42.534 I/SemanticLocation( 5390): 	at libcore.io.Linux.open(Native Method)
-12-01 04:14:42.534 I/SemanticLocation( 5390): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
-12-01 04:14:42.534 I/SemanticLocation( 5390): 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
-12-01 04:14:42.534 I/SemanticLocation( 5390): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
-12-01 04:14:42.534 I/SemanticLocation( 5390): 	at libcore.io.IoBridge.open(IoBridge.java:560)
-12-01 04:14:46.193 I/lowmemorykiller(  152): lmkd data connection established
-12-01 04:14:46.228 I/lowmemorykiller(  152): Using psi monitors for memory pressure detection
-12-01 04:14:46.228 I/lowmemorykiller(  152): Properties reinitilized
-12-01 04:14:46.228 I/lowmemorykiller( 6061): lmkd updated properties successfully
-12-01 04:14:46.228 I/lowmemorykiller(  152): lmkd data connection dropped
-12-01 04:14:46.228 I/lowmemorykiller(  152): closing lmkd data connection
-12-01 04:15:03.766 W/libc    ( 1137): Access denied finding property "ro.vendor.aware_available"
-12-01 04:15:03.797 W/libc    ( 1137): Access denied finding property "ro.vendor.aware_available"
-12-01 04:15:03.826 W/libc    ( 1137): Access denied finding property "ro.vendor.aware_available"
-12-01 04:15:03.830 W/libc    ( 1137): Access denied finding property "ro.vendor.aware_available"
-12-01 04:15:03.891 W/libc    ( 1137): Access denied finding property "ro.vendor.aware_available"
-12-01 04:15:03.897 W/libc    ( 1137): Access denied finding property "ro.vendor.aware_available"
-12-01 04:15:04.017 W/libc    ( 1137): Access denied finding property "ro.vendor.aware_available"
-12-01 04:15:04.032 W/libc    ( 1137): Access denied finding property "ro.vendor.aware_available"
-12-01 04:15:04.055 W/libc    ( 1137): Access denied finding property "ro.vendor.aware_available"
-12-01 04:15:04.060 W/libc    ( 1137): Access denied finding property "ro.vendor.aware_available"
-12-01 04:15:04.155 W/libc    ( 1137): Access denied finding property "ro.vendor.aware_available"
-12-01 04:15:04.160 W/libc    ( 1137): Access denied finding property "ro.vendor.aware_available"
-12-01 04:15:04.352 W/libc    ( 2924): Access denied finding property "persist.adb.tls_server.enable"
-12-01 04:15:04.352 W/libc    ( 2924): Access denied finding property "service.adb.tls.port"
-12-01 04:15:04.647 W/libc    ( 1137): Access denied finding property "ro.vendor.aware_available"
-12-01 04:15:04.714 I/ActivityManager(  544): Process com.android.emergency (pid 5002) has died: cch+75 CEM 
-12-01 04:15:04.788 I/ActivityManager(  544): Process com.android.traceur (pid 3446) has died: cch+75 CEM 
-12-01 04:15:04.798 I/ActivityManager(  544): Process com.google.android.gms.ui (pid 5603) has died: cch+45 CEM 
-12-01 04:15:04.801 I/ActivityManager(  544): Process com.google.android.cellbroadcastreceiver (pid 1304) has died: cch+75 CEM 
-12-01 04:15:04.820 I/ActivityManager(  544): Process com.google.android.healthconnect.controller (pid 5006) has died: cch+65 CEM 
-12-01 04:15:04.837 I/ActivityManager(  544): Process com.google.android.marvin.talkback (pid 5007) has died: cch+35 CEM 
-12-01 04:15:04.928 D/nativeloader( 6267): InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libselinux.so:libsync.so:libvndksupport.so:libvulkan.so
-12-01 04:15:04.929 D/nativeloader( 6267): InitVndkspLibrariesProduct: android.hardware.common-V2-ndk.so:android.hardware.common.fmq-V1-ndk.so:android.hardware.graphics.allocator-V2-ndk.so:android.hardware.graphics.common-V4-ndk.so:android.hardware.graphics.common@1.0.so:android.hardware.graphics.common@1.1.so:android.hardware.graphics.common@1.2.so:android.hardware.graphics.composer3-V1-ndk.so:android.hardware.graphics.mapper@2.0.so:android.hardware.graphics.mapper@2.1.so:android.hardware.graphics.mapper@3.0.so:android.hardware.graphics.mapper@4.0.so:android.hardware.renderscript@1.0.so:android.hidl.memory.token@1.0.so:android.hidl.memory@1.0-impl.so:android.hidl.memory@1.0.so:android.hidl.safe_union@1.0.so:libRSCpuRef.so:libRSDriver.so:libRS_internal.so:libbase.so:libbcinfo.so:libblas.so:libc++.so:libcompiler_rt.so:libcutils.so:libdmabufheap.so:libgralloctypes.so:libhardware.so:libhidlbase.so:libhidlmemory.so:libion.so:libjsoncpp.so:liblzma.so:libprocessgroup.so:libunwindstack.so:libutils.so:libutilscallstack.so:libz.so
-12-01 04:15:04.935 D/nativeloader( 6268):   com_android_tethering: libandroid_net_connectivity_com_android_net_module_util_jni.so:libcronet.114.0.5735.84.so:libframework-connectivity-jni.so:libframework-connectivity-tiramisu-jni.so:libservice-connectivity.so
-12-01 04:15:05.001 D/nativeloader( 6270): InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libselinux.so:libsync.so:libvndksupport.so:libvulkan.so
-12-01 04:15:05.002 D/nativeloader( 6270): InitVndkspLibrariesProduct: android.hardware.common-V2-ndk.so:android.hardware.common.fmq-V1-ndk.so:android.hardware.graphics.allocator-V2-ndk.so:android.hardware.graphics.common-V4-ndk.so:android.hardware.graphics.common@1.0.so:android.hardware.graphics.common@1.1.so:android.hardware.graphics.common@1.2.so:android.hardware.graphics.composer3-V1-ndk.so:android.hardware.graphics.mapper@2.0.so:android.hardware.graphics.mapper@2.1.so:android.hardware.graphics.mapper@3.0.so:android.hardware.graphics.mapper@4.0.so:android.hardware.renderscript@1.0.so:android.hidl.memory.token@1.0.so:android.hidl.memory@1.0-impl.so:android.hidl.memory@1.0.so:android.hidl.safe_union@1.0.so:libRSCpuRef.so:libRSDriver.so:libRS_internal.so:libbase.so:libbcinfo.so:libblas.so:libc++.so:libcompiler_rt.so:libcutils.so:libdmabufheap.so:libgralloctypes.so:libhardware.so:libhidlbase.so:libhidlmemory.so:libion.so:libjsoncpp.so:liblzma.so:libprocessgroup.so:libunwindstack.so:libutils.so:libutilscallstack.so:libz.so
-12-01 04:15:05.020 D/nativeloader( 6261):   com_android_tethering: libandroid_net_connectivity_com_android_net_module_util_jni.so:libcronet.114.0.5735.84.so:libframework-connectivity-jni.so:libframework-connectivity-tiramisu-jni.so:libservice-connectivity.so
-12-01 04:15:07.834 W/libc    ( 1137): Access denied finding property "ro.vendor.aware_available"
-12-01 04:15:07.880 W/libc    ( 1137): Access denied finding property "ro.vendor.aware_available"
-12-01 04:15:07.925 W/libc    ( 1137): Access denied finding property "ro.vendor.aware_available"
-12-01 04:15:07.937 W/libc    ( 1137): Access denied finding property "ro.vendor.aware_available"
-12-01 04:15:08.017 W/libc    ( 1137): Access denied finding property "ro.vendor.aware_available"
-12-01 04:15:08.028 W/libc    ( 1137): Access denied finding property "ro.vendor.aware_available"
-12-01 04:15:08.039 W/libc    ( 1137): Access denied finding property "ro.vendor.aware_available"
-12-01 04:15:08.054 W/libc    ( 1137): Access denied finding property "ro.vendor.aware_available"
-12-01 04:15:08.066 W/libc    ( 1137): Access denied finding property "ro.vendor.aware_available"
-12-01 04:15:08.110 W/libc    ( 1137): Access denied finding property "ro.vendor.aware_available"
-12-01 04:15:08.164 W/libc    ( 1137): Access denied finding property "ro.vendor.aware_available"
-12-01 04:15:08.171 W/libc    ( 1137): Access denied finding property "ro.vendor.aware_available"
-12-01 04:15:08.743 W/libc    ( 1137): Access denied finding property "ro.vendor.aware_available"
-12-01 04:15:32.604 W/libc    ( 5478): Access denied finding property "ro.hardware.chipname"
-12-01 04:15:32.901 I/SemanticLocation( 5390): 	at libcore.io.IoBridge.open(IoBridge.java:574)
-12-01 04:15:32.901 I/SemanticLocation( 5390): 	at libcore.io.Linux.open(Native Method)
-12-01 04:15:32.901 I/SemanticLocation( 5390): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
-12-01 04:15:32.901 I/SemanticLocation( 5390): 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
-12-01 04:15:32.901 I/SemanticLocation( 5390): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
-12-01 04:15:32.901 I/SemanticLocation( 5390): 	at libcore.io.IoBridge.open(IoBridge.java:560)
-12-01 04:15:32.916 I/SemanticLocation( 5390): 	at libcore.io.IoBridge.open(IoBridge.java:574)
-12-01 04:15:32.916 I/SemanticLocation( 5390): 	at libcore.io.Linux.open(Native Method)
-12-01 04:15:32.916 I/SemanticLocation( 5390): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
-12-01 04:15:32.916 I/SemanticLocation( 5390): 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
-12-01 04:15:32.916 I/SemanticLocation( 5390): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
-12-01 04:15:32.916 I/SemanticLocation( 5390): 	at libcore.io.IoBridge.open(IoBridge.java:560)
-12-01 04:15:32.937 W/libc    ( 2924): Access denied finding property "persist.adb.tls_server.enable"
-12-01 04:15:32.937 W/libc    ( 2924): Access denied finding property "service.adb.tls.port"
-12-01 04:16:18.265 W/libc    ( 2924): Access denied finding property "persist.adb.tls_server.enable"
-12-01 04:16:18.265 W/libc    ( 2924): Access denied finding property "service.adb.tls.port"
-12-01 04:16:33.331 W/libc    ( 2924): Access denied finding property "persist.adb.tls_server.enable"
-12-01 04:16:33.331 W/libc    ( 2924): Access denied finding property "service.adb.tls.port"
+12-01 04:18:57.059 E/RecoverySnapshotStorage(  545): 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+12-01 04:18:57.059 E/RecoverySnapshotStorage(  545): 	at libcore.io.IoBridge.open(IoBridge.java:560)
+12-01 04:18:58.158 W/libc    ( 3245): Access denied finding property "service.adb.tls.port"
+12-01 04:18:59.014 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
+12-01 04:18:59.037 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
+12-01 04:18:59.142 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
+12-01 04:19:00.751 D/nativeloader( 5055): InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libselinux.so:libsync.so:libvndksupport.so:libvulkan.so
+12-01 04:19:00.752 D/nativeloader( 5055): InitVndkspLibrariesProduct: android.hardware.common-V2-ndk.so:android.hardware.common.fmq-V1-ndk.so:android.hardware.graphics.allocator-V2-ndk.so:android.hardware.graphics.common-V4-ndk.so:android.hardware.graphics.common@1.0.so:android.hardware.graphics.common@1.1.so:android.hardware.graphics.common@1.2.so:android.hardware.graphics.composer3-V1-ndk.so:android.hardware.graphics.mapper@2.0.so:android.hardware.graphics.mapper@2.1.so:android.hardware.graphics.mapper@3.0.so:android.hardware.graphics.mapper@4.0.so:android.hardware.renderscript@1.0.so:android.hidl.memory.token@1.0.so:android.hidl.memory@1.0-impl.so:android.hidl.memory@1.0.so:android.hidl.safe_union@1.0.so:libRSCpuRef.so:libRSDriver.so:libRS_internal.so:libbase.so:libbcinfo.so:libblas.so:libc++.so:libcompiler_rt.so:libcutils.so:libdmabufheap.so:libgralloctypes.so:libhardware.so:libhidlbase.so:libhidlmemory.so:libion.so:libjsoncpp.so:liblzma.so:libprocessgroup.so:libunwindstack.so:libutils.so:libutilscallstack.so:libz.so
+12-01 04:19:02.127 W/libc    ( 3245): Access denied finding property "persist.adb.tls_server.enable"
+12-01 04:19:02.127 W/libc    ( 3245): Access denied finding property "service.adb.tls.port"
+12-01 04:19:03.373 D/nativeloader( 5172): InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libselinux.so:libsync.so:libvndksupport.so:libvulkan.so
+12-01 04:19:03.374 D/nativeloader( 5172): InitVndkspLibrariesProduct: android.hardware.common-V2-ndk.so:android.hardware.common.fmq-V1-ndk.so:android.hardware.graphics.allocator-V2-ndk.so:android.hardware.graphics.common-V4-ndk.so:android.hardware.graphics.common@1.0.so:android.hardware.graphics.common@1.1.so:android.hardware.graphics.common@1.2.so:android.hardware.graphics.composer3-V1-ndk.so:android.hardware.graphics.mapper@2.0.so:android.hardware.graphics.mapper@2.1.so:android.hardware.graphics.mapper@3.0.so:android.hardware.graphics.mapper@4.0.so:android.hardware.renderscript@1.0.so:android.hidl.memory.token@1.0.so:android.hidl.memory@1.0-impl.so:android.hidl.memory@1.0.so:android.hidl.safe_union@1.0.so:libRSCpuRef.so:libRSDriver.so:libRS_internal.so:libbase.so:libbcinfo.so:libblas.so:libc++.so:libcompiler_rt.so:libcutils.so:libdmabufheap.so:libgralloctypes.so:libhardware.so:libhidlbase.so:libhidlmemory.so:libion.so:libjsoncpp.so:liblzma.so:libprocessgroup.so:libunwindstack.so:libutils.so:libutilscallstack.so:libz.so
+12-01 04:19:07.473 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
+12-01 04:19:07.598 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
+12-01 04:19:07.599 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
+12-01 04:19:07.664 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
+12-01 04:19:07.689 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
+12-01 04:19:07.689 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
+12-01 04:19:07.734 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
+12-01 04:19:07.751 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
+12-01 04:19:07.860 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
+12-01 04:19:07.861 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
+12-01 04:19:08.576 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
+12-01 04:19:08.576 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
+12-01 04:19:08.605 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
+12-01 04:19:15.422 W/libc    ( 3245): Access denied finding property "persist.adb.tls_server.enable"
+12-01 04:19:15.422 W/libc    ( 3245): Access denied finding property "service.adb.tls.port"
+12-01 04:19:17.735 W/libc    ( 3245): Access denied finding property "persist.adb.tls_server.enable"
+12-01 04:19:17.735 W/libc    ( 3245): Access denied finding property "service.adb.tls.port"
+12-01 04:19:17.987 I/ContentCaptureHelper( 1181): Setting logging level to DEBUG
+12-01 04:19:18.250 I/lowmemorykiller(  153): lmkd data connection established
+12-01 04:19:18.292 I/lowmemorykiller(  153): Using psi monitors for memory pressure detection
+12-01 04:19:18.293 I/lowmemorykiller(  153): Properties reinitilized
+12-01 04:19:18.293 I/lowmemorykiller( 5558): lmkd updated properties successfully
+12-01 04:19:18.293 I/lowmemorykiller(  153): lmkd data connection dropped
+12-01 04:19:18.293 I/lowmemorykiller(  153): closing lmkd data connection
+12-01 04:19:18.796 I/ActivityManager(  545): Process com.google.android.gms (pid 1568) has died: fg  BTOP
+12-01 04:19:18.802 I/ActivityManager(  545): Process com.google.android.gms.persistent (pid 1506) has died: fg  BTOP
+12-01 04:19:18.952 D/nativeloader( 5567): InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libselinux.so:libsync.so:libvndksupport.so:libvulkan.so
+12-01 04:19:18.953 D/nativeloader( 5567): InitVndkspLibrariesProduct: android.hardware.common-V2-ndk.so:android.hardware.common.fmq-V1-ndk.so:android.hardware.graphics.allocator-V2-ndk.so:android.hardware.graphics.common-V4-ndk.so:android.hardware.graphics.common@1.0.so:android.hardware.graphics.common@1.1.so:android.hardware.graphics.common@1.2.so:android.hardware.graphics.composer3-V1-ndk.so:android.hardware.graphics.mapper@2.0.so:android.hardware.graphics.mapper@2.1.so:android.hardware.graphics.mapper@3.0.so:android.hardware.graphics.mapper@4.0.so:android.hardware.renderscript@1.0.so:android.hidl.memory.token@1.0.so:android.hidl.memory@1.0-impl.so:android.hidl.memory@1.0.so:android.hidl.safe_union@1.0.so:libRSCpuRef.so:libRSDriver.so:libRS_internal.so:libbase.so:libbcinfo.so:libblas.so:libc++.so:libcompiler_rt.so:libcutils.so:libdmabufheap.so:libgralloctypes.so:libhardware.so:libhidlbase.so:libhidlmemory.so:libion.so:libjsoncpp.so:liblzma.so:libprocessgroup.so:libunwindstack.so:libutils.so:libutilscallstack.so:libz.so
+12-01 04:19:18.962 D/nativeloader( 5568): InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libselinux.so:libsync.so:libvndksupport.so:libvulkan.so
+12-01 04:19:18.962 D/nativeloader( 5568): InitVndkspLibrariesProduct: android.hardware.common-V2-ndk.so:android.hardware.common.fmq-V1-ndk.so:android.hardware.graphics.allocator-V2-ndk.so:android.hardware.graphics.common-V4-ndk.so:android.hardware.graphics.common@1.0.so:android.hardware.graphics.common@1.1.so:android.hardware.graphics.common@1.2.so:android.hardware.graphics.composer3-V1-ndk.so:android.hardware.graphics.mapper@2.0.so:android.hardware.graphics.mapper@2.1.so:android.hardware.graphics.mapper@3.0.so:android.hardware.graphics.mapper@4.0.so:android.hardware.renderscript@1.0.so:android.hidl.memory.token@1.0.so:android.hidl.memory@1.0-impl.so:android.hidl.memory@1.0.so:android.hidl.safe_union@1.0.so:libRSCpuRef.so:libRSDriver.so:libRS_internal.so:libbase.so:libbcinfo.so:libblas.so:libc++.so:libcompiler_rt.so:libcutils.so:libdmabufheap.so:libgralloctypes.so:libhardware.so:libhidlbase.so:libhidlmemory.so:libion.so:libjsoncpp.so:liblzma.so:libprocessgroup.so:libunwindstack.so:libutils.so:libutilscallstack.so:libz.so
+12-01 04:19:19.458 D/nativeloader( 5678): InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libselinux.so:libsync.so:libvndksupport.so:libvulkan.so
+12-01 04:19:19.458 D/nativeloader( 5678): InitVndkspLibrariesProduct: android.hardware.common-V2-ndk.so:android.hardware.common.fmq-V1-ndk.so:android.hardware.graphics.allocator-V2-ndk.so:android.hardware.graphics.common-V4-ndk.so:android.hardware.graphics.common@1.0.so:android.hardware.graphics.common@1.1.so:android.hardware.graphics.common@1.2.so:android.hardware.graphics.composer3-V1-ndk.so:android.hardware.graphics.mapper@2.0.so:android.hardware.graphics.mapper@2.1.so:android.hardware.graphics.mapper@3.0.so:android.hardware.graphics.mapper@4.0.so:android.hardware.renderscript@1.0.so:android.hidl.memory.token@1.0.so:android.hidl.memory@1.0-impl.so:android.hidl.memory@1.0.so:android.hidl.safe_union@1.0.so:libRSCpuRef.so:libRSDriver.so:libRS_internal.so:libbase.so:libbcinfo.so:libblas.so:libc++.so:libcompiler_rt.so:libcutils.so:libdmabufheap.so:libgralloctypes.so:libhardware.so:libhidlbase.so:libhidlmemory.so:libion.so:libjsoncpp.so:liblzma.so:libprocessgroup.so:libunwindstack.so:libutils.so:libutilscallstack.so:libz.so
+12-01 04:19:20.151 I/ActivityManager(  545): Process com.google.android.gms.ui (pid 4531) has died: fg  SVC 
+12-01 04:19:20.199 I/SemanticLocation( 5567): 	at libcore.io.IoBridge.open(IoBridge.java:574)
+12-01 04:19:20.199 I/SemanticLocation( 5567): 	at libcore.io.Linux.open(Native Method)
+12-01 04:19:20.199 I/SemanticLocation( 5567): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+12-01 04:19:20.199 I/SemanticLocation( 5567): 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+12-01 04:19:20.199 I/SemanticLocation( 5567): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+12-01 04:19:20.199 I/SemanticLocation( 5567): 	at libcore.io.IoBridge.open(IoBridge.java:560)
+12-01 04:19:20.270 W/libc    ( 5678): Access denied finding property "ro.hardware.chipname"
+12-01 04:19:20.389 I/SemanticLocation( 5567): 	at libcore.io.IoBridge.open(IoBridge.java:574)
+12-01 04:19:20.389 I/SemanticLocation( 5567): 	at libcore.io.Linux.open(Native Method)
+12-01 04:19:20.389 I/SemanticLocation( 5567): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+12-01 04:19:20.389 I/SemanticLocation( 5567): 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+12-01 04:19:20.389 I/SemanticLocation( 5567): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+12-01 04:19:20.389 I/SemanticLocation( 5567): 	at libcore.io.IoBridge.open(IoBridge.java:560)
+12-01 04:19:21.103 W/libc    ( 3245): Access denied finding property "persist.adb.tls_server.enable"
+12-01 04:19:21.103 W/libc    ( 3245): Access denied finding property "service.adb.tls.port"
+12-01 04:19:21.259 D/nativeloader( 5851): InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libselinux.so:libsync.so:libvndksupport.so:libvulkan.so
+12-01 04:19:21.259 D/nativeloader( 5851): InitVndkspLibrariesProduct: android.hardware.common-V2-ndk.so:android.hardware.common.fmq-V1-ndk.so:android.hardware.graphics.allocator-V2-ndk.so:android.hardware.graphics.common-V4-ndk.so:android.hardware.graphics.common@1.0.so:android.hardware.graphics.common@1.1.so:android.hardware.graphics.common@1.2.so:android.hardware.graphics.composer3-V1-ndk.so:android.hardware.graphics.mapper@2.0.so:android.hardware.graphics.mapper@2.1.so:android.hardware.graphics.mapper@3.0.so:android.hardware.graphics.mapper@4.0.so:android.hardware.renderscript@1.0.so:android.hidl.memory.token@1.0.so:android.hidl.memory@1.0-impl.so:android.hidl.memory@1.0.so:android.hidl.safe_union@1.0.so:libRSCpuRef.so:libRSDriver.so:libRS_internal.so:libbase.so:libbcinfo.so:libblas.so:libc++.so:libcompiler_rt.so:libcutils.so:libdmabufheap.so:libgralloctypes.so:libhardware.so:libhidlbase.so:libhidlmemory.so:libion.so:libjsoncpp.so:liblzma.so:libprocessgroup.so:libunwindstack.so:libutils.so:libutilscallstack.so:libz.so
+12-01 04:19:22.694 E/RecoverySnapshotStorage(  545): 	at libcore.io.IoBridge.open(IoBridge.java:574)
+12-01 04:19:22.694 E/RecoverySnapshotStorage(  545): 	at libcore.io.Linux.open(Native Method)
+12-01 04:19:22.694 E/RecoverySnapshotStorage(  545): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+12-01 04:19:22.694 E/RecoverySnapshotStorage(  545): 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+12-01 04:19:22.694 E/RecoverySnapshotStorage(  545): 	at libcore.io.IoBridge.open(IoBridge.java:560)
+12-01 04:19:23.053 W/libc    ( 5678): Access denied finding property "ro.hardware.chipname"
+12-01 04:19:23.259 W/libc    ( 3245): Access denied finding property "persist.adb.tls_server.enable"
+12-01 04:19:23.260 W/libc    ( 3245): Access denied finding property "service.adb.tls.port"
+12-01 04:19:23.311 I/SemanticLocation( 5567): 	at libcore.io.IoBridge.open(IoBridge.java:574)
+12-01 04:19:23.311 I/SemanticLocation( 5567): 	at libcore.io.Linux.open(Native Method)
+12-01 04:19:23.311 I/SemanticLocation( 5567): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+12-01 04:19:23.311 I/SemanticLocation( 5567): 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+12-01 04:19:23.311 I/SemanticLocation( 5567): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+12-01 04:19:23.311 I/SemanticLocation( 5567): 	at libcore.io.IoBridge.open(IoBridge.java:560)
+12-01 04:19:23.327 I/SemanticLocation( 5567): 	at libcore.io.IoBridge.open(IoBridge.java:574)
+12-01 04:19:23.327 I/SemanticLocation( 5567): 	at libcore.io.Linux.open(Native Method)
+12-01 04:19:23.327 I/SemanticLocation( 5567): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+12-01 04:19:23.327 I/SemanticLocation( 5567): 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+12-01 04:19:23.327 I/SemanticLocation( 5567): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+12-01 04:19:23.327 I/SemanticLocation( 5567): 	at libcore.io.IoBridge.open(IoBridge.java:560)
+12-01 04:19:23.915 W/libc    ( 3245): Access denied finding property "persist.adb.tls_server.enable"
+12-01 04:19:23.915 W/libc    ( 3245): Access denied finding property "service.adb.tls.port"
+12-01 04:19:29.926 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
+12-01 04:19:29.957 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
+12-01 04:19:29.957 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
+12-01 04:19:29.961 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
+12-01 04:19:29.984 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
+12-01 04:19:29.984 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
+12-01 04:19:29.996 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
+12-01 04:19:30.004 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
+12-01 04:19:30.063 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
+12-01 04:19:30.064 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
+12-01 04:19:30.579 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
+12-01 04:19:30.579 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
+12-01 04:19:30.596 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
+12-01 04:19:43.229 D/StrictMode( 1925): 	at libcore.io.BlockGuardOs.access(BlockGuardOs.java:74)
+12-01 04:19:43.229 D/StrictMode( 1925): 	at libcore.io.ForwardingOs.access(ForwardingOs.java:128)
+12-01 04:19:43.229 D/StrictMode( 1925): 	at libcore.io.BlockGuardOs.access(BlockGuardOs.java:74)
+12-01 04:19:43.229 D/StrictMode( 1925): 	at libcore.io.ForwardingOs.access(ForwardingOs.java:128)
+12-01 04:20:20.675 W/libc    ( 5678): Access denied finding property "ro.hardware.chipname"
+12-01 04:20:20.739 W/libc    ( 3245): Access denied finding property "persist.adb.tls_server.enable"
+12-01 04:20:20.739 W/libc    ( 3245): Access denied finding property "service.adb.tls.port"
+12-01 04:20:20.884 I/SemanticLocation( 5567): 	at libcore.io.IoBridge.open(IoBridge.java:574)
+12-01 04:20:20.884 I/SemanticLocation( 5567): 	at libcore.io.Linux.open(Native Method)
+12-01 04:20:20.884 I/SemanticLocation( 5567): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+12-01 04:20:20.884 I/SemanticLocation( 5567): 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+12-01 04:20:20.884 I/SemanticLocation( 5567): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+12-01 04:20:20.884 I/SemanticLocation( 5567): 	at libcore.io.IoBridge.open(IoBridge.java:560)
+12-01 04:20:20.888 I/SemanticLocation( 5567): 	at libcore.io.IoBridge.open(IoBridge.java:574)
+12-01 04:20:20.888 I/SemanticLocation( 5567): 	at libcore.io.Linux.open(Native Method)
+12-01 04:20:20.888 I/SemanticLocation( 5567): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+12-01 04:20:20.888 I/SemanticLocation( 5567): 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+12-01 04:20:20.888 I/SemanticLocation( 5567): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+12-01 04:20:20.888 I/SemanticLocation( 5567): 	at libcore.io.IoBridge.open(IoBridge.java:560)
+12-01 04:21:21.321 W/libc    ( 3245): Access denied finding property "persist.adb.tls_server.enable"
+12-01 04:21:21.321 W/libc    ( 3245): Access denied finding property "service.adb.tls.port"
+12-01 04:21:21.560 W/libc    ( 3245): Access denied finding property "persist.adb.tls_server.enable"
+12-01 04:21:21.560 W/libc    ( 3245): Access denied finding property "service.adb.tls.port"
