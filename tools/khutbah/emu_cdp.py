@@ -39,7 +39,12 @@ for _ in range(60):
     time.sleep(2)
 P('llm', ev("window.BasirahLlm ? BasirahLlm.llmState() : 'absent'"))
 P('asr', ev("window.BasirahAsr ? BasirahAsr.asrState() : 'absent'"))
-ev(f"(()=>{{const s=document.getElementById('lang'); if(s){{s.value='{LANG}'; s.dispatchEvent(new Event('change'));}} document.body.dataset.mode='trad'; return 1}})()")
+P('lang avant', ev("document.getElementById('lang')?.value"))
+P('choix', ev(f"(()=>{{const b=document.querySelector('#fr button[data-v^=\"{LANG}\"]')||document.querySelector('#fr button'); if(b) b.click(); return b?b.dataset.v||b.textContent:'aucun bouton'}})()"))
+time.sleep(1.5)
+P('lang après', ev("document.getElementById('lang')?.value"))
+ev("(()=>{const t=[...document.querySelectorAll('#tabs button, nav button')].find(x=>/Khutbah|trad/i.test(x.textContent+(x.dataset.m||''))); t&&t.click(); return 1})()")
+time.sleep(1)
 t0 = time.time()
 P('start', ev("window.__khTest('khutbah3min.wav').then(()=>'ok').catch(e=>'ERR '+e)"))
 seen = {}; mem = []
