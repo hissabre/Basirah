@@ -1,117 +1,45 @@
-pid 2652
-pid 2652 sockets []
+pid 2650
+pid 2650 sockets ['webview_devtools_remote_2650']
 page https://appassets.androidplatform.net/assets/www/app.html?phone=1
-llm {"state":"ready","size":730893248,"model":"fast","lastMs":0,"free":6879580160}
+llm {"state":"ready","size":730893248,"model":"fast","lastMs":0,"free":6879399936}
 asr {"state":"idle","rtf":0}
 start ok
-[  5s] stats {"nDone": 0, "msAvg": 0, "pending": 0} lastMs=0 llm=ready asr={"state":"listening","rtf":0} mem: TOTAL PSS:   326598            TOTAL RSS:   489616      TOTAL SWAP (KB):        
-[ 10s] stats {"nDone": 0, "msAvg": 0, "pending": 1} lastMs=0 llm=ready asr={"state":"listening","rtf":0.04639534958847738} mem: TOTAL PSS:   312847            TOTAL RSS:   471964      TOTAL SWAP (KB):        
-[ 16s] stats {"nDone": 0, "msAvg": 0, "pending": 3} lastMs=0 llm=ready asr={"state":"listening","rtf":0.04506058233471074} mem: TOTAL PSS:   314112            TOTAL RSS:   473244      TOTAL SWAP (KB):        
-[ 21s] stats {"nDone": 0, "msAvg": 0, "pending": 3} lastMs=0 llm=ready asr={"state":"listening","rtf":0.04506058233471074} mem: TOTAL PSS:   319378            TOTAL RSS:   478508      TOTAL SWAP (KB):        
-[ 26s] stats {"nDone": 0, "msAvg": 0, "pending": 5} lastMs=0 llm=ready asr={"state":"listening","rtf":0.044136133943329395} mem: TOTAL PSS:   319122            TOTAL RSS:   478248      TOTAL SWAP (KB):        
-[ 31s] stats {"nDone": 0, "msAvg": 0, "pending": 5} lastMs=0 llm=ready asr={"state":"listening","rtf":0.044136133943329395} mem: TOTAL PSS:   318810            TOTAL RSS:   477936      TOTAL SWAP (KB):        
-[ 36s] stats {"nDone": 0, "msAvg": 0, "pending": 5} lastMs=0 llm=ready asr={"state":"listening","rtf":0.04326521225614929} mem: TOTAL PSS:   319636            TOTAL RSS:   478772      TOTAL SWAP (KB):        
-[ 41s] stats {"nDone": 0, "msAvg": 0, "pending": 6} lastMs=0 llm=ready asr={"state":"listening","rtf":0.04339233219417476} mem: TOTAL PSS:   318104            TOTAL RSS:   477236      TOTAL SWAP (KB):        
-[ 46s] stats {"nDone": 0, "msAvg": 0, "pending": 5} lastMs=0 llm=ready asr={"state":"listening","rtf":0.043543185826513904} mem: TOTAL PSS:   319432            TOTAL RSS:   478572      TOTAL SWAP (KB):        
-[ 51s] stats {"nDone": 0, "msAvg": 0, "pending": 5} lastMs=0 llm=ready asr={"state":"listening","rtf":0.04366827387692307} mem: TOTAL PSS:   318088            TOTAL RSS:   477216      TOTAL SWAP (KB):        
-[ 56s] stats {"nDone": 0, "msAvg": 0, "pending": 5} lastMs=0 llm=ready asr={"state":"listening","rtf":0.04396069935653699} mem: TOTAL PSS:   318072            TOTAL RSS:   477200      TOTAL SWAP (KB):        
-[ 61s] stats {"nDone": 0, "msAvg": 0, "pending": 5} lastMs=0 llm=ready asr={"state":"listening","rtf":0.04396069935653699} mem: TOTAL PSS:   318286            TOTAL RSS:   477428      TOTAL SWAP (KB):        
-[ 66s] stats {"nDone": 0, "msAvg": 0, "pending": 5} lastMs=0 llm=ready asr={"state":"listening","rtf":0.0436729510310559} mem: TOTAL PSS:   322570            TOTAL RSS:   481716      TOTAL SWAP (KB):        
-[ 71s] stats {"nDone": 0, "msAvg": 0, "pending": 5} lastMs=0 llm=ready asr={"state":"listening","rtf":0.043928855922002887} mem: TOTAL PSS:   320504            TOTAL RSS:   479636      TOTAL SWAP (KB):        
-[ 76s] stats {"nDone": 0, "msAvg": 0, "pending": 6} lastMs=0 llm=ready asr={"state":"listening","rtf":0.0442951432049161} mem: TOTAL PSS:   320458            TOTAL RSS:   479604      TOTAL SWAP (KB):        
-[ 81s] stats {"nDone": 0, "msAvg": 0, "pending": 6} lastMs=0 llm=ready asr={"state":"listening","rtf":0.04450830231864096} mem: TOTAL PSS:   320604            TOTAL RSS:   479736      TOTAL SWAP (KB):        
-[ 87s] stats {"nDone": 0, "msAvg": 0, "pending": 7} lastMs=0 llm=ready asr={"state":"listening","rtf":0.04500752919511691} mem: TOTAL PSS:   321642            TOTAL RSS:   480788      TOTAL SWAP (KB):        
-[ 92s] stats {"nDone": 0, "msAvg": 0, "pending": 8} lastMs=0 llm=ready asr={"state":"listening","rtf":0.044831672612085774} mem: TOTAL PSS:   321868            TOTAL RSS:   481000      TOTAL SWAP (KB):        
-[ 97s] stats {"nDone": 0, "msAvg": 0, "pending": 9} lastMs=0 llm=ready asr={"state":"listening","rtf":0.045019989435069706} mem: TOTAL PSS:   321406            TOTAL RSS:   480552      TOTAL SWAP (KB):        
-[102s] stats {"nDone": 0, "msAvg": 0, "pending": 10} lastMs=0 llm=ready asr={"state":"listening","rtf":0.045153397562650195} mem: TOTAL PSS:   322176            TOTAL RSS:   481320      TOTAL SWAP (KB):        
-[107s] stats {"nDone": 0, "msAvg": 0, "pending": 11} lastMs=0 llm=ready asr={"state":"listening","rtf":0.044941827501224094} mem: TOTAL PSS:   322048            TOTAL RSS:   481192      TOTAL SWAP (KB):        
-[112s] stats {"nDone": 0, "msAvg": 0, "pending": 11} lastMs=0 llm=ready asr={"state":"listening","rtf":0.04522934001561281} mem: TOTAL PSS:   321540            TOTAL RSS:   480672      TOTAL SWAP (KB):        
-[117s] stats {"nDone": 0, "msAvg": 0, "pending": 13} lastMs=0 llm=ready asr={"state":"listening","rtf":0.045229944227642274} mem: TOTAL PSS:   321904            TOTAL RSS:   481036      TOTAL SWAP (KB):        
-[122s] stats {"nDone": 0, "msAvg": 0, "pending": 14} lastMs=0 llm=ready asr={"state":"listening","rtf":0.04513403134264538} mem: TOTAL PSS:   322904            TOTAL RSS:   482080      TOTAL SWAP (KB):        
-[127s] stats {"nDone": 0, "msAvg": 0, "pending": 14} lastMs=0 llm=ready asr={"state":"listening","rtf":0.0450883298497451} mem: TOTAL PSS:   322172            TOTAL RSS:   481356      TOTAL SWAP (KB):        
-[132s] stats {"nDone": 0, "msAvg": 0, "pending": 15} lastMs=0 llm=ready asr={"state":"listening","rtf":0.045189043084832896} mem: TOTAL PSS:   322002            TOTAL RSS:   481188      TOTAL SWAP (KB):        
-[137s] stats {"nDone": 0, "msAvg": 0, "pending": 15} lastMs=0 llm=ready asr={"state":"listening","rtf":0.045224228408262436} mem: TOTAL PSS:   322730            TOTAL RSS:   481916      TOTAL SWAP (KB):        
-[142s] stats {"nDone": 0, "msAvg": 0, "pending": 15} lastMs=0 llm=ready asr={"state":"listening","rtf":0.04511854221441122} mem: TOTAL PSS:   322386            TOTAL RSS:   481572      TOTAL SWAP (KB):        
-[147s] stats {"nDone": 0, "msAvg": 0, "pending": 16} lastMs=0 llm=ready asr={"state":"listening","rtf":0.0451316034025828} mem: TOTAL PSS:   322580            TOTAL RSS:   481768      TOTAL SWAP (KB):        
-[152s] stats {"nDone": 0, "msAvg": 0, "pending": 16} lastMs=0 llm=ready asr={"state":"listening","rtf":0.045116363391684886} mem: TOTAL PSS:   322276            TOTAL RSS:   481448      TOTAL SWAP (KB):        
-[157s] stats {"nDone": 0, "msAvg": 0, "pending": 17} lastMs=0 llm=ready asr={"state":"listening","rtf":0.045154925884210516} mem: TOTAL PSS:   321996            TOTAL RSS:   481168      TOTAL SWAP (KB):        
-[163s] stats {"nDone": 0, "msAvg": 0, "pending": 17} lastMs=0 llm=ready asr={"state":"listening","rtf":0.0451987184088152} mem: TOTAL PSS:   322192            TOTAL RSS:   481364      TOTAL SWAP (KB):        
-[168s] stats {"nDone": 0, "msAvg": 0, "pending": 18} lastMs=0 llm=ready asr={"state":"listening","rtf":0.04531136959296143} mem: TOTAL PSS:   323118            TOTAL RSS:   482304      TOTAL SWAP (KB):        
-[173s] stats {"nDone": 0, "msAvg": 0, "pending": 18} lastMs=0 llm=ready asr={"state":"listening","rtf":0.045465258090385895} mem: TOTAL PSS:   322074            TOTAL RSS:   481256      TOTAL SWAP (KB):        
-[178s] stats {"nDone": 0, "msAvg": 0, "pending": 18} lastMs=0 llm=ready asr={"state":"listening","rtf":0.045295215568534414} mem: TOTAL PSS:   322964            TOTAL RSS:   482136      TOTAL SWAP (KB):        
-[183s] stats {"nDone": 0, "msAvg": 0, "pending": 19} lastMs=0 llm=ready asr={"state":"listening","rtf":0.04543152196191981} mem: TOTAL PSS:   323326            TOTAL RSS:   482508      TOTAL SWAP (KB):        
-[188s] stats {"nDone": 0, "msAvg": 0, "pending": 19} lastMs=0 llm=ready asr={"state":"listening","rtf":0.04544152635415784} mem: TOTAL PSS:   323322            TOTAL RSS:   482508      TOTAL SWAP (KB):        
-[193s] stats {"nDone": 0, "msAvg": 0, "pending": 19} lastMs=0 llm=ready asr={"state":"ready","rtf":0.04547222356130109} mem: TOTAL PSS:   322120            TOTAL RSS:   481292      TOTAL SWAP (KB):        
-[198s] stats {"nDone": 0, "msAvg": 0, "pending": 19} lastMs=0 llm=ready asr={"state":"ready","rtf":0.04547222356130109} mem: TOTAL PSS:   315676            TOTAL RSS:   474848      TOTAL SWAP (KB):        
-[203s] stats {"nDone": 0, "msAvg": 0, "pending": 19} lastMs=0 llm=ready asr={"state":"ready","rtf":0.04547222356130109} mem: TOTAL PSS:   315676            TOTAL RSS:   474848      TOTAL SWAP (KB):        
-[208s] stats {"nDone": 0, "msAvg": 0, "pending": 19} lastMs=0 llm=ready asr={"state":"ready","rtf":0.04547222356130109} mem: TOTAL PSS:   315680            TOTAL RSS:   474852      TOTAL SWAP (KB):        
-[213s] stats {"nDone": 0, "msAvg": 0, "pending": 19} lastMs=0 llm=ready asr={"state":"ready","rtf":0.04547222356130109} mem: TOTAL PSS:   315676            TOTAL RSS:   474848      TOTAL SWAP (KB):        
-[218s] stats {"nDone": 0, "msAvg": 0, "pending": 19} lastMs=0 llm=ready asr={"state":"ready","rtf":0.04547222356130109} mem: TOTAL PSS:   315676            TOTAL RSS:   474848      TOTAL SWAP (KB):        
-[223s] stats {"nDone": 0, "msAvg": 0, "pending": 19} lastMs=0 llm=ready asr={"state":"ready","rtf":0.04547222356130109} mem: TOTAL PSS:   315680            TOTAL RSS:   474852      TOTAL SWAP (KB):        
-[228s] stats {"nDone": 0, "msAvg": 0, "pending": 19} lastMs=0 llm=ready asr={"state":"ready","rtf":0.04547222356130109} mem: TOTAL PSS:   315676            TOTAL RSS:   474848      TOTAL SWAP (KB):        
-[234s] stats {"nDone": 0, "msAvg": 0, "pending": 19} lastMs=0 llm=ready asr={"state":"ready","rtf":0.04547222356130109} mem: TOTAL PSS:   315672            TOTAL RSS:   474844      TOTAL SWAP (KB):        
-[239s] stats {"nDone": 0, "msAvg": 0, "pending": 19} lastMs=0 llm=ready asr={"state":"ready","rtf":0.04547222356130109} mem: TOTAL PSS:   315668            TOTAL RSS:   474840      TOTAL SWAP (KB):        
-[244s] stats {"nDone": 0, "msAvg": 0, "pending": 19} lastMs=0 llm=ready asr={"state":"ready","rtf":0.04547222356130109} mem: TOTAL PSS:   315668            TOTAL RSS:   474840      TOTAL SWAP (KB):        
-[249s] stats {"nDone": 0, "msAvg": 0, "pending": 19} lastMs=0 llm=ready asr={"state":"ready","rtf":0.04547222356130109} mem: TOTAL PSS:   315672            TOTAL RSS:   474844      TOTAL SWAP (KB):        
-[254s] stats {"nDone": 0, "msAvg": 0, "pending": 19} lastMs=0 llm=ready asr={"state":"ready","rtf":0.04547222356130109} mem: TOTAL PSS:   315668            TOTAL RSS:   474840      TOTAL SWAP (KB):        
-[259s] stats {"nDone": 0, "msAvg": 0, "pending": 19} lastMs=0 llm=ready asr={"state":"ready","rtf":0.04547222356130109} mem: TOTAL PSS:   315668            TOTAL RSS:   474840      TOTAL SWAP (KB):        
-[264s] stats {"nDone": 0, "msAvg": 0, "pending": 19} lastMs=0 llm=ready asr={"state":"ready","rtf":0.04547222356130109} mem: TOTAL PSS:   315672            TOTAL RSS:   474844      TOTAL SWAP (KB):        
-
-=== CARTES FINALES ===
-tr | ونعوذ بالله من شرور أنفسنا ومن سيئات أعمالنا |  | 
-tr | من يهده الله فلا مضل له |  | 
-tr | ومن يُضلِل فلا هاديَ له |  | 
-tr | وأشهد أن لا إله إلا الله وحده لا شريك له |  | 
-tr | وأشهد أن محمدًا عبده ورسوله |  | 
-q | يَا أَيُّهَا الَّذِينَ آمَنُوا اتَّقُوا اللَّهَ حَقَّ تُقَاتِهِ ولا تموتن إلا وأنتم مسلمون |  | 
-q | يَا أَيُّهَا النَّاسُ اتَّقُوا رَبَّكُمْ الَّذِي خَلَقَكُمْ مِنْ نَفْسٍ وَاحِدَةٍ وخلقَ منها زوجَها وبثَّ منهما رجالًا واتقوا الله الذي تساءل |  | 
-q | يَا أَيُّهَا الَّذِينَ آمَنُوا اتَّقُوا اللَّهَ وَقُولُوا قَوْلًا سَدِيدًا يصلح لكم أعمالكم ويغفر لكم |  | 
-tr | أما بعد فيا أيها الناس |  | 
-tr | للبشر ولعٌ فِطريٌّ بتلمُّس الأخبار وقبول الشائعات |  | 
-tr | واصطيادها في الهواء قبل وقوعها |  | 
-tr | في حين أنهم قد اعتادوا الكسل المُفرِط |  | 
-tr | عن التثبت والأناة والتُّؤَدَة والتبيُّن |  | 
-tr | هكذا معظمُ الناس إلا من رحم الله وقليلٌ ما هم ولقد صدقَ الله |  | 
-q | خلق الإنسان من عجل |  | 
-q | وَكَانَ الْإِنْسَانُ عَجُولًا |  | 
-tr | إن من المُقرِّر عقلاً وشرعًا إن من المُقرَّر عقلاً وشرعًا أن الحوادث المُستحكِمة |  | 
-tr | لأخبار العامة أن الحوادث المستحكمة والأخبار العامة التي تتعلَّق بأساسات الأمة ليس لها إلا التثبُّتُ الدقيقُ والتأنيِّي |  | 
-tr | ونبذُ العجلة من تصديقِها إلى إيقاعِها حتى يجتِعَ فيها شُروطُها وتنتفِي عنها موانِعُها |  | 
-tr | من خلال نفسٍ مُتَّئِدةٍ نبيلةٍ تُحسِن التصرف في الأزمات بعيدًا عن الهَزل بعيدًا عن الهزل والاستِخفاف |  | 
-tr | بالحقوق والذِّمم والأعراض لأن من الناس من يجعل من العجلة في تلقي الأخبار والشائعات |  | 
-tr | وإيقاعها على خلاف حقيقتها ستارًا ستارًا يوارون به ستارًا يوارون به تفريطهم المعيب وضِيقَ عطَنِهم الذّميم |  | 
-
-=== LOGCAT (erreurs / plantages) ===
-12-01 04:40:12.976 V/SplashScreenExceptionList(  532): SplashScreen checking exception for package app.basirah.glasses.phone (target sdk:34) -> false
-12-01 04:40:12.977 I/ActivityTaskManager(  532): Add Task{1b27361 #8 type=standard A=10141:app.basirah.glasses.phone} to hidden list because adding Task{d49b384 #9 type=standard A=10141:app.basirah.glasses.phone}
-12-01 04:40:12.978 I/ActivityTaskManager(  532): START u0 {flg=0x10000000 cmp=app.basirah.glasses.phone/app.basirah.glasses.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
-12-01 04:40:12.988 I/ActivityManager(  532): Start proc 2652:app.basirah.glasses.phone/u0a141 for next-top-activity {app.basirah.glasses.phone/app.basirah.glasses.MainActivity}
-12-01 04:40:12.999 D/CoreBackPreview(  532): Window{57083f0 u0 Splash Screen app.basirah.glasses.phone}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@ca5b08f, mPriority=0, mIsAnimationCallback=false}
-12-01 04:40:13.106 V/GraphicsEnvironment( 2652): ANGLE GameManagerService for app.basirah.glasses.phone: false
-12-01 04:40:13.106 V/GraphicsEnvironment( 2652): app.basirah.glasses.phone is not listed in per-application setting
-12-01 04:40:13.303 V/WindowManager(  532): Sent Transition #6 createdAt=12-01 04:40:12.875 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=app.basirah.glasses.phone/app.basirah.glasses.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{app.basirah.glasses.phone/app.basirah.glasses.MainActivity} numActivities=0 lastActiveTime=25563 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{8d946b8 Task{1b27361 #8 type=standard A=10141:app.basirah.glasses.phone}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
-12-01 04:40:13.303 V/WindowManager(  532):     info={id=6 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{fb92287 Task{d49b384 #9 type=standard A=10141:app.basirah.glasses.phone}}} m=OPEN f=MOVE_TO_TOP leash=Surface(name=Task=9)/@0x9bce108 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{8d946b8 Task{1b27361 #8 type=standard A=10141:app.basirah.glasses.phone}}} m=CLOSE f=NONE leash=Surface(name=Task=8)/@0x827a32a sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
-12-01 04:40:13.303 W/WindowManager(  532): Failed to deliver inset control state change to w=Window{5d9b467 u0 app.basirah.glasses.phone/app.basirah.glasses.MainActivity EXITING}
-12-01 04:40:13.308 W/WindowManager(  532): Failed to deliver inset control state change to w=Window{5d9b467 u0 app.basirah.glasses.phone/app.basirah.glasses.MainActivity EXITING}
-12-01 04:40:13.330 W/WindowManager(  532): Exception thrown during dispatchAppVisibility Window{5d9b467 u0 app.basirah.glasses.phone/app.basirah.glasses.MainActivity EXITING}
-12-01 04:40:13.358 I/cr_VariationsUtils( 2652): Failed reading seed file "/data/user/0/app.basirah.glasses.phone/app_webview/variations_seed_new"
-12-01 04:40:13.358 I/cr_VariationsUtils( 2652): Failed reading seed file "/data/user/0/app.basirah.glasses.phone/app_webview/variations_seed"
-12-01 04:40:13.378 I/ActivityManager(  532): Start proc 2694:com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {app.basirah.glasses.phone/org.chromium.content.app.SandboxedProcessService0:0}
-12-01 04:40:13.392 E/chromium( 2652): [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/app.basirah.glasses.phone/cache/WebView/Default/HTTP Cache/Code Cache/webui_js: No such file or directory (2)
-12-01 04:40:13.393 E/chromium( 2652): [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/app.basirah.glasses.phone/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
-12-01 04:40:13.393 E/chromium( 2652): [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
-12-01 04:40:13.393 E/chromium( 2652): [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
-12-01 04:40:13.399 D/ConnectivityService(  532): requestNetwork for uid/pid:10141/2652 activeRequest: null callbackRequest: 56 [NetworkRequest [ REQUEST id=57, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: app.basirah.glasses.phone UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
-12-01 04:40:13.400 D/WifiNetworkFactory(  532): got request NetworkRequest [ REQUEST id=57, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: app.basirah.glasses.phone UnderlyingNetworks: Null] ]
-12-01 04:40:13.400 D/UntrustedWifiNetworkFactory(  532): got request NetworkRequest [ REQUEST id=57, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: app.basirah.glasses.phone UnderlyingNetworks: Null] ]
-12-01 04:40:13.400 D/OemPaidWifiNetworkFactory(  532): got request NetworkRequest [ REQUEST id=57, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: app.basirah.glasses.phone UnderlyingNetworks: Null] ]
-12-01 04:40:13.400 D/MultiInternetWifiNetworkFactory(  532): got request NetworkRequest [ REQUEST id=57, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: app.basirah.glasses.phone UnderlyingNetworks: Null] ]
-12-01 04:40:13.400 I/cr_WebViewApkApp( 2694): Launched version=113.0.5672.136 minSdkVersion=1 isBundle=false processName=com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
-12-01 04:40:13.519 D/CoreBackPreview(  532): Window{31195c2 u0 app.basirah.glasses.phone/app.basirah.glasses.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@1406941, mPriority=0, mIsAnimationCallback=false}
-12-01 04:40:13.589 W/chromium( 2652): [WARNING:display_webview.cc(32)] WebView overlays are enabled!
-12-01 04:40:13.651 I/ActivityTaskManager(  532): Displayed app.basirah.glasses.phone/app.basirah.glasses.MainActivity for user 0: +680ms
-12-01 04:40:13.671 D/CoreBackPreview(  532): Window{57083f0 u0 Splash Screen app.basirah.glasses.phone EXITING}: Setting back callback null
-12-01 04:40:13.671 W/InputManager-JNI(  532): Input channel object '57083f0 Splash Screen app.basirah.glasses.phone (client)' was disposed without first being removed with the input manager!
-12-01 04:40:13.673 I/ImeTracker(  532): app.basirah.glasses.phone:5d699d02: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
-12-01 04:40:13.673 I/ImeTracker(  532): app.basirah.glasses.phone:5d699d02: onCancelled at PHASE_SERVER_SHOULD_HIDE
-12-01 04:40:19.797 I/chromium( 2652): [INFO:CONSOLE(1360)] "index Coran 492 ms", source: https://appassets.androidplatform.net/assets/www/app.html?phone=1 (1360)
+[  5s] stats {"nDone": 0, "msAvg": 0, "pending": 1} lastMs=0 llm=ready asr={"state":"listening","rtf":0.029269249841269843} mem: TOTAL PSS:   333093            TOTAL RSS:   495944      TOTAL SWAP (KB):        
+[ 10s] stats {"nDone": 0, "msAvg": 0, "pending": 1} lastMs=0 llm=ready asr={"state":"listening","rtf":0.030056202469135804} mem: TOTAL PSS:   312965            TOTAL RSS:   471960      TOTAL SWAP (KB):        
+[ 16s] stats {"nDone": 0, "msAvg": 0, "pending": 3} lastMs=0 llm=ready asr={"state":"listening","rtf":0.030344940392561984} mem: TOTAL PSS:   315026            TOTAL RSS:   474032      TOTAL SWAP (KB):        
+[ 21s] stats {"nDone": 0, "msAvg": 0, "pending": 4} lastMs=0 llm=ready asr={"state":"listening","rtf":0.02972347468634686} mem: TOTAL PSS:   320402            TOTAL RSS:   479408      TOTAL SWAP (KB):        
+[ 26s] stats {"nDone": 0, "msAvg": 0, "pending": 5} lastMs=0 llm=ready asr={"state":"listening","rtf":0.029298901534828805} mem: TOTAL PSS:   319358            TOTAL RSS:   478364      TOTAL SWAP (KB):        
+[ 31s] stats {"nDone": 0, "msAvg": 0, "pending": 5} lastMs=0 llm=ready asr={"state":"listening","rtf":0.028955979284009548} mem: TOTAL PSS:   320812            TOTAL RSS:   479820      TOTAL SWAP (KB):        
+[ 36s] stats {"nDone": 0, "msAvg": 0, "pending": 5} lastMs=0 llm=ready asr={"state":"listening","rtf":0.029012699618320613} mem: TOTAL PSS:   319520            TOTAL RSS:   478524      TOTAL SWAP (KB):        
+[ 41s] stats {"nDone": 0, "msAvg": 0, "pending": 5} lastMs=0 llm=ready asr={"state":"listening","rtf":0.02993063313464235} mem: TOTAL PSS:   320318            TOTAL RSS:   479332      TOTAL SWAP (KB):        
+[ 46s] stats {"nDone": 0, "msAvg": 0, "pending": 5} lastMs=0 llm=ready asr={"state":"listening","rtf":0.030018177446808503} mem: TOTAL PSS:   318729            TOTAL RSS:   477732      TOTAL SWAP (KB):        
+[ 51s] stats {"nDone": 0, "msAvg": 0, "pending": 5} lastMs=0 llm=ready asr={"state":"listening","rtf":0.030138289587598708} mem: TOTAL PSS:   319271            TOTAL RSS:   478288      TOTAL SWAP (KB):        
+[ 56s] stats {"nDone": 0, "msAvg": 0, "pending": 5} lastMs=0 llm=ready asr={"state":"listening","rtf":0.030138289587598708} mem: TOTAL PSS:   318333            TOTAL RSS:   477336      TOTAL SWAP (KB):        
+[ 61s] stats {"nDone": 0, "msAvg": 0, "pending": 5} lastMs=0 llm=ready asr={"state":"listening","rtf":0.030138289587598708} mem: TOTAL PSS:   319755            TOTAL RSS:   478764      TOTAL SWAP (KB):        
+[ 66s] stats {"nDone": 0, "msAvg": 0, "pending": 5} lastMs=0 llm=ready asr={"state":"listening","rtf":0.02980702822360248} mem: TOTAL PSS:   323119            TOTAL RSS:   482128      TOTAL SWAP (KB):        
+[ 71s] stats {"nDone": 0, "msAvg": 0, "pending": 5} lastMs=0 llm=ready asr={"state":"listening","rtf":0.03014241160327395} mem: TOTAL PSS:   320781            TOTAL RSS:   479780      TOTAL SWAP (KB):        
+[ 76s] stats {"nDone": 0, "msAvg": 0, "pending": 6} lastMs=0 llm=ready asr={"state":"listening","rtf":0.030446458884297523} mem: TOTAL PSS:   321363            TOTAL RSS:   480376      TOTAL SWAP (KB):        
+[ 81s] stats {"nDone": 0, "msAvg": 0, "pending": 7} lastMs=0 llm=ready asr={"state":"listening","rtf":0.03040688577083792} mem: TOTAL PSS:   321375            TOTAL RSS:   480388      TOTAL SWAP (KB):        
+[ 86s] stats {"nDone": 0, "msAvg": 0, "pending": 7} lastMs=0 llm=ready asr={"state":"listening","rtf":0.030560764494103047} mem: TOTAL PSS:   321725            TOTAL RSS:   480724      TOTAL SWAP (KB):        
+[ 91s] stats {"nDone": 0, "msAvg": 0, "pending": 9} lastMs=0 llm=ready asr={"state":"listening","rtf":0.03052872486208865} mem: TOTAL PSS:   322859            TOTAL RSS:   481872      TOTAL SWAP (KB):        
+[ 96s] stats {"nDone": 0, "msAvg": 0, "pending": 10} lastMs=0 llm=ready asr={"state":"listening","rtf":0.03065913624752654} mem: TOTAL PSS:   322013            TOTAL RSS:   481024      TOTAL SWAP (KB):        
+[101s] stats {"nDone": 0, "msAvg": 0, "pending": 10} lastMs=0 llm=ready asr={"state":"listening","rtf":0.030562237916237564} mem: TOTAL PSS:   322569            TOTAL RSS:   481568      TOTAL SWAP (KB):        
+[106s] stats {"nDone": 0, "msAvg": 0, "pending": 11} lastMs=0 llm=ready asr={"state":"listening","rtf":0.030570294160816854} mem: TOTAL PSS:   323143            TOTAL RSS:   482152      TOTAL SWAP (KB):        
+[111s] stats {"nDone": 0, "msAvg": 0, "pending": 12} lastMs=0 llm=ready asr={"state":"listening","rtf":0.0306186727728793} mem: TOTAL PSS:   322337            TOTAL RSS:   481348      TOTAL SWAP (KB):        
+[117s] stats {"nDone": 0, "msAvg": 0, "pending": 13} lastMs=0 llm=ready asr={"state":"listening","rtf":0.030580804065040653} mem: TOTAL PSS:   322717            TOTAL RSS:   481728      TOTAL SWAP (KB):        
+[122s] stats {"nDone": 0, "msAvg": 0, "pending": 14} lastMs=0 llm=ready asr={"state":"listening","rtf":0.030483824521810924} mem: TOTAL PSS:   323555            TOTAL RSS:   482608      TOTAL SWAP (KB):        
+[127s] stats {"nDone": 0, "msAvg": 0, "pending": 15} lastMs=0 llm=ready asr={"state":"listening","rtf":0.03049289634066078} mem: TOTAL PSS:   322629            TOTAL RSS:   481680      TOTAL SWAP (KB):        
+[132s] stats {"nDone": 0, "msAvg": 0, "pending": 15} lastMs=0 llm=ready asr={"state":"listening","rtf":0.030478781685350793} mem: TOTAL PSS:   322759            TOTAL RSS:   481812      TOTAL SWAP (KB):        
+[137s] stats {"nDone": 0, "msAvg": 0, "pending": 15} lastMs=0 llm=ready asr={"state":"listening","rtf":0.030398391737545553} mem: TOTAL PSS:   323217            TOTAL RSS:   482288      TOTAL SWAP (KB):        
+[142s] stats {"nDone": 0, "msAvg": 0, "pending": 16} lastMs=0 llm=ready asr={"state":"listening","rtf":0.03034677698449432} mem: TOTAL PSS:   323629            TOTAL RSS:   482712      TOTAL SWAP (KB):        
+[147s] stats {"nDone": 0, "msAvg": 0, "pending": 16} lastMs=0 llm=ready asr={"state":"listening","rtf":0.03030953647389106} mem: TOTAL PSS:   324349            TOTAL RSS:   483432      TOTAL SWAP (KB):        
+[152s] stats {"nDone": 0, "msAvg": 0, "pending": 16} lastMs=0 llm=ready asr={"state":"listening","rtf":0.030398973656086344} mem: TOTAL PSS:   322941            TOTAL RSS:   482012      TOTAL SWAP (KB):        
+[157s] stats {"nDone": 0, "msAvg": 0, "pending": 17} lastMs=0 llm=ready asr={"state":"listening","rtf":0.030438775905105717} mem: TOTAL PSS:   322921            TOTAL RSS:   481992      TOTAL SWAP (KB):        
+[162s] stats {"nDone": 0, "msAvg": 0, "pending": 17} lastMs=0 llm=ready asr={"state":"listening","rtf":0.030508607575002487} mem: TOTAL PSS:   322997            TOTAL RSS:   482068      TOTAL SWAP (KB):        
+[167s] stats {"nDone": 0, "msAvg": 0, "pending": 18} lastMs=0 llm=ready asr={"state":"listening","rtf":0.03065605781190385} mem: TOTAL PSS:   324043            TOTAL RSS:   483124      TOTAL SWAP (KB):        
+[172s] stats {"nDone": 0, "msAvg": 0, "pending": 18} lastMs=0 llm=ready asr={"state":"listening","rtf":0.030695696207189354} mem: TOTAL PSS:   323269            TOTAL RSS:   482352      TOTAL SWAP (KB):        
+[177s] stats {"nDone": 0, "msAvg": 0, "pending": 19} lastMs=0 llm=ready asr={"state":"listening","rtf":0.03055160499510284} mem: TOTAL PSS:   324587            TOTAL RSS:   483672      TOTAL SWAP (KB):        
+[182s] stats {"nDone": 0, "msAvg": 0, "pending": 19} lastMs=0 llm=ready asr={"state":"listening","rtf":0.03072147779996527} mem: TOTAL PSS:   323261            TOTAL RSS:   482332      TOTAL SWAP (KB):        
+[187s] stats {"nDone": 0, "msAvg": 0, "pending": 19} lastMs=0 llm=ready asr={"state":"listening","rtf":0.030702710742285234} mem: TOTAL PSS:   324429            TOTAL RSS:   483512      TOTAL SWAP (KB):        
+[192s] stats {"nDone": 0, "msAvg": 0, "pending": 19} lastMs=0 llm=ready asr={"state":"ready","rtf":0.030702710742285234} mem: TOTAL PSS:   322521            TOTAL RSS:   481592      TOTAL SWAP (KB):        
+[197s] stats {"nDone": 0, "msAvg": 0, "pending": 19} lastMs=0 llm=ready asr={"state":"ready","rtf":0.030702710742285234} mem: TOTAL PSS:   316557            TOTAL RSS:   475628      TOTAL SWAP (KB):        
