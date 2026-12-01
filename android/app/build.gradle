@@ -72,7 +72,7 @@ android {
   }
 
   androidResources {
-    noCompress += ['onnx', 'wasm', 'txt', 'json', 'html', 'js', 'mjs', 'part00', 'part01', 'part02']
+    noCompress += ['onnx', 'wasm', 'txt', 'json', 'html', 'js', 'mjs', 'part00', 'part01', 'part02', 'part03', 'part04']
   }
 }
 

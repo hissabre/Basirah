@@ -131,16 +131,16 @@ export class KhutbahAsr {
     if (!this.segLen) this.segT0 = this.t;
     this.seg.push(pcm); this.segLen += pcm.length; this.t += pcm.length / 16000;
     const sec = this.segLen / 16000;
-    if ((this.sil >= 9600 && sec >= 1.6 && this.voiced > 8000) || sec >= 14) this.cut();          // pause ≥ 0,6 s, ou 14 s max
+    if ((this.sil >= 7200 && sec >= 1.0 && this.voiced > 6400) || sec >= 9) this.cut();          // pause ≥ 0,45 s, ou 9 s max
     else if (this.sil >= 16000 && this.voiced <= 8000) { this.seg = []; this.segLen = 0; this.voiced = 0; } // bruit bref, pas de parole
     else if (sec - this.lastPartial >= 1.2 && !this.busy && this.voiced > 6400) { this.lastPartial = sec; this.send(this.join(), false, this.segT0, this.t); }
   }
   private join() { const a = new Float32Array(this.segLen); let o = 0; for (const s of this.seg) { a.set(s, o); o += s.length; } return a; }
   private cut() {
     let a = this.join(); let keep: Float32Array | null = null;
-    if (this.segLen / 16000 >= 14 && this.sil < 4800) { // coupe forcée : au point le plus calme des 3 dernières secondes, le reste repart dans la phrase suivante
+    if (this.segLen / 16000 >= 9 && this.sil < 4800) { // coupe forcée : au point le plus calme des 3 dernières secondes, le reste repart dans la phrase suivante
       let best = a.length, bestE = 1e9;
-      for (let i = a.length - 48000; i < a.length - 3200; i += 320) { let e = 0; for (let k = 0; k < 320; k++) e += a[i + k] * a[i + k]; if (e < bestE) { bestE = e; best = i; } }
+      for (let i = Math.max(0, a.length - 32000); i < a.length - 3200; i += 320) { let e = 0; for (let k = 0; k < 320; k++) e += a[i + k] * a[i + k]; if (e < bestE) { bestE = e; best = i; } }
       keep = a.slice(best); a = a.slice(0, best);
     }
     const t1 = this.segT0 + a.length / 16000;

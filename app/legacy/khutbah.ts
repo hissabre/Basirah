@@ -31,13 +31,16 @@ async function chromeTranslator(to: string): Promise<{ translate(t: string): Pro
   try { const o = { sourceLanguage: 'ar', targetLanguage: to }; if ((await T.availability(o)) === 'unavailable') return (tcache[to] = null); return (tcache[to] = await T.create(o)) as never; }
   catch { return (tcache[to] = null); }
 }
-async function translate(ar: string, to: string): Promise<{ text: string; via: string }> {
+async function translate(ar: string, to: string, ctx: { ar: string; tr: string }[] = []): Promise<{ text: string; via: string }> {
   const ls = llmState();
   if (ls?.state === 'ready' && N()?.llmChat) {
-    const sys = `You translate Friday sermons (khutbahs) and religious lessons heard at al-Masjid al-Haram from Arabic into ${LNAME[to] ?? to}, for pilgrims. Translate faithfully and completely, in clear natural language. Use the usual Islamic terms (Allah, the Prophet ﷺ, Qur'an, Sunnah). The Arabic comes from speech recognition and may contain small errors: translate the intended meaning. Answer in ${LNAME[to] ?? to} only, with the translation only.`;
+    const L = LNAME[to] ?? to;
+    const sys = `You are a live interpreter for a Friday sermon (khutbah) or religious lesson at al-Masjid al-Haram, translating Arabic speech into ${L} for pilgrims, one short spoken fragment at a time, as soon as the speaker pauses. Translate ONLY the new fragment, faithfully, even if it is an incomplete sentence. Never repeat or re-translate the context. Use the usual Islamic terms (Allah, the Prophet ﷺ). The Arabic comes from speech recognition and may contain errors. Reply with the ${L} translation of the new fragment only.`;
+    const c = ctx.slice(-2).map(x => `${x.ar}\n→ ${x.tr}\n`).join('');
     const id = ++llmId;
-    const r = await new Promise<{ text?: string; err?: string }>(res => { llmWait.set(id, res); N()!.llmChat!(id, sys, 'Translate this passage (one piece of a longer sermon, translate only this piece):\n' + ar, 320); });
-    if (r.text) return { text: r.text.trim(), via: 'Gemma, hors ligne' };
+    const r = await new Promise<{ text?: string; err?: string }>(res => { llmWait.set(id, res); N()!.llmChat!(id, sys, (c ? `Context (already translated, do not repeat):\n${c}\n` : '') + 'New fragment to translate:\n' + ar, 120); });
+    if (r.text) return { text: r.text.replace(/<think>[\s\S]*?<\/think>/g, '').trim().replace(/^["«]|["»]$/g, ''), via: 'traducteur hors ligne' };
+    if (r.err) throw new Error(r.err);
   }
   const c = await chromeTranslator(to);
   if (c) return { text: await c.translate(ar), via: 'traducteur de Chrome, sur l’appareil' };
@@ -49,10 +52,15 @@ async function translate(ar: string, to: string): Promise<{ text: string; via: s
   return { text: j.responseData.translatedText, via: 'en ligne (MyMemory)' };
 }
 
+// ───────────────────────── moteur natif (application Android) ─────────────────────────
+type NativeAsr = { asrState(): string; asrStart(): void; asrStop(): void };
+const NA = (): NativeAsr | null => (window as unknown as { BasirahAsr?: NativeAsr }).BasirahAsr ?? null;
+export const hasNativeAsr = () => !!NA();
+
 // ───────────────────────── mode Khutbah ─────────────────────────
 export function createKhutbah(ctx: KhCtx) {
   let asr: KhutbahAsr | null = null, spot: QuranSpotter | null = null, active = false;
-  const units: Unit[] = []; let lastQ: Unit | null = null, uid = 0, partial = '', pend: string[] = [], segEnds: number[] = [], qctx: string[] = [], openQ: Unit | null = null, flushT = 0, lastVia = '', lastErr = '';
+  const units: Unit[] = []; let lastQ: Unit | null = null, uid = 0, partial = '', openQ: Unit | null = null, lastVia = '', lastErr = '';
   const to = () => (ctx.lang() || '').split(/[._-]/)[0] || '';
 
   function view(): HTMLElement {
@@ -79,49 +87,72 @@ export function createKhutbah(ctx: KhCtx) {
       + `</div>` + (via && !sg ? `<div class="kh-via">${esc(via)}</div>` : '');
     if (!sg) b.scrollTop = b.scrollHeight;
   }
-  function addTr(words: string[]) {
-    if (!words.length) return;
-    const prev = units[units.length - 1];
-    if (prev && prev.kind === 'q' && words.length <= 4 && prev === lastQ) { prev.ar += ' ' + words.join(' '); paint(); return; } // fin de verset mal reconnue : reste avec le verset
+  function addTr(words: string[]): Unit | null {
+    if (!words.length) return null;
     const u: Unit = { id: ++uid, kind: 'tr', ar: words.join(' '), tr: '' }; units.push(u); if (units.length > 40) units.shift();
-    const lg = to(); paint(); if (!lg) return;
-    translate(u.ar, lg).then(r => { u.tr = r.text; u.via = r.via; lastVia = r.via; lastErr = ''; paint(); })
+    const lg = to(); paint(); if (!lg) return u;
+    const ctxU = units.filter(x => x.kind === 'tr' && x !== u && x.tr).slice(-2).map(x => ({ ar: x.ar, tr: x.tr }));
+    translate(u.ar, lg, ctxU).then(r => { u.tr = r.text; u.via = r.via; lastVia = r.via; lastErr = ''; paint(); })
       .catch(e => { u.err = String((e as Error).message || e).slice(0, 120); lastErr = u.err; paint(); });
+    return u;
   }
+  /** Chaque phrase (pause) est affichée et traduite tout de suite. Si la phrase suivante montre qu'un verset avait
+   *  commencé, la carte précédente est remplacée par la carte du verset. */
   function onFinal(text: string) {
     text = cleanSegment(text); partial = '';
     const words = text.split(/\s+/).filter(Boolean); if (!words.length) { paint(); return; }
-    pend.push(...words); segEnds.push(pend.length);
-    const all = qctx.concat(pend), hits = spot!.find(all, 22, openQ ? openQ.i1! : -1);
-    let used = 0; // nombre de mots de « all » déjà traités
+    const prev = units[units.length - 1];
+    const ctxW = prev ? prev.ar.split(/\s+/).slice(-14) : [];
+    const all = ctxW.concat(words), C = ctxW.length;
+    const hits = spot!.find(all, 22, openQ ? openQ.i1! : -1).filter(h => h.w1 > C);
+    let cur = C;
     for (const h of hits) {
-      if (h.w1 <= qctx.length) continue; // entièrement dans le contexte déjà affiché
-      let w0 = h.w0; if (w0 > qctx.length && /^يَ?ا$/.test(all[w0 - 1].replace(/[\u064B-\u0652]/g, ''))) w0--; // « يا » de « يا أيها » : avec le verset
-      const before = all.slice(Math.max(used, qctx.length), Math.max(w0, qctx.length));
+      let w0 = h.w0; if (w0 > cur && /^يَ?ا$/.test(all[w0 - 1].replace(/[\u064B-\u0652]/g, ''))) w0--;
       const near = openQ && h.i0 >= openQ.i0! - 1 && h.i0 <= openQ.i1! + 1;
-      if (near) { // suite du verset déjà affiché (ou verset suivant cité d'affilée)
-        openQ!.i0 = Math.min(openQ!.i0!, h.i0); openQ!.i1 = Math.max(openQ!.i1!, h.i1);
-        const add = all.slice(Math.max(h.w0, qctx.length, used), h.w1).join(' '); if (add) openQ!.ar += ' ' + add;
-        if (before.length >= 3 && h.w0 > qctx.length) { /* mots entre deux morceaux du même passage : gardés avec le verset */ }
+      if (w0 < C) { // le verset avait commencé dans la phrase précédente
+        if (near && prev === openQ) { openQ!.i1 = Math.max(openQ!.i1!, h.i1); openQ!.ar += ' ' + all.slice(cur, h.w1).join(' '); }
+        else if (prev && prev.kind === 'tr' && C - w0 >= Math.min(3, prev.ar.split(/\s+/).length * 0.5)) {
+          // la carte « traduction » précédente était en fait le début du verset : elle devient la carte du verset
+          prev.kind = 'q'; prev.i0 = h.i0; prev.i1 = h.i1; prev.tr = ''; prev.err = undefined; prev.ar += ' ' + all.slice(cur, h.w1).join(' '); openQ = prev; lastQ = prev;
+        } else { openQ = { id: ++uid, kind: 'q', ar: all.slice(cur, h.w1).join(' '), tr: '', i0: h.i0, i1: h.i1 }; units.push(openQ); lastQ = openQ; }
       } else {
-        if (before.length >= 3) addTr(before);
-        openQ = { id: ++uid, kind: 'q', ar: all.slice(Math.max(w0, qctx.length), h.w1).join(' '), tr: '', i0: h.i0, i1: h.i1 }; units.push(openQ); lastQ = openQ;
+        // même passage que la dernière carte de verset, avec au plus quelques bribes mal reconnues entre les deux : une seule carte
+        const qi = lastQ ? units.lastIndexOf(lastQ) : -1, between = qi >= 0 ? units.slice(qi + 1) : [];
+        if (qi >= 0 && h.i0 >= lastQ!.i0! - 1 && h.i0 <= lastQ!.i1! + 1 && between.every(x => x.kind === 'tr' && x.ar.split(/\s+/).length <= 6) && between.length <= 3) {
+          for (const x of between) lastQ!.ar += ' ' + x.ar; units.splice(qi + 1);
+        }
+        const lastU = units[units.length - 1];
+        if (w0 - cur <= 2 && lastU && lastU.kind === 'q' && h.i0 >= lastU.i0! - 1 && h.i0 <= lastU.i1! + 1) { // même passage : une seule carte
+          lastU.i0 = Math.min(lastU.i0!, h.i0); lastU.i1 = Math.max(lastU.i1!, h.i1); lastU.ar += ' ' + all.slice(cur, h.w1).join(' '); openQ = lastU; lastQ = lastU;
+        } else {
+          if (w0 > cur) addTr(all.slice(cur, w0));
+          const pv = units[units.length - 1];
+          if (w0 === cur && pv && pv.kind === 'tr' && pv.ar.split(/\s+/).length <= 10 && spot!.share(pv.ar.split(/\s+/), Math.max(0, h.i0 - 1), h.i0) >= 0.6) {
+            // la carte précédente était le début de ce verset, mal reconnu : elle devient la carte du verset
+            pv.kind = 'q'; pv.i0 = h.i0; pv.i1 = h.i1; pv.tr = ''; pv.err = undefined; pv.ar += ' ' + all.slice(w0, h.w1).join(' '); openQ = pv; lastQ = pv;
+          } else { openQ = { id: ++uid, kind: 'q', ar: all.slice(w0, h.w1).join(' '), tr: '', i0: h.i0, i1: h.i1 }; units.push(openQ); lastQ = openQ; }
+        }
       }
-      used = h.w1;
+      cur = Math.max(cur, h.w1);
     }
-    if (used > qctx.length) { const cut = used - qctx.length; qctx = all.slice(Math.max(0, used - 12), used); pend = all.slice(used); segEnds = segEnds.map(e => e - cut).filter(e => e > 0); }
-    else if (hits.length === 0 && openQ && pend.length > 6) openQ = null;
-    // unités de traduction = phrases entières (coupées sur les pauses), ≥ 8 mots ; la dernière phrase attend (un verset peut y commencer)
-    const ready = segEnds.filter(e => e < pend.length);
-    const cutAt = ready.length ? ready[ready.length - 1] : 0;
-    if (cutAt >= 8) { addTr(pend.slice(0, cutAt)); qctx = []; openQ = null; pend = pend.slice(cutAt); segEnds = segEnds.map(e => e - cutAt).filter(e => e > 0); }
-    else if (pend.length >= 24) { const n = pend.length - 6; addTr(pend.slice(0, n)); qctx = []; openQ = null; pend = pend.slice(n); segEnds = [pend.length]; }
-    clearTimeout(flushT); flushT = window.setTimeout(() => { if (pend.length >= 2) { addTr(pend); openQ = null; qctx = []; } pend = []; segEnds = []; paint(); }, 7000);
+    const rest = all.slice(cur);
+    if (rest.length) {
+      const last = units[units.length - 1];
+      const qi = lastQ ? units.lastIndexOf(lastQ) : -1;
+      if (last && last === lastQ && last === openQ && rest.length <= 3 && hits.length) last.ar += ' ' + rest.join(' '); // fin de verset mal reconnue
+      else if (qi >= 0 && units.length - qi <= 3 && rest.length <= 10 && spot!.share(rest, lastQ!.i0!, lastQ!.i1! + 1) >= 0.5
+               && units.slice(qi + 1).every(x => x.kind === 'tr' && x.ar.split(/\s+/).length <= 6)) {
+        // suite du verset reconnue de travers (« وخلق منها زوجها… ») : avec la carte du verset
+        for (const x of units.slice(qi + 1)) lastQ!.ar += ' ' + x.ar; units.splice(qi + 1); lastQ!.ar += ' ' + rest.join(' '); openQ = lastQ;
+      }
+      else { addTr(rest); openQ = null; }
+    } else if (!hits.length) openQ = null;
     paint();
   }
 
   async function ensure() {
     if (!spot) { ctx.st('Préparation du repérage des versets…'); await new Promise(r => setTimeout(r, 20)); spot = new QuranSpotter(ctx.V().map(v => v.ar)); }
+    if (NA()) return; // application Android : moteur natif
     if (!asr) {
       const b = ctx.base;
       asr = new KhutbahAsr({ spawn: () => spawnClassicWorker(KHUTBAH_WORKER_SRC),
@@ -135,15 +166,23 @@ export function createKhutbah(ctx: KhCtx) {
   }
   return {
     get active() { return active; },
+    native: () => !!NA(),
     async start() {
-      await ensure(); asr!.reset(); active = true; document.body.classList.add('khOn'); partial = ''; paint();
+      await ensure();
+      if (NA()) {
+        (window as unknown as { __khNat: (t: string, x: string) => void }).__khNat = (t, x) => {
+          if (t === 'fin') onFinal(x); else if (t === 'partial') { partial = x; paint(); }
+          else if (t === 'error') { ctx.st('⚠ ' + x); } else if (t === 'state' && x) ctx.st(x); else if (t === 'state') ctx.st('');
+        };
+        NA()!.asrStart();
+      } else asr!.reset(); active = true; document.body.classList.add('khOn'); partial = ''; paint();
       const ls = llmState(), lg = to();
       setTimeout(() => { if (active) ctx.st(''); }, 5000);
       ctx.st(lg ? (ls?.state === 'ready' ? 'Khutbah : reconnaissance et traduction hors ligne (Gemma).' : 'Khutbah : reconnaissance hors ligne. ' + (ls ? 'Traducteur hors ligne non installé (Réglages).' : '')) : 'Khutbah : reconnaissance hors ligne (aucune langue de traduction choisie).');
     },
-    stop() { active = false; asr?.flush(); setTimeout(() => { if (pend.length >= 2) addTr(pend); pend = []; segEnds = []; partial = ''; paint(); }, 1500); },
+    stop() { active = false; if (NA()) NA()!.asrStop(); asr?.flush(); setTimeout(() => { partial = ''; paint(); }, 1500); },
     push(pcm: Float32Array) { if (active) asr?.push(pcm); },
-    leave() { active = false; document.body.classList.remove('khOn'); const b = document.getElementById('khv'); if (b) b.innerHTML = ''; units.length = 0; pend = []; segEnds = []; qctx = []; openQ = null; },
+    leave() { active = false; document.body.classList.remove('khOn'); const b = document.getElementById('khv'); if (b) b.innerHTML = ''; units.length = 0; openQ = null; lastQ = null; },
     ensure, paint,
     /** tests : phrase reconnue injectée */
     _final: (t: string) => onFinal(t), _units: () => units,

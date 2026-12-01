@@ -28,7 +28,7 @@ jobs:
           mkdir -p public/models/fc-ar && cp app/models/fc-ar/config.json public/models/fc-ar/
           git clone -q -b fc-model --depth 1 https://github.com/${{ github.repository }} /tmp/fc
           cp /tmp/fc/model.int8.onnx.part* public/models/fc-ar/
-          python3 -c "import os,json;d='public/models/fc-ar';p=sorted(f for f in os.listdir(d) if '.part' in f);json.dump({'parts':p,'size':sum(os.path.getsize(d+'/'+f) for f in p)},open(d+'/model.parts.json','w'))"
+          python3 -c "import os,json;d='public/models/fc-ar';p=sorted(f for f in os.listdir(d) if '.onnx.part' in f);json.dump({'parts':p,'size':sum(os.path.getsize(d+'/'+f) for f in p)},open(d+'/model.parts.json','w'))"
           ls -la public/models/fc-ar
       # ONNX Runtime Web publié avec l'application (même origine : fonctionne hors ligne, même si le CDN est bloqué).
       - name: Embarquer ONNX Runtime Web 1.27.0

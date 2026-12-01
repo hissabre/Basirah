@@ -10,7 +10,7 @@ jobs:
     timeout-minutes: 200
     strategy:
       fail-fast: false
-      matrix: { model: [gemma3-1b, qwen3-1.7b, qwen3-0.6b, qwen2.5-1.5b, lfm2-1.2b, lfm2-700m, gemma3n-e2b] }
+      matrix: { model: [lfm2-700m, lfm2-1.2b, lfm2-2.6b, gemma3-1b, qwen2.5-1.5b, gemma3n-e2b] }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
@@ -26,8 +26,10 @@ jobs:
         run: |
           pip install -q sacrebleu
           gh api 'repos/ggml-org/llama.cpp/releases?per_page=8' -q '.[].assets[]|.name+" "+.browser_download_url' > /tmp/assets.txt; U=$(grep -iE '(ubuntu|linux)[^ ]*x64' /tmp/assets.txt | grep -viE 'vulkan|cuda|rocm|sycl|openvino|hip|musa|kompute|arm' | head -1 | cut -d' ' -f2); mkdir -p /tmp/ll && cd /tmp/ll && curl -fsSL -o pkg "$U" && (unzip -q pkg 2>/dev/null || tar xzf pkg) && B=$(dirname $(find /tmp/ll -name llama-server -type f | head -1)) && echo "$B" >> $GITHUB_PATH && echo "LD_LIBRARY_PATH=$B" >> $GITHUB_ENV
-      - run: python3 tools/khutbah/bench_phrase.py ${{ matrix.model }} kdata res/e2e-asr.json phrase-${{ matrix.model }}.json 2
+      - env:
+          MODE: revise
+        run: python3 tools/khutbah/bench_phrase.py ${{ matrix.model }} kdata res/e2e-asr.json revise-${{ matrix.model }}.json 2
       - if: always()
         env:
           GH_TOKEN: ${{ github.token }}
-        run: bash tools/khutbah/push_result.sh phrase-${{ matrix.model }}.json
+        run: bash tools/khutbah/push_result.sh revise-${{ matrix.model }}.json

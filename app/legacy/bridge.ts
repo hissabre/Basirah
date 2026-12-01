@@ -50,7 +50,7 @@ async function startKh() {
   micChunks = 0; micPeak = 0; quietSince = 0; everHeard = false; agcRef = 0.05; gain = 1;
   const wb = $('wb');
   try {
-    await waitQuran(); await kh.start(); await cap.start(); on = true; wb.classList.add('rec'); wb.setAttribute('aria-label', 'Arrêter');
+    await waitQuran(); await kh.start(); if (!kh.native()) await cap.start(); on = true; wb.classList.add('rec'); wb.setAttribute('aria-label', 'Arrêter');
     try { await (navigator as unknown as { wakeLock?: { request(t: string): Promise<unknown> } }).wakeLock?.request('screen'); } catch { /* */ }
   } catch (e) { on = false; kh.stop(); wb.classList.remove('rec'); st('Micro refusé ou moteur Khutbah indisponible : ' + ((e as Error).message || e)); }
 }

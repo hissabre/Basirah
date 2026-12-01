@@ -61,6 +61,12 @@ export class QuranSpotter {
     return best;
   }
   /** prefer : indice d'un verset déjà à l'écran ; ses voisins (±3) gagnent les égalités (« يغفر لكم ذنوبكم » : 33:71 plutôt que 3:31). */
+  /** Part des mots (squelettes) présents dans les versets i0..i1. */
+  share(words: string[], i0: number, i1: number): number {
+    const ws = words.map(skel).filter(x => x.length >= 2); if (!ws.length) return 0;
+    let n = 0; for (const w of ws) { for (let i = i0; i <= Math.min(i1, this.vwords.length - 1); i++) if (this.vwords[i].has(w)) { n++; break; } }
+    return n / ws.length;
+  }
   find(words: string[], minChars = 22, prefer = -1): QuranHit[] {
     let sk = ''; const wof: number[] = [];
     words.forEach((w, wi) => { const s = skel(w); sk += s; for (let k = 0; k < s.length; k++) wof.push(wi); });
