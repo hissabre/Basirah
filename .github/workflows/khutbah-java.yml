@@ -1,0 +1,27 @@
+# Test serveur du moteur Khutbah natif (Java + ONNX Runtime) : mêmes classes que l'APK
+name: khutbah-java
+on:
+  workflow_dispatch: {}
+  push: { paths: ['.github/workflows/khutbah-java.yml', 'tools/khutbah/java/**', 'android/app/src/main/java/app/basirah/glasses/KhutbahCore.java'] }
+permissions: { contents: write }
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - run: |
+          set -e
+          mkdir -p t && cd t
+          git clone -q -b fc-model --depth 1 https://github.com/${{ github.repository }} fc && cat fc/model.int8.onnx.part* > model.onnx
+          git clone -q -b fc-ref --depth 1 https://github.com/${{ github.repository }} ref && cp ref/khutbah3min.wav .
+          pip install -q numpy
+          RC=$(python3 ../tools/khutbah/java/prep.py ../app/models/fc-ar/config.json . ref/feat20.npy)
+          curl -fsSL -o ort.jar https://repo1.maven.org/maven2/com/microsoft/onnxruntime/onnxruntime/1.22.0/onnxruntime-1.22.0.jar
+          mkdir -p cls && javac -d cls -cp ort.jar ../android/app/src/main/java/app/basirah/glasses/KhutbahCore.java ../tools/khutbah/java/JavaCoreTest.java
+          java -Xmx1g -cp ort.jar:cls JavaCoreTest . $RC | tee ../khutbah-java.txt
+      - if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tools/khutbah/push_result.sh khutbah-java.txt
