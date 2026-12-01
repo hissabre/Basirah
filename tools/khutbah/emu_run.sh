@@ -9,5 +9,6 @@ adb shell am force-stop $P; adb logcat -c; adb shell am start -n $P/app.basirah.
 adb logcat -v time > logcat.txt 2>&1 &
 python3 tools/khutbah/emu_cdp.py $P emu-khutbah.txt fr || true
 sleep 2
-{ echo; echo '=== LOGCAT (erreurs / plantages) ==='; grep -vE 'Access denied|nativeloader|RecoverySnapshot' logcat.txt | grep -iE 'FATAL|AndroidRuntime|DEBUG  |lowmemorykiller.*kill|basirah|llama|onnx|chromium|Process .*died|SIGSEGV|SIGABRT' | tail -120; } >> emu-khutbah.txt
+adb logcat -d -b crash > crash.txt 2>&1
+{ echo; echo '=== CRASH BUFFER ==='; tail -60 crash.txt; echo; echo '=== LOGCAT (erreurs / plantages) ==='; grep -vE 'Access denied|nativeloader|RecoverySnapshot' logcat.txt | grep -iE 'FATAL|AndroidRuntime|DEBUG  |lowmemorykiller.*kill|basirah|llama|onnx|chromium|Process .*died|SIGSEGV|SIGABRT' | tail -120; } >> emu-khutbah.txt
 true

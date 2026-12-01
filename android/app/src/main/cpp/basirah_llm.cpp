@@ -1,3 +1,4 @@
+#include <algorithm>
 #include "basirah_llm.h"
 #include "llama.h"
 #include <vector>
@@ -48,8 +49,12 @@ std::string bl_chat(BlModel *m, const std::string &system, const std::string &us
   if (nt <= 0 || nt + max_tokens >= m->n_ctx) { err = "texte trop long"; return ""; }
   toks.resize(nt);
   llama_memory_clear(llama_get_memory(m->ctx), true);
-  llama_batch batch = llama_batch_get_one(toks.data(), nt);
-  if (llama_decode(m->ctx, batch) != 0) { err = "décodage impossible"; return ""; }
+  // Le texte est donné au modèle par morceaux (au plus n_batch jetons à la fois), sinon llama.cpp s'arrête net.
+  const int nb = (int)llama_n_batch(m->ctx);
+  for (int i = 0; i < nt; i += nb) {
+    llama_batch batch = llama_batch_get_one(toks.data() + i, std::min(nb, nt - i));
+    if (llama_decode(m->ctx, batch) != 0) { err = "décodage impossible"; return ""; }
+  }
   llama_sampler *smpl = llama_sampler_chain_init(llama_sampler_chain_default_params());
   llama_sampler_chain_add(smpl, llama_sampler_init_greedy());
   std::string out;

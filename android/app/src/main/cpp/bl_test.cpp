@@ -13,5 +13,11 @@ int main(int argc, char **argv) {
     std::string r = bl_chat(m, s, std::string("Translate this passage (one piece of a longer sermon, translate only this piece):\n") + a, 200, err);
     printf("[%s %.1fs] %s %s\n", lang, std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count(), r.c_str(), err.c_str());
   }
+  { // texte long (plus de 256 jetons) : ne doit pas arrêter l'application
+    std::string a; for (int i = 0; i < 6; i++) a += std::string(ar[i % 2]) + " ";
+    char s[600]; snprintf(s, sizeof s, sys, "English", "English"); t0 = std::chrono::steady_clock::now();
+    std::string r = bl_chat(m, s, "Previous sentence:\n" + a + "\nCurrent sentence:\n" + a, 160, err);
+    printf("[LONG %.1fs] %s %s\n", std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count(), r.substr(0, 200).c_str(), err.c_str());
+  }
   bl_free(m); return 0;
 }
