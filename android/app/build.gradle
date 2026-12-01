@@ -77,5 +77,7 @@ android {
 }
 
 dependencies {
+  // moteur Khutbah natif (reconnaissance de l'arabe) ; bibliothèques alignées 16 Ko
+  implementation 'com.microsoft.onnxruntime:onnxruntime-android:1.22.0'
   implementation 'androidx.webkit:webkit:1.11.0'
 }
