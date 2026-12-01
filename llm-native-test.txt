@@ -1,18 +1,12 @@
-load 1.9s
-[English 3.8s] Humans have a natural inclination to seek out news, accept rumors, and seize upon them as if they were already a fact, even before the actual event occurs.
-
-
-
- 
-[English 3.3s] Indeed, significant events and general news concerning the foundations of the Ummah (the Muslim community) require precise verification and careful deliberation.
-
-
-
- 
-[French 4.2s] Les êtres humains ont un attachement inné à rechercher les nouvelles, à accepter les rumeurs et à les saisir en l'air, avant même qu'elles ne se produisent.
- 
-[French 3.7s] Les événements majeurs et les nouvelles générales concernant les fondations de l'Umma ne requièrent que la précision rigoureuse et la prudence.
-
-
-
- 
+== LFM2-1.2B
+load 0.5s
+[English 1.3s] For the people, a natural instinct to listen to news, accept rumors, and catch them in the air before they happen. 
+[English 1.3s] The events and public news concerning the foundations of the nation have no other purpose than to be precisely verified and handled with caution. 
+[French 1.6s] Pour les humains, une prédisposition innée à recevoir les nouvelles, à accepter les rumeurs et à les recevoir dans l'air avant même qu'elles ne se concrétisent. 
+[French 1.4s] Les événements déterminants et les nouvelles générales concernant les fondements de la nation n'ont de valeur que si elles sont précisément établies et traitées avec prudence. 
+== LFM2-2.6B
+load 1.0s
+[English 3.1s] For humans, there is an innate instinct to listen eagerly to news, to accept rumors, and to catch them in the air before they become reality. 
+[English 2.6s] Events and public news concerning the foundations of the nation must be thoroughly verified and handled with care. 
+[French 3.5s] Pour les gens, une inclination naturelle à entendre les nouvelles, à accepter les rumeurs et à les saisir dans l'air avant qu'elles ne se réalisent. 
+[French 3.0s] Les événements dramatiques et les nouvelles publiques concernant les fondements de la nation ne doivent être ni exagérés ni pris à la légère. 
