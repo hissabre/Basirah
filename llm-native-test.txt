@@ -1,12 +1,14 @@
 == LFM2-1.2B
-load 0.7s
+load 0.6s
 [English 2.0s] For the people, a natural instinct to listen to news, accept rumors, and catch them in the air before they happen. 
-[English 1.9s] The events and public news concerning the foundations of the nation have no other purpose than to be precisely verified and handled with caution. 
-[French 2.9s] Pour les humains, une prédisposition innée à recevoir les nouvelles, à accepter les rumeurs et à les recevoir dans l'air avant même qu'elles ne se concrétisent. 
-[French 2.4s] Les événements déterminants et les nouvelles générales concernant les fondements de la nation n'ont de valeur que si elles sont précisément établies et traitées avec prudence. 
+[English 2.0s] The events and public news concerning the foundations of the nation have no other purpose than to be precisely verified and handled with caution. 
+[French 2.7s] Pour les humains, une prédisposition innée à recevoir les nouvelles, à accepter les rumeurs et à les recevoir dans l'air avant même qu'elles ne se concrétisent. 
+[French 2.3s] Les événements déterminants et les nouvelles générales concernant les fondements de la nation n'ont de valeur que si elles sont précisément établies et traitées avec prudence. 
+[LONG 8.3s] For all people, there is a natural inclination to receive news, accept gossip, and gather rumors in the air before they happen. However, only the precise and careful verification by humans can truly e 
 == LFM2-2.6B
-load 1.5s
+load 1.3s
 [English 5.0s] For humans, there is an innate instinct to listen eagerly to news, to accept rumors, and to catch them in the air before they become reality. 
-[English 4.1s] Events and public news concerning the foundations of the nation must be thoroughly verified and handled with care. 
+[English 4.2s] Events and public news concerning the foundations of the nation must be thoroughly verified and handled with care. 
 [French 5.4s] Pour les gens, une inclination naturelle à entendre les nouvelles, à accepter les rumeurs et à les saisir dans l'air avant qu'elles ne se réalisent. 
-[French 4.9s] Les événements dramatiques et les nouvelles publiques concernant les fondements de la nation ne doivent être ni exagérés ni pris à la légère. 
+[French 4.8s] Les événements dramatiques et les nouvelles publiques concernant les fondements de la nation ne doivent être ni exagérés ni pris à la légère. 
+[LONG 18.4s] Humans possess an innate tendency to quickly absorb news, accept rumors, and catch them in the air before they happen. However, for matters involving serious events and public news that concern the fo 
