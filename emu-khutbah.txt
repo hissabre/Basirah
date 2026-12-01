@@ -1,124 +1,71 @@
-pid 4811
+pid 4908
+pid 4908 sockets ['webview_devtools_remote_4908']
+pid  sockets []
+pid  sockets []
+pid  sockets []
+pid  sockets []
+pid  sockets []
 ECHEC: pas de WebView débogable
 
 === LOGCAT (erreurs / plantages) ===
-12-01 04:18:57.059 E/RecoverySnapshotStorage(  545): 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
-12-01 04:18:57.059 E/RecoverySnapshotStorage(  545): 	at libcore.io.IoBridge.open(IoBridge.java:560)
-12-01 04:18:58.158 W/libc    ( 3245): Access denied finding property "service.adb.tls.port"
-12-01 04:18:59.014 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
-12-01 04:18:59.037 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
-12-01 04:18:59.142 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
-12-01 04:19:00.751 D/nativeloader( 5055): InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libselinux.so:libsync.so:libvndksupport.so:libvulkan.so
-12-01 04:19:00.752 D/nativeloader( 5055): InitVndkspLibrariesProduct: android.hardware.common-V2-ndk.so:android.hardware.common.fmq-V1-ndk.so:android.hardware.graphics.allocator-V2-ndk.so:android.hardware.graphics.common-V4-ndk.so:android.hardware.graphics.common@1.0.so:android.hardware.graphics.common@1.1.so:android.hardware.graphics.common@1.2.so:android.hardware.graphics.composer3-V1-ndk.so:android.hardware.graphics.mapper@2.0.so:android.hardware.graphics.mapper@2.1.so:android.hardware.graphics.mapper@3.0.so:android.hardware.graphics.mapper@4.0.so:android.hardware.renderscript@1.0.so:android.hidl.memory.token@1.0.so:android.hidl.memory@1.0-impl.so:android.hidl.memory@1.0.so:android.hidl.safe_union@1.0.so:libRSCpuRef.so:libRSDriver.so:libRS_internal.so:libbase.so:libbcinfo.so:libblas.so:libc++.so:libcompiler_rt.so:libcutils.so:libdmabufheap.so:libgralloctypes.so:libhardware.so:libhidlbase.so:libhidlmemory.so:libion.so:libjsoncpp.so:liblzma.so:libprocessgroup.so:libunwindstack.so:libutils.so:libutilscallstack.so:libz.so
-12-01 04:19:02.127 W/libc    ( 3245): Access denied finding property "persist.adb.tls_server.enable"
-12-01 04:19:02.127 W/libc    ( 3245): Access denied finding property "service.adb.tls.port"
-12-01 04:19:03.373 D/nativeloader( 5172): InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libselinux.so:libsync.so:libvndksupport.so:libvulkan.so
-12-01 04:19:03.374 D/nativeloader( 5172): InitVndkspLibrariesProduct: android.hardware.common-V2-ndk.so:android.hardware.common.fmq-V1-ndk.so:android.hardware.graphics.allocator-V2-ndk.so:android.hardware.graphics.common-V4-ndk.so:android.hardware.graphics.common@1.0.so:android.hardware.graphics.common@1.1.so:android.hardware.graphics.common@1.2.so:android.hardware.graphics.composer3-V1-ndk.so:android.hardware.graphics.mapper@2.0.so:android.hardware.graphics.mapper@2.1.so:android.hardware.graphics.mapper@3.0.so:android.hardware.graphics.mapper@4.0.so:android.hardware.renderscript@1.0.so:android.hidl.memory.token@1.0.so:android.hidl.memory@1.0-impl.so:android.hidl.memory@1.0.so:android.hidl.safe_union@1.0.so:libRSCpuRef.so:libRSDriver.so:libRS_internal.so:libbase.so:libbcinfo.so:libblas.so:libc++.so:libcompiler_rt.so:libcutils.so:libdmabufheap.so:libgralloctypes.so:libhardware.so:libhidlbase.so:libhidlmemory.so:libion.so:libjsoncpp.so:liblzma.so:libprocessgroup.so:libunwindstack.so:libutils.so:libutilscallstack.so:libz.so
-12-01 04:19:07.473 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
-12-01 04:19:07.598 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
-12-01 04:19:07.599 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
-12-01 04:19:07.664 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
-12-01 04:19:07.689 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
-12-01 04:19:07.689 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
-12-01 04:19:07.734 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
-12-01 04:19:07.751 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
-12-01 04:19:07.860 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
-12-01 04:19:07.861 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
-12-01 04:19:08.576 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
-12-01 04:19:08.576 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
-12-01 04:19:08.605 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
-12-01 04:19:15.422 W/libc    ( 3245): Access denied finding property "persist.adb.tls_server.enable"
-12-01 04:19:15.422 W/libc    ( 3245): Access denied finding property "service.adb.tls.port"
-12-01 04:19:17.735 W/libc    ( 3245): Access denied finding property "persist.adb.tls_server.enable"
-12-01 04:19:17.735 W/libc    ( 3245): Access denied finding property "service.adb.tls.port"
-12-01 04:19:17.987 I/ContentCaptureHelper( 1181): Setting logging level to DEBUG
-12-01 04:19:18.250 I/lowmemorykiller(  153): lmkd data connection established
-12-01 04:19:18.292 I/lowmemorykiller(  153): Using psi monitors for memory pressure detection
-12-01 04:19:18.293 I/lowmemorykiller(  153): Properties reinitilized
-12-01 04:19:18.293 I/lowmemorykiller( 5558): lmkd updated properties successfully
-12-01 04:19:18.293 I/lowmemorykiller(  153): lmkd data connection dropped
-12-01 04:19:18.293 I/lowmemorykiller(  153): closing lmkd data connection
-12-01 04:19:18.796 I/ActivityManager(  545): Process com.google.android.gms (pid 1568) has died: fg  BTOP
-12-01 04:19:18.802 I/ActivityManager(  545): Process com.google.android.gms.persistent (pid 1506) has died: fg  BTOP
-12-01 04:19:18.952 D/nativeloader( 5567): InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libselinux.so:libsync.so:libvndksupport.so:libvulkan.so
-12-01 04:19:18.953 D/nativeloader( 5567): InitVndkspLibrariesProduct: android.hardware.common-V2-ndk.so:android.hardware.common.fmq-V1-ndk.so:android.hardware.graphics.allocator-V2-ndk.so:android.hardware.graphics.common-V4-ndk.so:android.hardware.graphics.common@1.0.so:android.hardware.graphics.common@1.1.so:android.hardware.graphics.common@1.2.so:android.hardware.graphics.composer3-V1-ndk.so:android.hardware.graphics.mapper@2.0.so:android.hardware.graphics.mapper@2.1.so:android.hardware.graphics.mapper@3.0.so:android.hardware.graphics.mapper@4.0.so:android.hardware.renderscript@1.0.so:android.hidl.memory.token@1.0.so:android.hidl.memory@1.0-impl.so:android.hidl.memory@1.0.so:android.hidl.safe_union@1.0.so:libRSCpuRef.so:libRSDriver.so:libRS_internal.so:libbase.so:libbcinfo.so:libblas.so:libc++.so:libcompiler_rt.so:libcutils.so:libdmabufheap.so:libgralloctypes.so:libhardware.so:libhidlbase.so:libhidlmemory.so:libion.so:libjsoncpp.so:liblzma.so:libprocessgroup.so:libunwindstack.so:libutils.so:libutilscallstack.so:libz.so
-12-01 04:19:18.962 D/nativeloader( 5568): InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libselinux.so:libsync.so:libvndksupport.so:libvulkan.so
-12-01 04:19:18.962 D/nativeloader( 5568): InitVndkspLibrariesProduct: android.hardware.common-V2-ndk.so:android.hardware.common.fmq-V1-ndk.so:android.hardware.graphics.allocator-V2-ndk.so:android.hardware.graphics.common-V4-ndk.so:android.hardware.graphics.common@1.0.so:android.hardware.graphics.common@1.1.so:android.hardware.graphics.common@1.2.so:android.hardware.graphics.composer3-V1-ndk.so:android.hardware.graphics.mapper@2.0.so:android.hardware.graphics.mapper@2.1.so:android.hardware.graphics.mapper@3.0.so:android.hardware.graphics.mapper@4.0.so:android.hardware.renderscript@1.0.so:android.hidl.memory.token@1.0.so:android.hidl.memory@1.0-impl.so:android.hidl.memory@1.0.so:android.hidl.safe_union@1.0.so:libRSCpuRef.so:libRSDriver.so:libRS_internal.so:libbase.so:libbcinfo.so:libblas.so:libc++.so:libcompiler_rt.so:libcutils.so:libdmabufheap.so:libgralloctypes.so:libhardware.so:libhidlbase.so:libhidlmemory.so:libion.so:libjsoncpp.so:liblzma.so:libprocessgroup.so:libunwindstack.so:libutils.so:libutilscallstack.so:libz.so
-12-01 04:19:19.458 D/nativeloader( 5678): InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libselinux.so:libsync.so:libvndksupport.so:libvulkan.so
-12-01 04:19:19.458 D/nativeloader( 5678): InitVndkspLibrariesProduct: android.hardware.common-V2-ndk.so:android.hardware.common.fmq-V1-ndk.so:android.hardware.graphics.allocator-V2-ndk.so:android.hardware.graphics.common-V4-ndk.so:android.hardware.graphics.common@1.0.so:android.hardware.graphics.common@1.1.so:android.hardware.graphics.common@1.2.so:android.hardware.graphics.composer3-V1-ndk.so:android.hardware.graphics.mapper@2.0.so:android.hardware.graphics.mapper@2.1.so:android.hardware.graphics.mapper@3.0.so:android.hardware.graphics.mapper@4.0.so:android.hardware.renderscript@1.0.so:android.hidl.memory.token@1.0.so:android.hidl.memory@1.0-impl.so:android.hidl.memory@1.0.so:android.hidl.safe_union@1.0.so:libRSCpuRef.so:libRSDriver.so:libRS_internal.so:libbase.so:libbcinfo.so:libblas.so:libc++.so:libcompiler_rt.so:libcutils.so:libdmabufheap.so:libgralloctypes.so:libhardware.so:libhidlbase.so:libhidlmemory.so:libion.so:libjsoncpp.so:liblzma.so:libprocessgroup.so:libunwindstack.so:libutils.so:libutilscallstack.so:libz.so
-12-01 04:19:20.151 I/ActivityManager(  545): Process com.google.android.gms.ui (pid 4531) has died: fg  SVC 
-12-01 04:19:20.199 I/SemanticLocation( 5567): 	at libcore.io.IoBridge.open(IoBridge.java:574)
-12-01 04:19:20.199 I/SemanticLocation( 5567): 	at libcore.io.Linux.open(Native Method)
-12-01 04:19:20.199 I/SemanticLocation( 5567): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
-12-01 04:19:20.199 I/SemanticLocation( 5567): 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
-12-01 04:19:20.199 I/SemanticLocation( 5567): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
-12-01 04:19:20.199 I/SemanticLocation( 5567): 	at libcore.io.IoBridge.open(IoBridge.java:560)
-12-01 04:19:20.270 W/libc    ( 5678): Access denied finding property "ro.hardware.chipname"
-12-01 04:19:20.389 I/SemanticLocation( 5567): 	at libcore.io.IoBridge.open(IoBridge.java:574)
-12-01 04:19:20.389 I/SemanticLocation( 5567): 	at libcore.io.Linux.open(Native Method)
-12-01 04:19:20.389 I/SemanticLocation( 5567): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
-12-01 04:19:20.389 I/SemanticLocation( 5567): 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
-12-01 04:19:20.389 I/SemanticLocation( 5567): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
-12-01 04:19:20.389 I/SemanticLocation( 5567): 	at libcore.io.IoBridge.open(IoBridge.java:560)
-12-01 04:19:21.103 W/libc    ( 3245): Access denied finding property "persist.adb.tls_server.enable"
-12-01 04:19:21.103 W/libc    ( 3245): Access denied finding property "service.adb.tls.port"
-12-01 04:19:21.259 D/nativeloader( 5851): InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libselinux.so:libsync.so:libvndksupport.so:libvulkan.so
-12-01 04:19:21.259 D/nativeloader( 5851): InitVndkspLibrariesProduct: android.hardware.common-V2-ndk.so:android.hardware.common.fmq-V1-ndk.so:android.hardware.graphics.allocator-V2-ndk.so:android.hardware.graphics.common-V4-ndk.so:android.hardware.graphics.common@1.0.so:android.hardware.graphics.common@1.1.so:android.hardware.graphics.common@1.2.so:android.hardware.graphics.composer3-V1-ndk.so:android.hardware.graphics.mapper@2.0.so:android.hardware.graphics.mapper@2.1.so:android.hardware.graphics.mapper@3.0.so:android.hardware.graphics.mapper@4.0.so:android.hardware.renderscript@1.0.so:android.hidl.memory.token@1.0.so:android.hidl.memory@1.0-impl.so:android.hidl.memory@1.0.so:android.hidl.safe_union@1.0.so:libRSCpuRef.so:libRSDriver.so:libRS_internal.so:libbase.so:libbcinfo.so:libblas.so:libc++.so:libcompiler_rt.so:libcutils.so:libdmabufheap.so:libgralloctypes.so:libhardware.so:libhidlbase.so:libhidlmemory.so:libion.so:libjsoncpp.so:liblzma.so:libprocessgroup.so:libunwindstack.so:libutils.so:libutilscallstack.so:libz.so
-12-01 04:19:22.694 E/RecoverySnapshotStorage(  545): 	at libcore.io.IoBridge.open(IoBridge.java:574)
-12-01 04:19:22.694 E/RecoverySnapshotStorage(  545): 	at libcore.io.Linux.open(Native Method)
-12-01 04:19:22.694 E/RecoverySnapshotStorage(  545): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
-12-01 04:19:22.694 E/RecoverySnapshotStorage(  545): 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
-12-01 04:19:22.694 E/RecoverySnapshotStorage(  545): 	at libcore.io.IoBridge.open(IoBridge.java:560)
-12-01 04:19:23.053 W/libc    ( 5678): Access denied finding property "ro.hardware.chipname"
-12-01 04:19:23.259 W/libc    ( 3245): Access denied finding property "persist.adb.tls_server.enable"
-12-01 04:19:23.260 W/libc    ( 3245): Access denied finding property "service.adb.tls.port"
-12-01 04:19:23.311 I/SemanticLocation( 5567): 	at libcore.io.IoBridge.open(IoBridge.java:574)
-12-01 04:19:23.311 I/SemanticLocation( 5567): 	at libcore.io.Linux.open(Native Method)
-12-01 04:19:23.311 I/SemanticLocation( 5567): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
-12-01 04:19:23.311 I/SemanticLocation( 5567): 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
-12-01 04:19:23.311 I/SemanticLocation( 5567): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
-12-01 04:19:23.311 I/SemanticLocation( 5567): 	at libcore.io.IoBridge.open(IoBridge.java:560)
-12-01 04:19:23.327 I/SemanticLocation( 5567): 	at libcore.io.IoBridge.open(IoBridge.java:574)
-12-01 04:19:23.327 I/SemanticLocation( 5567): 	at libcore.io.Linux.open(Native Method)
-12-01 04:19:23.327 I/SemanticLocation( 5567): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
-12-01 04:19:23.327 I/SemanticLocation( 5567): 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
-12-01 04:19:23.327 I/SemanticLocation( 5567): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
-12-01 04:19:23.327 I/SemanticLocation( 5567): 	at libcore.io.IoBridge.open(IoBridge.java:560)
-12-01 04:19:23.915 W/libc    ( 3245): Access denied finding property "persist.adb.tls_server.enable"
-12-01 04:19:23.915 W/libc    ( 3245): Access denied finding property "service.adb.tls.port"
-12-01 04:19:29.926 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
-12-01 04:19:29.957 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
-12-01 04:19:29.957 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
-12-01 04:19:29.961 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
-12-01 04:19:29.984 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
-12-01 04:19:29.984 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
-12-01 04:19:29.996 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
-12-01 04:19:30.004 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
-12-01 04:19:30.063 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
-12-01 04:19:30.064 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
-12-01 04:19:30.579 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
-12-01 04:19:30.579 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
-12-01 04:19:30.596 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
-12-01 04:19:43.229 D/StrictMode( 1925): 	at libcore.io.BlockGuardOs.access(BlockGuardOs.java:74)
-12-01 04:19:43.229 D/StrictMode( 1925): 	at libcore.io.ForwardingOs.access(ForwardingOs.java:128)
-12-01 04:19:43.229 D/StrictMode( 1925): 	at libcore.io.BlockGuardOs.access(BlockGuardOs.java:74)
-12-01 04:19:43.229 D/StrictMode( 1925): 	at libcore.io.ForwardingOs.access(ForwardingOs.java:128)
-12-01 04:20:20.675 W/libc    ( 5678): Access denied finding property "ro.hardware.chipname"
-12-01 04:20:20.739 W/libc    ( 3245): Access denied finding property "persist.adb.tls_server.enable"
-12-01 04:20:20.739 W/libc    ( 3245): Access denied finding property "service.adb.tls.port"
-12-01 04:20:20.884 I/SemanticLocation( 5567): 	at libcore.io.IoBridge.open(IoBridge.java:574)
-12-01 04:20:20.884 I/SemanticLocation( 5567): 	at libcore.io.Linux.open(Native Method)
-12-01 04:20:20.884 I/SemanticLocation( 5567): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
-12-01 04:20:20.884 I/SemanticLocation( 5567): 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
-12-01 04:20:20.884 I/SemanticLocation( 5567): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
-12-01 04:20:20.884 I/SemanticLocation( 5567): 	at libcore.io.IoBridge.open(IoBridge.java:560)
-12-01 04:20:20.888 I/SemanticLocation( 5567): 	at libcore.io.IoBridge.open(IoBridge.java:574)
-12-01 04:20:20.888 I/SemanticLocation( 5567): 	at libcore.io.Linux.open(Native Method)
-12-01 04:20:20.888 I/SemanticLocation( 5567): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
-12-01 04:20:20.888 I/SemanticLocation( 5567): 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
-12-01 04:20:20.888 I/SemanticLocation( 5567): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
-12-01 04:20:20.888 I/SemanticLocation( 5567): 	at libcore.io.IoBridge.open(IoBridge.java:560)
-12-01 04:21:21.321 W/libc    ( 3245): Access denied finding property "persist.adb.tls_server.enable"
-12-01 04:21:21.321 W/libc    ( 3245): Access denied finding property "service.adb.tls.port"
-12-01 04:21:21.560 W/libc    ( 3245): Access denied finding property "persist.adb.tls_server.enable"
-12-01 04:21:21.560 W/libc    ( 3245): Access denied finding property "service.adb.tls.port"
+12-01 04:32:18.672 D/CarrierSvcBindHelper( 1145): onHandleForceStop: [app.basirah.glasses.phone]
+12-01 04:32:18.749 V/WindowManager(  545): Sent Transition #7 createdAt=12-01 04:32:18.548 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=app.basirah.glasses.phone/app.basirah.glasses.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{app.basirah.glasses.phone/app.basirah.glasses.MainActivity} numActivities=0 lastActiveTime=42316 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{f3002fe Task{1cbafe7 #8 type=standard A=10192:app.basirah.glasses.phone}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-01 04:32:18.749 V/WindowManager(  545):     info={id=7 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{f3002fe Task{1cbafe7 #8 type=standard A=10192:app.basirah.glasses.phone}}} m=CLOSE f=NONE leash=Surface(name=Task=8)/@0xfc43103 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{c2ecd75 Task{8cc7d91 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xca866f3 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{56d237 token=android.os.Binder@d701336})/@0xd2540c5 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-01 04:32:18.774 W/WindowManager(  545): Exception thrown during dispatchAppVisibility Window{4147930 u0 app.basirah.glasses.phone/app.basirah.glasses.MainActivity EXITING}
+12-01 04:32:18.849 V/SplashScreenExceptionList(  545): SplashScreen checking exception for package app.basirah.glasses.phone (target sdk:34) -> false
+12-01 04:32:18.855 V/WindowManagerShell(  913): Transition requested: android.os.BinderProxy@ed5cae0 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=9 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=app.basirah.glasses.phone/app.basirah.glasses.MainActivity } baseActivity=ComponentInfo{app.basirah.glasses.phone/app.basirah.glasses.MainActivity} topActivity=ComponentInfo{app.basirah.glasses.phone/app.basirah.glasses.MainActivity} origActivity=null realActivity=ComponentInfo{app.basirah.glasses.phone/app.basirah.glasses.MainActivity} numActivities=1 lastActiveTime=54811 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@e17d199} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{7570c5e app.basirah.glasses.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-01 04:32:18.866 I/ActivityTaskManager(  545): START u0 {flg=0x10000000 cmp=app.basirah.glasses.phone/app.basirah.glasses.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-01 04:32:18.912 D/CoreBackPreview(  545): Window{23cdeb8 u0 Splash Screen app.basirah.glasses.phone}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@f74bff7, mPriority=0, mIsAnimationCallback=false}
+12-01 04:32:18.922 I/ActivityManager(  545): Start proc 4908:app.basirah.glasses.phone/u0a192 for next-top-activity {app.basirah.glasses.phone/app.basirah.glasses.MainActivity}
+12-01 04:32:19.027 V/WindowManager(  545): Sent Transition #8 createdAt=12-01 04:32:18.820 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=9 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=app.basirah.glasses.phone/app.basirah.glasses.MainActivity } baseActivity=ComponentInfo{app.basirah.glasses.phone/app.basirah.glasses.MainActivity} topActivity=ComponentInfo{app.basirah.glasses.phone/app.basirah.glasses.MainActivity} origActivity=null realActivity=ComponentInfo{app.basirah.glasses.phone/app.basirah.glasses.MainActivity} numActivities=1 lastActiveTime=54811 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{e7af894 Task{a273ba0 #9 type=standard A=10192:app.basirah.glasses.phone}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{8911f3d app.basirah.glasses.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-01 04:32:19.028 V/WindowManager(  545):     info={id=8 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{e7af894 Task{a273ba0 #9 type=standard A=10192:app.basirah.glasses.phone}}} m=OPEN f=NONE leash=Surface(name=Task=9)/@0x38c72a6 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{c2ecd75 Task{8cc7d91 #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xca866f3 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-01 04:32:19.207 V/GraphicsEnvironment( 4908): ANGLE GameManagerService for app.basirah.glasses.phone: false
+12-01 04:32:19.207 V/GraphicsEnvironment( 4908): app.basirah.glasses.phone is not listed in per-application setting
+12-01 04:32:19.435 I/ActivityManager(  545): Start proc 4942:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {app.basirah.glasses.phone/org.chromium.content.app.SandboxedProcessService0:0}
+12-01 04:32:19.508 I/cr_WebViewApkApp( 4942): Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-01 04:32:19.525 D/ConnectivityService(  545): requestNetwork for uid/pid:10192/4908 activeRequest: null callbackRequest: 114 [NetworkRequest [ REQUEST id=115, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: app.basirah.glasses.phone UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-01 04:32:19.527 D/WifiNetworkFactory(  545): got request NetworkRequest [ REQUEST id=115, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: app.basirah.glasses.phone UnderlyingNetworks: Null] ]
+12-01 04:32:19.527 D/UntrustedWifiNetworkFactory(  545): got request NetworkRequest [ REQUEST id=115, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: app.basirah.glasses.phone UnderlyingNetworks: Null] ]
+12-01 04:32:19.527 D/OemPaidWifiNetworkFactory(  545): got request NetworkRequest [ REQUEST id=115, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: app.basirah.glasses.phone UnderlyingNetworks: Null] ]
+12-01 04:32:19.527 D/MultiInternetWifiNetworkFactory(  545): got request NetworkRequest [ REQUEST id=115, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: app.basirah.glasses.phone UnderlyingNetworks: Null] ]
+12-01 04:32:19.605 D/CoreBackPreview(  545): Window{5385f33 u0 app.basirah.glasses.phone/app.basirah.glasses.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@5a7c64c, mPriority=0, mIsAnimationCallback=false}
+12-01 04:32:19.813 I/ActivityTaskManager(  545): Displayed app.basirah.glasses.phone/app.basirah.glasses.MainActivity for user 0: +987ms
+12-01 04:32:19.824 W/InputManager-JNI(  545): Input channel object '23cdeb8 Splash Screen app.basirah.glasses.phone (client)' was disposed without first being removed with the input manager!
+12-01 04:32:19.825 D/CoreBackPreview(  545): Window{23cdeb8 u0 Splash Screen app.basirah.glasses.phone EXITING}: Setting back callback null
+12-01 04:32:19.844 I/ImeTracker(  545): app.basirah.glasses.phone:33e6b305: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-01 04:32:19.844 I/ImeTracker(  545): app.basirah.glasses.phone:33e6b305: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-01 04:32:19.848 I/GoogleInputMethodService( 1603): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=app.basirah.glasses.phone fieldId=0 fieldName=null extras=null}, false)
+12-01 04:32:25.141 E/chromium( 4908): [ERROR:devtools_http_handler.cc(765)] Rejected an incoming WebSocket connection from the http://127.0.0.1:9222 origin. Use the command line flag --remote-allow-origins=http://127.0.0.1:9222 to allow connections from this origin or --remote-allow-origins=* to allow all origins.
+12-01 04:32:27.323 I/cr_CronetUrlRequestContext( 4522): destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@a6f1983
+12-01 04:32:28.183 E/chromium( 4908): [ERROR:devtools_http_handler.cc(765)] Rejected an incoming WebSocket connection from the http://127.0.0.1:9222 origin. Use the command line flag --remote-allow-origins=http://127.0.0.1:9222 to allow connections from this origin or --remote-allow-origins=* to allow all origins.
+12-01 04:32:28.348 I/chromium( 4908): [INFO:CONSOLE(1360)] "index Coran 651 ms", source: https://appassets.androidplatform.net/assets/www/app.html?phone=1 (1360)
+12-01 04:32:31.208 E/chromium( 4908): [ERROR:devtools_http_handler.cc(765)] Rejected an incoming WebSocket connection from the http://127.0.0.1:9222 origin. Use the command line flag --remote-allow-origins=http://127.0.0.1:9222 to allow connections from this origin or --remote-allow-origins=* to allow all origins.
+12-01 04:32:33.841 I/binder  (    0): undelivered transaction 348629, process died.
+12-01 04:32:33.844 I/binder  (    0): undelivered transaction 348669, process died.
+12-01 04:32:33.852 I/binder  (    0): undelivered transaction 348337, process died.
+12-01 04:32:33.855 I/binder  (    0): undelivered transaction 348673, process died.
+12-01 04:32:34.238 E/chromium( 4908): [ERROR:devtools_http_handler.cc(765)] Rejected an incoming WebSocket connection from the http://127.0.0.1:9222 origin. Use the command line flag --remote-allow-origins=http://127.0.0.1:9222 to allow connections from this origin or --remote-allow-origins=* to allow all origins.
+12-01 04:32:37.305 E/chromium( 4908): [ERROR:devtools_http_handler.cc(765)] Rejected an incoming WebSocket connection from the http://127.0.0.1:9222 origin. Use the command line flag --remote-allow-origins=http://127.0.0.1:9222 to allow connections from this origin or --remote-allow-origins=* to allow all origins.
+12-01 04:32:40.355 E/chromium( 4908): [ERROR:devtools_http_handler.cc(765)] Rejected an incoming WebSocket connection from the http://127.0.0.1:9222 origin. Use the command line flag --remote-allow-origins=http://127.0.0.1:9222 to allow connections from this origin or --remote-allow-origins=* to allow all origins.
+12-01 04:32:43.381 E/chromium( 4908): [ERROR:devtools_http_handler.cc(765)] Rejected an incoming WebSocket connection from the http://127.0.0.1:9222 origin. Use the command line flag --remote-allow-origins=http://127.0.0.1:9222 to allow connections from this origin or --remote-allow-origins=* to allow all origins.
+12-01 04:32:46.432 E/chromium( 4908): [ERROR:devtools_http_handler.cc(765)] Rejected an incoming WebSocket connection from the http://127.0.0.1:9222 origin. Use the command line flag --remote-allow-origins=http://127.0.0.1:9222 to allow connections from this origin or --remote-allow-origins=* to allow all origins.
+12-01 04:32:46.473 I/ActivityManager(  545): Process com.google.android.gms.persistent (pid 1520) has died: fg  BTOP
+12-01 04:32:46.488 I/ActivityManager(  545): Killing 4908:app.basirah.glasses.phone/u0a192 (adj 0): depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000)
+12-01 04:32:46.494 I/ActivityManager(  545): Process com.google.android.gms (pid 1568) has died: fg  TRNB
+12-01 04:32:46.511 I/ImeTracker(  545): app.basirah.glasses.phone:d07fe88d: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
+12-01 04:32:46.511 I/ImeTracker(  545): app.basirah.glasses.phone:d07fe88d: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-01 04:32:46.511 I/WindowManager(  545): WIN DEATH: Window{5385f33 u0 app.basirah.glasses.phone/app.basirah.glasses.MainActivity}
+12-01 04:32:46.516 D/ConnectivityService(  545): releasing NetworkRequest [ REQUEST id=115, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: app.basirah.glasses.phone UnderlyingNetworks: Null] ] (release request)
+12-01 04:32:46.516 W/InputManager-JNI(  545): Input channel object '5385f33 app.basirah.glasses.phone/app.basirah.glasses.MainActivity (client)' was disposed without first being removed with the input manager!
+12-01 04:32:46.542 W/ActivityManager(  545): Exception when unbinding service app.basirah.glasses.phone/org.chromium.content.app.SandboxedProcessService0:0
+12-01 04:32:46.542 I/ActivityManager(  545): Killing 4942:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i1 (adj 900): isolated not needed
+12-01 04:32:46.544 W/ActivityTaskManager(  545): Force removing ActivityRecord{84e0ca3 u0 app.basirah.glasses.phone/app.basirah.glasses.MainActivity t9}: app died, no saved state
+12-01 04:32:46.545 V/WindowManagerShell(  913): Transition requested: android.os.BinderProxy@880a349 TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=9 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=app.basirah.glasses.phone/app.basirah.glasses.MainActivity } baseActivity=ComponentInfo{app.basirah.glasses.phone/app.basirah.glasses.MainActivity} topActivity=ComponentInfo{app.basirah.glasses.phone/app.basirah.glasses.MainActivity} origActivity=null realActivity=ComponentInfo{app.basirah.glasses.phone/app.basirah.glasses.MainActivity} numActivities=1 lastActiveTime=55099 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@3fbf44e} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{90af96f app.basirah.glasses.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-01 04:32:46.616 V/WindowManager(  545): Sent Transition #9 createdAt=12-01 04:32:46.544 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=9 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=app.basirah.glasses.phone/app.basirah.glasses.MainActivity } baseActivity=ComponentInfo{app.basirah.glasses.phone/app.basirah.glasses.MainActivity} topActivity=ComponentInfo{app.basirah.glasses.phone/app.basirah.glasses.MainActivity} origActivity=null realActivity=ComponentInfo{app.basirah.glasses.phone/app.basirah.glasses.MainActivity} numActivities=1 lastActiveTime=55099 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{e7af894 Task{a273ba0 #9 type=standard A=10192:app.basirah.glasses.phone}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{8911f3d app.basirah.glasses.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-01 04:32:47.583 I/binder  (    0): undelivered transaction 443445, process died.
+12-01 04:32:47.585 I/binder  (    0): undelivered transaction 443448, process died.
+12-01 04:32:47.586 I/binder  (    0): undelivered transaction 443449, process died.
+12-01 04:32:47.590 I/binder  (    0): undelivered transaction 443450, process died.
+12-01 04:32:47.592 I/binder  (    0): undelivered transaction 443442, process died.
+12-01 04:32:47.316 I/ActivityManager(  545): Process com.google.android.gms.ui (pid 4525) has died: fg  SVC 
+12-01 04:32:47.593 I/binder  (    0): undelivered transaction 443515, process died.
