@@ -8,6 +8,7 @@ import { KhutbahAsr, KHUTBAH_WORKER_SRC } from '../../src/engine/khutbah-asr.ts'
 import { spawnClassicWorker } from '../../src/engine/quran-ctc.ts';
 import { QuranSpotter } from '../../src/khutbah/quran-spot.ts';
 import { cleanSegment } from '../../src/khutbah/clean.ts';
+import { formula } from '../../src/khutbah/formulas.ts';
 
 type Verse = { n: number; a: number; ar: string; name: string } & Record<string, unknown>;
 export interface KhCtx { V: () => Verse[]; lang: () => string; base: string; st: (s: string) => void }
@@ -90,7 +91,10 @@ export function createKhutbah(ctx: KhCtx) {
   function addTr(words: string[]): Unit | null {
     if (!words.length) return null;
     const u: Unit = { id: ++uid, kind: 'tr', ar: words.join(' '), tr: '' }; units.push(u); if (units.length > 40) units.shift();
-    const lg = to(); paint(); if (!lg) return u;
+    const lg = to(); if (!lg) { paint(); return u; }
+    const fx = formula(u.ar, lg);
+    if (fx) { u.tr = fx; u.via = 'formule vérifiée'; paint(); return u; } // formule fixe : traduction vérifiée, immédiate
+    paint();
     const ctxU = units.filter(x => x.kind === 'tr' && x !== u && x.tr).slice(-2).map(x => ({ ar: x.ar, tr: x.tr }));
     translate(u.ar, lg, ctxU).then(r => { u.tr = r.text; u.via = r.via; lastVia = r.via; lastErr = ''; paint(); })
       .catch(e => { u.err = String((e as Error).message || e).slice(0, 120); lastErr = u.err; paint(); });
