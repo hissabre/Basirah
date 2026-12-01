@@ -13,8 +13,10 @@ jobs:
       - run: |
           cmake -S android/app/src/main/cpp -B build -DLLAMA_TAG=b12859 -DCMAKE_BUILD_TYPE=Release > cmake.log 2>&1 || (tail -40 cmake.log; exit 1)
           cmake --build build -j4 --target bl_test > build.log 2>&1 || (grep -B2 -A6 "error" build.log | head -80; exit 1)
-          curl -fsSL -o /tmp/m.gguf https://huggingface.co/unsloth/gemma-3n-E2B-it-GGUF/resolve/main/gemma-3n-E2B-it-Q4_K_M.gguf
-          ./build/bl_test /tmp/m.gguf 2>/dev/null | tee llm-native-test.txt
+          for M in LFM2-1.2B LFM2-2.6B; do
+            curl -fsSL -o /tmp/m.gguf https://huggingface.co/LiquidAI/$M-GGUF/resolve/main/$M-Q4_K_M.gguf
+            echo "== $M" | tee -a llm-native-test.txt; ./build/bl_test /tmp/m.gguf 2>/dev/null | tee -a llm-native-test.txt
+          done
       - if: always()
         env:
           GH_TOKEN: ${{ github.token }}
