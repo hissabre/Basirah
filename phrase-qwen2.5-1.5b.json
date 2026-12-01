@@ -1,0 +1,292 @@
+{
+ "summary": {
+  "model": "qwen2.5-1.5b",
+  "size_mb": 1117.320736,
+  "chrf": 49.0665206896643,
+  "lat_mean": 1.8572153686092938,
+  "lat_p90": 2.636008620262146,
+  "cpu": 4
+ },
+ "rows": [
+  {
+   "key": "1435-03-22_x",
+   "chrf": 46.25338125326585,
+   "phrases": 238,
+   "lat_mean": 1.9448866383368228,
+   "lat_p90": 2.7777414321899414,
+   "sample": [
+    {
+     "ar": "وأشهد أن محمدًا عبد الله ورسوله",
+     "en": "And I bear witness that Muhammad is the slave of Allah and His Messenger."
+    },
+    {
+     "ar": "كان رحيله أعزَّ رحيل",
+     "en": "He was the most noble of his death."
+    },
+    {
+     "ar": "وفي وفاته عزاءٌ وسلوى عماً مضى في ذلك السبيل",
+     "en": "And in his death, there is a consolation and a blessing for what has passed in this path."
+    },
+    {
+     "ar": "صلى الله وسلم وبارك عليه",
+     "en": "Allah blesses him and peace be upon him."
+    },
+    {
+     "ar": "وصلى على آله السادة وأصحابه الذين كانوا في الخير أئمةًا وقادة",
+     "en": "And pray for his family, his noble companions, and those who were righteous guides and leaders."
+    },
+    {
+     "ar": "وعلى من تبعهم بإحسانٍ إلى يوم الدين",
+     "en": "And for those who followed them with good deeds until the Day of Judgment."
+    },
+    {
+     "ar": "أما بعد أيها المسلمون",
+     "en": "And now, O Muslims."
+    },
+    {
+     "ar": "أوصيكم ونفسي بالتقوى",
+     "en": "I advise you and myself to be righteous."
+    },
+    {
+     "ar": "فإنَّها الزَّادُ الذي يبقى، والعُدَّة للحياة الأخرى",
+     "en": "And it is the abundance that remains, and the reward for the other life."
+    },
+    {
+     "ar": "مع التقوى لا يضيرُك ما فقت، ومع فقدها لا ينفعُك ما اكتسبت",
+     "en": "With righteousness, there is no harm in what you forget, and with its loss, it is not beneficial what you have gained."
+    },
+    {
+     "ar": "واتَّقوا يوماً تُرجعون فيه إلى الله، ثم توفَّى كلُّ نفسٍ ما كسبت وهم لا يُظلمون",
+     "en": "And fear a Day when you will be returned to Allah. Then every soul will be compensated for what it earned, and they will not be treated unjustly."
+    },
+    {
+     "ar": "التقوى أمانٌ عند البلايا، وذخرٌ عند الرزايا، وعصمةٌ من الدنايا، فاتقوا الله رحمكم الله، ولا تغُرَّنَّكم الحياةُ الدنيا، ولا يغُرَّنَّكم بالله الغرور",
+     "en": "With righteousness, there is safety in the trials, and with frugality, there is safety in the abundance, and with vigilance, there is safety from the trials. Therefore, fear Allah for your safety, and do not be deceived by the life of this world, and do not be deceived by God's pride."
+    },
+    {
+     "ar": "الدنيا ظلٌ زائل وعرضٌ حائل",
+     "en": "The world is a fleeting shadow and a dangerous barrier."
+    },
+    {
+     "ar": "يا قوم إنما هذه الحياة الدنيا متاع",
+     "en": "O my people, this worldly life is only [temporary] enjoyment, and indeed, the Hereafter - that is the home of [permanent] settlement."
+    },
+    {
+     "ar": "وإن الآخرة هي دار القرار",
+     "en": "Death is the end of every living being in this world."
+    },
+    {
+     "ar": "الموت في هذه الدنيا نهاية كل حي",
+     "en": "And the end of everything."
+    },
+    {
+     "ar": "وختام كل شيء",
+     "en": "All who are upon her."
+    },
+    {
+     "ar": "كل من عليها فان",
+     "en": "And there will remain the Face of your Lord, Owner of Majesty and Honor."
+    },
+    {
+     "ar": "ويبقى وجه ربك ذو الجلال والإكرام",
+     "en": "And We did not grant to any man before you eternity [on earth]; so if you die - would they be eternal?"
+    },
+    {
+     "ar": "وما جعلنا لبشرٍ من قبلك الخُلد",
+     "en": "O Muslims!"
+    },
+    {
+     "ar": "أَفَإِن مِتَّ فَهُمُ الْخَالِدُونَ",
+     "en": "Departure from this life and farewell to the living."
+    },
+    {
+     "ar": "أيها المسلمون",
+     "en": "It is the decree that has no alternative."
+    },
+    {
+     "ar": "الرحيل عن هذه الحياة ووداع الأحياء",
+     "en": "And the inevitable which has no escape or salvation."
+    },
+    {
+     "ar": "هو القدر الذي ليس عنه مناص",
+     "en": "He plotted with pens and cast it with measures."
+    },
+    {
+     "ar": "والحتم الذي لا مهرب منه ولا خلاص",
+     "en": "He is the measure of life and living beings."
+    },
+    {
+     "ar": "خطته الأقلام وأوقعته المقادير",
+     "en": "And the end of the creatures and the destination of things."
+    },
+    {
+     "ar": "فهو قدر الحياة والأحياء",
+     "en": "And He is the afflicted one which Allah said about it."
+    },
+    {
+     "ar": "ومنتهى الخلائق ومآل الأشياء",
+     "en": "O you who have believed, testimony [should be taken] among you when death approaches one of you at the time of bequest - [that of] two just men from among you or two others from outside if you are traveling through the land and the disaster of death should strike you. Detain them after the prayer and let them both swear by Allah if you doubt [their testimony, saying], \"We will not exchange our oath for a price, even if he should be a near relative, and we will not withhold the testimony of Allah. Indeed, we would then be of the sinful.\""
+    },
+    {
+     "ar": "وهو المُصيبةُ التي قال الله عنها",
+     "en": "Despite the belief in them and their anticipation of it."
+    },
+    {
+     "ar": "فأصابتكم مُصيبةُ الموت",
+     "en": "Although his presence brings awe."
+    }
+   ]
+  },
+  {
+   "key": "1435-04-07_الشريم",
+   "chrf": 51.87966012606275,
+   "phrases": 241,
+   "lat_mean": 1.769544098881765,
+   "lat_p90": 2.4942758083343506,
+   "sample": [
+    {
+     "ar": "ومن يضلل فلا هادي له",
+     "en": "And whoever leads astray, there is no guide for him."
+    },
+    {
+     "ar": "وأشهد أن لا إله إلا الله وحده لا شريك له",
+     "en": "And I bear witness that there is no god but Allah, and He has no partner."
+    },
+    {
+     "ar": "وأشهد أن محمدًا عبد الله ورسوله",
+     "en": "And I bear witness that Muhammad is the slave of Allah and His Messenger."
+    },
+    {
+     "ar": "يَا أَيُّهَا الَّذِينَ آمَنُوا اتَّقُوا اللَّهَ حَقَّةُ وَقَاتِهِ وَلَا تَمُوتُنَّ إِلَّا وَأَنْتُمْ مُسْلِمُونَ",
+     "en": "O you who have believed, fear Allah as He should be feared and do not die except as Muslims [in submission to Him]."
+    },
+    {
+     "ar": "يَا أَيُّهَا النَّاسُ اتَّقُوا رَبَّكُمْ الَّذِي خَلَقَكُمْ مِن نَفْسٍ وَاحِدَةٍ وَخَلَقَ مِنْهَا زَوْجَهَا وَبَثَّ مِنْهُمَا رِجَالًا كَثِيرًا وَنِسَاءً",
+     "en": "O mankind, fear your Lord, who created you from one soul and created from it its mate and dispersed from both of them many men and women. And fear Allah, through whom you ask one another, and the wombs. Indeed Allah is ever, over you, an Observer."
+    },
+    {
+     "ar": "واتقوا الله الذي تساءلون به والأرحام",
+     "en": "O you who have believed, fear Allah and speak words of appropriate justice. He will [then] amend for you your deeds and forgive you your sins. And whoever obeys Allah and His Messenger has certainly attained a great attainment."
+    },
+    {
+     "ar": "إن الله كان عليكم رقيبا",
+     "en": "And after, O people"
+    },
+    {
+     "ar": "يا أيها الذين آمنوا اتقوا الله وقولوا قولا سديدا",
+     "en": "For the people of the Book, there is a disease in their hearts. They hear but do not listen, and accept but do not understand."
+    },
+    {
+     "ar": "يُصلِح لكم أعمالكم ويغفِر لكم ذنوبكم",
+     "en": "They seek shelter in the air before it occurs."
+    },
+    {
+     "ar": "ومن يُطِع الله ورسوله فقد فاز فوزا عظيما",
+     "en": "When they have become accustomed to the excessive laziness in maintaining stability and repentance and the fulfillment of vows and the clarification."
+    },
+    {
+     "ar": "أما بعد فيا أيها الناس",
+     "en": "So most people are like this, except for those in Allah's mercy, and very few are they."
+    },
+    {
+     "ar": "للبشر ولعٌ فطري بتلمُّس الأخبار وقبول الشائعات",
+     "en": "And He has indeed made man from a clot."
+    },
+    {
+     "ar": "واستيادها في الهواء قبل وقوعها",
+     "en": "And man supplicates for evil as he supplicates for good, and man is ever hasty."
+    },
+    {
+     "ar": "في حين إنهم قد اعتادوا الكسل المفرِط عن التثبُّت والآنات والتُؤدَة والتبيُّن",
+     "en": "It is known from reason and religion."
+    },
+    {
+     "ar": "هكذا معظم الناس إلا من رحم الله وقليلٌ ما هم",
+     "en": "It is known from reason and religion."
+    },
+    {
+     "ar": "ولقد صدق الله خُلِقَ الإنسانُ من عجل",
+     "en": "And the exaggerated events concerning the general news"
+    },
+    {
+     "ar": "وكان الإنسانُ عجولًا",
+     "en": "And the exaggerated events and general news"
+    },
+    {
+     "ar": "إن من المقرَّر عقلاً وشرعاً",
+     "en": "The ones concerning the foundations of the nation."
+    },
+    {
+     "ar": "إن من المقرَّر عقلاً وشرعاً",
+     "en": "It has no other than the precise anchoring and deliberation."
+    },
+    {
+     "ar": "أن الحوادث المستحكمة لأخبار العامة",
+     "en": "And the rejection of haste from its acceptance to its execution."
+    },
+    {
+     "ar": "أن الحوادث المستحكمة والأخبار العامة",
+     "en": "Until it gathers its conditions."
+    },
+    {
+     "ar": "التي تتعلَّق بأساسات الأمة",
+     "en": "And they nullify its conditions."
+    },
+    {
+     "ar": "ليس لها إلا التثبُّتُ الدقيق والتأني",
+     "en": "Through a noble, constant soul that improves handling of crises."
+    },
+    {
+     "ar": "ونبذُو العجلة من تصديقها إلى إيقاعها",
+     "en": "Away from jest."
+    },
+    {
+     "ar": "حتى يجتمِع فيها شروطُها",
+     "en": "Away from jest and arrogance."
+    },
+    {
+     "ar": "وتنتفي عنها موانِعُها",
+     "en": "In rights and intellects and chastity."
+    },
+    {
+     "ar": "من خلال نفسٍّ متئدةٍ نبيلةٍ تُحسِنُ التصرُّف في الأزمات",
+     "en": "Because some people make the mistake of taking the news and rumors lightly."
+    },
+    {
+     "ar": "بعيدًا عن الهزل",
+     "en": "And its weight is contrary to its reality."
+    },
+    {
+     "ar": "بعيدًا عن الهزل والاستخفاف",
+     "en": "A star they use to hide their wrongdoing."
+    },
+    {
+     "ar": "بالحقوق والذمم والأعراض",
+     "en": "And their tight grip on the vile condemnation."
+    }
+   ]
+  }
+ ],
+ "fr": [
+  {
+   "ar": "وصلى على آله السادة وأصحابه الذين كانوا في الخير أئمةًا وقادة",
+   "fr": "Paißez sur leurs saints et leurs disciples, qui ont été des maîtres et des dirigeants dans le bien."
+  },
+  {
+   "ar": "وعلى من تبعهم بإحسانٍ إلى يوم الدين",
+   "fr": "Et sur qui ils suivent avec bienveillance jusqu'au jour du jugement."
+  },
+  {
+   "ar": "أما بعد أيها المسلمون",
+   "fr": "Alors, mes amis musulmans."
+  },
+  {
+   "ar": "أوصيكم ونفسي بالتقوى",
+   "fr": "Vous me conseillez et vous me priez de la vertu."
+  },
+  {
+   "ar": "فإنَّها الزَّادُ الذي يبقى، والعُدَّة للحياة الأخرى",
+   "fr": "C'est la richesse qui reste, et les avantages pour la vie future."
+  }
+ ]
+}
