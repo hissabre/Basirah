@@ -21,7 +21,7 @@ for i in range(60):
     try:
         pages = json.load(urllib.request.urlopen('http://127.0.0.1:9222/json', timeout=5))
         pg = [x for x in pages if x.get('type') == 'page']
-        if pg: ws = websocket.create_connection(pg[0]['webSocketDebuggerUrl'], timeout=60); P('page', pg[0]['url']); break
+        if pg: ws = websocket.create_connection(pg[0]['webSocketDebuggerUrl'], timeout=60, suppress_origin=True); P('page', pg[0]['url']); break
     except Exception as e: pass
     time.sleep(3)
 if not ws: P('ECHEC: pas de WebView débogable'); sys.exit(1)

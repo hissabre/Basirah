@@ -32,7 +32,7 @@ jobs:
         with:
           api-level: 34
           arch: x86_64
-          target: google_apis
+          target: default
           ram-size: 6144M
           disk-size: 8G
           cores: 4
