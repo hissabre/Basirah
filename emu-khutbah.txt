@@ -1,165 +1,143 @@
 pid 2650
 pid 2650 sockets []
 page https://appassets.androidplatform.net/assets/www/app.html?phone=1
-llm {"state":"ready","size":730893248,"model":"fast","lastMs":0,"free":6879535104}
+llm {"state":"ready","size":730893248,"model":"fast","lastMs":0,"free":6879633408}
 asr {"state":"idle","rtf":0}
 lang avant fr.hamidullah
 choix fr.hamidullah
 lang après fr.hamidullah
 start ok
 [  5s] TR  ونعوذ بالله من شرور أنفسنا => Et nous cherchons refuge auprès d’Allah contre le mal de nos âmes (formule vérifiée)
-[  5s] stats {"nDone": 0, "msAvg": 0, "pending": 0} lastMs=0 llm=ready asr={"state":"listening","rtf":0.03361461682539683} mem: TOTAL PSS:   313848            TOTAL RSS:   472172      TOTAL SWAP (KB):        
-[ 10s] TR  ومن سيئات أعمالنا => et contre nos mauvaises actions. (formule vérifiée)
-[ 10s] stats {"nDone": 0, "msAvg": 0, "pending": 0} lastMs=0 llm=ready asr={"state":"listening","rtf":0.03458523868312757} mem: TOTAL PSS:   313687            TOTAL RSS:   472412      TOTAL SWAP (KB):        
-[ 15s] TR  من يهده الله فلا مضل له => Celui qu’Allah guide, nul ne peut l’égarer, (formule vérifiée)
-[ 15s] TR  ومن يُضلِل فلا هاديَ له => et celui qu’Il égare, nul ne peut le guider. (formule vérifiée)
-[ 15s] stats {"nDone": 0, "msAvg": 0, "pending": 0} lastMs=0 llm=ready asr={"state":"listening","rtf":0.03448462128099173} mem: TOTAL PSS:   314572            TOTAL RSS:   473296      TOTAL SWAP (KB):        
+[  5s] stats {"nDone": 0, "msAvg": 0, "pending": 0} lastMs=0 llm=ready asr={"state":"listening","rtf":0.046577016825396826} mem: TOTAL PSS:   324944            TOTAL RSS:   483140      TOTAL SWAP (KB):        
+[ 11s] TR  ومن سيئات أعمالنا => et contre nos mauvaises actions. (formule vérifiée)
+[ 11s] stats {"nDone": 0, "msAvg": 0, "pending": 0} lastMs=0 llm=ready asr={"state":"listening","rtf":0.04896586666666668} mem: TOTAL PSS:   314353            TOTAL RSS:   472972      TOTAL SWAP (KB):        
+[ 16s] TR  من يهده الله فلا مضل له => Celui qu’Allah guide, nul ne peut l’égarer, (formule vérifiée)
+[ 16s] TR  ومن يُضلِل فلا هاديَ له => et celui qu’Il égare, nul ne peut le guider. (formule vérifiée)
+[ 16s] stats {"nDone": 0, "msAvg": 0, "pending": 0} lastMs=0 llm=ready asr={"state":"listening","rtf":0.04859369886363637} mem: TOTAL PSS:   316438            TOTAL RSS:   475064      TOTAL SWAP (KB):        
 [ 21s] TR  وأشهد أن لا إله إلا الله وحده لا شريك له => J’atteste qu’il n’y a de divinité qu’Allah, Seul, sans associé, (formule vérifiée)
-[ 21s] stats {"nDone": 0, "msAvg": 0, "pending": 0} lastMs=0 llm=ready asr={"state":"listening","rtf":0.03400519261992619} mem: TOTAL PSS:   320380            TOTAL RSS:   479092      TOTAL SWAP (KB):        
+[ 21s] stats {"nDone": 0, "msAvg": 0, "pending": 0} lastMs=0 llm=ready asr={"state":"listening","rtf":0.04796493047970479} mem: TOTAL PSS:   321891            TOTAL RSS:   480520      TOTAL SWAP (KB):        
 [ 26s] TR  وأشهد أن محمدًا عبده ورسوله => et j’atteste que Muhammad est Son serviteur et Son messager. (formule vérifiée)
-[ 26s] stats {"nDone": 0, "msAvg": 0, "pending": 0} lastMs=0 llm=ready asr={"state":"listening","rtf":0.03340061835891381} mem: TOTAL PSS:   319330            TOTAL RSS:   478056      TOTAL SWAP (KB):        
-[ 31s] stats {"nDone": 0, "msAvg": 0, "pending": 0} lastMs=0 llm=ready asr={"state":"listening","rtf":0.033000958949880664} mem: TOTAL PSS:   320774            TOTAL RSS:   479500      TOTAL SWAP (KB):        
-[ 36s] stats {"nDone": 0, "msAvg": 0, "pending": 0} lastMs=0 llm=ready asr={"state":"listening","rtf":0.03319181598812553} mem: TOTAL PSS:   319512            TOTAL RSS:   478232      TOTAL SWAP (KB):        
+[ 26s] stats {"nDone": 0, "msAvg": 0, "pending": 0} lastMs=0 llm=ready asr={"state":"listening","rtf":0.04778269451003541} mem: TOTAL PSS:   320563            TOTAL RSS:   479192      TOTAL SWAP (KB):        
+[ 31s] stats {"nDone": 0, "msAvg": 0, "pending": 0} lastMs=0 llm=ready asr={"state":"listening","rtf":0.047388931312649166} mem: TOTAL PSS:   322046            TOTAL RSS:   480676      TOTAL SWAP (KB):        
+[ 36s] stats {"nDone": 0, "msAvg": 0, "pending": 0} lastMs=0 llm=ready asr={"state":"listening","rtf":0.04739647239185751} mem: TOTAL PSS:   320784            TOTAL RSS:   479408      TOTAL SWAP (KB):        
 [ 41s] TR  يَا أَيُّهَا النَّاسُ => Ô gens, (formule vérifiée)
-[ 41s] stats {"nDone": 1, "msAvg": 1632.5, "pending": 1} lastMs=1062 llm=ready asr={"state":"listening","rtf":0.03363342331697054} mem: TOTAL PSS:  1584055            TOTAL RSS:  1742968      TOTAL SWAP (KB):        
+[ 41s] TR  اتَّقُوا رَبَّكُمْ => Attachez-vous à Allah (traducteur hors ligne)
+[ 41s] stats {"nDone": 1, "msAvg": 2591.600000000006, "pending": 0} lastMs=1723 llm=ready asr={"state":"listening","rtf":0.04755415258252427} mem: TOTAL PSS:  1581233            TOTAL RSS:  1740048      TOTAL SWAP (KB):        
 [ 46s] TR  اتَّقُوا رَبَّكُمْ الَّذِي خَلَقَكُمْ مِنْ نَفْسٍ وَاحِدَةٍ  => Attachez-vous à Dieu, Celui qui vous a créé d'une seule âme. (traducteur hors ligne)
-[ 46s] stats {"nDone": 2, "msAvg": 1594.3499999999985, "pending": 1} lastMs=1554 llm=ready asr={"state":"listening","rtf":0.033658836366612106} mem: TOTAL PSS:  1582747            TOTAL RSS:  1741644      TOTAL SWAP (KB):        
-[ 51s] stats {"nDone": 2, "msAvg": 1594.3499999999985, "pending": 1} lastMs=1554 llm=ready asr={"state":"listening","rtf":0.03387277861947937} mem: TOTAL PSS:  1583236            TOTAL RSS:  1742144      TOTAL SWAP (KB):        
-[ 56s] stats {"nDone": 2, "msAvg": 1594.3499999999985, "pending": 1} lastMs=1554 llm=ready asr={"state":"listening","rtf":0.03387277861947937} mem: TOTAL PSS:  1582285            TOTAL RSS:  1741192      TOTAL SWAP (KB):        
-[ 61s] stats {"nDone": 2, "msAvg": 1594.3499999999985, "pending": 1} lastMs=1554 llm=ready asr={"state":"listening","rtf":0.03387277861947937} mem: TOTAL PSS:  1583929            TOTAL RSS:  1742848      TOTAL SWAP (KB):        
-[ 66s] stats {"nDone": 2, "msAvg": 1594.3499999999985, "pending": 1} lastMs=1554 llm=ready asr={"state":"listening","rtf":0.03370748281174771} mem: TOTAL PSS:  1586725            TOTAL RSS:  1745652      TOTAL SWAP (KB):        
-[ 71s] stats {"nDone": 2, "msAvg": 1594.3499999999985, "pending": 1} lastMs=1554 llm=ready asr={"state":"listening","rtf":0.03370748281174771} mem: TOTAL PSS:  1584885            TOTAL RSS:  1743796      TOTAL SWAP (KB):        
+[ 46s] stats {"nDone": 2, "msAvg": 2534, "pending": 1} lastMs=2474 llm=ready asr={"state":"listening","rtf":0.04805229927986906} mem: TOTAL PSS:  1585705            TOTAL RSS:  1744508      TOTAL SWAP (KB):        
+[ 51s] stats {"nDone": 2, "msAvg": 2534, "pending": 1} lastMs=2474 llm=ready asr={"state":"listening","rtf":0.04825466467692307} mem: TOTAL PSS:  1584253            TOTAL RSS:  1743088      TOTAL SWAP (KB):        
+[ 56s] stats {"nDone": 2, "msAvg": 2534, "pending": 1} lastMs=2474 llm=ready asr={"state":"listening","rtf":0.04843248002339865} mem: TOTAL PSS:  1584303            TOTAL RSS:  1743148      TOTAL SWAP (KB):        
+[ 61s] stats {"nDone": 2, "msAvg": 2534, "pending": 1} lastMs=2474 llm=ready asr={"state":"listening","rtf":0.04843248002339865} mem: TOTAL PSS:  1584507            TOTAL RSS:  1743364      TOTAL SWAP (KB):        
+[ 66s] stats {"nDone": 2, "msAvg": 2534, "pending": 1} lastMs=2474 llm=ready asr={"state":"listening","rtf":0.04803333448447205} mem: TOTAL PSS:  1588747            TOTAL RSS:  1747608      TOTAL SWAP (KB):        
+[ 71s] stats {"nDone": 2, "msAvg": 2534, "pending": 1} lastMs=2474 llm=ready asr={"state":"listening","rtf":0.048372759268175254} mem: TOTAL PSS:  1586695            TOTAL RSS:  1745544      TOTAL SWAP (KB):        
 [ 76s] TR  أما بعد => Ensuite : (formule vérifiée)
-[ 76s] TR  فيا أيها الناس => Ô gens, (formule vérifiée)
-[ 76s] stats {"nDone": 2, "msAvg": 1594.3499999999985, "pending": 1} lastMs=1554 llm=ready asr={"state":"listening","rtf":0.03513233489439853} mem: TOTAL PSS:  1589583            TOTAL RSS:  1748508      TOTAL SWAP (KB):        
-[ 81s] TR  اتَّقُوا رَبَّكُمْ الَّذِي خَلَقَكُمْ مِنْ نَفْسٍ وَاحِدَةٍ  => Attachez-vous à votre Seigneur qui vous a créé d'une seule et même essence et qui vous a fait un conjoint et qui a fait  (traducteur hors ligne)
-[ 81s] TR  للبشر ولعٌ فِطريٌّ => Pour l'humanité, une colère ancestrale. (traducteur hors ligne)
-[ 81s] stats {"nDone": 4, "msAvg": 1759.4249999999993, "pending": 0} lastMs=1190 llm=ready asr={"state":"listening","rtf":0.03508100567407082} mem: TOTAL PSS:  1589619            TOTAL RSS:  1748548      TOTAL SWAP (KB):        
-[ 86s] TR  للبشر ولعٌ فِطريٌّ بتلمُّس الأخبار وقبول الشائعات => Pour l'humanité, et par le biais d'informations préexistantes et de rumeurs. (traducteur hors ligne)
-[ 86s] stats {"nDone": 6, "msAvg": 1661.8666666666638, "pending": 0} lastMs=1496 llm=ready asr={"state":"listening","rtf":0.035182898013656115} mem: TOTAL PSS:  1590007            TOTAL RSS:  1748936      TOTAL SWAP (KB):        
-[ 91s] TR  واصطيادها في الهواء قبل وقوعها => Et les hurler dans les airs avant qu'elles ne se produisent. (traducteur hors ligne)
-[ 91s] stats {"nDone": 7, "msAvg": 1634.7428571428547, "pending": 1} lastMs=1470 llm=ready asr={"state":"listening","rtf":0.0350075434468328} mem: TOTAL PSS:  1591261            TOTAL RSS:  1750192      TOTAL SWAP (KB):        
-[ 97s] TR  في حين أنهم قد اعتادوا الكسل المُفرِط => I understand the context is incomplete. Here is the translation of the given Arabic sentence:
-
-"Dans le cadre où ils hur (traducteur hors ligne)
-[ 97s] stats {"nDone": 8, "msAvg": 1984.4874999999956, "pending": 2} lastMs=4430 llm=ready asr={"state":"listening","rtf":0.03608575146609103} mem: TOTAL PSS:  1590435            TOTAL RSS:  1749372      TOTAL SWAP (KB):        
-[102s] TR  في حين أنهم قد اعتادوا الكسل المُفرِط => Bien qu'ils aient pu s'habituer à la paresse excessive (traducteur hors ligne)
-[102s] TR  عن التثبت والأناة والتُّؤَدَة والتبيُّن => À propos de la foi, de la confiance et de la persévérance et de la réflexion. (traducteur hors ligne)
-[102s] stats {"nDone": 11, "msAvg": 1802.7545454545418, "pending": 0} lastMs=1519 llm=ready asr={"state":"listening","rtf":0.0359684215928596} mem: TOTAL PSS:  1590935            TOTAL RSS:  1749880      TOTAL SWAP (KB):        
-[107s] TR  هكذا معظمُ الناس إلا من رحم الله وقليلٌ ما هم => Ainsi, la plupart des gens ne sont que de la bienveillance divine. (traducteur hors ligne)
-[107s] stats {"nDone": 12, "msAvg": 1770.2166666666624, "pending": 1} lastMs=1409 llm=ready asr={"state":"listening","rtf":0.03573630569559669} mem: TOTAL PSS:  1591613            TOTAL RSS:  1750544      TOTAL SWAP (KB):        
-[112s] TR  هكذا معظمُ الناس إلا من رحم الله وقليلٌ ما هم ولقد صدقَ الله => Ainsi, la plupart des gens ne sont que de la confiance en Allah et peu d'entre eux sont fidèles à sa parole, et ils ne s (traducteur hors ligne)
-[112s] TR  خلق الإنسان من عجل => La création de l'humain est issue d'une seule vie, d'une seule vieille âme. (traducteur hors ligne)
-[112s] stats {"nDone": 15, "msAvg": 1793.393333333331, "pending": 0} lastMs=1585 llm=ready asr={"state":"listening","rtf":0.03593097187595014} mem: TOTAL PSS:  1590873            TOTAL RSS:  1749804      TOTAL SWAP (KB):        
-[117s] TR  وَكَانَ الْإِنْسَانُ عَجُولًا => Et Dieu est un homme aux multiples dons, et bien qu'il soit généreux, certains ne sont que des donateurs, et peu d'entre (traducteur hors ligne)
-[117s] stats {"nDone": 16, "msAvg": 1828.3437499999982, "pending": 0} lastMs=2350 llm=ready asr={"state":"listening","rtf":0.03591876437546194} mem: TOTAL PSS:  1591087            TOTAL RSS:  1750020      TOTAL SWAP (KB):        
-[122s] TR  إن من المُقرِّر عقلاً وشرعًا إن من المُقرَّر عقلاً وشرعًا => C'est l'esprit du Prophète ﷺ, c'est la foi et la légalité. (traducteur hors ligne)
-[122s] stats {"nDone": 17, "msAvg": 1820.4058823529392, "pending": 1} lastMs=1691 llm=ready asr={"state":"listening","rtf":0.035678148740883445} mem: TOTAL PSS:  1591629            TOTAL RSS:  1750548      TOTAL SWAP (KB):        
-[127s] TR  إن من المُقرِّر عقلاً وشرعًا إن من المُقرَّر عقلاً وشرعًا أن => C'est ainsi que l'Être suprême, à la fois sagesse et loi, que sont les événements jugés favorables. (traducteur hors ligne)
-[127s] TR  لأخبار العامة => Pour les nouvelles générales. (traducteur hors ligne)
-[127s] stats {"nDone": 20, "msAvg": 1825.4749999999985, "pending": 0} lastMs=1258 llm=ready asr={"state":"listening","rtf":0.03565257993944978} mem: TOTAL PSS:  1592567            TOTAL RSS:  1751504      TOTAL SWAP (KB):        
-[132s] TR  لأخبار العامة أن الحوادث المستحكمة والأخبار العامة => Pour les informations du public, les événements jugés favorables sont ceux qui sont jugés conformes. (traducteur hors ligne)
-[132s] stats {"nDone": 21, "msAvg": 1816.1190476190463, "pending": 1} lastMs=1627 llm=ready asr={"state":"listening","rtf":0.035633427257841035} mem: TOTAL PSS:  1592705            TOTAL RSS:  1751636      TOTAL SWAP (KB):        
-[137s] TR  لأخبار العامة أن الحوادث المستحكمة والأخبار العامة التي تتعل => Pour que les informations publiques soient informées des événements jugés favorables aux fondements de la nation. (traducteur hors ligne)
-[137s] stats {"nDone": 23, "msAvg": 1821.2782608695636, "pending": 0} lastMs=1805 llm=ready asr={"state":"listening","rtf":0.035470701482381524} mem: TOTAL PSS:  1593081            TOTAL RSS:  1752044      TOTAL SWAP (KB):        
-PLANTAGE: processus disparu à 142 s
+[ 76s] stats {"nDone": 2, "msAvg": 2534, "pending": 1} lastMs=2474 llm=ready asr={"state":"listening","rtf":0.04874729782557316} mem: TOTAL PSS:  1589833            TOTAL RSS:  1748700      TOTAL SWAP (KB):        
+[ 82s] TR  اتَّقُوا رَبَّكُمْ الَّذِي خَلَقَكُمْ مِنْ نَفْسٍ وَاحِدَةٍ  => Attachez-vous à votre Seigneur qui vous a créé d'une seule et même essence et qui vous a fait un conjoint et qui a fait  (traducteur hors ligne)
+[ 82s] TR  فيا أيها الناس => Ô gens, (formule vérifiée)
+[ 82s] stats {"nDone": 3, "msAvg": 3053.9333333333343, "pending": 1} lastMs=4091 llm=ready asr={"state":"listening","rtf":0.04992638537497252} mem: TOTAL PSS:  1590757            TOTAL RSS:  1749624      TOTAL SWAP (KB):        
+[ 87s] TR  للبشر ولعٌ فِطريٌّ بتلمُّس الأخبار وقبول الشائعات => Pour l'humanité, un péché ancestral, se répandant à travers les nouvelles. (traducteur hors ligne)
+[ 87s] stats {"nDone": 5, "msAvg": 2678.400000000003, "pending": 1} lastMs=2311 llm=ready asr={"state":"listening","rtf":0.05170555087937101} mem: TOTAL PSS:  1591405            TOTAL RSS:  1750264      TOTAL SWAP (KB):        
+[ 92s] TR  للبشر ولعٌ فِطريٌّ بتلمُّس الأخبار وقبول الشائعات => Pour l'humanité, et par le biais d'informations préexistantes et de rumeurs. (traducteur hors ligne)
+[ 92s] stats {"nDone": 6, "msAvg": 2636.6500000000065, "pending": 1} lastMs=2425 llm=ready asr={"state":"listening","rtf":0.05154272890838208} mem: TOTAL PSS:  1591363            TOTAL RSS:  1750212      TOTAL SWAP (KB):        
+[ 97s] TR  واصطيادها في الهواء قبل وقوعها => Et les hurler dans les airs avant qu'elles ne se produisent. (traducteur hors ligne)
+[ 97s] stats {"nDone": 7, "msAvg": 2602.7857142857206, "pending": 1} lastMs=2397 llm=ready asr={"state":"listening","rtf":0.052921825531914914} mem: TOTAL PSS:  1591677            TOTAL RSS:  1750536      TOTAL SWAP (KB):        
+PLANTAGE: processus disparu à 102 s
 
 === LOGCAT (erreurs / plantages) ===
-12-01 04:51:31.232 V/SplashScreenExceptionList(  537): SplashScreen checking exception for package app.basirah.glasses.phone (target sdk:34) -> false
-12-01 04:51:31.233 I/ActivityTaskManager(  537): Add Task{45c9776 #8 type=standard A=10141:app.basirah.glasses.phone} to hidden list because adding Task{6ad3fea #9 type=standard A=10141:app.basirah.glasses.phone}
-12-01 04:51:31.235 I/ActivityTaskManager(  537): START u0 {flg=0x10000000 cmp=app.basirah.glasses.phone/app.basirah.glasses.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
-12-01 04:51:31.249 I/ActivityManager(  537): Start proc 2650:app.basirah.glasses.phone/u0a141 for next-top-activity {app.basirah.glasses.phone/app.basirah.glasses.MainActivity}
-12-01 04:51:31.254 D/CoreBackPreview(  537): Window{61770b6 u0 Splash Screen app.basirah.glasses.phone}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@53a808d, mPriority=0, mIsAnimationCallback=false}
-12-01 04:51:31.332 V/GraphicsEnvironment( 2650): ANGLE GameManagerService for app.basirah.glasses.phone: false
-12-01 04:51:31.332 V/GraphicsEnvironment( 2650): app.basirah.glasses.phone is not listed in per-application setting
-12-01 04:51:31.657 V/WindowManager(  537): Sent Transition #7 createdAt=12-01 04:51:31.125 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=app.basirah.glasses.phone/app.basirah.glasses.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{app.basirah.glasses.phone/app.basirah.glasses.MainActivity} numActivities=0 lastActiveTime=26796 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{cfd9c61 Task{45c9776 #8 type=standard A=10141:app.basirah.glasses.phone}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
-12-01 04:51:31.658 V/WindowManager(  537):     info={id=7 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{cb09cbc Task{6ad3fea #9 type=standard A=10141:app.basirah.glasses.phone}}} m=OPEN f=MOVE_TO_TOP leash=Surface(name=Task=9)/@0x86fe08e sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{cfd9c61 Task{45c9776 #8 type=standard A=10141:app.basirah.glasses.phone}}} m=CLOSE f=NONE leash=Surface(name=Task=8)/@0x1b9c6b sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
-12-01 04:51:31.659 W/WindowManager(  537): Failed to deliver inset control state change to w=Window{4574ac1 u0 app.basirah.glasses.phone/app.basirah.glasses.MainActivity EXITING}
-12-01 04:51:31.665 W/WindowManager(  537): Failed to deliver inset control state change to w=Window{4574ac1 u0 app.basirah.glasses.phone/app.basirah.glasses.MainActivity EXITING}
-12-01 04:51:31.677 W/WindowManager(  537): Exception thrown during dispatchAppVisibility Window{4574ac1 u0 app.basirah.glasses.phone/app.basirah.glasses.MainActivity EXITING}
-12-01 04:51:31.712 I/cr_VariationsUtils( 2650): Failed reading seed file "/data/user/0/app.basirah.glasses.phone/app_webview/variations_seed_new"
-12-01 04:51:31.713 I/cr_VariationsUtils( 2650): Failed reading seed file "/data/user/0/app.basirah.glasses.phone/app_webview/variations_seed"
-12-01 04:51:31.729 I/ActivityManager(  537): Start proc 2689:com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {app.basirah.glasses.phone/org.chromium.content.app.SandboxedProcessService0:0}
-12-01 04:51:31.744 I/cr_WebViewApkApp( 2689): Launched version=113.0.5672.136 minSdkVersion=1 isBundle=false processName=com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
-12-01 04:51:31.755 D/ConnectivityService(  537): requestNetwork for uid/pid:10141/2650 activeRequest: null callbackRequest: 56 [NetworkRequest [ REQUEST id=57, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: app.basirah.glasses.phone UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
-12-01 04:51:31.756 D/WifiNetworkFactory(  537): got request NetworkRequest [ REQUEST id=57, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: app.basirah.glasses.phone UnderlyingNetworks: Null] ]
-12-01 04:51:31.756 D/UntrustedWifiNetworkFactory(  537): got request NetworkRequest [ REQUEST id=57, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: app.basirah.glasses.phone UnderlyingNetworks: Null] ]
-12-01 04:51:31.756 D/OemPaidWifiNetworkFactory(  537): got request NetworkRequest [ REQUEST id=57, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: app.basirah.glasses.phone UnderlyingNetworks: Null] ]
-12-01 04:51:31.756 D/MultiInternetWifiNetworkFactory(  537): got request NetworkRequest [ REQUEST id=57, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: app.basirah.glasses.phone UnderlyingNetworks: Null] ]
-12-01 04:51:31.816 D/CoreBackPreview(  537): Window{c44f098 u0 app.basirah.glasses.phone/app.basirah.glasses.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@55aab2d, mPriority=0, mIsAnimationCallback=false}
-12-01 04:51:31.934 W/chromium( 2650): [WARNING:display_webview.cc(32)] WebView overlays are enabled!
-12-01 04:51:31.993 I/ActivityTaskManager(  537): Displayed app.basirah.glasses.phone/app.basirah.glasses.MainActivity for user 0: +766ms
-12-01 04:51:31.999 W/InputManager-JNI(  537): Input channel object '61770b6 Splash Screen app.basirah.glasses.phone (client)' was disposed without first being removed with the input manager!
-12-01 04:51:32.000 D/CoreBackPreview(  537): Window{61770b6 u0 Splash Screen app.basirah.glasses.phone EXITING}: Setting back callback null
-12-01 04:51:32.013 I/ImeTracker(  537): app.basirah.glasses.phone:fc33dffe: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
-12-01 04:51:32.013 I/ImeTracker(  537): app.basirah.glasses.phone:fc33dffe: onCancelled at PHASE_SERVER_SHOULD_HIDE
-12-01 04:51:37.869 I/chromium( 2650): [INFO:CONSOLE(1360)] "index Coran 546 ms", source: https://appassets.androidplatform.net/assets/www/app.html?phone=1 (1360)
-12-01 04:53:57.494 D/AndroidRuntime( 3659): >>>>>> START com.android.internal.os.RuntimeInit uid 10141 <<<<<<
-12-01 04:53:57.497 I/AndroidRuntime( 3659): Using default boot image
-12-01 04:53:57.497 I/AndroidRuntime( 3659): Leaving lock profiling enabled
-12-01 04:53:57.493 W/app_process64( 3659): type=1400 audit(0.0:17): avc:  denied  { read } for  name="u:object_r:userdebug_or_eng_prop:s0" dev="tmpfs" ino=320 scontext=u:r:untrusted_app:s0:c141,c256,c512,c768 tcontext=u:object_r:userdebug_or_eng_prop:s0 tclass=file permissive=0 app=app.basirah.glasses.phone
-12-01 04:53:57.493 W/app_process64( 3659): type=1400 audit(0.0:18): avc:  denied  { read } for  name="u:object_r:userdebug_or_eng_prop:s0" dev="tmpfs" ino=320 scontext=u:r:untrusted_app:s0:c141,c256,c512,c768 tcontext=u:object_r:userdebug_or_eng_prop:s0 tclass=file permissive=0 app=app.basirah.glasses.phone
-12-01 04:53:57.497 W/app_process64( 3659): type=1400 audit(0.0:19): avc:  denied  { read } for  name="u:object_r:odsign_prop:s0" dev="tmpfs" ino=243 scontext=u:r:untrusted_app:s0:c141,c256,c512,c768 tcontext=u:object_r:odsign_prop:s0 tclass=file permissive=0 app=app.basirah.glasses.phone
-12-01 04:53:57.497 W/app_process64( 3659): type=1400 audit(0.0:20): avc:  denied  { read } for  name="u:object_r:userdebug_or_eng_prop:s0" dev="tmpfs" ino=320 scontext=u:r:untrusted_app:s0:c141,c256,c512,c768 tcontext=u:object_r:userdebug_or_eng_prop:s0 tclass=file permissive=0 app=app.basirah.glasses.phone
-12-01 04:53:57.497 W/app_process64( 3659): type=1400 audit(0.0:21): avc:  denied  { getattr } for  path="/apex/apex-info-list.xml" dev="tmpfs" ino=71 scontext=u:r:untrusted_app:s0:c141,c256,c512,c768 tcontext=u:object_r:apex_info_file:s0 tclass=file permissive=0 app=app.basirah.glasses.phone
-12-01 04:53:57.566 D/AndroidRuntime( 3659): Calling main entry org.chromium.components.crash.browser.CrashpadMain
-12-01 04:53:57.585 E/chromium( 3659): [1201/045357.585833:ERROR:elf_dynamic_array_reader.h(64)] tag not found
-12-01 04:53:57.592 D/AndroidRuntime( 3659): Shutting down VM
-12-01 04:53:58.408 F/libc    ( 2650): Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 2821 (pool-2-thread-1), pid 2650 (h.glasses.phone)
-12-01 04:53:58.497 W/crash_dump64( 3676): type=1400 audit(0.0:39): avc:  denied  { search } for  name="0" dev="tmpfs" ino=12 scontext=u:r:crash_dump:s0:c141,c256,c512,c768 tcontext=u:object_r:mnt_user_file:s0 tclass=dir permissive=0 app=app.basirah.glasses.phone
-12-01 04:53:58.497 W/crash_dump64( 3676): type=1400 audit(0.0:40): avc:  denied  { search } for  name="0" dev="tmpfs" ino=12 scontext=u:r:crash_dump:s0:c141,c256,c512,c768 tcontext=u:object_r:mnt_user_file:s0 tclass=dir permissive=0 app=app.basirah.glasses.phone
-12-01 04:53:58.497 W/crash_dump64( 3676): type=1400 audit(0.0:41): avc:  denied  { search } for  name="0" dev="tmpfs" ino=12 scontext=u:r:crash_dump:s0:c141,c256,c512,c768 tcontext=u:object_r:mnt_user_file:s0 tclass=dir permissive=0 app=app.basirah.glasses.phone
-12-01 04:53:58.497 W/crash_dump64( 3676): type=1400 audit(0.0:42): avc:  denied  { search } for  name="0" dev="tmpfs" ino=12 scontext=u:r:crash_dump:s0:c141,c256,c512,c768 tcontext=u:object_r:mnt_user_file:s0 tclass=dir permissive=0 app=app.basirah.glasses.phone
-12-01 04:53:58.549 F/DEBUG   ( 3676): *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
-12-01 04:53:58.549 F/DEBUG   ( 3676): Build fingerprint: 'Android/sdk_phone64_x86_64/emu64x:14/UE1A.230829.036.A1/11228894:userdebug/test-keys'
-12-01 04:53:58.549 F/DEBUG   ( 3676): Revision: '0'
-12-01 04:53:58.549 F/DEBUG   ( 3676): ABI: 'x86_64'
-12-01 04:53:58.549 F/DEBUG   ( 3676): Timestamp: 2026-12-01 04:53:58.458089057+0000
-12-01 04:53:58.549 F/DEBUG   ( 3676): Process uptime: 148s
-12-01 04:53:58.549 F/DEBUG   ( 3676): Cmdline: app.basirah.glasses.phone
-12-01 04:53:58.549 F/DEBUG   ( 3676): pid: 2650, tid: 2821, name: pool-2-thread-1  >>> app.basirah.glasses.phone <<<
-12-01 04:53:58.549 F/DEBUG   ( 3676): uid: 10141
-12-01 04:53:58.549 F/DEBUG   ( 3676): signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
-12-01 04:53:58.549 F/DEBUG   ( 3676):     rax 0000000000000000  rbx 000070f0520e7438  rcx 000070f355c8f610  rdx 0000000000000006
-12-01 04:53:58.549 F/DEBUG   ( 3676):     r8  000070f0520e7488  r9  000070f0520e7488  r10 000070f0520e7440  r11 0000000000000207
-12-01 04:53:58.549 F/DEBUG   ( 3676):     r12 0000000000000000  r13 000070f167abba10  r14 0000000000000a5a  r15 0000000000000b05
-12-01 04:53:58.549 F/DEBUG   ( 3676):     rdi 0000000000000a5a  rsi 0000000000000b05
-12-01 04:53:58.549 F/DEBUG   ( 3676):     rbp 00000000000008ba  rsp 000070f0520e7430  rip 000070f355c8f610
-12-01 04:53:58.549 F/DEBUG   ( 3676): 21 total frames
-12-01 04:53:58.549 F/DEBUG   ( 3676): backtrace:
-12-01 04:53:58.549 F/DEBUG   ( 3676):       #00 pc 0000000000061610  /apex/com.android.runtime/lib64/bionic/libc.so (abort+192) (BuildId: fa337969c798946280caa45e2d71a2e7)
-12-01 04:53:58.549 F/DEBUG   ( 3676):       #01 pc 000000000068b332  /data/app/~~WCZsQmaDKTw2RkxTHY5X-g==/app.basirah.glasses.phone-8HOkeAyJ6H-zv--lHSQlqg==/base.apk!libbasirah_llm.so (offset 0x18a4000) (ggml_abort+274) (BuildId: 6b41e469cb269c1f5629f770bc0ccad565257795)
-12-01 04:53:58.549 F/DEBUG   ( 3676):       #02 pc 000000000027c771  /data/app/~~WCZsQmaDKTw2RkxTHY5X-g==/app.basirah.glasses.phone-8HOkeAyJ6H-zv--lHSQlqg==/base.apk!libbasirah_llm.so (offset 0x18a4000) (llama_context::decode(llama_batch_ext const&)+6625) (BuildId: 6b41e469cb269c1f5629f770bc0ccad565257795)
-12-01 04:53:58.549 F/DEBUG   ( 3676):       #03 pc 0000000000284343  /data/app/~~WCZsQmaDKTw2RkxTHY5X-g==/app.basirah.glasses.phone-8HOkeAyJ6H-zv--lHSQlqg==/base.apk!libbasirah_llm.so (offset 0x18a4000) (llama_decode+51) (BuildId: 6b41e469cb269c1f5629f770bc0ccad565257795)
-12-01 04:53:58.549 F/DEBUG   ( 3676):       #04 pc 0000000000253fbd  /data/app/~~WCZsQmaDKTw2RkxTHY5X-g==/app.basirah.glasses.phone-8HOkeAyJ6H-zv--lHSQlqg==/base.apk!libbasirah_llm.so (offset 0x18a4000) (bl_chat(BlModel*, std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> > const&, std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> > const&, int, std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >&)+1661) (BuildId: 6b41e469cb269c1f5629f770bc0ccad565257795)
-12-01 04:53:58.549 F/DEBUG   ( 3676):       #05 pc 0000000000254b05  /data/app/~~WCZsQmaDKTw2RkxTHY5X-g==/app.basirah.glasses.phone-8HOkeAyJ6H-zv--lHSQlqg==/base.apk!libbasirah_llm.so (offset 0x18a4000) (Java_app_basirah_glasses_Llm_nChat+117) (BuildId: 6b41e469cb269c1f5629f770bc0ccad565257795)
-12-01 04:53:58.549 F/DEBUG   ( 3676):       #06 pc 0000000000391a4b  /apex/com.android.art/lib64/libart.so (art_quick_generic_jni_trampoline+219) (BuildId: b6dc79e02101ea00827a35a55ab6597a)
-12-01 04:53:58.549 F/DEBUG   ( 3676):       #07 pc 000000000036fa43  /apex/com.android.art/lib64/libart.so (nterp_helper+3667) (BuildId: b6dc79e02101ea00827a35a55ab6597a)
-12-01 04:53:58.549 F/DEBUG   ( 3676):       #08 pc 000000000007b970  /data/app/~~WCZsQmaDKTw2RkxTHY5X-g==/app.basirah.glasses.phone-8HOkeAyJ6H-zv--lHSQlqg==/oat/x86_64/base.vdex (app.basirah.glasses.Llm.lambda$llmChat$4+268)
-12-01 04:53:58.549 F/DEBUG   ( 3676):       #09 pc 000000000036fa88  /apex/com.android.art/lib64/libart.so (nterp_helper+3736) (BuildId: b6dc79e02101ea00827a35a55ab6597a)
-12-01 04:53:58.549 F/DEBUG   ( 3676):       #10 pc 000000000007b5ec  /data/app/~~WCZsQmaDKTw2RkxTHY5X-g==/app.basirah.glasses.phone-8HOkeAyJ6H-zv--lHSQlqg==/oat/x86_64/base.vdex (app.basirah.glasses.Llm.$r8$lambda$Yibtle8i1zVxyAMbmJQ9quJMHz4+0)
-12-01 04:53:58.549 F/DEBUG   ( 3676):       #11 pc 000000000036ec28  /apex/com.android.art/lib64/libart.so (nterp_helper+56) (BuildId: b6dc79e02101ea00827a35a55ab6597a)
-12-01 04:53:58.549 F/DEBUG   ( 3676):       #12 pc 000000000007b344  /data/app/~~WCZsQmaDKTw2RkxTHY5X-g==/app.basirah.glasses.phone-8HOkeAyJ6H-zv--lHSQlqg==/oat/x86_64/base.vdex (app.basirah.glasses.Llm$$ExternalSyntheticLambda5.run+20)
-12-01 04:53:58.549 F/DEBUG   ( 3676):       #13 pc 00000000002f2a29  /system/framework/x86_64/boot.oat (java.util.concurrent.ThreadPoolExecutor.runWorker+857) (BuildId: c78b6b6270062f2e659e76e5f8dac6d757f47ca6)
-12-01 04:53:58.550 F/DEBUG   ( 3676):       #14 pc 00000000002ef4f4  /system/framework/x86_64/boot.oat (java.util.concurrent.ThreadPoolExecutor$Worker.run+68) (BuildId: c78b6b6270062f2e659e76e5f8dac6d757f47ca6)
-12-01 04:53:58.550 F/DEBUG   ( 3676):       #15 pc 0000000000175324  /system/framework/x86_64/boot.oat (java.lang.Thread.run+84) (BuildId: c78b6b6270062f2e659e76e5f8dac6d757f47ca6)
-12-01 04:53:58.550 F/DEBUG   ( 3676):       #16 pc 00000000003784c4  /apex/com.android.art/lib64/libart.so (art_quick_invoke_stub+756) (BuildId: b6dc79e02101ea00827a35a55ab6597a)
-12-01 04:53:58.550 F/DEBUG   ( 3676):       #17 pc 00000000003c535c  /apex/com.android.art/lib64/libart.so (art::ArtMethod::Invoke(art::Thread*, unsigned int*, unsigned int, art::JValue*, char const*)+204) (BuildId: b6dc79e02101ea00827a35a55ab6597a)
-12-01 04:53:58.550 F/DEBUG   ( 3676):       #18 pc 0000000000853176  /apex/com.android.art/lib64/libart.so (art::Thread::CreateCallback(void*)+1510) (BuildId: b6dc79e02101ea00827a35a55ab6597a)
-12-01 04:53:58.550 F/DEBUG   ( 3676):       #19 pc 00000000000cd06a  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*)+58) (BuildId: fa337969c798946280caa45e2d71a2e7)
-12-01 04:53:58.550 F/DEBUG   ( 3676):       #20 pc 0000000000062d88  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+56) (BuildId: fa337969c798946280caa45e2d71a2e7)
-12-01 04:53:58.559 W/ActivityTaskManager(  537):   Force finishing activity app.basirah.glasses.phone/app.basirah.glasses.MainActivity
-12-01 04:53:58.610 I/ActivityManager(  537): Process app.basirah.glasses.phone (pid 2650) has died: fg  TOP 
-12-01 04:53:58.610 I/ImeTracker(  537): app.basirah.glasses.phone:367288cd: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
-12-01 04:53:58.611 I/WindowManager(  537): WIN DEATH: Window{c44f098 u0 app.basirah.glasses.phone/app.basirah.glasses.MainActivity}
-12-01 04:53:58.611 I/ImeTracker(  537): app.basirah.glasses.phone:367288cd: onCancelled at PHASE_SERVER_SHOULD_HIDE
-12-01 04:53:58.611 W/InputManager-JNI(  537): Input channel object 'c44f098 app.basirah.glasses.phone/app.basirah.glasses.MainActivity (client)' was disposed without first being removed with the input manager!
-12-01 04:53:58.611 D/ConnectivityService(  537): releasing NetworkRequest [ REQUEST id=57, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: app.basirah.glasses.phone UnderlyingNetworks: Null] ] (release request)
-12-01 04:53:58.613 I/ActivityManager(  537): Killing 2689:com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a141i1 (adj 0): isolated not needed
-12-01 04:53:58.808 I/binder  (    0): undelivered transaction 129571, process died.
-12-01 04:53:58.833 I/binder  (    0): undelivered transaction 129608, process died.
-12-01 04:53:58.835 I/binder  (    0): undelivered transaction 129609, process died.
-12-01 04:53:58.836 I/binder  (    0): undelivered transaction 129607, process died.
-12-01 04:53:58.642 V/WindowManager(  537):     info={id=8 t=CLOSE f=0x10 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{f559447 Task{a1f6b65 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0x2b41b17 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{cb09cbc Task{6ad3fea #9 type=standard A=10141:app.basirah.glasses.phone}}} m=CLOSE f=NONE leash=Surface(name=Task=9)/@0x86fe08e sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{d3a0dc token=android.os.Binder@b9c114f})/@0x655eb67 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
-12-01 04:53:58.642 W/WindowManager(  537): Failed to deliver inset control state change to w=Window{c44f098 u0 app.basirah.glasses.phone/app.basirah.glasses.MainActivity EXITING}
-12-01 04:53:58.665 W/WindowManager(  537): Exception thrown during dispatchAppVisibility Window{c44f098 u0 app.basirah.glasses.phone/app.basirah.glasses.MainActivity EXITING}
+12-01 04:57:20.516 V/SplashScreenExceptionList(  548): SplashScreen checking exception for package app.basirah.glasses.phone (target sdk:34) -> false
+12-01 04:57:20.517 I/ActivityTaskManager(  548): Add Task{c286175 #8 type=standard A=10141:app.basirah.glasses.phone} to hidden list because adding Task{b087eea #9 type=standard A=10141:app.basirah.glasses.phone}
+12-01 04:57:20.519 I/ActivityTaskManager(  548): START u0 {flg=0x10000000 cmp=app.basirah.glasses.phone/app.basirah.glasses.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-01 04:57:20.530 I/ActivityManager(  548): Start proc 2650:app.basirah.glasses.phone/u0a141 for next-top-activity {app.basirah.glasses.phone/app.basirah.glasses.MainActivity}
+12-01 04:57:20.571 D/CoreBackPreview(  548): Window{e679fb6 u0 Splash Screen app.basirah.glasses.phone}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@b6fbb8d, mPriority=0, mIsAnimationCallback=false}
+12-01 04:57:20.601 V/GraphicsEnvironment( 2650): ANGLE GameManagerService for app.basirah.glasses.phone: false
+12-01 04:57:20.601 V/GraphicsEnvironment( 2650): app.basirah.glasses.phone is not listed in per-application setting
+12-01 04:57:21.023 W/WindowManager(  548): Failed to deliver inset control state change to w=Window{b35a16e u0 app.basirah.glasses.phone/app.basirah.glasses.MainActivity EXITING}
+12-01 04:57:21.024 V/WindowManager(  548): Sent Transition #7 createdAt=12-01 04:57:20.390 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=app.basirah.glasses.phone/app.basirah.glasses.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{app.basirah.glasses.phone/app.basirah.glasses.MainActivity} numActivities=0 lastActiveTime=32810 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{d55e6c5 Task{c286175 #8 type=standard A=10141:app.basirah.glasses.phone}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-01 04:57:21.025 V/WindowManager(  548):     info={id=7 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{cef9bcb Task{b087eea #9 type=standard A=10141:app.basirah.glasses.phone}}} m=OPEN f=MOVE_TO_TOP leash=Surface(name=Task=9)/@0x6b6ef8e sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{d55e6c5 Task{c286175 #8 type=standard A=10141:app.basirah.glasses.phone}}} m=CLOSE f=NONE leash=Surface(name=Task=8)/@0xde72309 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-01 04:57:21.027 W/WindowManager(  548): Failed to deliver inset control state change to w=Window{b35a16e u0 app.basirah.glasses.phone/app.basirah.glasses.MainActivity EXITING}
+12-01 04:57:21.055 W/WindowManager(  548): Exception thrown during dispatchAppVisibility Window{b35a16e u0 app.basirah.glasses.phone/app.basirah.glasses.MainActivity EXITING}
+12-01 04:57:21.077 I/cr_VariationsUtils( 2650): Failed reading seed file "/data/user/0/app.basirah.glasses.phone/app_webview/variations_seed_new"
+12-01 04:57:21.077 I/cr_VariationsUtils( 2650): Failed reading seed file "/data/user/0/app.basirah.glasses.phone/app_webview/variations_seed"
+12-01 04:57:21.097 I/ActivityManager(  548): Start proc 2690:com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {app.basirah.glasses.phone/org.chromium.content.app.SandboxedProcessService0:0}
+12-01 04:57:21.111 I/cr_WebViewApkApp( 2690): Launched version=113.0.5672.136 minSdkVersion=1 isBundle=false processName=com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-01 04:57:21.126 D/ConnectivityService(  548): requestNetwork for uid/pid:10141/2650 activeRequest: null callbackRequest: 56 [NetworkRequest [ REQUEST id=57, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: app.basirah.glasses.phone UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-01 04:57:21.127 D/WifiNetworkFactory(  548): got request NetworkRequest [ REQUEST id=57, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: app.basirah.glasses.phone UnderlyingNetworks: Null] ]
+12-01 04:57:21.127 D/UntrustedWifiNetworkFactory(  548): got request NetworkRequest [ REQUEST id=57, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: app.basirah.glasses.phone UnderlyingNetworks: Null] ]
+12-01 04:57:21.128 D/OemPaidWifiNetworkFactory(  548): got request NetworkRequest [ REQUEST id=57, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: app.basirah.glasses.phone UnderlyingNetworks: Null] ]
+12-01 04:57:21.128 D/MultiInternetWifiNetworkFactory(  548): got request NetworkRequest [ REQUEST id=57, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: app.basirah.glasses.phone UnderlyingNetworks: Null] ]
+12-01 04:57:21.197 D/CoreBackPreview(  548): Window{97e4798 u0 app.basirah.glasses.phone/app.basirah.glasses.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@37c662d, mPriority=0, mIsAnimationCallback=false}
+12-01 04:57:21.346 W/chromium( 2650): [WARNING:display_webview.cc(32)] WebView overlays are enabled!
+12-01 04:57:21.412 I/ActivityTaskManager(  548): Displayed app.basirah.glasses.phone/app.basirah.glasses.MainActivity for user 0: +900ms
+12-01 04:57:21.430 D/CoreBackPreview(  548): Window{e679fb6 u0 Splash Screen app.basirah.glasses.phone EXITING}: Setting back callback null
+12-01 04:57:21.431 W/InputManager-JNI(  548): Input channel object 'e679fb6 Splash Screen app.basirah.glasses.phone (client)' was disposed without first being removed with the input manager!
+12-01 04:57:21.449 I/ImeTracker(  548): app.basirah.glasses.phone:91ed7cbf: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-01 04:57:21.449 I/ImeTracker(  548): app.basirah.glasses.phone:91ed7cbf: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-01 04:57:29.135 I/chromium( 2650): [INFO:CONSOLE(1360)] "index Coran 411 ms", source: https://appassets.androidplatform.net/assets/www/app.html?phone=1 (1360)
+12-01 04:57:33.078 I/ActivityManager(  548): Process com.android.externalstorage (pid 1775) has died: cch+25 CEM 
+12-01 04:57:33.080 W/ProvidersCache( 1641): android.os.DeadObjectException: Transaction failed on small parcel; remote process probably died, but this could also be caused by running out of binder buffer space
+12-01 04:59:09.798 D/AndroidRuntime( 3203): >>>>>> START com.android.internal.os.RuntimeInit uid 10141 <<<<<<
+12-01 04:59:09.795 W/app_process64( 3203): type=1400 audit(0.0:17): avc:  denied  { read } for  name="u:object_r:userdebug_or_eng_prop:s0" dev="tmpfs" ino=320 scontext=u:r:untrusted_app:s0:c141,c256,c512,c768 tcontext=u:object_r:userdebug_or_eng_prop:s0 tclass=file permissive=0 app=app.basirah.glasses.phone
+12-01 04:59:09.805 I/AndroidRuntime( 3203): Using default boot image
+12-01 04:59:09.805 I/AndroidRuntime( 3203): Leaving lock profiling enabled
+12-01 04:59:09.795 W/app_process64( 3203): type=1400 audit(0.0:18): avc:  denied  { read } for  name="u:object_r:userdebug_or_eng_prop:s0" dev="tmpfs" ino=320 scontext=u:r:untrusted_app:s0:c141,c256,c512,c768 tcontext=u:object_r:userdebug_or_eng_prop:s0 tclass=file permissive=0 app=app.basirah.glasses.phone
+12-01 04:59:09.803 W/app_process64( 3203): type=1400 audit(0.0:19): avc:  denied  { read } for  name="u:object_r:odsign_prop:s0" dev="tmpfs" ino=243 scontext=u:r:untrusted_app:s0:c141,c256,c512,c768 tcontext=u:object_r:odsign_prop:s0 tclass=file permissive=0 app=app.basirah.glasses.phone
+12-01 04:59:09.803 W/app_process64( 3203): type=1400 audit(0.0:20): avc:  denied  { read } for  name="u:object_r:userdebug_or_eng_prop:s0" dev="tmpfs" ino=320 scontext=u:r:untrusted_app:s0:c141,c256,c512,c768 tcontext=u:object_r:userdebug_or_eng_prop:s0 tclass=file permissive=0 app=app.basirah.glasses.phone
+12-01 04:59:09.803 W/app_process64( 3203): type=1400 audit(0.0:21): avc:  denied  { getattr } for  path="/apex/apex-info-list.xml" dev="tmpfs" ino=71 scontext=u:r:untrusted_app:s0:c141,c256,c512,c768 tcontext=u:object_r:apex_info_file:s0 tclass=file permissive=0 app=app.basirah.glasses.phone
+12-01 04:59:09.935 D/AndroidRuntime( 3203): Calling main entry org.chromium.components.crash.browser.CrashpadMain
+12-01 04:59:09.965 E/chromium( 3203): [1201/045909.965720:ERROR:elf_dynamic_array_reader.h(64)] tag not found
+12-01 04:59:09.975 D/AndroidRuntime( 3203): Shutting down VM
+12-01 04:59:10.797 F/libc    ( 2650): Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 2818 (pool-2-thread-1), pid 2650 (h.glasses.phone)
+12-01 04:59:10.903 W/crash_dump64( 3220): type=1400 audit(0.0:39): avc:  denied  { search } for  name="0" dev="tmpfs" ino=12 scontext=u:r:crash_dump:s0:c141,c256,c512,c768 tcontext=u:object_r:mnt_user_file:s0 tclass=dir permissive=0 app=app.basirah.glasses.phone
+12-01 04:59:10.903 W/crash_dump64( 3220): type=1400 audit(0.0:40): avc:  denied  { search } for  name="0" dev="tmpfs" ino=12 scontext=u:r:crash_dump:s0:c141,c256,c512,c768 tcontext=u:object_r:mnt_user_file:s0 tclass=dir permissive=0 app=app.basirah.glasses.phone
+12-01 04:59:10.903 W/crash_dump64( 3220): type=1400 audit(0.0:41): avc:  denied  { search } for  name="0" dev="tmpfs" ino=12 scontext=u:r:crash_dump:s0:c141,c256,c512,c768 tcontext=u:object_r:mnt_user_file:s0 tclass=dir permissive=0 app=app.basirah.glasses.phone
+12-01 04:59:10.903 W/crash_dump64( 3220): type=1400 audit(0.0:42): avc:  denied  { search } for  name="0" dev="tmpfs" ino=12 scontext=u:r:crash_dump:s0:c141,c256,c512,c768 tcontext=u:object_r:mnt_user_file:s0 tclass=dir permissive=0 app=app.basirah.glasses.phone
+12-01 04:59:10.980 F/DEBUG   ( 3220): *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-01 04:59:10.980 F/DEBUG   ( 3220): Build fingerprint: 'Android/sdk_phone64_x86_64/emu64x:14/UE1A.230829.036.A1/11228894:userdebug/test-keys'
+12-01 04:59:10.980 F/DEBUG   ( 3220): Revision: '0'
+12-01 04:59:10.980 F/DEBUG   ( 3220): ABI: 'x86_64'
+12-01 04:59:10.980 F/DEBUG   ( 3220): Timestamp: 2026-12-01 04:59:10.849576815+0000
+12-01 04:59:10.980 F/DEBUG   ( 3220): Process uptime: 111s
+12-01 04:59:10.980 F/DEBUG   ( 3220): Cmdline: app.basirah.glasses.phone
+12-01 04:59:10.980 F/DEBUG   ( 3220): pid: 2650, tid: 2818, name: pool-2-thread-1  >>> app.basirah.glasses.phone <<<
+12-01 04:59:10.980 F/DEBUG   ( 3220): uid: 10141
+12-01 04:59:10.980 F/DEBUG   ( 3220): signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-01 04:59:10.980 F/DEBUG   ( 3220):     rax 0000000000000000  rbx 000070406deed438  rcx 000070438b88d610  rdx 0000000000000006
+12-01 04:59:10.980 F/DEBUG   ( 3220):     r8  000070406deed488  r9  000070406deed488  r10 000070406deed440  r11 0000000000000207
+12-01 04:59:10.980 F/DEBUG   ( 3220):     r12 0000000000000000  r13 000070425794dd60  r14 0000000000000a5a  r15 0000000000000b02
+12-01 04:59:10.981 F/DEBUG   ( 3220):     rdi 0000000000000a5a  rsi 0000000000000b02
+12-01 04:59:10.981 F/DEBUG   ( 3220):     rbp 00000000000008ba  rsp 000070406deed430  rip 000070438b88d610
+12-01 04:59:10.981 F/DEBUG   ( 3220): 21 total frames
+12-01 04:59:10.981 F/DEBUG   ( 3220): backtrace:
+12-01 04:59:10.981 F/DEBUG   ( 3220):       #00 pc 0000000000061610  /apex/com.android.runtime/lib64/bionic/libc.so (abort+192) (BuildId: fa337969c798946280caa45e2d71a2e7)
+12-01 04:59:10.981 F/DEBUG   ( 3220):       #01 pc 000000000068b332  /data/app/~~BtKajeUoKIySOXMVOo6tAw==/app.basirah.glasses.phone-rhyo4vnKH5G-2fQkQnKjEw==/base.apk!libbasirah_llm.so (offset 0x18a4000) (ggml_abort+274) (BuildId: 6b41e469cb269c1f5629f770bc0ccad565257795)
+12-01 04:59:10.981 F/DEBUG   ( 3220):       #02 pc 000000000027c771  /data/app/~~BtKajeUoKIySOXMVOo6tAw==/app.basirah.glasses.phone-rhyo4vnKH5G-2fQkQnKjEw==/base.apk!libbasirah_llm.so (offset 0x18a4000) (llama_context::decode(llama_batch_ext const&)+6625) (BuildId: 6b41e469cb269c1f5629f770bc0ccad565257795)
+12-01 04:59:10.981 F/DEBUG   ( 3220):       #03 pc 0000000000284343  /data/app/~~BtKajeUoKIySOXMVOo6tAw==/app.basirah.glasses.phone-rhyo4vnKH5G-2fQkQnKjEw==/base.apk!libbasirah_llm.so (offset 0x18a4000) (llama_decode+51) (BuildId: 6b41e469cb269c1f5629f770bc0ccad565257795)
+12-01 04:59:10.981 F/DEBUG   ( 3220):       #04 pc 0000000000253fbd  /data/app/~~BtKajeUoKIySOXMVOo6tAw==/app.basirah.glasses.phone-rhyo4vnKH5G-2fQkQnKjEw==/base.apk!libbasirah_llm.so (offset 0x18a4000) (bl_chat(BlModel*, std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> > const&, std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> > const&, int, std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >&)+1661) (BuildId: 6b41e469cb269c1f5629f770bc0ccad565257795)
+12-01 04:59:10.981 F/DEBUG   ( 3220):       #05 pc 0000000000254b05  /data/app/~~BtKajeUoKIySOXMVOo6tAw==/app.basirah.glasses.phone-rhyo4vnKH5G-2fQkQnKjEw==/base.apk!libbasirah_llm.so (offset 0x18a4000) (Java_app_basirah_glasses_Llm_nChat+117) (BuildId: 6b41e469cb269c1f5629f770bc0ccad565257795)
+12-01 04:59:10.981 F/DEBUG   ( 3220):       #06 pc 0000000000391a4b  /apex/com.android.art/lib64/libart.so (art_quick_generic_jni_trampoline+219) (BuildId: b6dc79e02101ea00827a35a55ab6597a)
+12-01 04:59:10.981 F/DEBUG   ( 3220):       #07 pc 000000000036fa43  /apex/com.android.art/lib64/libart.so (nterp_helper+3667) (BuildId: b6dc79e02101ea00827a35a55ab6597a)
+12-01 04:59:10.981 F/DEBUG   ( 3220):       #08 pc 000000000007b970  /data/app/~~BtKajeUoKIySOXMVOo6tAw==/app.basirah.glasses.phone-rhyo4vnKH5G-2fQkQnKjEw==/oat/x86_64/base.vdex (app.basirah.glasses.Llm.lambda$llmChat$4+268)
+12-01 04:59:10.981 F/DEBUG   ( 3220):       #09 pc 000000000036fa88  /apex/com.android.art/lib64/libart.so (nterp_helper+3736) (BuildId: b6dc79e02101ea00827a35a55ab6597a)
+12-01 04:59:10.981 F/DEBUG   ( 3220):       #10 pc 000000000007b5ec  /data/app/~~BtKajeUoKIySOXMVOo6tAw==/app.basirah.glasses.phone-rhyo4vnKH5G-2fQkQnKjEw==/oat/x86_64/base.vdex (app.basirah.glasses.Llm.$r8$lambda$Yibtle8i1zVxyAMbmJQ9quJMHz4+0)
+12-01 04:59:10.981 F/DEBUG   ( 3220):       #11 pc 000000000036ec28  /apex/com.android.art/lib64/libart.so (nterp_helper+56) (BuildId: b6dc79e02101ea00827a35a55ab6597a)
+12-01 04:59:10.981 F/DEBUG   ( 3220):       #12 pc 000000000007b344  /data/app/~~BtKajeUoKIySOXMVOo6tAw==/app.basirah.glasses.phone-rhyo4vnKH5G-2fQkQnKjEw==/oat/x86_64/base.vdex (app.basirah.glasses.Llm$$ExternalSyntheticLambda5.run+20)
+12-01 04:59:10.981 F/DEBUG   ( 3220):       #13 pc 00000000002f2a29  /system/framework/x86_64/boot.oat (java.util.concurrent.ThreadPoolExecutor.runWorker+857) (BuildId: c78b6b6270062f2e659e76e5f8dac6d757f47ca6)
+12-01 04:59:10.981 F/DEBUG   ( 3220):       #14 pc 00000000002ef4f4  /system/framework/x86_64/boot.oat (java.util.concurrent.ThreadPoolExecutor$Worker.run+68) (BuildId: c78b6b6270062f2e659e76e5f8dac6d757f47ca6)
+12-01 04:59:10.981 F/DEBUG   ( 3220):       #15 pc 0000000000175324  /system/framework/x86_64/boot.oat (java.lang.Thread.run+84) (BuildId: c78b6b6270062f2e659e76e5f8dac6d757f47ca6)
+12-01 04:59:10.981 F/DEBUG   ( 3220):       #16 pc 00000000003784c4  /apex/com.android.art/lib64/libart.so (art_quick_invoke_stub+756) (BuildId: b6dc79e02101ea00827a35a55ab6597a)
+12-01 04:59:10.981 F/DEBUG   ( 3220):       #17 pc 00000000003c535c  /apex/com.android.art/lib64/libart.so (art::ArtMethod::Invoke(art::Thread*, unsigned int*, unsigned int, art::JValue*, char const*)+204) (BuildId: b6dc79e02101ea00827a35a55ab6597a)
+12-01 04:59:10.981 F/DEBUG   ( 3220):       #18 pc 0000000000853176  /apex/com.android.art/lib64/libart.so (art::Thread::CreateCallback(void*)+1510) (BuildId: b6dc79e02101ea00827a35a55ab6597a)
+12-01 04:59:10.981 F/DEBUG   ( 3220):       #19 pc 00000000000cd06a  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*)+58) (BuildId: fa337969c798946280caa45e2d71a2e7)
+12-01 04:59:10.981 F/DEBUG   ( 3220):       #20 pc 0000000000062d88  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+56) (BuildId: fa337969c798946280caa45e2d71a2e7)
+12-01 04:59:10.994 W/ActivityTaskManager(  548):   Force finishing activity app.basirah.glasses.phone/app.basirah.glasses.MainActivity
+12-01 04:59:11.045 V/WindowManager(  548):     info={id=8 t=CLOSE f=0x10 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{b943f4b Task{56cb891 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0x11a3157 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{cef9bcb Task{b087eea #9 type=standard A=10141:app.basirah.glasses.phone}}} m=CLOSE f=NONE leash=Surface(name=Task=9)/@0x6b6ef8e sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{aee964b token=android.os.Binder@6c2cb1a})/@0xdfa9745 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-01 04:59:11.069 I/ActivityManager(  548): Process app.basirah.glasses.phone (pid 2650) has died: prcp CRE 
+12-01 04:59:11.070 D/ConnectivityService(  548): releasing NetworkRequest [ REQUEST id=57, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: app.basirah.glasses.phone UnderlyingNetworks: Null] ] (release request)
+12-01 04:59:11.278 I/binder  (    0): undelivered transaction 121926, process died.
+12-01 04:59:11.279 I/binder  (    0): undelivered transaction 121694, process died.
+12-01 04:59:11.285 I/binder  (    0): undelivered transaction 121815, process died.
+12-01 04:59:11.097 W/InputManager-JNI(  548): Input channel object '97e4798 app.basirah.glasses.phone/app.basirah.glasses.MainActivity (client)' was disposed without first being removed with the input manager!
+12-01 04:59:11.103 I/ActivityManager(  548): Killing 2690:com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a141i1 (adj 0): isolated not needed
+12-01 04:59:11.325 I/binder  (    0): undelivered transaction 122019, process died.
+12-01 04:59:11.327 I/binder  (    0): undelivered transaction 122021, process died.
+12-01 04:59:11.336 I/binder  (    0): undelivered transaction 122017, process died.
