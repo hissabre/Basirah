@@ -3,6 +3,7 @@
 name: build-and-deploy
 on: { push: { branches: [main] }, workflow_dispatch: {} }
 permissions: { contents: read, pages: write, id-token: write }
+concurrency: { group: pages, cancel-in-progress: true }
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -54,6 +55,8 @@ jobs:
           ls -la public/*.apk
           unzip -l public/basirah-phone.apk | grep -E 'lib/.*\.so|fc-ar' || true
           for so in $(unzip -Z1 public/basirah-phone.apk | grep '\.so$'); do unzip -p public/basirah-phone.apk "$so" > /tmp/x.so; echo "ALIGN $so $(readelf -lW /tmp/x.so | awk '/LOAD/{print $NF}' | sort -u | tr '\n' ' ')"; done
+      - uses: actions/upload-artifact@v4
+        with: { name: phone-apk, path: public/basirah-phone.apk, retention-days: 3, compression-level: 0 }
       - uses: actions/upload-pages-artifact@v3
         with: { path: public }
   deploy:

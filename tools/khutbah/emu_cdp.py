@@ -13,8 +13,11 @@ for _ in range(60):
     time.sleep(2)
 P('pid', p)
 ws = None
-for _ in range(60):
-    sh('adb forward --remove-all'); sh(f'adb forward tcp:9222 localabstract:webview_devtools_remote_{p}')
+for i in range(60):
+    socks = [l.split('@')[-1] for l in sh('adb shell cat /proc/net/unix').splitlines() if 'devtools_remote' in l]
+    if i % 10 == 0: P('pid', pid(), 'sockets', socks)
+    if not socks: time.sleep(3); continue
+    sh('adb forward --remove-all'); sh(f'adb forward tcp:9222 localabstract:{socks[-1]}')
     try:
         pages = json.load(urllib.request.urlopen('http://127.0.0.1:9222/json', timeout=5))
         pg = [x for x in pages if x.get('type') == 'page']

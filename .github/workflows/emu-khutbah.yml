@@ -4,7 +4,8 @@ name: emu-khutbah
 on:
   workflow_dispatch: {}
   workflow_run: { workflows: [build-and-deploy], types: [completed] }
-permissions: { contents: write }
+permissions: { contents: write, actions: read }
+concurrency: { group: emu, cancel-in-progress: true }
 jobs:
   e:
     runs-on: ubuntu-latest
@@ -15,10 +16,14 @@ jobs:
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - if: github.event_name == 'workflow_run'
+        uses: actions/download-artifact@v4
+        with: { name: phone-apk, path: emu, run-id: '${{ github.event.workflow_run.id }}', github-token: '${{ github.token }}' }
       - name: Fichiers
         run: |
           set -e; mkdir -p emu && cd emu
-          for i in 1 2 3 4 5 6 7 8 9 10; do curl -fsSL -o app.apk "https://hissabre.github.io/Basirah/basirah-phone.apk?x=$RANDOM" && break; sleep 30; done
+          [ -f basirah-phone.apk ] && mv basirah-phone.apk app.apk
+          [ -f app.apk ] || for i in 1 2 3 4 5 6 7 8 9 10; do curl -fsSL -o app.apk "https://hissabre.github.io/Basirah/basirah-phone.apk?x=$RANDOM" && break; sleep 30; done
           ls -la app.apk
           curl -fsSL -o LFM2-1.2B-Q4_K_M.gguf https://huggingface.co/LiquidAI/LFM2-1.2B-GGUF/resolve/main/LFM2-1.2B-Q4_K_M.gguf
           git clone -q -b fc-ref --depth 1 https://github.com/${{ github.repository }} ref && cp ref/khutbah3min.wav .
