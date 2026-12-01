@@ -53,6 +53,7 @@ jobs:
           cp android/app/build/outputs/apk/phone/release/app-phone-release.apk public/basirah-phone.apk
           ls -la public/*.apk
           unzip -l public/basirah-phone.apk | grep -E 'lib/.*\.so|fc-ar' || true
+          for so in $(unzip -Z1 public/basirah-phone.apk | grep '\.so$'); do unzip -p public/basirah-phone.apk "$so" > /tmp/x.so; echo "ALIGN $so $(readelf -lW /tmp/x.so | awk '/LOAD/{print $NF}' | sort -u | tr '\n' ' ')"; done
       - uses: actions/upload-pages-artifact@v3
         with: { path: public }
   deploy:
