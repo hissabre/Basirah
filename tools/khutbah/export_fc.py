@@ -11,7 +11,7 @@ pre = m.cfg.preprocessor
 json.dump({'vocab': vocab, 'blank': len(vocab), 'preprocessor': {k: (v if isinstance(v, (int, float, str, bool, type(None))) else str(v)) for k, v in dict(pre).items()},
            'tokenizer': str(m.cfg.get('tokenizer', {}))}, open('fc/config.json', 'w'), ensure_ascii=False, indent=1)
 from onnxruntime.quantization import quantize_dynamic, QuantType
-quantize_dynamic('fc/model.onnx', 'fc/model.int8.onnx', weight_type=QuantType.QInt8)
+quantize_dynamic('fc/model.onnx', 'fc/model.int8.onnx', weight_type=QuantType.QInt8, op_types_to_quantize=['MatMul', 'Gemm'])  # pas de ConvInteger : non pris en charge par ONNX Runtime natif
 import onnx
 mo = onnx.load('fc/model.int8.onnx'); print([ (i.name, [d.dim_param or d.dim_value for d in i.type.tensor_type.shape.dim]) for i in mo.graph.input], [o.name for o in mo.graph.output])
 os.remove('fc/model.onnx')

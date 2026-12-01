@@ -20,8 +20,8 @@ import java.util.concurrent.Executors;
 public class Llm {
   static final String URL_MODEL = "https://huggingface.co/unsloth/gemma-3n-E2B-it-GGUF/resolve/main/gemma-3n-E2B-it-Q4_K_M.gguf";
   static final String NAME = "gemma-3n-E2B-it-Q4_K_M.gguf";
-  static boolean libOk;
-  static { try { System.loadLibrary("basirah_llm"); libOk = true; } catch (Throwable t) { libOk = false; } }
+  // bibliothèque chargée seulement au premier usage (jamais au démarrage de l'application)
+  static Boolean lib; static synchronized boolean libOk() { if (lib == null) { try { System.loadLibrary("basirah_llm"); lib = true; } catch (Throwable t) { lib = false; } } return lib; }
   static native long nLoad(String path, int threads, String[] err);
   static native String nChat(long h, String sys, String user, int max, String[] err);
   static native void nFree(long h);
@@ -33,8 +33,7 @@ public class Llm {
 
   Llm(Activity a, WebView w) {
     act = a; web = w; File d = a.getExternalFilesDir("models"); dir = d != null ? d : new File(a.getFilesDir(), "models"); dir.mkdirs();
-    if (!libOk) { state = "error"; error = "bibliothèque du traducteur absente sur cet appareil"; }
-    else if (model().exists() && !part().exists()) state = "ready";
+    if (model().exists() && !part().exists()) state = "ready";
   }
   private File model() { return new File(dir, NAME); }
   private File part() { return new File(dir, NAME + ".part"); }
@@ -47,7 +46,7 @@ public class Llm {
   }
 
   @JavascriptInterface public void llmDownload() {
-    if (!libOk || state.equals("downloading") || state.equals("ready")) return;
+    if (state.equals("downloading") || state.equals("ready")) return;
     cancel = false; state = "downloading"; error = "";
     dl.execute(() -> {
       try {
@@ -79,7 +78,8 @@ public class Llm {
       try {
         if (!state.equals("ready")) err[0] = "traducteur hors ligne non installé";
         else {
-          if (handle == 0) {
+          if (handle == 0 && !libOk()) err[0] = "bibliothèque du traducteur absente sur cet appareil";
+          else if (handle == 0) {
             int th = Math.max(2, Math.min(6, Runtime.getRuntime().availableProcessors() - 2));
             handle = nLoad(model().getAbsolutePath(), th, err);
             if (handle == 0 && err[0] == null) err[0] = "chargement impossible (mémoire insuffisante ?)";

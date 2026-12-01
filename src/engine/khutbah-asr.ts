@@ -15,21 +15,27 @@ let RT=null,S=null,VOC=null,BLANK=0,FB=null,NM=80,WIN=null,inX,inL,outLP;
 const post=(m,t)=>self.postMessage(m,t||[]);
 function loadOrt(bases){const er=[];for(const b of (bases&&bases.length?bases:CDN))for(const f of['ort.wasm.min.js','ort.min.js']){try{importScripts(b+f);if(self.ort){RT=self.ort;RT.env.wasm.wasmPaths=b;return b+f}}catch(e){er.push(new URL(b).host+'/'+f+' : '+(e&&e.message||e))}}throw new Error('ONNX Runtime inaccessible ('+er.join(' ; ')+')')}
 const tmo=(p,ms)=>Promise.race([p,new Promise((_,j)=>setTimeout(()=>j(new Error('délai')),ms))]);
-async function bytes(url,label){
-  let c=null;try{if(self.caches){c=await tmo(caches.open('basirah-models-v1'),3000);const hit=await tmo(c.match(url),3000);if(hit){post({prog:{label,pct:100,cached:true}});return new Uint8Array(await hit.arrayBuffer())}}}catch(e){c=null}
+async function bytes(url,label,into,at){
+  const local=/^(https:\/\/appassets\.androidplatform\.net|http:\/\/localhost|file:)/.test(url)||new URL(url).origin===self.location.origin;
+  let c=null;try{if(self.caches&&!local){c=await tmo(caches.open('basirah-models-v1'),3000);const hit=await tmo(c.match(url),3000);if(hit){post({prog:{label,pct:100,cached:true}});const u=new Uint8Array(await hit.arrayBuffer());if(into){into.set(u,at);return u.length}return u}}}catch(e){c=null}
   const r=await fetch(url);if(!r.ok)throw new Error(url.split('/').slice(-2).join('/')+' : HTTP '+r.status);
   const tot=+(r.headers.get('content-length')||0),rd=r.body&&r.body.getReader?r.body.getReader():null;let buf;
+  if(into&&!c){ // écriture directe dans le tampon final : aucune copie intermédiaire
+    let n=0,last=0;if(rd){for(;;){const{done,value}=await rd.read();if(done)break;into.set(value,at+n);n+=value.length;if(tot&&n-last>tot/20){last=n;post({prog:{label,pct:Math.round(100*n/tot)}})}}}
+    else{const u=new Uint8Array(await r.arrayBuffer());into.set(u,at);n=u.length}return n}
   if(rd){const parts=[];let n=0,last=0;for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;if(tot&&n-last>tot/40){last=n;post({prog:{label,pct:Math.round(100*n/tot)}})}}buf=new Uint8Array(n);let o=0;for(const p of parts){buf.set(p,o);o+=p.length}}
   else buf=new Uint8Array(await r.arrayBuffer());
-  try{if(c)await tmo(c.put(url,new Response(buf.slice(),{headers:{'content-type':'application/octet-stream'}})),8000)}catch(e){}
+  try{if(c)await tmo(c.put(url,new Response(buf,{headers:{'content-type':'application/octet-stream'}})),8000)}catch(e){}
+  if(into){into.set(buf,at);return buf.length}
   return buf}
 // modèle découpé : manifest {parts:[...], size} ; parties binaires brutes
 async function modelBytes(u){
   if(!/\.json$/.test(u))return bytes(u,'modèle Khutbah');
-  const m=JSON.parse(new TextDecoder().decode(await bytes(u,'modèle Khutbah'))),base=u.replace(/[^/]*$/,''),ch=[];let n=0;
-  for(let i=0;i<m.parts.length;i++){const b=await bytes(base+m.parts[i],'modèle Khutbah '+(i+1)+'/'+m.parts.length);ch.push(b);n+=b.length}
-  if(m.size&&n!==m.size)throw new Error('modèle incomplet ('+n+' / '+m.size+' octets)');
-  const out=new Uint8Array(n);let o=0;for(const c of ch){out.set(c,o);o+=c.length}return out}
+  const m=JSON.parse(new TextDecoder().decode(await bytes(u,'modèle Khutbah'))),base=u.replace(/[^/]*$/,'');
+  const out=new Uint8Array(m.size);let n=0;
+  for(let i=0;i<m.parts.length;i++)n+=await bytes(base+m.parts[i],'modèle Khutbah '+(i+1)+'/'+m.parts.length,out,n);
+  if(n!==m.size)throw new Error('modèle incomplet ('+n+' / '+m.size+' octets)');
+  return out}
 // ---- TFD réelle 512 points (radix 2) ----
 const N=512,HALF=257,HOP=160,WL=400;let COS=null,SIN=null,REV=null;
 function fftInit(){COS=new Float32Array(N/2);SIN=new Float32Array(N/2);for(let i=0;i<N/2;i++){COS[i]=Math.cos(2*Math.PI*i/N);SIN[i]=-Math.sin(2*Math.PI*i/N)}
@@ -57,7 +63,7 @@ self.onmessage=async e=>{const d=e.data;try{
   if(!cfg)throw new Error('configuration du modèle introuvable : '+er.join(' ; '));
   VOC=cfg.vocab;BLANK=cfg.blank;NM=cfg.fb.length;WIN=Float32Array.from(cfg.window);
   FB=cfg.fb.map(r=>{let a=0,b=r.length;while(a<b&&!r[a])a++;while(b>a&&!r[b-1])b--;return{a,b,w:Float32Array.from(r.slice(a,b))}});fftInit();
-  let url='';er=[];for(const u of d.models){try{const b=await modelBytes(u);post({prog:{label:'préparation du modèle',pct:100}});S=await RT.InferenceSession.create(b,{executionProviders:['wasm'],graphOptimizationLevel:'all'});url=u;break}catch(x){er.push(u.split('/').slice(-2).join('/')+' : '+String(x&&x.message||x))}}
+  let url='';er=[];for(const u of d.models){try{const b=await modelBytes(u);post({prog:{label:'préparation du modèle',pct:100}});S=await RT.InferenceSession.create(b,Object.assign({executionProviders:['wasm'],graphOptimizationLevel:'all',enableCpuMemArena:false,enableMemPattern:false},d.opt||{}));url=u;break}catch(x){er.push(u.split('/').slice(-2).join('/')+' : '+String(x&&x.message||x))}}
   if(!S)throw new Error('modèle Khutbah impossible à charger : '+er.join(' ; '));
   inX=S.inputNames.find(n=>!/len/i.test(n));inL=S.inputNames.find(n=>/len/i.test(n));outLP=S.outputNames[0];
   const t0=performance.now();await go(new Float32Array(16000));
@@ -76,7 +82,7 @@ export interface KhutbahEvents {
   state?: (s: string, why: string) => void;
   progress?: (label: string, pct: number) => void;
 }
-export interface KhutbahOptions { spawn: () => WorkerLike; models: string[]; config: string[]; ort?: string[] }
+export interface KhutbahOptions { spawn: () => WorkerLike; models: string[]; config: string[]; ort?: string[]; opt?: Record<string, unknown> }
 
 /** Découpe en phrases sur les pauses + passes provisoires ; une seule passe à la fois dans le worker. */
 export class KhutbahAsr {
@@ -105,7 +111,7 @@ export class KhutbahAsr {
           this.next();
         }
       };
-      w.postMessage({ init: 1, models: this.o.models, config: this.o.config, ort: this.o.ort });
+      w.postMessage({ init: 1, models: this.o.models, config: this.o.config, ort: this.o.ort, opt: this.o.opt });
     });
     return this.loading;
   }
