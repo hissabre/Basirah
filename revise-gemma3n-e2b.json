@@ -1,0 +1,253 @@
+{
+ "summary": {
+  "mode": "revise",
+  "model": "gemma3n-e2b",
+  "size_mb": 3026.881888,
+  "chrf": 50.734828374846586,
+  "lat_mean": 3.9239131682105066,
+  "lat_p90": 6.408941626548767,
+  "cpu": 4
+ },
+ "rows": [
+  {
+   "key": "1435-03-22_x",
+   "chrf": 47.79226281636291,
+   "phrases": 238,
+   "lat_mean": 4.044937530485522,
+   "lat_p90": 6.556410789489746,
+   "sample": [
+    {
+     "ar": "وأشهد أن محمدًا عبد الله ورسوله كان رحيله أعزَّ رحيل وفي وفاته عزاءٌ وسلوى عماً مضى في ذلك السبيل",
+     "en": "And I bear witness that Muhammad is the servant of Allah, His Messenger. His departure was a noble departure, and in His passing, there is solace and comfort for those who have gone in that path."
+    },
+    {
+     "ar": "صلى الله وسلم وبارك عليه وصلى على آله السادة وأصحابه الذين كانوا في الخير أئمةًا وقادة",
+     "en": "May Allah shower blessings, peace, and barakah upon him, and may Allah send blessings and peace upon his family, the noble ones, and his companions who were leaders and guides in righteousness."
+    },
+    {
+     "ar": "وعلى من تبعهم بإحسانٍ إلى يوم الدين أما بعد أيها المسلمون أوصيكم ونفسي بالتقوى",
+     "en": "And upon those who followed them with goodness until the Day of Judgment. As for you, O Muslims, I advise you and myself with piety."
+    },
+    {
+     "ar": "فإنَّها الزَّادُ الذي يبقى، والعُدَّة للحياة الأخرى مع التقوى لا يضيرُك ما فقت، ومع فقدها لا ينفعُك ما اكتسبت",
+     "en": "Indeed, it is the sustenance that remains, and the preparation for the Hereafter with piety. It will not harm you if you have knowledge, and if you lack it, it will not benefit you what you have acquired."
+    },
+    {
+     "ar": "واتَّقوا يوماً تُرجعون فيه إلى الله، ثم توفَّى كلُّ نفسٍ ما كسبت وهم لا يُظلمون",
+     "en": "And fear a Day when you will be returned to Allah. Then every soul will be compensated for what it earned, and they will not be treated unjustly."
+    },
+    {
+     "ar": "التقوى أمانٌ عند البلايا، وذخرٌ عند الرزايا، وعصمةٌ من الدنايا، فاتقوا الله رحمكم الله، ولا تغُرَّنَّكم الحياةُ الدنيا، ولا يغُرَّنَّكم بالله الغرور",
+     "en": "Piety is a refuge in times of calamity, and a storehouse in times of loss, and protection from the tribulations. Therefore, fear Allah. May Allah have mercy on you. And do not be deceived by this worldly life, nor be deceived by the arrogance of Allah."
+    },
+    {
+     "ar": "الدنيا ظلٌ زائل وعرضٌ حائل",
+     "en": "The world is a fleeting shadow and a transient spectacle."
+    },
+    {
+     "ar": "يا قوم إنما هذه الحياة الدنيا متاع",
+     "en": "O my people, this worldly life is only [temporary] enjoyment, and indeed, the Hereafter - that is the home of [permanent] settlement."
+    },
+    {
+     "ar": "الموت في هذه الدنيا نهاية كل حي وختام كل شيء كل من عليها فان",
+     "en": "Death in this world is the end of every living thing and the culmination of all things, for all that is upon it will perish."
+    },
+    {
+     "ar": "ويبقى وجه ربك ذو الجلال والإكرام",
+     "en": "And there will remain the Face of your Lord, Owner of Majesty and Honor."
+    },
+    {
+     "ar": "وما جعلنا لبشرٍ من قبلك الخُلد",
+     "en": "And We did not grant to any man before you eternity [on earth]; so if you die - would they be eternal?"
+    },
+    {
+     "ar": "أيها المسلمون الرحيل عن هذه الحياة ووداع الأحياء هو القدر الذي ليس عنه مناص",
+     "en": "O Muslims, the departure from this life and the farewell to the living is a destiny from which there is no escape."
+    },
+    {
+     "ar": "والحتم الذي لا مهرب منه ولا خلاص خطته الأقلام وأوقعته المقادير فهو قدر الحياة والأحياء",
+     "en": "And the inevitable, the inescapable, and the plan of the pens, and the decree imposed upon Him is the decree of life and the living."
+    },
+    {
+     "ar": "ومنتهى الخلائق ومآل الأشياء وهو المُصيبةُ التي قال الله عنها",
+     "en": "The culmination of all creation and the ultimate destiny of things, and it is the calamity about which Allah has spoken."
+    },
+    {
+     "ar": "فأصابتكم مُصيبةُ الموت",
+     "en": "O you who have believed, testimony [should be taken] among you when death approaches one of you at the time of bequest - [that of] two just men from among you or two others from outside if you are traveling through the land and the disaster of death should strike you. Detain them after the prayer and let them both swear by Allah if you doubt [their testimony, saying], \"We will not exchange our oath for a price, even if he should be a near relative, and we will not withhold the testimony of Allah. Indeed, we would then be of the sinful.\""
+    },
+    {
+     "ar": "ورغم يقين الخلق به وانتِظارهم له إلا أن لحضوره هيبة ولوقعه في النفس رهبة",
+     "en": "And despite the certainty of the people in Him and their anticipation of it, His presence inspires awe and His arrival fills the heart with apprehension."
+    },
+    {
+     "ar": "يترك حضوره في النفوس كسارًا وأحزانًا ويُخلِّف مروره في الأفئدة لوعةً وأشجانًا ولئن استحكم الحزن على النفس لوفاة حبيبٍ أو قريب",
+     "en": "His presence leaves behind in hearts a sorrow and grief, and His passing leaves in hearts a longing and sadness. And indeed, if grief becomes deeply entrenched in the soul, it is the passing of a beloved or a close relative."
+    },
+    {
+     "ar": "فإن الخطب يجل والمصيبة تعظم حين يخطف الموت الأمهات والآباء والعلماء والفضلاء فكيف إذا غيَّب الموت قائداً وحاكماً لبلد",
+     "en": "Indeed, the words of the orator are revered, and the calamity is magnified when death snatches away mothers, fathers, scholars, and the distinguished. How much more when death conceals a leader and ruler of a nation?"
+    },
+    {
+     "ar": "وإماماً وملكاً لدولة ورمزاً لأمة ولقد رُزِئت هذه البلاد المملكة العربية السعودية يوم أمس بوفاة ملكها خادم الحرمين الشريفين الملك عبد الله بن عبد العزيز آل سعود",
+     "en": "And an Imam and a king of a state, and a symbol for a nation. Indeed, this land, the Kingdom of Saudi Arabia, was blessed yesterday with the passing of its King, Custodian of the Two Holy Mosques, King Abdullah bin Abdulaziz Al Saud."
+    },
+    {
+     "ar": "رحم الله منه الجسد والروح وأقال الله عثاره وأعلى في الجنة مقامه وتغمَّده بواسع عفوه وسكب عليه من فيوض رحماته",
+     "en": "May Allah have mercy on his body and soul, and may Allah remove his obstacles and elevate his station in Paradise. And may He shower him with the vastness of His forgiveness and pour upon him the abundance of His mercy."
+    },
+    {
+     "ar": "وأخلف الله على بلادنا والمسلمين خيرا فقده العرب والمسلمون وافتقدت هيبته الأمم والدول وافتقدت حزمه المواقف والأزمات",
+     "en": "And Allah will replace what our lands and Muslims have lost with goodness. The Arabs and Muslims have missed his presence, and the nations and countries have missed his majesty in times of standing firm and crises."
+    },
+    {
+     "ar": "إلا أن عزاءنا في أثره الخالد وتركته الباقية وأعماله الشاهدة تشهد بذلك مآذن المسجد الحرام وسواريه",
+     "en": "However, our solace lies in His lasting trace, His enduring legacy, and His deeds are a witness to this, the minarets of the Grand Mosque and its railings bear witness to it."
+    },
+    {
+     "ar": "ومطاف الكعبة الشريفة وأروقة الصلاة ومباني مسجد النبي صلى الله عليه وسلم وساحاته وتعترف بفضله حدود البلاد التي بعون الله أمَّنها",
+     "en": "And the Mataf of the Kaaba, the prayer halls, the foundations of the Mosque of the Prophet ﷺ, its courtyards, and the borders of the lands, which, with Allah's help, He has secured, acknowledge His grace."
+    },
+    {
+     "ar": "وأرجاء الدولة التي بتوفيق الله نمَّاها وأصلحها والتعليم الذي أعلى من شأوه وصروح الصحة التي شادها",
+     "en": "And the realms of the state, which with Allah's favor, have flourished and been perfected, and the education which He elevated in status, and the towers of health which He has built."
+    },
+    {
+     "ar": "حقٌّ علينا أن ندعو له ونكثر حقٌّ علينا أن ندعو له ونكثر فقد كان كثيرًا ما يسأل شعبه الدعوات",
+     "en": "It is incumbent upon us to pray for him, and we should increase in our prayers for him, for it has often been asked of his people for prayers."
+    }
+   ]
+  },
+  {
+   "key": "1435-04-07_الشريم",
+   "chrf": 53.677393933330265,
+   "phrases": 241,
+   "lat_mean": 3.8028888059354915,
+   "lat_p90": 6.261472463607788,
+   "sample": [
+    {
+     "ar": "يَا أَيُّهَا الَّذِينَ آمَنُوا اتَّقُوا اللَّهَ حَقَّةُ وَقَاتِهِ وَلَا تَمُوتُنَّ إِلَّا وَأَنْتُمْ مُسْلِمُونَ",
+     "en": "O you who have believed, fear Allah as He should be feared and do not die except as Muslims [in submission to Him]."
+    },
+    {
+     "ar": "يَا أَيُّهَا النَّاسُ اتَّقُوا رَبَّكُمْ الَّذِي خَلَقَكُمْ مِن نَفْسٍ وَاحِدَةٍ وَخَلَقَ مِنْهَا زَوْجَهَا وَبَثَّ مِنْهُمَا رِجَالًا كَثِيرًا وَنِسَاءً",
+     "en": "O mankind, fear your Lord, who created you from one soul and created from it its mate and dispersed from both of them many men and women. And fear Allah, through whom you ask one another, and the wombs. Indeed Allah is ever, over you, an Observer."
+    },
+    {
+     "ar": "يا أيها الذين آمنوا اتقوا الله وقولوا قولا سديدا",
+     "en": "O you who have believed, fear Allah and speak words of appropriate justice. He will [then] amend for you your deeds and forgive you your sins. And whoever obeys Allah and His Messenger has certainly attained a great attainment."
+    },
+    {
+     "ar": "أما بعد فيا أيها الناس للبشر ولعٌ فطري بتلمُّس الأخبار وقبول الشائعات واستيادها في الهواء قبل وقوعها",
+     "en": "Now, after this, O people, for humanity, there is an innate yearning to seek out news, to accept rumors, and to dominate the airwaves with them before they even occur."
+    },
+    {
+     "ar": "في حين إنهم قد اعتادوا الكسل المفرِط عن التثبُّت والآنات والتُؤدَة والتبيُّن هكذا معظم الناس إلا من رحم الله وقليلٌ ما هم",
+     "en": "While they have become accustomed to excessive laziness in verifying, pondering, diligence, and clarity, such is most of the people except for those whom Allah has had mercy upon, and few are truly..."
+    },
+    {
+     "ar": "ولقد صدق الله خُلِقَ الإنسانُ من عجل",
+     "en": "And Allah has truly spoken: \"The man was created in a hurry."
+    },
+    {
+     "ar": "وكان الإنسانُ عجولًا",
+     "en": "And man supplicates for evil as he supplicates for good, and man is ever hasty."
+    },
+    {
+     "ar": "إن من المقرَّر عقلاً وشرعاً إن من المقرَّر عقلاً وشرعاً أن الحوادث المستحكمة لأخبار العامة",
+     "en": "Indeed, it is established by intellect and by Sharia that the momentous events are the news of the common people."
+    },
+    {
+     "ar": "أن الحوادث المستحكمة والأخبار العامة التي تتعلَّق بأساسات الأمة ليس لها إلا التثبُّتُ الدقيق والتأني",
+     "en": "Indeed, the momentous events and the news pertaining to the foundations of the Ummah have no alternative but precise verification and careful deliberation."
+    },
+    {
+     "ar": "ونبذُو العجلة من تصديقها إلى إيقاعها حتى يجتمِع فيها شروطُها وتنتفي عنها موانِعُها من خلال نفسٍّ متئدةٍ نبيلةٍ تُحسِنُ التصرُّف في الأزمات",
+     "en": "And we reject haste in accepting them, until their conditions are gathered and their obstacles are removed, through a composed, noble, and virtuous heart that skillfully manages crises."
+    },
+    {
+     "ar": "بعيدًا عن الهزل بعيدًا عن الهزل والاستخفاف بالحقوق والذمم والأعراض لأن من الناس من يجعل من العجلة في تلقي الأخبار والشائعات",
+     "en": "Far from mockery, far from belittling rights, duties, and reputations, for among people are those who make of haste in receiving news and rumors, a transgression."
+    },
+    {
+     "ar": "وإيقاعها على خلاف حقيقتها ستاراً يوارون به تفريطهم المعيب وضيق عطنهم الذميم ولا يُعدُّ مثلُ هذا إلا التواءً يُعلِّقُ القلب بالريب ويطيشُ بالعقول عند الكُرب",
+     "en": "And the imposition of it upon its true nature is a veil with which they hide their shameful negligence and their base stinginess. And no act is like this except a twisting that suspends the heart in doubt and makes the minds run wild in times of hardship."
+    },
+    {
+     "ar": "فلا يجلِبُ إلا معرَّةً وعودًا بالألم فيما طلبُوا منه السلامة إن عقل الرجل وميزانه إنما هو فيما يحمِلُه عقله وفكرُه",
+     "en": "Therefore, it only brings forth nakedness and promises of pain in what they asked for safety. A man's reason and balance are in what his mind carries and his thought processes."
+    },
+    {
+     "ar": "من مُكتسبات الأناة والتثبُّت في أموره وبالأخص فيما يتعلَّق بحقوق الناس وذِمَمهم وأعراضهم وأموالهم ودينهم",
+     "en": "From the acquisitions of patience and steadfastness in his affairs, especially in what pertains to the rights of people, their trusts, their honor, their wealth, and their faith."
+    },
+    {
+     "ar": "وكفى بعدم التثبُّت ذمَّا أن جعل الله عاقبته الندامة والتحسُّر ولا تساعة من دم",
+     "en": "And it is enough that failing to be steadfast is condemned, for Allah has made its consequence regret and lamentation, and no sorrow from blood."
+    },
+    {
+     "ar": "يَا أَيُّهَا الَّذِينَ آمَنُوا إِنْ جَاءَكُمْ فَاسِقٌ بِنَبَأٍ فَتَبَيَّنُوا فَتَبَيَّنُوا أَنْ تُصِيبُوا قَوْمًا بِجَهَالَةٍ فَتُصْبِحُوا عَلَى مَا فَعَلْتُمْ نَادِمِينَ",
+     "en": "O you who have believed, if there comes to you a disobedient one with information, investigate, lest you harm a people out of ignorance and become, over what you have done, regretful."
+    },
+    {
+     "ar": "إن معظم الشائعات والأخبار دافعها الفضول وحب الاستطلاع ومعرفة الخبر وما ينطوي عليه بأدنى سبب",
+     "en": "Indeed, most rumors and news are driven by curiosity, a love of reconnaissance, and the desire to know the news and what it entails, even with the slightest cause."
+    },
+    {
+     "ar": "ولو أن يبذُل أحدُهم شيئًا من مالِه لتحصيلِه مع أنه ليس بينه وبين أن يتلقَّاه دون عوض",
+     "en": "Even if one were to spend some of his wealth to obtain it, even if it is not something he is entitled to receive without recompense."
+    },
+    {
+     "ar": "إلا لحظاتُ تروِّن وانتظارُ تعقُّل بينهما من الفُروق ما الله به عليم وقديماً قيل",
+     "en": "Except for moments of contemplation and waiting, there are differences between them, in which Allah is all-knowing, and long ago it was said."
+    },
+    {
+     "ar": "ستُبدي لك الأيامُ ما كُنت جاهِلًا ويأتيك بالأخبار من لم تُزوِّدي ويأتيك بالأخبار من لم تبع له بتاتاً ولم تضرب له وقت موعدي",
+     "en": "The days will reveal to you what you were ignorant of, and news will come to you from those whom you have not provided for, and news will come to you from those whom you have not traded with at all, and you have not set a time or a meeting with them."
+    },
+    {
+     "ar": "إنه ليس كل تلقي الشائعات وتداول الأخبار كيفما اتفق يكون منطلقه الفضول فلربما كان منطلقه الرئيس هو التشويش وإثارة البلبلة",
+     "en": "Indeed, it is not all the reception and circulation of rumors and news that is driven by curiosity, for perhaps the primary motive is chaos and stirring up confusion."
+    },
+    {
+     "ar": "لتحقيق مآرب فكرية أو سياسية أو اجتماعية أو اقتصادية أو دينية من أجل خلخلة محكم وفرط منظوم ليتفرق الصف وتنزع الثقة",
+     "en": "To achieve intellectual, political, social, economic, or religious gains, in order to undermine a firm and well-organized structure, causing divisions, and eroding trust."
+    },
+    {
+     "ar": "ولو من باب أن يقول الناس كيف وقد قيل إن المجتمع الجاد لا يعطي فسحةً لفضول الحديث الإعلامي",
+     "en": "Even from the perspective of people saying, \"How can this be, when it has been said that a serious society does not allow for the frivolousness of media talk?"
+    },
+    {
+     "ar": "الذي يُفرِّق ولا يجمع، ويضر ولا ينفع، ويُهدِر طاقاتٍ وجهودًا للبناء والنماء حين يشغله تناقلُ الأخبار وترويجُ الشائعات",
+     "en": "The one that divides and does not unite, and harms and does not benefit, and squanders energies and efforts for construction and growth when it occupies itself with the dissemination of news and the promotion of rumors."
+    },
+    {
+     "ar": "إذ هذه سماتُ المجتمع البليد الذي يُقطِّع أوقات فراغه بما يزيدُها فراغًا ويُضاعِفُ هوتَها",
+     "en": "Indeed, these are the characteristics of a dull society that fills its leisure times with things that increase its emptiness and multiply its decline."
+    }
+   ]
+  }
+ ],
+ "fr": [
+  {
+   "ar": "وصلى على آله السادة وأصحابه الذين كانوا في الخير أئمةًا وقادة",
+   "fr": "Et que Dieu le bénisse et envoie ses bénédictions sur la famille du Prophète ﷺ et ses compagnons, qui étaient des chefs et des guides dans le bien."
+  },
+  {
+   "ar": "وعلى من تبعهم بإحسانٍ إلى يوم الدين",
+   "fr": "Et sur ceux qui les suivent avec bien jusqu'au Jour du Jugement."
+  },
+  {
+   "ar": "أما بعد أيها المسلمون",
+   "fr": "Et maintenant, ô vous, les musulmans."
+  },
+  {
+   "ar": "أوصيكم ونفسي بالتقوى",
+   "fr": "Je vous conseille, et moi-même, la piété."
+  },
+  {
+   "ar": "فإنَّها الزَّادُ الذي يبقى، والعُدَّة للحياة الأخرى",
+   "fr": "Car c'est le provision qui demeure, et la préparation pour l'autre vie."
+  }
+ ]
+}
