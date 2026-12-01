@@ -1,0 +1,39 @@
+# Essai réel de l'APK téléphone sur un émulateur Android x86_64 : khutbah enregistrée à La Mecque jouée à la place du micro,
+# traducteur hors ligne LFM2 1.2B. Résultat : emu-khutbah.txt sur la branche khutbah-results.
+name: emu-khutbah
+on:
+  workflow_dispatch: {}
+  workflow_run: { workflows: [build-and-deploy], types: [completed] }
+permissions: { contents: write }
+jobs:
+  e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Fichiers
+        run: |
+          set -e; mkdir -p emu && cd emu
+          for i in 1 2 3 4 5 6 7 8 9 10; do curl -fsSL -o app.apk "https://hissabre.github.io/Basirah/basirah-phone.apk?x=$RANDOM" && break; sleep 30; done
+          ls -la app.apk
+          curl -fsSL -o LFM2-1.2B-Q4_K_M.gguf https://huggingface.co/LiquidAI/LFM2-1.2B-GGUF/resolve/main/LFM2-1.2B-Q4_K_M.gguf
+          git clone -q -b fc-ref --depth 1 https://github.com/${{ github.repository }} ref && cp ref/khutbah3min.wav .
+          pip install -q websocket-client
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          ram-size: 6144M
+          disk-size: 8G
+          cores: 4
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: bash tools/khutbah/emu_run.sh
+      - if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tools/khutbah/push_result.sh emu-khutbah.txt

@@ -1,0 +1,13 @@
+set -x
+P=app.basirah.glasses.phone; D=/sdcard/Android/data/$P/files
+adb install -r -g emu/app.apk
+adb shell getprop ro.product.cpu.abilist; adb shell cat /proc/cpuinfo | grep -m1 flags | tr ' ' '\n' | grep -E '^(avx|avx2|fma|f16c)$' | tr '\n' ' '; echo
+adb shell am start -n $P/app.basirah.glasses.MainActivity; sleep 8
+adb shell mkdir -p $D/models
+adb push emu/LFM2-1.2B-Q4_K_M.gguf $D/models/ && adb push emu/khutbah3min.wav $D/
+adb shell am force-stop $P; adb logcat -c; adb shell am start -n $P/app.basirah.glasses.MainActivity
+adb logcat -v time > logcat.txt 2>&1 &
+python3 tools/khutbah/emu_cdp.py $P emu-khutbah.txt fr || true
+sleep 2
+{ echo; echo '=== LOGCAT (erreurs / plantages) ==='; grep -E 'FATAL|AndroidRuntime|libc|DEBUG|lowmemorykiller|Basirah|llama|onnx|Process .*died|SIGSEGV|SIGABRT' logcat.txt | tail -120; } >> emu-khutbah.txt
+true

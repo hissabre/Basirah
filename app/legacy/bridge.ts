@@ -46,6 +46,7 @@ const cap = new AudioCapture({ onChunk: (p, t) => { let m = 0; for (let i = 0; i
 // Mode Khutbah hors ligne (parole libre : khutbah, cours, rappels)
 const kh = createKhutbah({ V: () => V as never, lang: () => lang(), base, st: (x: string) => st(x) });
 (window as unknown as { __kh: unknown }).__kh = kh;
+(window as unknown as { __khTest: unknown }).__khTest = async (f: string) => { await waitQuran(); await kh.start(f); };
 async function startKh() {
   micChunks = 0; micPeak = 0; quietSince = 0; everHeard = false; agcRef = 0.05; gain = 1;
   const wb = $('wb');

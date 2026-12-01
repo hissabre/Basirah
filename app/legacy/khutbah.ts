@@ -54,7 +54,7 @@ async function translate(ar: string, to: string, ctx: { ar: string; tr: string }
 }
 
 // ───────────────────────── moteur natif (application Android) ─────────────────────────
-type NativeAsr = { asrState(): string; asrStart(): void; asrStop(): void };
+type NativeAsr = { asrState(): string; asrStart(): void; asrStop(): void; asrTestFile?(n: string): void };
 const NA = (): NativeAsr | null => (window as unknown as { BasirahAsr?: NativeAsr }).BasirahAsr ?? null;
 export const hasNativeAsr = () => !!NA();
 
@@ -199,18 +199,18 @@ export function createKhutbah(ctx: KhCtx) {
   return {
     get active() { return active; },
     native: () => !!NA(),
-    async start() {
+    async start(testFile?: string) {
       await ensure();
       if (NA()) {
         (window as unknown as { __khNat: (t: string, x: string, t0: number, t1: number) => void }).__khNat = (t, x, t0, t1) => {
           if (t === 'fin') onFinal(x, t0, t1); else if (t === 'partial') { partial = x; paint(); }
           else if (t === 'error') { ctx.st('⚠ ' + x); } else if (t === 'state' && x) ctx.st(x); else if (t === 'state') ctx.st('');
         };
-        NA()!.asrStart();
+        if (testFile && NA()!.asrTestFile) NA()!.asrTestFile!(testFile); else NA()!.asrStart();
       } else asr!.reset(); active = true; document.body.classList.add('khOn'); partial = ''; paint();
       const ls = llmState(), lg = to();
       setTimeout(() => { if (active) ctx.st(''); }, 5000);
-      ctx.st(lg ? (ls?.state === 'ready' ? 'Khutbah : reconnaissance et traduction hors ligne (Gemma).' : 'Khutbah : reconnaissance hors ligne. ' + (ls ? 'Traducteur hors ligne non installé (Réglages).' : '')) : 'Khutbah : reconnaissance hors ligne (aucune langue de traduction choisie).');
+      ctx.st(lg ? (ls?.state === 'ready' ? 'Khutbah : reconnaissance et traduction hors ligne.' : 'Khutbah : reconnaissance hors ligne. ' + (ls ? 'Traducteur hors ligne non installé (Réglages).' : '')) : 'Khutbah : reconnaissance hors ligne (aucune langue de traduction choisie).');
     },
     stop() { active = false; if (NA()) NA()!.asrStop(); asr?.flush(); setTimeout(() => { partial = ''; paint(); }, 1500); },
     push(pcm: Float32Array) { if (active) asr?.push(pcm); },
