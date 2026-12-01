@@ -61,6 +61,8 @@ export class QuranSpotter {
     return best;
   }
   /** prefer : indice d'un verset déjà à l'écran ; ses voisins (±3) gagnent les égalités (« يغفر لكم ذنوبكم » : 33:71 plutôt que 3:31). */
+  /** Part du texte des versets i0..i1 effectivement citée (en lettres du squelette). */
+  coverage(ar: string, i0: number, i1: number): number { let n = 0; for (let i = i0; i <= i1; i++) n += this.vlen[i]; return Math.min(1, skel(ar).length / Math.max(1, n)); }
   /** Part des mots (squelettes) présents dans les versets i0..i1. */
   share(words: string[], i0: number, i1: number): number {
     const ws = words.map(skel).filter(x => x.length >= 2); if (!ws.length) return 0;

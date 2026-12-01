@@ -13,13 +13,16 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
- * Traducteur hors ligne du mode Khutbah : Gemma 3n E2B (GGUF, ≈ 3 Go) exécuté sur le téléphone par llama.cpp (libbasirah_llm).
+ * Traducteur hors ligne du mode Khutbah : LFM2 1.2B (0,73 Go) ou 2.6B (1,56 Go), exécuté sur le téléphone par llama.cpp (libbasirah_llm).
  * Exposé à la page sous le nom « BasirahLlm » : llmState(), llmDownload(), llmCancel(), llmDelete(), llmChat(id, système, texte, max).
  * Les réponses reviennent par window.__llmDone(id, texte, erreur). Le téléchargement reprend là où il s'est arrêté.
  */
 public class Llm {
-  static final String URL_MODEL = "https://huggingface.co/unsloth/gemma-3n-E2B-it-GGUF/resolve/main/gemma-3n-E2B-it-Q4_K_M.gguf";
-  static final String NAME = "gemma-3n-E2B-it-Q4_K_M.gguf";
+  // traducteurs proposés : « rapide » (LFM2 1.2B, 0,73 Go) et « précis » (LFM2 2.6B, 1,56 Go) — Liquid AI, licence LFM Open v1.0
+  static final String[][] MODELS = {
+    { "fast", "LFM2-1.2B-Q4_K_M.gguf", "https://huggingface.co/LiquidAI/LFM2-1.2B-GGUF/resolve/main/LFM2-1.2B-Q4_K_M.gguf" },
+    { "precise", "LFM2-2.6B-Q4_K_M.gguf", "https://huggingface.co/LiquidAI/LFM2-2.6B-GGUF/resolve/main/LFM2-2.6B-Q4_K_M.gguf" } };
+  private volatile int which = 0;
   // bibliothèque chargée seulement au premier usage (jamais au démarrage de l'application)
   static Boolean lib; static synchronized boolean libOk() { if (lib == null) { try { System.loadLibrary("basirah_llm"); lib = true; } catch (Throwable t) { lib = false; } } return lib; }
   static native long nLoad(String path, int threads, String[] err);
@@ -33,25 +36,30 @@ public class Llm {
 
   Llm(Activity a, WebView w) {
     act = a; web = w; File d = a.getExternalFilesDir("models"); dir = d != null ? d : new File(a.getFilesDir(), "models"); dir.mkdirs();
-    if (model().exists() && !part().exists()) state = "ready";
+    File[] ls = dir.listFiles(); if (ls != null) for (File old : ls) if (old.getName().startsWith("gemma")) old.delete();   // ancien traducteur (3 Go) : supprimé
+    for (int i = MODELS.length - 1; i >= 0; i--) if (new File(dir, MODELS[i][1]).exists()) { which = i; state = "ready"; }
   }
-  private File model() { return new File(dir, NAME); }
-  private File part() { return new File(dir, NAME + ".part"); }
+  private File model() { return new File(dir, MODELS[which][1]); }
+  private File part() { return new File(dir, MODELS[which][1] + ".part"); }
 
   @JavascriptInterface public String llmState() {
     try { JSONObject o = new JSONObject(); o.put("state", state); if (!error.isEmpty()) o.put("err", error);
       if (state.equals("downloading") && total > 0) o.put("pct", (int) (100 * done / total));
-      if (model().exists()) o.put("size", model().length()); o.put("free", dir.getUsableSpace()); return o.toString(); }
+      if (model().exists()) o.put("size", model().length()); o.put("model", MODELS[which][0]); o.put("free", dir.getUsableSpace()); return o.toString(); }
     catch (Exception e) { return "{\"state\":\"error\"}"; }
   }
 
-  @JavascriptInterface public void llmDownload() {
-    if (state.equals("downloading") || state.equals("ready")) return;
+  @JavascriptInterface public void llmDownload() { llmDownloadModel("fast"); }
+  /** kind : "fast" ou "precise" ; l'autre traducteur, s'il est installé, est supprimé une fois le nouveau prêt. */
+  @JavascriptInterface public void llmDownloadModel(String kind) {
+    if (state.equals("downloading")) return;
+    int w = "precise".equals(kind) ? 1 : 0; if (state.equals("ready") && w == which) return;
+    final int prevW = which; final boolean hadPrev = state.equals("ready"); which = w;
     cancel = false; state = "downloading"; error = "";
     dl.execute(() -> {
       try {
         File p = part(); long have = p.exists() ? p.length() : 0;
-        HttpURLConnection c = (HttpURLConnection) new URL(URL_MODEL).openConnection(); c.setInstanceFollowRedirects(true);
+        HttpURLConnection c = (HttpURLConnection) new URL(MODELS[which][2]).openConnection(); c.setInstanceFollowRedirects(true);
         c.setConnectTimeout(20000); c.setReadTimeout(60000); if (have > 0) c.setRequestProperty("Range", "bytes=" + have + "-");
         int code = c.getResponseCode(); if (code != 200 && code != 206) throw new Exception("serveur : HTTP " + code);
         if (code == 200) have = 0;
@@ -63,13 +71,15 @@ public class Llm {
         }
         if (total > 0 && p.length() != total) throw new Exception("téléchargement incomplet");
         if (!p.renameTo(model())) throw new Exception("enregistrement impossible");
+        work.execute(() -> { if (handle != 0) { nFree(handle); handle = 0; } });
+        if (hadPrev && prevW != which) new File(dir, MODELS[prevW][1]).delete();
         state = "ready";
-      } catch (Exception e) { state = "absent"; error = String.valueOf(e.getMessage()); }
+      } catch (Exception e) { if (hadPrev && new File(dir, MODELS[prevW][1]).exists()) { which = prevW; state = "ready"; } else state = "absent"; error = String.valueOf(e.getMessage()); }
     });
   }
   @JavascriptInterface public void llmCancel() { cancel = true; }
   @JavascriptInterface public void llmDelete() {
-    work.execute(() -> { if (handle != 0) { nFree(handle); handle = 0; } model().delete(); part().delete(); state = "absent"; error = ""; });
+    work.execute(() -> { if (handle != 0) { nFree(handle); handle = 0; } for (String[] m : MODELS) { new File(dir, m[1]).delete(); new File(dir, m[1] + ".part").delete(); } state = "absent"; error = ""; });
   }
 
   @JavascriptInterface public void llmChat(final int id, final String sys, final String user, final int max) {

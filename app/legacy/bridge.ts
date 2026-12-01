@@ -479,20 +479,29 @@ installHud();
 function installKhOpt(dr: HTMLElement) {
   const box = document.createElement('div'); box.id = 'khOpt'; const hb = document.getElementById('hudOpt');
   if (hb && hb.parentNode) hb.parentNode.insertBefore(box, hb.nextSibling); else dr.appendChild(box);
-  const N = (window as unknown as { BasirahLlm?: { llmDownload?: () => void; llmCancel?: () => void; llmDelete?: () => void } }).BasirahLlm;
+  const N = (window as unknown as { BasirahLlm?: { llmDownloadModel?: (k: string) => void; llmCancel?: () => void; llmDelete?: () => void } }).BasirahLlm;
   const draw = () => {
-    const s = llmState();
+    const s = llmState() as ({ state: string; pct?: number; size?: number; err?: string; model?: string } | null);
+    const fast = 'Rapide (0,7 Go)', prec = 'Précis (1,6 Go, plus lent)';
     let body = '';
-    if (!s) body = '<p class="sm">Dans le navigateur, la traduction utilise le traducteur intégré de Chrome (sur l’appareil) s’il est disponible, sinon un service en ligne. Le traducteur hors ligne Basirah (Gemma) est disponible dans l’application Android.</p>';
-    else if (s.state === 'ready') body = `<p class="sm">✓ Traducteur hors ligne installé (Gemma 3n E2B, ${((s.size ?? 0) / 1e9).toFixed(1)} Go). La traduction des khutbahs fonctionne sans internet.</p><button id="khDel" class="pk">Supprimer le traducteur</button>`;
-    else if (s.state === 'downloading') body = `<p class="sm">Téléchargement du traducteur hors ligne : ${s.pct ?? 0} %. Restez en Wi-Fi.</p><button id="khCan" class="pk">Annuler</button>`;
-    else body = `<p class="sm">Pour traduire les khutbahs <b>sans internet</b>, installez le traducteur hors ligne (Gemma 3n E2B, ≈ 3 Go, une seule fois, en Wi-Fi). Il faut un téléphone avec au moins 6 à 8 Go de mémoire.${s.err ? '<br>⚠ ' + s.err.replace(/[<>&]/g, '') : ''}</p><button id="khDl" class="pk">Télécharger le traducteur (3 Go)</button>`;
+    if (!s) body = '<p class="sm">Dans le navigateur, la traduction utilise le traducteur intégré de Chrome (sur l’appareil) s’il est disponible, sinon un service en ligne. Le traducteur hors ligne est disponible dans l’application Android.</p>';
+    else if (s.state === 'downloading') body = `<p class="sm">Téléchargement du traducteur ${s.model === 'precise' ? 'précis' : 'rapide'} : ${s.pct ?? 0} %. Restez en Wi-Fi.</p><button id="khCan" class="pk">Annuler</button>`;
+    else {
+      const cur = s.state === 'ready' ? (s.model === 'precise' ? prec : fast) : '';
+      body = (cur ? `<p class="sm">✓ Traducteur hors ligne installé : <b>${cur}</b>. Les khutbahs sont traduites sans internet. Les versets du Coran et les formules habituelles gardent toujours leur traduction vérifiée.</p>`
+                  : `<p class="sm">Pour traduire les khutbahs <b>sans internet</b>, installez un traducteur (une seule fois, en Wi-Fi). Les versets du Coran et les formules habituelles sont traduits même sans lui.</p>`)
+        + (s.err ? `<p class="sm">⚠ ${s.err.replace(/[<>&]/g, '')}</p>` : '')
+        + (s.model !== 'fast' || s.state !== 'ready' ? `<button id="khF" class="pk">${s.state === 'ready' ? 'Passer au traducteur ' : 'Installer le traducteur '}${fast}</button> ` : '')
+        + (s.model !== 'precise' || s.state !== 'ready' ? `<button id="khP" class="pk">${s.state === 'ready' ? 'Passer au traducteur ' : 'Installer le traducteur '}${prec}</button> ` : '')
+        + (s.state === 'ready' ? '<button id="khDel" class="pk">Supprimer</button>' : '');
+    }
     box.innerHTML = '<h4>Khutbah : traduction hors ligne</h4>' + body;
-    (box.querySelector('#khDl') as HTMLElement | null)?.addEventListener('click', () => { N?.llmDownload?.(); setTimeout(draw, 500); });
+    (box.querySelector('#khF') as HTMLElement | null)?.addEventListener('click', () => { N?.llmDownloadModel?.('fast'); setTimeout(draw, 500); });
+    (box.querySelector('#khP') as HTMLElement | null)?.addEventListener('click', () => { N?.llmDownloadModel?.('precise'); setTimeout(draw, 500); });
     (box.querySelector('#khCan') as HTMLElement | null)?.addEventListener('click', () => { N?.llmCancel?.(); setTimeout(draw, 500); });
     (box.querySelector('#khDel') as HTMLElement | null)?.addEventListener('click', () => { N?.llmDelete?.(); setTimeout(draw, 500); });
   };
-  draw(); setInterval(() => { if (llmState()?.state === 'downloading' || box.dataset.s !== llmState()?.state) { box.dataset.s = llmState()?.state ?? ''; draw(); } }, 1500);
+  draw(); setInterval(() => { const st2 = llmState(); const k = (st2?.state ?? '') + (st2 as { model?: string } | null)?.model; if (st2?.state === 'downloading' || box.dataset.s !== k) { box.dataset.s = k; draw(); } }, 1500);
 }
 // Présentation au premier lancement (téléphone ; pas sur les lunettes), juste après l'animation du logo
 if (!GLASSES) {
