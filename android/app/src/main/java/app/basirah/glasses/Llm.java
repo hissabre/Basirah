@@ -32,20 +32,24 @@ public class Llm {
   private final Activity act; private final WebView web; private final File dir;
   private final ExecutorService work = Executors.newSingleThreadExecutor(), dl = Executors.newSingleThreadExecutor();
   private volatile String state = "absent", error = ""; private volatile long done = 0, total = 0; private volatile boolean cancel = false;
-  private long handle = 0;
+  private long handle = 0; private volatile long lastMs = 0;
 
   Llm(Activity a, WebView w) {
     act = a; web = w; File d = a.getExternalFilesDir("models"); dir = d != null ? d : new File(a.getFilesDir(), "models"); dir.mkdirs();
     File[] ls = dir.listFiles(); if (ls != null) for (File old : ls) if (old.getName().startsWith("gemma")) old.delete();   // ancien traducteur (3 Go) : supprimé
     for (int i = MODELS.length - 1; i >= 0; i--) if (new File(dir, MODELS[i][1]).exists()) { which = i; state = "ready"; }
+    // garde-fou : si l'application s'est arrêtée pendant une traduction, le traducteur reste désactivé jusqu'à réactivation
+    if (busy().exists() && state.equals("ready")) { state = "disabled"; error = "le traducteur hors ligne a arrêté l'application la dernière fois (mémoire insuffisante ?) ; il est désactivé"; }
   }
+  private File busy() { return new File(dir, "translator.busy"); }
+  @JavascriptInterface public void llmEnable() { busy().delete(); if (model().exists()) { state = "ready"; error = ""; } }
   private File model() { return new File(dir, MODELS[which][1]); }
   private File part() { return new File(dir, MODELS[which][1] + ".part"); }
 
   @JavascriptInterface public String llmState() {
     try { JSONObject o = new JSONObject(); o.put("state", state); if (!error.isEmpty()) o.put("err", error);
       if (state.equals("downloading") && total > 0) o.put("pct", (int) (100 * done / total));
-      if (model().exists()) o.put("size", model().length()); o.put("model", MODELS[which][0]); o.put("free", dir.getUsableSpace()); return o.toString(); }
+      if (model().exists()) o.put("size", model().length()); o.put("model", MODELS[which][0]); o.put("lastMs", lastMs); o.put("free", dir.getUsableSpace()); return o.toString(); }
     catch (Exception e) { return "{\"state\":\"error\"}"; }
   }
 
@@ -86,17 +90,21 @@ public class Llm {
     work.execute(() -> {
       String[] err = new String[1]; String out = "";
       try {
-        if (!state.equals("ready")) err[0] = "traducteur hors ligne non installé";
+        if (!state.equals("ready")) err[0] = state.equals("disabled") ? error : "traducteur hors ligne non installé";
         else {
+          try { new java.io.FileOutputStream(busy()).close(); } catch (Exception ignored) {}
           if (handle == 0 && !libOk()) err[0] = "bibliothèque du traducteur absente sur cet appareil";
           else if (handle == 0) {
             int th = Math.max(2, Math.min(6, Runtime.getRuntime().availableProcessors() - 2));
             handle = nLoad(model().getAbsolutePath(), th, err);
             if (handle == 0 && err[0] == null) err[0] = "chargement impossible (mémoire insuffisante ?)";
           }
+          long t0 = System.nanoTime();
           if (handle != 0) out = nChat(handle, sys, user, max, err);
+          lastMs = (System.nanoTime() - t0) / 1_000_000;
+          busy().delete();
         }
-      } catch (Throwable t) { err[0] = String.valueOf(t.getMessage()); }
+      } catch (Throwable t) { err[0] = String.valueOf(t.getMessage()); busy().delete(); }
       final String js = "window.__llmDone&&window.__llmDone(" + id + "," + JSONObject.quote(out == null ? "" : out) + "," + JSONObject.quote(err[0] == null ? "" : err[0]) + ")";
       act.runOnUiThread(() -> { try { web.evaluateJavascript(js, null); } catch (Exception ignored) {} });
     });

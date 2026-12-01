@@ -8,11 +8,11 @@ import { KhutbahAsr, KHUTBAH_WORKER_SRC } from '../../src/engine/khutbah-asr.ts'
 import { spawnClassicWorker } from '../../src/engine/quran-ctc.ts';
 import { QuranSpotter } from '../../src/khutbah/quran-spot.ts';
 import { cleanSegment } from '../../src/khutbah/clean.ts';
-import { formula } from '../../src/khutbah/formulas.ts';
+import { formulaSplit } from '../../src/khutbah/formulas.ts';
 
 type Verse = { n: number; a: number; ar: string; name: string } & Record<string, unknown>;
 export interface KhCtx { V: () => Verse[]; lang: () => string; base: string; st: (s: string) => void }
-type Unit = { id: number; kind: 'tr' | 'q'; ar: string; tr: string; via?: string; i0?: number; i1?: number; err?: string; open?: boolean; busy?: boolean; dirty?: boolean; fixed?: boolean; t1?: number };
+type Unit = { id: number; kind: 'tr' | 'q'; ar: string; tr: string; via?: string; i0?: number; i1?: number; err?: string; open?: boolean; fixed?: boolean; t1?: number; trSrc?: string; tries?: number; partialQ?: boolean };
 
 const esc = (s: string) => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
 const LNAME: Record<string, string> = { en: 'English', fr: 'French', ur: 'Urdu', id: 'Indonesian', ms: 'Malay', tr: 'Turkish', fa: 'Persian', bn: 'Bengali', ha: 'Hausa', ru: 'Russian', es: 'Spanish', de: 'German', it: 'Italian', zh: 'Chinese', hi: 'Hindi', sw: 'Swahili', so: 'Somali', bs: 'Bosnian', sq: 'Albanian', nl: 'Dutch', pt: 'Portuguese', ta: 'Tamil', ml: 'Malayalam', ps: 'Pashto', uz: 'Uzbek', az: 'Azerbaijani', ku: 'Kurdish' };
@@ -78,7 +78,7 @@ export function createKhutbah(ctx: KhCtx) {
         let tr = ''; for (let i = u.i0!; i <= u.i1!; i++) tr += (tr ? ' ' : '') + String(V[i]?.[ctx.lang()] ?? '');
         const cv = spot ? spot.coverage(u.ar, u.i0!, u.i1!) : 1;
         if ((cv < 0.45 && u.ar.split(/\s+/).length < 8) || cv < 0.25) { // quelques mots d'un verset : leur traduction, pas celle du verset entier
-          if (!u.tr && !u.busy && !u.err) setTimeout(() => translateUnit(u), 0);
+          if (!u.partialQ) setTimeout(() => translateUnit(u), 0);
           tr = u.tr || (u.err ? '' : '…');
           return `<div class="kh-card kh-q${last ? ' kh-cur' : ''}"><div class="kh-ref">${lg === 'fr' ? 'Coran' : 'Qurʾān'} · ${esc(v0.name)} ${ref} · ${lg === 'fr' ? 'citation' : 'quote'}</div>`
             + `<div class="kh-tr">${esc(tr)}</div><div class="kh-ar" dir="rtl" lang="ar">${esc(u.ar)}</div></div>`;
@@ -86,7 +86,7 @@ export function createKhutbah(ctx: KhCtx) {
         return `<div class="kh-card kh-q${last ? ' kh-cur' : ''}${tr.length > 230 ? ' kh-long' : ''}"><div class="kh-ref">${lg === 'fr' ? 'Coran' : 'Qurʾān'} · ${esc(v0.name)} ${ref}</div>`
           + (tr ? `<div class="kh-tr">${esc(tr)}</div>` : '') + `<div class="kh-ar" dir="rtl" lang="ar">${esc(u.ar)}</div></div>`;
       }
-      const t = u.tr ? `<div class="kh-tr">${esc(u.tr)}</div>` : (lg ? `<div class="kh-tr kh-wait">${u.err ? '⚠ ' + esc(u.err) : '…'}</div>` : '');
+      const t = u.tr ? `<div class="kh-tr">${esc(u.tr)}</div>` : (lg ? `<div class="kh-tr kh-wait">${u.err ? '⚠ ' + esc(u.err) : 'traduction…'}</div>` : '');
       return `<div class="kh-card${last ? ' kh-cur' : ''}${u.tr.length > 230 ? ' kh-long' : ''}">${t}<div class="kh-ar" dir="rtl" lang="ar">${esc(u.ar)}</div></div>`;
     };
     const via = lg ? (lastVia ? 'Traduction : ' + lastVia : lastErr ? 'Traduction indisponible : ' + lastErr : '') : 'Choisissez une langue de traduction dans les réglages';
@@ -95,28 +95,36 @@ export function createKhutbah(ctx: KhCtx) {
       + `</div>` + (via && !sg ? `<div class="kh-via">${esc(via)}</div>` : '');
     if (!sg) b.scrollTop = b.scrollHeight;
   }
-  /** Traduction (re)lancée ; une seule demande à la fois par carte, la plus récente gagne. */
-  function translateUnit(u: Unit) {
-    const lg = to(); if (!lg || u.fixed) return;
-    if (u.busy) { u.dirty = true; return; }
-    u.busy = true; const src = u.ar;
-    const prevU = units.filter(x => x.kind === 'tr' && x !== u && x.tr && units.indexOf(x) < units.indexOf(u)).slice(-1).map(x => ({ ar: x.ar, tr: x.tr }));
-    translate(src, lg, prevU).then(r => { u.tr = r.text; u.via = r.via; u.err = undefined; lastVia = r.via; lastErr = ''; })
-      .catch(e => { if (!u.tr) u.err = String((e as Error).message || e).slice(0, 120); lastErr = String((e as Error).message || e).slice(0, 120); })
-      .finally(() => { u.busy = false; paint(); if (u.dirty || u.ar !== src) { u.dirty = false; translateUnit(u); } });
+  /** Une seule traduction à la fois, toujours la phrase la plus récente d'abord (le texte suit l'imam) ;
+   *  les phrases plus anciennes sont traduites ensuite, quand le traducteur est libre. */
+  let inflight = false, nDone = 0, msSum = 0;
+  const needs = (u: Unit) => !u.fixed && (u.kind === 'tr' || u.partialQ) && u.ar !== u.trSrc && (u.tries ?? 0) < 2;
+  function schedule() {
+    const lg = to(); if (inflight || !lg) return;
+    let u: Unit | undefined; for (let i = units.length - 1; i >= 0; i--) if (needs(units[i])) { u = units[i]; break; }
+    if (!u) return;
+    inflight = true; const src = u.ar, t0 = performance.now(), uu = u;
+    const prevU = units.slice(0, units.indexOf(uu)).filter(x => x.kind === 'tr' && x.tr).slice(-1).map(x => ({ ar: x.ar, tr: x.tr }));
+    translate(src, lg, prevU).then(r => { uu.tr = r.text; uu.trSrc = src; uu.via = r.via; uu.err = undefined; lastVia = r.via; lastErr = ''; nDone++; msSum += performance.now() - t0; })
+      .catch(e => { uu.tries = (uu.tries ?? 0) + 1; const m = String((e as Error).message || e).slice(0, 140); if (!uu.tr) uu.err = m; lastErr = m; if (uu.tries >= 2) uu.trSrc = src; })
+      .finally(() => { inflight = false; paint(); schedule(); });
   }
+  const translateUnit = (u: Unit) => { if (u.kind === 'q') u.partialQ = true; schedule(); };
   function closeOpen() { for (const x of units) x.open = false; }
-  /** Mots hors Coran : ajoutés à la phrase en cours (retraduite à chaque pause), ou nouvelle phrase. */
+  /** Mots hors Coran : formules connues (traduction vérifiée, immédiate) ; le reste rejoint la phrase en cours, retraduite à chaque pause. */
   function addTr(words: string[], t0 = 0, t1 = 0): Unit | null {
     if (!words.length) return null;
-    const lg = to(), ar = words.join(' '), fx = lg ? formula(ar, lg) : null;
-    if (fx) { closeOpen(); const u: Unit = { id: ++uid, kind: 'tr', ar, tr: fx, via: 'formule vérifiée', fixed: true, t1 }; units.push(u); paint(); return u; }
-    const last = units[units.length - 1];
-    let u: Unit;
-    if (last && last.kind === 'tr' && last.open && !last.fixed && (!t0 || !last.t1 || t0 - last.t1 < 0.9) && last.ar.split(/\s+/).length < 14) { u = last; u.ar += ' ' + ar; u.t1 = t1 || u.t1; }
-    else { closeOpen(); u = { id: ++uid, kind: 'tr', ar, tr: '', open: true, t1 }; units.push(u); if (units.length > 40) units.shift(); }
-    if (u.ar.split(/\s+/).length >= 14) u.open = false;
-    paint(); translateUnit(u); return u;
+    const lg = to(); let u: Unit | null = null;
+    for (const part of formulaSplit(words, lg)) {
+      const ar = part.words.join(' ');
+      if (part.tr) { closeOpen(); u = { id: ++uid, kind: 'tr', ar, tr: part.tr, via: 'formule vérifiée', fixed: true, t1 }; units.push(u); continue; }
+      const last = units[units.length - 1];
+      if (last && last.kind === 'tr' && last.open && !last.fixed && (!t0 || !last.t1 || t0 - last.t1 < 0.9) && last.ar.split(/\s+/).length < 14) { u = last; u.ar += ' ' + ar; u.t1 = t1 || u.t1; }
+      else { closeOpen(); u = { id: ++uid, kind: 'tr', ar, tr: '', open: true, t1 }; units.push(u); }
+      if (u.ar.split(/\s+/).length >= 14) u.open = false;
+    }
+    while (units.length > 40) units.shift();
+    paint(); schedule(); return u;
   }
   /** Chaque phrase (pause) est affichée et traduite tout de suite. Si la phrase suivante montre qu'un verset avait
    *  commencé, la carte précédente est remplacée par la carte du verset. */
@@ -209,7 +217,7 @@ export function createKhutbah(ctx: KhCtx) {
     leave() { active = false; document.body.classList.remove('khOn'); const b = document.getElementById('khv'); if (b) b.innerHTML = ''; units.length = 0; openQ = null; lastQ = null; },
     ensure, paint,
     /** tests : phrase reconnue injectée */
-    _final: (t: string) => onFinal(t), _units: () => units,
+    _final: (t: string) => onFinal(t), _units: () => units, _stats: () => ({ nDone, msAvg: nDone ? msSum / nDone : 0, pending: units.filter(needs).length }),
   };
 }
 

@@ -91,3 +91,16 @@ export function formula(ar: string, lang: string): string | null {
   }
   return best ? best.t : null;
 }
+
+/** Découpe une phrase en morceaux : formules connues (traduction vérifiée) et reste (à traduire). */
+export function formulaSplit(words: string[], lang: string): { words: string[]; tr: string | null }[] {
+  const out: { words: string[]; tr: string | null }[] = []; let rest: string[] = [];
+  for (let i = 0; i < words.length;) {
+    let hit = 0, tr: string | null = null;
+    for (let k = Math.min(12, words.length - i); k >= 2; k--) { const t = formula(words.slice(i, i + k).join(' '), lang); if (t) { hit = k; tr = t; break; } }
+    if (hit) { if (rest.length) { out.push({ words: rest, tr: null }); rest = []; } out.push({ words: words.slice(i, i + hit), tr }); i += hit; }
+    else { rest.push(words[i]); i++; }
+  }
+  if (rest.length) out.push({ words: rest, tr: null });
+  return out;
+}

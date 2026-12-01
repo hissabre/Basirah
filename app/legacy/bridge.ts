@@ -485,6 +485,7 @@ function installKhOpt(dr: HTMLElement) {
     const fast = 'Rapide (0,7 Go)', prec = 'Précis (1,6 Go, plus lent)';
     let body = '';
     if (!s) body = '<p class="sm">Dans le navigateur, la traduction utilise le traducteur intégré de Chrome (sur l’appareil) s’il est disponible, sinon un service en ligne. Le traducteur hors ligne est disponible dans l’application Android.</p>';
+    else if (s.state === 'disabled') body = `<p class="sm">⚠ ${(s.err ?? '').replace(/[<>&]/g, '')}.</p><button id="khEn" class="pk">Réactiver le traducteur</button> <button id="khDel" class="pk">Supprimer</button>`;
     else if (s.state === 'downloading') body = `<p class="sm">Téléchargement du traducteur ${s.model === 'precise' ? 'précis' : 'rapide'} : ${s.pct ?? 0} %. Restez en Wi-Fi.</p><button id="khCan" class="pk">Annuler</button>`;
     else {
       const cur = s.state === 'ready' ? (s.model === 'precise' ? prec : fast) : '';
@@ -498,6 +499,7 @@ function installKhOpt(dr: HTMLElement) {
     box.innerHTML = '<h4>Khutbah : traduction hors ligne</h4>' + body;
     (box.querySelector('#khF') as HTMLElement | null)?.addEventListener('click', () => { N?.llmDownloadModel?.('fast'); setTimeout(draw, 500); });
     (box.querySelector('#khP') as HTMLElement | null)?.addEventListener('click', () => { N?.llmDownloadModel?.('precise'); setTimeout(draw, 500); });
+    (box.querySelector('#khEn') as HTMLElement | null)?.addEventListener('click', () => { (N as { llmEnable?: () => void } | undefined)?.llmEnable?.(); setTimeout(draw, 300); });
     (box.querySelector('#khCan') as HTMLElement | null)?.addEventListener('click', () => { N?.llmCancel?.(); setTimeout(draw, 500); });
     (box.querySelector('#khDel') as HTMLElement | null)?.addEventListener('click', () => { N?.llmDelete?.(); setTimeout(draw, 500); });
   };

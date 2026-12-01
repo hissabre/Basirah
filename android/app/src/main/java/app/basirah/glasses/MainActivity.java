@@ -55,6 +55,7 @@ public class MainActivity extends Activity {
     });
     if (Build.VERSION.SDK_INT >= 23 && checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED)
       requestPermissions(new String[]{ Manifest.permission.RECORD_AUDIO }, 6);
+    WebView.setWebContentsDebuggingEnabled(true); // version d'essai : permet le test automatique sur émulateur
     llm = new Llm(this, web); web.addJavascriptInterface(llm, "BasirahLlm");
     asr = new KhutbahAsr(this, web); web.addJavascriptInterface(asr, "BasirahAsr");
     web.loadUrl(getString(R.string.start_url));

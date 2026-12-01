@@ -15,7 +15,7 @@ BlModel *bl_load(const char *path, int n_threads, std::string &err) {
   llama_model *model = llama_model_load_from_file(path, mp);
   if (!model) { err = "modèle illisible"; return nullptr; }
   llama_context_params cp = llama_context_default_params();
-  cp.n_ctx = 2048; cp.n_batch = 512; cp.n_threads = n_threads; cp.n_threads_batch = n_threads;
+  cp.n_ctx = 1024; cp.n_batch = 256; cp.n_ubatch = 256; cp.n_threads = n_threads; cp.n_threads_batch = n_threads;
   llama_context *ctx = llama_init_from_model(model, cp);
   if (!ctx) { llama_model_free(model); err = "contexte impossible (mémoire ?)"; return nullptr; }
   auto *m = new BlModel(); m->model = model; m->ctx = ctx; m->vocab = llama_model_get_vocab(model); m->n_ctx = (int)llama_n_ctx(ctx);

@@ -85,6 +85,32 @@ public class KhutbahAsr {
   }
   @JavascriptInterface public void asrStop() { run = false; }
 
+  /** Essai : un fichier WAV 16 kHz mono (stockage de l'application) joué dans le moteur au rythme réel, à la place du micro. */
+  @JavascriptInterface public void asrTestFile(final String name) {
+    if (run) return; run = true;
+    work.execute(() -> {
+      try { load(); } catch (Throwable t) { run = false; js("error", "moteur Khutbah : " + t.getMessage(), 0, 0, 0); return; }
+      new Thread(() -> {
+        try {
+          java.io.File f = new java.io.File(act.getExternalFilesDir(null), name); byte[] w; try (java.io.FileInputStream in = new java.io.FileInputStream(f)) { w = readAll(in); }
+          java.nio.ByteBuffer bb = java.nio.ByteBuffer.wrap(w).order(java.nio.ByteOrder.LITTLE_ENDIAN); int o = 12, off = 0, len = 0;
+          while (o < w.length) { String id = new String(w, o, 4); int n = bb.getInt(o + 4); if (id.equals("data")) { off = o + 8; len = n; break; } o += 8 + n; }
+          state = "listening"; final double[] procSum = {0}, audSum = {0};
+          KhutbahCore.Segmenter seg = new KhutbahCore.Segmenter(core, new KhutbahCore.Listener() {
+            public void partial(String t) { js("partial", t, 0, 0, 0); }
+            public void fin(String t, double a, double b, double ms) { procSum[0] += ms / 1000; audSum[0] += b - a; rtf = procSum[0] / Math.max(0.1, audSum[0]); js("fin", t, a, b, ms); } });
+          float[] blk = new float[1600];
+          for (int i = 0; i + 1600 * 2 <= len && run; i += 1600 * 2) {
+            for (int k = 0; k < 1600; k++) blk[k] = bb.getShort(off + i + 2 * k) / 32768f;
+            seg.push(blk, 1600); Thread.sleep(100);
+          }
+          seg.flush();
+        } catch (Throwable t) { js("error", "essai : " + t.getMessage(), 0, 0, 0); }
+        finally { run = false; state = "ready"; js("stopped", "", 0, 0, 0); }
+      }, "khutbah-test").start();
+    });
+  }
+
   private void loop() {
     AudioRecord ar = null;
     try {
