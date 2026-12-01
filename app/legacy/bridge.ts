@@ -314,30 +314,59 @@ const escH = (t: string) => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&am
 function lang(): string { return (document.getElementById('lang') as HTMLSelectElement | null)?.value || ''; }
 function trOf(k: number) { const l = lang(); return l ? String(V[k]?.[l] ?? '') : ''; }
 function arOf(k: number, j: number) { const v = V[k]; return v.w.map((x, i) => `<span class="${i < j ? 'bw-d' : i === j ? 'bw-d bw-c' : ''}">${escH(x)}</span>`).join(' '); }
+let hudFrac = 0;
+/** Un verset sur les lunettes, comme les cartes du téléphone : référence, traduction, puis arabe. */
+function hudBlock(kk: number, cls: string, trFirst: boolean, ar: string) {
+  const v = V[kk], tr = trOf(kk);
+  const trH = tr ? `<div class="bh-tr">${escH(tr)}</div>` : '', arH = `<div class="bh-ar">${ar}</div>`;
+  return `<div class="bh-v ${cls}"><div class="bh-ref">${escH(v.name)} · ${v.n}:${v.a}</div>${trFirst ? trH + arH : arH + trH}</div>`;
+}
 function hudVerse(e: number) {
   const hud = document.getElementById('hud'); if (!hud) return;
   const w = W[e], k = w.k, v = V[k], trFirst = LSg('hudOrder', 'tr') === 'tr' && !!lang(), nb = LSg('hudNb', '1') === '1';
+  hudFrac = v.w.length > 1 ? w.j / (v.w.length - 1) : 0;
+  const key = [k, trFirst, nb, lang()].join('|');
+  if (hud.dataset.key === key && hud.querySelector('.bh-c')) { // même verset : seuls les mots changent
+    hud.querySelectorAll('.bh-c .bh-ar span').forEach((sp, i) => { sp.className = i < w.j ? 'bw-d' : i === w.j ? 'bw-d bw-c' : ''; });
+    hudScroll(hud); return;
+  }
   const pv = k > 0 && V[k - 1].n === v.n ? k - 1 : -1, nx = k + 1 < V.length && V[k + 1].n === v.n ? k + 1 : -1;
-  const side = (kk: number, cls: string) => kk < 0 ? `<div class="bh-${cls}"></div>` : `<div class="bh-${cls}"><span class="bh-n">${V[kk].a}</span> ${trFirst ? escH(trOf(kk)) : `<span class="bh-ar">${escH(V[kk].ar)}</span>`}</div>`;
-  const num = `<span class="bh-n">${v.a}</span> `;
-  const tr = trOf(k), arH = `<div class="bh-ar ${trFirst ? 'small' : 'big'}">${trFirst || !tr ? '' : ''}${!trFirst || !tr ? num : ''}${arOf(k, w.j)}</div>`, trH = tr ? `<div class="bh-tr ${trFirst ? 'big' : 'small'}">${trFirst ? num : ''}${escH(tr)}</div>` : '';
-  hud.innerHTML = `<div class="bh"><div class="bh-ref">${escH(v.name)} · ${v.n}:${v.a}</div>${nb ? side(pv, 'pv') : ''}<div class="bh-cur">${trFirst ? trH + arH : arH + trH}</div>${nb ? side(nx, 'nx') : ''}</div>`;
+  hud.innerHTML = `<div class="bh ${trFirst ? 'bh-o-tr' : 'bh-o-ar'}">${nb && pv >= 0 ? hudBlock(pv, 'bh-nb bh-pv', trFirst, escH(V[pv].ar)) : ''}${hudBlock(k, 'bh-c', trFirst, arOf(k, w.j))}${nb && nx >= 0 ? hudBlock(nx, 'bh-nb bh-nx', trFirst, escH(V[nx].ar)) : ''}</div>`;
+  hud.dataset.key = key;
   if (document.body.classList.contains('sg')) fit(hud);
 }
-/** Versets longs : on retire d'abord les voisins, puis on réduit le texte jusqu'à ce que tout tienne à l'écran. */
+/** Verset long : texte un peu réduit, puis le verset en cours défile (traduction et arabe ensemble) au rythme de la récitation. */
 function fit(hud: HTMLElement) {
   const bh = hud.querySelector('.bh') as HTMLElement | null; if (!bh) return;
-  const room = () => innerHeight * 0.86, over = () => bh.scrollHeight > room();
+  const room = innerHeight * 0.84, over = () => bh.scrollHeight > room; // place libre au-dessus de la ligne d'état
   let f = 1; bh.style.setProperty('--fit', '1');
-  if (over()) bh.querySelectorAll('.bh-pv,.bh-nx').forEach(e => ((e as HTMLElement).style.display = 'none'));
-  while (over() && f > 0.45) { f -= 0.07; bh.style.setProperty('--fit', f.toFixed(2)); }
+  while (over() && f > 0.8) { f -= 0.05; bh.style.setProperty('--fit', f.toFixed(2)); }
+  const c = bh.querySelector('.bh-c') as HTMLElement | null;
+  if (c && over()) bh.querySelectorAll('.bh-nb').forEach(x => x.classList.add('bh-tight')); // voisins sur une ligne de traduction
+  if (c && over()) {
+    let left = room - (bh.scrollHeight - c.offsetHeight);
+    if (left < innerHeight * 0.36) { bh.querySelectorAll('.bh-nb').forEach(x => x.classList.add('bh-hide')); left = room - (bh.scrollHeight - c.offsetHeight); } // vraiment trop long : les voisins se retirent
+    if (over()) {
+      c.classList.add('bh-long'); c.style.height = Math.floor(left) + 'px';
+      c.querySelectorAll('.bh-tr,.bh-ar').forEach(x => { const el = x as HTMLElement, lh = parseFloat(getComputedStyle(el).lineHeight) || 1; el.style.flex = `0 0 ${Math.max(1, Math.floor(el.clientHeight / lh)) * lh}px`; el.style.padding = '0'; });
+    }
+  }
+  hudScroll(hud, true);
+}
+function hudScroll(hud: HTMLElement, instant = false) {
+  const c = hud.querySelector('.bh-c.bh-long') as HTMLElement | null; if (!c) return;
+  const tr = c.querySelector('.bh-tr') as HTMLElement | null, ar = c.querySelector('.bh-ar') as HTMLElement | null, wd = c.querySelector('.bh-ar span.bw-c') as HTMLElement | null, beh: ScrollBehavior = instant ? 'auto' : 'smooth';
+  const snap = (el: HTMLElement, y: number) => { const lh = parseFloat(getComputedStyle(el).lineHeight) || 1; return Math.max(0, Math.min(el.scrollHeight - el.clientHeight, Math.round(y / lh) * lh)); }; // une ligne entière à la fois
+  if (tr) tr.scrollTo({ top: snap(tr, (tr.scrollHeight - tr.clientHeight) * Math.max(0, Math.min(1, hudFrac))), behavior: beh });
+  if (ar && wd) ar.scrollTo({ top: snap(ar, wd.offsetTop - ar.offsetTop - ar.clientHeight * 0.3), behavior: beh });
 }
 function hudPhrase(p: (typeof PH)[number]) {
   const hud = document.getElementById('hud'); if (!hud) return;
   const l = lang().slice(0, 2), tr = l ? String((p as Record<string, unknown>)[l] ?? p.en ?? '') : '', trFirst = LSg('hudOrder', 'tr') === 'tr' && !!tr;
-  const arH = `<div class="bh-ar ${trFirst ? 'small' : 'big'}"><span class="bw-d">${escH(p.ar)}</span></div>`, trH = tr ? `<div class="bh-tr ${trFirst ? 'big' : 'small'}">${escH(tr)}</div>` : '';
+  const arH = `<div class="bh-ar"><span class="bw-d">${escH(p.ar)}</span></div>`, trH = tr ? `<div class="bh-tr">${escH(tr)}</div>` : '';
+  hud.dataset.key = '';
+  hud.innerHTML = `<div class="bh ph ${trFirst ? 'bh-o-tr' : 'bh-o-ar'}"><div class="bh-v bh-c bh-phc"><div class="bh-ref">${escH(p.nm)} · formule de prière</div>${trFirst ? trH + arH : arH + trH}</div></div>`;
   if (document.body.classList.contains('sg')) queueMicrotask(() => fit(hud));
-  hud.innerHTML = `<div class="bh ph"><div class="bh-ref">${escH(p.nm)} · formule de prière</div><div class="bh-pv"></div><div class="bh-cur">${trFirst ? trH + arH : arH + trH}</div><div class="bh-nx"></div></div>`;
 }
 /* ---------- Téléphone : cartes et défilement ---------- */
 let bpUserAt = 0, bpKey = '';
@@ -414,21 +443,28 @@ function installHud() {
   const css = document.createElement('style');
   css.textContent = `
 body.sg #hud{position:fixed!important;left:0!important;right:0!important;top:0!important;bottom:0!important;transform:none!important;width:auto!important;padding:7vh 3vw 8vh!important;display:flex;align-items:center;justify-content:center}
-body.sg .bh{width:100%;display:flex;flex-direction:column;justify-content:center;gap:2.2vh;text-align:center;color:var(--sgc,#7dffa8);min-width:0}
-body.sg .bh-ref{position:fixed;top:2.2vh;left:0;right:0;font:600 min(3vh,2vw) system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
-body.sg .bh-pv,body.sg .bh-nx{font-size:min(4.2vh,2.7vw);line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:92vw;margin:0 auto}
-body.sg .bh-pv{opacity:.6}body.sg .bh-nx{opacity:.66}
-body.sg .bh-pv:empty,body.sg .bh-nx:empty{display:none}
-body.sg .bh-n{display:inline-block;direction:ltr;font-family:system-ui,sans-serif;font-size:.62em;opacity:.8;border:1px solid currentColor;border-radius:1em;padding:0 .45em;margin-inline-end:.35em;vertical-align:.1em}
-body.sg .bh-pv .bh-ar,body.sg .bh-nx .bh-ar{font-family:var(--qf,"Amiri Quran","Amiri",serif);direction:rtl;font-size:min(5.4vh,3.4vw)}
-body.sg .bh-cur{display:flex;flex-direction:column;gap:1.6vh}
-body.sg .bh-tr.big{font-size:calc(min(8.3vh,4.6vw)*var(--fit,1));line-height:1.22;font-weight:500;max-width:96vw;margin:0 auto}
-body.sg .bh-tr.small{font-size:calc(min(5vh,3.2vw)*var(--fit,1));line-height:1.3;opacity:.88}
-body.sg .bh-ar{font-family:var(--qf,"Amiri Quran","Amiri",serif);direction:rtl;line-height:1.7}
-body.sg .bh-ar.big{font-size:calc(min(12vh,6.9vw)*var(--fit,1))}
-body.sg .bh-ar.small{font-size:calc(min(6.5vh,4.05vw)*var(--fit,1));opacity:.92}
-body.sg .bh-ar.big .bh-n{font-size:.36em;vertical-align:.5em}body.sg .bh-ar.small .bh-n{font-size:.5em}body.sg .bh-ar span:not(.bh-n){opacity:.55}body.sg .bh-ar span.bw-d{opacity:1}body.sg .bh-ar span.bw-c{text-shadow:0 0 .7vh currentColor}
-body.sg .bh.ph .bh-ref{opacity:1}
+body.sg .bh{width:100%;max-width:150vh;margin:0 auto;display:flex;flex-direction:column;justify-content:center;gap:2vh;text-align:center;color:var(--sgc,#7dffa8);min-width:0}
+body.sg .bh-v{position:relative;display:flex;flex-direction:column;gap:1.4vh;min-width:0}
+body.sg .bh-ref{display:flex;align-items:center;gap:1.6vh;font:700 min(2.6vh,1.7vw) system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;opacity:.85}
+body.sg .bh-ref::before,body.sg .bh-ref::after{content:"";flex:1;height:1px;background:currentColor;opacity:.35}
+body.sg .bh-c{padding:2vh 3vh 2.4vh}
+body.sg .bh-c::before{content:"";position:absolute;inset:0;border:.25vh solid currentColor;border-radius:2.4vh;opacity:.4;pointer-events:none}
+body.sg .bh-nb{gap:.8vh;padding:0 3vh}
+body.sg .bh-nb .bh-ref{font-size:min(2.1vh,1.4vw)}
+body.sg .bh-nb .bh-tr{font-size:min(4vh,2.6vw);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+body.sg .bh-nb .bh-ar{font-size:min(4.6vh,2.9vw);line-height:1.6;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+body.sg .bh-hide{display:none}body.sg .bh-nb.bh-tight .bh-tr{-webkit-line-clamp:1}
+body.sg .bh-tr{line-height:1.25;font-weight:500}
+body.sg .bh-ar{font-family:var(--qf,"Amiri Quran","Amiri",serif);direction:rtl;line-height:1.75}
+body.sg .bh-o-tr .bh-c .bh-tr{font-size:calc(min(7.4vh,4.4vw)*var(--fit,1))}
+body.sg .bh-o-tr .bh-c .bh-ar{font-size:calc(min(6.4vh,4vw)*var(--fit,1));opacity:.92}
+body.sg .bh-o-ar .bh-c .bh-ar{font-size:calc(min(10vh,6vw)*var(--fit,1))}
+body.sg .bh-o-ar .bh-c .bh-tr{font-size:calc(min(5vh,3.2vw)*var(--fit,1));opacity:.88;font-weight:400}
+body.sg .bh-c .bh-ar span{opacity:.55}body.sg .bh-c .bh-ar span.bw-d{opacity:1}body.sg .bh-c .bh-ar span.bw-c{text-shadow:0 0 .7vh currentColor}
+body.sg .bh-c.bh-long{overflow:hidden}
+body.sg .bh-c.bh-long .bh-tr,body.sg .bh-c.bh-long .bh-ar{overflow:hidden;min-height:0}body.sg .bh-c.bh-long{justify-content:center}
+body.sg .bh-o-tr .bh-c.bh-long .bh-tr{flex:0 0 40%}body.sg .bh-o-tr .bh-c.bh-long .bh-ar{flex:1 1 0}
+body.sg .bh-o-ar .bh-c.bh-long .bh-ar{flex:0 0 58%}body.sg .bh-o-ar .bh-c.bh-long .bh-tr{flex:1 1 0}
 body.sg #st{top:auto!important;bottom:5vh!important;font-size:2vh!important}
 /* Fond uni (comme la présentation) */
 body:not(.sg){background:var(--bg)!important}body:not(.sg)::before{display:none!important}
