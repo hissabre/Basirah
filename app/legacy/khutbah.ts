@@ -32,15 +32,23 @@ async function chromeTranslator(to: string): Promise<{ translate(t: string): Pro
   try { const o = { sourceLanguage: 'ar', targetLanguage: to }; if ((await T.availability(o)) === 'unavailable') return (tcache[to] = null); return (tcache[to] = await T.create(o)) as never; }
   catch { return (tcache[to] = null); }
 }
+/** Retire ce que le modèle ajoute autour de la traduction (« Voici la traduction : », guillemets, notes). */
+export function tidy(t: string): string {
+  t = t.replace(/<think>[\s\S]*?<\/think>/g, '').trim();
+  const lines = t.split(/\n+/).map(x => x.trim()).filter(x => x && !/^(I understand|Here is|Here's|Sure|Note:|Voici|Je comprends|Remarque|Translation:|Traduction ?:)/i.test(x));
+  t = (lines.length ? lines : [t]).join(' ');
+  const q = t.match(/^[^"«]*?:\s*["«“](.+?)["»”]?\s*$/); if (q) t = q[1];
+  return t.replace(/^["«“]\s*|\s*["»”]$/g, '').trim();
+}
 async function translate(ar: string, to: string, ctx: { ar: string; tr: string }[] = []): Promise<{ text: string; via: string }> {
   const ls = llmState();
   if (ls?.state === 'ready' && N()?.llmChat) {
     const L = LNAME[to] ?? to;
     const sys = `You are a live interpreter for a Friday sermon (khutbah) or religious lesson at al-Masjid al-Haram, translating Arabic speech into ${L} for pilgrims. You receive the sentence the speaker is currently saying, possibly still incomplete. Translate it faithfully and completely, without adding anything. Never repeat or re-translate the context. Use the usual Islamic terms (Allah, the Prophet ﷺ). The Arabic comes from speech recognition and may contain errors. Reply with the ${L} translation only.`;
-    const c = ctx.slice(-1).map(x => `${x.ar}\n→ ${x.tr}\n`).join('');
+    void ctx; // le contexte de la phrase précédente se retrouvait dans la traduction : retiré
     const id = ++llmId;
-    const r = await new Promise<{ text?: string; err?: string }>(res => { llmWait.set(id, res); N()!.llmChat!(id, sys, (c ? `Previous sentence (context only):\n${c}\n` : '') + 'Current sentence:\n' + ar, 160); });
-    if (r.text) return { text: r.text.replace(/<think>[\s\S]*?<\/think>/g, '').trim().replace(/^["«]|["»]$/g, ''), via: 'traducteur hors ligne' };
+    const r = await new Promise<{ text?: string; err?: string }>(res => { llmWait.set(id, res); N()!.llmChat!(id, sys, 'Current sentence:\n' + ar, 160); });
+    if (r.text) return { text: tidy(r.text), via: 'traducteur hors ligne' };
     if (r.err) throw new Error(r.err);
   }
   const c = await chromeTranslator(to);
@@ -77,11 +85,9 @@ export function createKhutbah(ctx: KhCtx) {
         const V = ctx.V(), v0 = V[u.i0!], v1 = V[u.i1!], ref = v0.n + ':' + v0.a + (u.i1! > u.i0! ? '-' + v1.a : '');
         let tr = ''; for (let i = u.i0!; i <= u.i1!; i++) tr += (tr ? ' ' : '') + String(V[i]?.[ctx.lang()] ?? '');
         const cv = spot ? spot.coverage(u.ar, u.i0!, u.i1!) : 1;
-        if ((cv < 0.45 && u.ar.split(/\s+/).length < 8) || cv < 0.25) { // quelques mots d'un verset : leur traduction, pas celle du verset entier
-          if (!u.partialQ) setTimeout(() => translateUnit(u), 0);
-          tr = u.tr || (u.err ? '' : '…');
-          return `<div class="kh-card kh-q${last ? ' kh-cur' : ''}"><div class="kh-ref">${lg === 'fr' ? 'Coran' : 'Qurʾān'} · ${esc(v0.name)} ${ref} · ${lg === 'fr' ? 'citation' : 'quote'}</div>`
-            + `<div class="kh-tr">${esc(tr)}</div><div class="kh-ar" dir="rtl" lang="ar">${esc(u.ar)}</div></div>`;
+        if ((cv < 0.45 && u.ar.split(/\s+/).length < 8) || cv < 0.25) { // quelques mots d'un verset : traduction reconnue du verset qui les contient (jamais la machine pour le Coran)
+          return `<div class="kh-card kh-q${last ? ' kh-cur' : ''}${tr.length > 230 ? ' kh-long' : ''}"><div class="kh-ref">${lg === 'fr' ? 'Coran' : 'Qurʾān'} · ${esc(v0.name)} ${ref} · ${lg === 'fr' ? 'citation, verset complet' : 'quote, full verse'}</div>`
+            + (tr ? `<div class="kh-tr">${esc(tr)}</div>` : '') + `<div class="kh-ar" dir="rtl" lang="ar">${esc(u.ar)}</div></div>`;
         }
         return `<div class="kh-card kh-q${last ? ' kh-cur' : ''}${tr.length > 230 ? ' kh-long' : ''}"><div class="kh-ref">${lg === 'fr' ? 'Coran' : 'Qurʾān'} · ${esc(v0.name)} ${ref}</div>`
           + (tr ? `<div class="kh-tr">${esc(tr)}</div>` : '') + `<div class="kh-ar" dir="rtl" lang="ar">${esc(u.ar)}</div></div>`;
@@ -98,7 +104,7 @@ export function createKhutbah(ctx: KhCtx) {
   /** Une seule traduction à la fois, toujours la phrase la plus récente d'abord (le texte suit l'imam) ;
    *  les phrases plus anciennes sont traduites ensuite, quand le traducteur est libre. */
   let inflight = false, nDone = 0, msSum = 0;
-  const needs = (u: Unit) => !u.fixed && (u.kind === 'tr' || u.partialQ) && u.ar !== u.trSrc && (u.tries ?? 0) < 2;
+  const needs = (u: Unit) => !u.fixed && u.kind === 'tr' && u.ar !== u.trSrc && (u.tries ?? 0) < 2;
   function schedule() {
     const lg = to(); if (inflight || !lg) return;
     let u: Unit | undefined; for (let i = units.length - 1; i >= 0; i--) if (needs(units[i])) { u = units[i]; break; }
@@ -109,7 +115,7 @@ export function createKhutbah(ctx: KhCtx) {
       .catch(e => { uu.tries = (uu.tries ?? 0) + 1; const m = String((e as Error).message || e).slice(0, 140); if (!uu.tr) uu.err = m; lastErr = m; if (uu.tries >= 2) uu.trSrc = src; })
       .finally(() => { inflight = false; paint(); schedule(); });
   }
-  const translateUnit = (u: Unit) => { if (u.kind === 'q') u.partialQ = true; schedule(); };
+  const translateUnit = (_u: Unit) => { schedule(); };
   function closeOpen() { for (const x of units) x.open = false; }
   /** Mots hors Coran : formules connues (traduction vérifiée, immédiate) ; le reste rejoint la phrase en cours, retraduite à chaque pause. */
   function addTr(words: string[], t0 = 0, t1 = 0): Unit | null {
