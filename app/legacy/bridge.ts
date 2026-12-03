@@ -12,6 +12,8 @@ import { QURAN_CTC_WORKER_SRC } from '../../src/engine/quran-ctc-worker-src.ts';
 import { rasmLetters } from '../../src/quran/letters.ts';
 import { startOnboarding, onboardingSeen } from './onboarding.ts';
 import { createKhutbah, KHUTBAH_CSS, llmState } from './khutbah.ts';
+import { initGlasses, homeHtml, openMenu, menuKey, menuOpen, close as closeMenu, hudSize } from './glasses.ts';
+const VERSION = '1.0 bêta';
 
 // Globales de l'interface (scripts classiques de la page)
 declare let V: ({ n: number; a: number; ar: string; w: string[]; name: string; bsm?: string } & Record<string, unknown>)[];
@@ -190,16 +192,22 @@ let flashT = 0;
 function flash(t: string) { const e = $('st'); if (!e) return; e.textContent = t; clearTimeout(flashT); flashT = window.setTimeout(() => { if (e.textContent === t) e.textContent = ''; }, 1800); }
 // Aide affichée dans l'affichage tête haute quand rien n'est encore reconnu
 function idleHelp() {
-  const listening = $('wb')?.classList.contains('rec');
+  const listening = !!$('wb')?.classList.contains('rec'), mode = document.body.dataset.mode || 'salah';
+  if (GLASSES) {
+    const idle = document.querySelector('#hud .idle') as HTMLElement | null; if (!idle) return;
+    const html = homeHtml(mode, listening); idle.classList.add('gh');
+    if (idle.dataset.h !== html || !idle.querySelector('.gh-mode')) { idle.dataset.h = html; idle.innerHTML = html; }
+    return;
+  }
   const t = (listening ? 'À l’écoute… récitez, le verset s’affichera ici.\n' : 'Prêt (hors ligne).\n')
-    + 'Cliquer · Entrée · Volume + : ' + (listening ? 'arrêter' : 'écouter') + '\n← → : verset · ↑ ↓ ou Volume − : mode (' + MODE_NAME[document.body.dataset.mode || 'salah'] + ')\nRetour (◁ ou Échap) : menu et réglages';
+    + 'Cliquer · Entrée · Volume + : ' + (listening ? 'arrêter' : 'écouter') + '\n← → : verset · ↑ ↓ ou Volume − : mode (' + MODE_NAME[mode] + ')\nRetour (◁ ou Échap) : menu et réglages';
   document.body.style.setProperty('--idle', '"' + t.replace(/["\\]/g, '\\$&').replace(/\n/g, '\\A ') + '"');
 }
 setInterval(idleHelp, 500);
 // Clic / toucher dans l'affichage tête haute = écouter / arrêter
 document.addEventListener('click', e => {
-  if (!e.isTrusted || !document.body.classList.contains('sg') || document.getElementById('splash')) return; // clics réels seulement (pas ceux que l'app déclenche elle-même)
-  e.stopPropagation(); e.preventDefault(); toggleListen();
+  if (!e.isTrusted || (!document.body.classList.contains('sg') && !menuOpen()) || document.getElementById('splash')) return; // clics réels seulement (pas ceux que l'app déclenche elle-même)
+  e.stopPropagation(); e.preventDefault(); if (menuOpen()) menuKey('ok'); else toggleListen();
 }, true);
 
 // ── Anneau / pavé tactile / télécommande (lunettes, application Android) ──
@@ -213,13 +221,14 @@ function moveFocus(d: number) {
 function key(k: string) {
   const b = document.body, hud = b.classList.contains('sg');
   if ($('splash')) { (window as unknown as { __splashClose?: () => void }).__splashClose?.(); return; }
+  if (menuOpen()) { menuKey(k); return; }
   if (k === 'listen') { toggleListen(); return; }
   if (k === 'mode') { nextMode(1); return; }
   if (hud) {
     if (k === 'ok') toggleListen();
     else if (k === 'left') verse(-1); else if (k === 'right') verse(1);
     else if (k === 'up') nextMode(-1); else if (k === 'down') nextMode(1);
-    else if (k === 'back') (window as unknown as { __hud?: (on: number) => void }).__hud?.(0);
+    else if (k === 'back') { if (GLASSES) openMenu(VERSION); else (window as unknown as { __hud?: (on: number) => void }).__hud?.(0); }
     return;
   }
   if (k === 'up' || k === 'left') moveFocus(-1);
@@ -232,18 +241,30 @@ function key(k: string) {
   if (document.getElementById('pks')) { document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); return true; }
   const dr = $('dr2'); if (dr?.classList.contains('o')) { $('dx2')?.click(); return true; }
   // lunettes : Retour bascule entre l'affichage tête haute et l'interface complète (réglages) ; on quitte par le bouton Accueil du système
-  if (GLASSES) { (window as unknown as { __hud?: (on: number) => void }).__hud?.(b.classList.contains('sg') ? 0 : 1); return true; }
+  if (GLASSES) {
+    if (menuOpen()) { closeMenu(); return true; }
+    if (b.classList.contains('sg')) { openMenu(VERSION); return true; } // réglages des lunettes
+    (window as unknown as { __hud?: (on: number) => void }).__hud?.(1); return true; // menu complet → retour aux lunettes
+  }
   return false;
 };
 // Clavier (navigateur, émulateur) : mêmes commandes
 addEventListener('keydown', e => {
   const m: Record<string, string> = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', Enter: 'ok', ' ': 'ok' };
+  if (menuOpen()) { if (m[e.key]) { e.preventDefault(); menuKey(m[e.key]); } else if (e.key === 'Escape' || e.key === 'Backspace') { e.preventDefault(); closeMenu(); } return; }
   if (document.body.classList.contains('sg')) {
     if (m[e.key]) { e.preventDefault(); key(m[e.key]); }
     else if (e.key === 'Escape') { e.preventDefault(); (window as unknown as { basirahBack: () => boolean }).basirahBack(); }
   } else if (GLASSES && e.key === 'Escape' && !document.getElementById('pks')) { (window as unknown as { basirahBack: () => boolean }).basirahBack(); }
 });
 install();
+if (GLASSES) {
+  initGlasses();
+  (window as unknown as { __hudRefresh: () => void }).__hudRefresh = () => {
+    const h = $('hud'); if (h) h.dataset.key = '';
+    try { if (last >= 0) (window as unknown as { render: (e: number) => void }).render(last); } catch { /* */ }
+  };
+}
 
 
 // ═══ Formules de prière (takbīr, tasmīʿ, taḥmīd, rukūʿ, sujūd, tashahhud, ṣalawāt, taslīm, qunūt, āmīn…) ═══
@@ -339,8 +360,8 @@ function hudVerse(e: number) {
 function fit(hud: HTMLElement) {
   const bh = hud.querySelector('.bh') as HTMLElement | null; if (!bh) return;
   const room = innerHeight * 0.84, over = () => bh.scrollHeight > room; // place libre au-dessus de la ligne d'état
-  let f = 1; bh.style.setProperty('--fit', '1');
-  while (over() && f > 0.8) { f -= 0.05; bh.style.setProperty('--fit', f.toFixed(2)); }
+  const hz = hudSize(); let f = hz; bh.style.setProperty('--fit', String(hz));
+  while (over() && f > 0.8 * hz) { f -= 0.05; bh.style.setProperty('--fit', f.toFixed(2)); }
   const c = bh.querySelector('.bh-c') as HTMLElement | null;
   if (c && over()) bh.querySelectorAll('.bh-nb').forEach(x => x.classList.add('bh-tight')); // voisins sur une ligne de traduction
   if (c && over()) {
@@ -445,14 +466,14 @@ function installHud() {
 body.sg #hud{position:fixed!important;left:0!important;right:0!important;top:0!important;bottom:0!important;transform:none!important;width:auto!important;padding:7vh 3vw 8vh!important;display:flex;align-items:center;justify-content:center}
 body.sg .bh{width:100%;max-width:150vh;margin:0 auto;display:flex;flex-direction:column;justify-content:center;gap:2vh;text-align:center;color:var(--sgc,#7dffa8);min-width:0}
 body.sg .bh-v{position:relative;display:flex;flex-direction:column;gap:1.4vh;min-width:0}
-body.sg .bh-ref{display:flex;align-items:center;gap:1.6vh;font:700 min(2.6vh,1.7vw) system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;opacity:.85}
+body.sg .bh-ref{display:flex;align-items:center;gap:1.6vh;font:700 calc(min(2.6vh,1.7vw)*var(--hz,1)) system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;opacity:.85}
 body.sg .bh-ref::before,body.sg .bh-ref::after{content:"";flex:1;height:1px;background:currentColor;opacity:.35}
 body.sg .bh-c{padding:2vh 3vh 2.4vh}
 body.sg .bh-c::before{content:"";position:absolute;inset:0;border:.25vh solid currentColor;border-radius:2.4vh;opacity:.4;pointer-events:none}
 body.sg .bh-nb{gap:.8vh;padding:0 3vh}
-body.sg .bh-nb .bh-ref{font-size:min(2.1vh,1.4vw)}
-body.sg .bh-nb .bh-tr{font-size:min(4vh,2.6vw);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-body.sg .bh-nb .bh-ar{font-size:min(4.6vh,2.9vw);line-height:1.6;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+body.sg .bh-nb .bh-ref{font-size:calc(min(2.1vh,1.4vw)*var(--hz,1))}
+body.sg .bh-nb .bh-tr{font-size:calc(min(4vh,2.6vw)*var(--hz,1));line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+body.sg .bh-nb .bh-ar{font-size:calc(min(4.6vh,2.9vw)*var(--hz,1));line-height:1.6;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
 body.sg .bh-hide{display:none}body.sg .bh-nb.bh-tight .bh-tr{-webkit-line-clamp:1}
 body.sg .bh-tr{line-height:1.25;font-weight:500}
 body.sg .bh-ar{font-family:var(--qf,"Amiri Quran","Amiri",serif);direction:rtl;line-height:1.75}
