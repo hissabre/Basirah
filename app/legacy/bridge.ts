@@ -357,25 +357,40 @@ function hudVerse(e: number) {
   if (document.body.classList.contains('sg')) fit(hud);
 }
 /** Verset long : texte un peu réduit, puis le verset en cours défile (traduction et arabe ensemble) au rythme de la récitation. */
+/** Place à l'écran, dans cet ordre (le verset en cours n'est jamais coupé pour garder ses voisins) :
+ *  1. verset court : précédent et suivant affichés (on rattrape un verset court manqué au début de la récitation) ;
+ *  2. sinon, voisins sur une seule ligne ;
+ *  3. verset long : voisins retirés, verset entier ;
+ *  4. un peu plus petit ;
+ *  5. verset très long : seul à l'écran, il défile au rythme de la récitation, avec une barre de progression. */
 function fit(hud: HTMLElement) {
   const bh = hud.querySelector('.bh') as HTMLElement | null; if (!bh) return;
-  const room = innerHeight * 0.84, over = () => bh.scrollHeight > room; // place libre au-dessus de la ligne d'état
-  const hz = hudSize(); let f = hz; bh.style.setProperty('--fit', String(hz));
-  while (over() && f > 0.8 * hz) { f -= 0.05; bh.style.setProperty('--fit', f.toFixed(2)); }
-  const c = bh.querySelector('.bh-c') as HTMLElement | null;
-  if (c && over()) bh.querySelectorAll('.bh-nb').forEach(x => x.classList.add('bh-tight')); // voisins sur une ligne de traduction
-  if (c && over()) {
-    let left = room - (bh.scrollHeight - c.offsetHeight);
-    if (left < innerHeight * 0.36) { bh.querySelectorAll('.bh-nb').forEach(x => x.classList.add('bh-hide')); left = room - (bh.scrollHeight - c.offsetHeight); } // vraiment trop long : les voisins se retirent
-    if (over()) {
-      c.classList.add('bh-long'); c.style.height = Math.floor(left) + 'px';
-      c.querySelectorAll('.bh-tr,.bh-ar').forEach(x => { const el = x as HTMLElement, lh = parseFloat(getComputedStyle(el).lineHeight) || 1; el.style.flex = `0 0 ${Math.max(1, Math.floor(el.clientHeight / lh)) * lh}px`; el.style.padding = '0'; });
-    }
+  const room = innerHeight * 0.84, over = () => bh.scrollHeight > room;
+  const hz = hudSize(); bh.style.setProperty('--fit', String(hz));
+  const nbs = [...bh.querySelectorAll('.bh-nb')] as HTMLElement[];
+  if (!over()) return;
+  nbs.forEach(x => x.classList.add('bh-tight')); if (!over()) return;
+  nbs.forEach(x => x.classList.add('bh-hide')); bh.classList.add('bh-solo'); if (!over()) return;
+  let f = hz; while (over() && f > 0.85 * hz) { f -= 0.05; bh.style.setProperty('--fit', f.toFixed(2)); }
+  if (!over()) return;
+  const c = bh.querySelector('.bh-c') as HTMLElement | null; if (!c) return;
+  const tr = c.querySelector('.bh-tr') as HTMLElement | null, ar = c.querySelector('.bh-ar') as HTMLElement | null;
+  const trH = tr?.offsetHeight ?? 0, arH = ar?.offsetHeight ?? 0;
+  c.classList.add('bh-long'); c.style.height = Math.floor(room) + 'px';
+  if (!c.querySelector('.bh-pg')) c.insertAdjacentHTML('beforeend', '<div class="bh-pg"><i></i></div>');
+  // place partagée selon la longueur de chaque texte : celui qui tient entier le reste, l'autre défile
+  const avail = (tr?.clientHeight ?? 0) + (ar?.clientHeight ?? 0);
+  let a = arH, t = trH;
+  if (arH <= avail * 0.5) t = avail - arH; else if (trH <= avail * 0.5) a = avail - trH; else { t = avail * trH / (trH + arH); a = avail - t; }
+  for (const [el, h] of [[tr, t], [ar, a]] as [HTMLElement | null, number][]) {
+    if (!el) continue; const lh = parseFloat(getComputedStyle(el).lineHeight) || 1;
+    el.style.flex = `0 0 ${Math.max(1, Math.floor(h / lh)) * lh}px`; el.style.padding = '0';
   }
   hudScroll(hud, true);
 }
 function hudScroll(hud: HTMLElement, instant = false) {
   const c = hud.querySelector('.bh-c.bh-long') as HTMLElement | null; if (!c) return;
+  const pg = c.querySelector('.bh-pg i') as HTMLElement | null; if (pg) pg.style.width = Math.round(Math.max(0, Math.min(1, hudFrac)) * 100) + '%';
   const tr = c.querySelector('.bh-tr') as HTMLElement | null, ar = c.querySelector('.bh-ar') as HTMLElement | null, wd = c.querySelector('.bh-ar span.bw-c') as HTMLElement | null, beh: ScrollBehavior = instant ? 'auto' : 'smooth';
   const snap = (el: HTMLElement, y: number) => { const lh = parseFloat(getComputedStyle(el).lineHeight) || 1; return Math.max(0, Math.min(el.scrollHeight - el.clientHeight, Math.round(y / lh) * lh)); }; // une ligne entière à la fois
   if (tr) tr.scrollTo({ top: snap(tr, (tr.scrollHeight - tr.clientHeight) * Math.max(0, Math.min(1, hudFrac))), behavior: beh });
@@ -474,7 +489,7 @@ body.sg .bh-nb{gap:.8vh;padding:0 3vh}
 body.sg .bh-nb .bh-ref{font-size:calc(min(2.1vh,1.4vw)*var(--hz,1))}
 body.sg .bh-nb .bh-tr{font-size:calc(min(4vh,2.6vw)*var(--hz,1));line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 body.sg .bh-nb .bh-ar{font-size:calc(min(4.6vh,2.9vw)*var(--hz,1));line-height:1.6;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
-body.sg .bh-hide{display:none}body.sg .bh-nb.bh-tight .bh-tr{-webkit-line-clamp:1}
+body.sg .bh-hide{display:none}body.sg .bh-pg{position:absolute;left:3vh;right:3vh;bottom:1vh;height:.5vh;border-radius:1vh;overflow:hidden}body.sg .bh-pg::before{content:"";position:absolute;inset:0;background:currentColor;opacity:.25}body.sg .bh-pg i{position:absolute;left:0;top:0;bottom:0;background:currentColor;transition:width .4s}body.sg .bh-c.bh-long{padding-bottom:3.4vh}body.sg .bh-nb.bh-tight .bh-tr{-webkit-line-clamp:1}
 body.sg .bh-tr{line-height:1.25;font-weight:500}
 body.sg .bh-ar{font-family:var(--qf,"Amiri Quran","Amiri",serif);direction:rtl;line-height:1.75}
 body.sg .bh-o-tr .bh-c .bh-tr{font-size:calc(min(7.4vh,4.4vw)*var(--fit,1))}
