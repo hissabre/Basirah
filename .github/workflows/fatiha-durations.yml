@@ -1,0 +1,17 @@
+# Durée de chaque verset de la récitation publique utilisée par le test émulateur (pour mesurer le retard réel d'affichage)
+name: fatiha-durations
+on: { workflow_dispatch: {}, push: { paths: ['.github/workflows/fatiha-durations.yml'] } }
+permissions: { contents: write }
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -q >/dev/null && sudo apt-get install -y -q ffmpeg >/dev/null
+          t=0; : > fatiha-durations.txt
+          for a in 001 002 003 004 005 006 007; do curl -fsSL -o f.mp3 https://everyayah.com/data/Alafasy_128kbps/001$a.mp3
+            d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 f.mp3); echo "1:$((10#$a)) start $t dur $d" | tee -a fatiha-durations.txt; t=$(python3 -c "print(round($t+$d,3))")
+            ffmpeg -loglevel error -i f.mp3 -af silencedetect=n=-35dB:d=0.25 -f null - 2>&1 | grep -o "silence_end: [0-9.]*" | head -1 | sed "s/^/   lead /" | tee -a fatiha-durations.txt; done
+      - env: { GH_TOKEN: '${{ github.token }}' }
+        run: bash tools/khutbah/push_result.sh fatiha-durations.txt
