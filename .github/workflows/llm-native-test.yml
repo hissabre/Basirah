@@ -15,7 +15,7 @@ jobs:
           cmake --build build -j4 --target bl_test > build.log 2>&1 || (grep -B2 -A6 "error" build.log | head -80; exit 1)
           for M in LFM2-1.2B LFM2-2.6B; do
             curl -fsSL -o /tmp/m.gguf https://huggingface.co/LiquidAI/$M-GGUF/resolve/main/$M-Q4_K_M.gguf
-            echo "== $M" | tee -a llm-native-test.txt; ./build/bl_test /tmp/m.gguf 2>/dev/null | tee -a llm-native-test.txt
+            echo "== $M" | tee -a llm-native-test.txt; ./build/bl_test /tmp/m.gguf 2>/dev/null | tee -a llm-native-test.txt; ./build/bl_test /tmp/m.gguf tools/khutbah/conf_set.tsv 2>/dev/null >> llm-native-test.txt
           done
       - if: always()
         env:

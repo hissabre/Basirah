@@ -17,7 +17,7 @@ const VERSION = '1.0 bêta';
 
 // Globales de l'interface (scripts classiques de la page)
 declare let V: ({ n: number; a: number; ar: string; w: string[]; name: string; bsm?: string } & Record<string, unknown>)[];
-declare const PH: { id: string; nm: string; ar: string; v?: string[]; fr?: string; en?: string; ctx?: number }[];
+declare const PH: { id: string; nm: string; k?: string; ar: string; v?: string[]; fr?: string; en?: string; ctx?: number }[];
 declare function renderPh(b: { p: unknown; j: number; L: number }): void;
 declare let W: { k: number; j: number }[];
 declare let last: number;
@@ -401,7 +401,7 @@ function hudPhrase(p: (typeof PH)[number]) {
   const l = lang().slice(0, 2), tr = l ? String((p as Record<string, unknown>)[l] ?? p.en ?? '') : '', trFirst = LSg('hudOrder', 'tr') === 'tr' && !!tr;
   const arH = `<div class="bh-ar"><span class="bw-d">${escH(p.ar)}</span></div>`, trH = tr ? `<div class="bh-tr">${escH(tr)}</div>` : '';
   hud.dataset.key = '';
-  hud.innerHTML = `<div class="bh ph ${trFirst ? 'bh-o-tr' : 'bh-o-ar'}"><div class="bh-v bh-c bh-phc"><div class="bh-ref">${escH(p.nm)} · formule de prière</div>${trFirst ? trH + arH : arH + trH}</div></div>`;
+  hud.innerHTML = `<div class="bh ph ${trFirst ? 'bh-o-tr' : 'bh-o-ar'}"><div class="bh-v bh-c bh-phc"><div class="bh-ref">${escH(p.nm)}${p.k ? '' : ' · formule de prière'}</div>${trFirst ? trH + arH : arH + trH}</div></div>`;
   if (document.body.classList.contains('sg')) queueMicrotask(() => fit(hud));
 }
 /* ---------- Téléphone : cartes et défilement ---------- */
@@ -460,7 +460,7 @@ function phonePhrase(p: (typeof PH)[number]) {
   const box = bpBox(), l = lang().slice(0, 2), tr = l ? String((p as Record<string, unknown>)[l] ?? p.en ?? '') : '', trFirst = LSg('hudOrder', 'tr') === 'tr' && !!tr;
   const trH = tr ? `<div class="bp-tr">${escH(tr)}</div>` : '', arH = `<div class="bp-ar"><span>${escH(p.ar)}</span></div>`;
   bpSet(true); bpKey = '';
-  box.innerHTML = `<div class="bp ${trFirst ? 'bp-o-tr' : 'bp-o-ar'}"><div class="bp-card bp-cur bp-ph"><div class="bp-ref">${escH(p.nm)} · formule de prière</div>${trFirst ? trH + arH : arH + trH}</div></div>`;
+  box.innerHTML = `<div class="bp ${trFirst ? 'bp-o-tr' : 'bp-o-ar'}"><div class="bp-card bp-cur bp-ph"><div class="bp-ref">${escH(p.nm)}${p.k ? '' : ' · formule de prière'}</div>${trFirst ? trH + arH : arH + trH}</div></div>`;
   box.scrollTo({ top: 0, behavior: 'auto' });
 }
 function bpSet(on: boolean) { if (document.body.classList.contains('bpOn') !== on) document.body.classList.toggle('bpOn', on); }

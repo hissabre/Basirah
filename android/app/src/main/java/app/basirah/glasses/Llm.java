@@ -27,6 +27,7 @@ public class Llm {
   static Boolean lib; static synchronized boolean libOk() { if (lib == null) { try { System.loadLibrary("basirah_llm"); lib = true; } catch (Throwable t) { lib = false; } } return lib; }
   static native long nLoad(String path, int threads, String[] err);
   static native String nChat(long h, String sys, String user, int max, String[] err);
+  static native float[] nConf(long h);
   static native void nFree(long h);
 
   private final Activity act; private final WebView web; private final File dir;
@@ -88,7 +89,7 @@ public class Llm {
 
   @JavascriptInterface public void llmChat(final int id, final String sys, final String user, final int max) {
     work.execute(() -> {
-      String[] err = new String[1]; String out = "";
+      String[] err = new String[1]; String out = ""; String conf = "null";
       try {
         if (!state.equals("ready")) err[0] = state.equals("disabled") ? error : "traducteur hors ligne non installé";
         else {
@@ -100,12 +101,12 @@ public class Llm {
             if (handle == 0 && err[0] == null) err[0] = "chargement impossible (mémoire insuffisante ?)";
           }
           long t0 = System.nanoTime();
-          if (handle != 0) out = nChat(handle, sys, user, max, err);
+          if (handle != 0) { out = nChat(handle, sys, user, max, err); try { float[] c = nConf(handle); conf = "[" + c[0] + "," + c[1] + "," + c[2] + "]"; } catch (Throwable ignored) {} }
           lastMs = (System.nanoTime() - t0) / 1_000_000;
           busy().delete();
         }
       } catch (Throwable t) { err[0] = String.valueOf(t.getMessage()); busy().delete(); }
-      final String js = "window.__llmDone&&window.__llmDone(" + id + "," + JSONObject.quote(out == null ? "" : out) + "," + JSONObject.quote(err[0] == null ? "" : err[0]) + ")";
+      final String js = "window.__llmDone&&window.__llmDone(" + id + "," + JSONObject.quote(out == null ? "" : out) + "," + JSONObject.quote(err[0] == null ? "" : err[0]) + "," + conf + ")";
       act.runOnUiThread(() -> { try { web.evaluateJavascript(js, null); } catch (Exception ignored) {} });
     });
   }

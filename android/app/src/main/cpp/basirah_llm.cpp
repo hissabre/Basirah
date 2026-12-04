@@ -4,8 +4,9 @@
 #include <vector>
 #include <cstring>
 #include <mutex>
+#include <cmath>
 
-struct BlModel { llama_model *model = nullptr; llama_context *ctx = nullptr; const llama_vocab *vocab = nullptr; int n_ctx = 0; std::mutex mu; };
+struct BlModel { llama_model *model = nullptr; llama_context *ctx = nullptr; const llama_vocab *vocab = nullptr; int n_ctx = 0; std::mutex mu; float conf[3] = {1, 1, 0}; };
 
 static std::once_flag g_init;
 
@@ -58,15 +59,22 @@ std::string bl_chat(BlModel *m, const std::string &system, const std::string &us
   llama_sampler *smpl = llama_sampler_chain_init(llama_sampler_chain_default_params());
   llama_sampler_chain_add(smpl, llama_sampler_init_greedy());
   std::string out;
+  // confiance du modèle : probabilité de chaque mot choisi (moyenne géométrique, minimum, nombre de mots peu sûrs)
+  const int nv = llama_vocab_n_tokens(m->vocab); double slp = 0; int ng = 0, nlow = 0; float pmin = 1;
   for (int i = 0; i < max_tokens; i++) {
+    const float *lg = llama_get_logits_ith(m->ctx, -1);
     llama_token t = llama_sampler_sample(smpl, m->ctx, -1);
+    if (lg) { float mx = lg[0]; for (int k = 1; k < nv; k++) mx = std::max(mx, lg[k]); double z = 0; for (int k = 0; k < nv; k++) z += std::exp((double)lg[k] - mx);
+      float p = (float)(std::exp((double)lg[t] - mx) / z); if (!llama_vocab_is_eog(m->vocab, t)) { slp += std::log(std::max(p, 1e-9f)); ng++; pmin = std::min(pmin, p); if (p < 0.35f) nlow++; } }
     if (llama_vocab_is_eog(m->vocab, t)) break;
     out += piece(m->vocab, t);
     llama_batch b = llama_batch_get_one(&t, 1);
     if (llama_decode(m->ctx, b) != 0) { err = "décodage interrompu"; break; }
   }
   llama_sampler_free(smpl);
+  m->conf[0] = ng ? (float)std::exp(slp / ng) : 1; m->conf[1] = pmin; m->conf[2] = ng ? (float)nlow / ng : 0;
   return out;
 }
 
+void bl_conf(BlModel *m, float out[3]) { for (int i = 0; i < 3; i++) out[i] = m ? m->conf[i] : 0; }
 void bl_free(BlModel *m) { if (!m) return; llama_free(m->ctx); llama_model_free(m->model); delete m; }

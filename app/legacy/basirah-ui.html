@@ -515,6 +515,13 @@ const PH=[
 {id:'salam',nm:'Salām (fin de prière)',ar:'السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ',v:['السلام عليكم ورحمه الله','السلام عليكم'],fr:'Que la paix et la miséricorde d’Allah soient sur vous.',en:'Peace and the mercy of Allah be upon you.'},
 {id:'istighfar',nm:'Istighfār',ar:'أَسْتَغْفِرُ اللَّه',v:['استغفر الله'],fr:'Je demande pardon à Allah.',en:'I seek forgiveness from Allah.'},
 {id:'subhan',nm:'Tasbīḥ',ar:'سُبْحَانَ اللَّه',v:['سبحان الله'],fr:'Gloire à Allah.',en:'Glory be to Allah.'},
+{id:'adh_sh1',nm:'Adhān · Témoignage',k:'adhān',ar:'أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّه',v:['اشهد ان لا اله الا الله'],fr:'J’atteste qu’il n’y a de divinité qu’Allah.',en:'I bear witness that there is no god but Allah.'},
+{id:'adh_sh2',nm:'Adhān · Témoignage',k:'adhān',ar:'أَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللَّه',v:['اشهد ان محمدا رسول الله','اشهد ان محمد رسول الله'],fr:'J’atteste que Muhammad est le Messager d’Allah.',en:'I bear witness that Muhammad is the Messenger of Allah.'},
+{id:'adh_hs',nm:'Adhān · Appel',k:'adhān',ar:'حَيَّ عَلَى الصَّلَاة',v:['حي علي الصلاه','حي علا الصلاه'],fr:'Venez à la prière.',en:'Come to prayer.'},
+{id:'adh_hf',nm:'Adhān · Appel',k:'adhān',ar:'حَيَّ عَلَى الْفَلَاح',v:['حي علي الفلاح','حي علا الفلاح'],fr:'Venez à la réussite.',en:'Come to success.'},
+{id:'adh_fj',nm:'Adhān du Fajr',k:'adhān',ar:'الصَّلَاةُ خَيْرٌ مِنَ النَّوْم',v:['الصلاه خير من النوم'],fr:'La prière est meilleure que le sommeil.',en:'Prayer is better than sleep.'},
+{id:'iqama',nm:'Iqāma',k:'iqāma',ar:'قَدْ قَامَتِ الصَّلَاة',v:['قد قامت الصلاه'],fr:'La prière est sur le point de commencer.',en:'The prayer is about to begin.'},
+{id:'tahlil',nm:'Tahlīl',k:'adhān',ar:'لَا إِلَٰهَ إِلَّا اللَّه',v:['لا اله الا الله'],fr:'Il n’y a de divinité qu’Allah.',en:'There is no god but Allah.'},
 {id:'amin',nm:'Āmīn',ar:'آمِين',v:['امين'],fr:'Āmīn — exauce (notre invocation).',en:'Āmīn — may it be so.',ctx:1}
 ];
 PH.forEach(p=>{p.vs=(p.v||[norm(p.ar)]).map(x=>norm(x).split(' '));if(!p.v)p.vs=[norm(p.ar).split(' ')]});
@@ -712,7 +719,7 @@ function drawAR(cv){
   if(!arS){box(70,620);g.fillStyle='#9fb3ab';g.font='28px system-ui,sans-serif';g.fillText(wOn?(ready?'Basirah · à l’écoute':'Chargement du modèle…'):'Micro inactif : gâchette = écouter',cw/2,46);return}
   if(arS.t==='amb'){box(130,760);g.fillStyle='#e0a458';g.font='30px system-ui,sans-serif';g.fillText('⚠ Plusieurs versets possibles',cw/2,50);g.fillStyle='#fff';g.font='28px system-ui,sans-serif';g.fillText(arS.c.map(x=>V[x.k].n+':'+V[x.k].a).join('  ·  '),cw/2,100);return}
   let ws,j,ref,tr;
-  if(arS.t==='ph'){ws=arS.aw;j=arS.k-1;ref='Formule de prière · '+arS.p.nm;tr=lang?(arS.p[String(lang).slice(0,2)]||arS.p.en||''):''}
+  if(arS.t==='ph'){ws=arS.aw;j=arS.k-1;ref=(arS.p.k?'':'Formule de prière · ')+arS.p.nm;tr=lang?(arS.p[String(lang).slice(0,2)]||arS.p.en||''):''}
   else{const w=W[arS.e],v=V[w.k];ws=v.w;j=w.j;ref=v.name+' '+v.n+':'+v.a;tr=lang&&v[lang]?v[lang]:''}
   const n=ws.length,prov=arS.t!=='ph'&&lang&&String(SRC[lang]).startsWith('⚠'),st=Math.max(0,Math.min(j-3,n-8)),en=Math.min(n,st+8),it=[];
   if(st>0)it.push(['…',0]);for(let i=st;i<en;i++)it.push([ws[i],i<=j?1:2]);if(en<n)it.push(['…',0]);

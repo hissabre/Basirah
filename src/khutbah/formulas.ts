@@ -6,6 +6,15 @@
 import { skel } from './quran-spot.ts';
 
 const F: [string, string, string][] = [
+  // adhān et iqāma (le vendredi, l'appel précède la khutbah)
+  ['الله أكبر الله أكبر', 'Allah is the Greatest, Allah is the Greatest.', 'Allah est le Plus Grand, Allah est le Plus Grand.'],
+  ['أشهد أن لا إله إلا الله', 'I bear witness that there is no god but Allah.', 'J’atteste qu’il n’y a de divinité qu’Allah.'],
+  ['أشهد أن محمدا رسول الله', 'I bear witness that Muhammad is the Messenger of Allah.', 'J’atteste que Muhammad est le Messager d’Allah.'],
+  ['حي على الصلاة', 'Come to prayer.', 'Venez à la prière.'],
+  ['حي على الفلاح', 'Come to success.', 'Venez à la réussite.'],
+  ['الصلاة خير من النوم', 'Prayer is better than sleep.', 'La prière est meilleure que le sommeil.'],
+  ['قد قامت الصلاة', 'The prayer is about to begin.', 'La prière est sur le point de commencer.'],
+  ['لا إله إلا الله', 'There is no god but Allah.', 'Il n’y a de divinité qu’Allah.'],
   ['إن الحمد لله نحمده ونستعينه ونستغفره', 'Indeed, all praise is for Allah; we praise Him, seek His help and ask His forgiveness.', 'En vérité, la louange appartient à Allah ; nous Le louons, implorons Son aide et Lui demandons pardon.'],
   ['الحمد لله نحمده ونستعينه ونستغفره', 'All praise is for Allah; we praise Him, seek His help and ask His forgiveness.', 'Louange à Allah ; nous Le louons, implorons Son aide et Lui demandons pardon.'],
   ['ونعوذ بالله من شرور أنفسنا', 'And we seek refuge in Allah from the evils of our own souls', 'Et nous cherchons refuge auprès d’Allah contre le mal de nos âmes'],

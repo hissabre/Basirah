@@ -20,5 +20,8 @@ JNIEXPORT jstring JNICALL Java_app_basirah_glasses_Llm_nChat(JNIEnv *e, jclass, 
   if (!err.empty()) e->SetObjectArrayElement(errOut, 0, jstr(e, err));
   return jstr(e, r);
 }
+JNIEXPORT jfloatArray JNICALL Java_app_basirah_glasses_Llm_nConf(JNIEnv *e, jclass, jlong h) {
+  float c[3]; bl_conf((BlModel *)h, c); jfloatArray a = e->NewFloatArray(3); e->SetFloatArrayRegion(a, 0, 3, c); return a;
+}
 JNIEXPORT void JNICALL Java_app_basirah_glasses_Llm_nFree(JNIEnv *, jclass, jlong h) { bl_free((BlModel *)h); }
 }
