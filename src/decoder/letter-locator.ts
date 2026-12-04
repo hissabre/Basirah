@@ -18,6 +18,7 @@ export interface LocatorOptions {
   /** Avance d'un autre endroit nécessaire (en erreurs) pour confirmer / pour sauter. */ margin?: number; jumpMargin?: number;
   /** Seuil de détection d'une lettre (probabilité), en plus de « dépasse le blanc ». */ peak?: number;
   /** Bande de suivi local (lettres en arrière / en avant). */ back?: number; fwd?: number;
+  /** Gain minimal (en erreurs) par lettre d'avance quand le passage est suivi : le bruit ne fait pas avancer. */ advCost?: number;
 }
 export interface LocatorOut { index: number; locked: boolean; cost: number; margin: number; letters: number; jumped: boolean }
 
@@ -29,7 +30,7 @@ export class LetterLocator {
   private conf: Int8Array;
   letters = 0; jumps = 0;
   constructor(private ids: Int32Array, private blank: number, vocabSize: number, confGroups: number[][] = [], o: LocatorOptions = {}) {
-    this.o = { K: 24, minLetters: 8, maxErr: 0.25, margin: 3, jumpMargin: 3, peak: 0.35, back: 12, fwd: 45, ...o };
+    this.o = { K: 24, minLetters: 8, maxErr: 0.25, margin: 3, jumpMargin: 3, peak: 0.35, back: 12, fwd: 45, advCost: 0.5, ...o };
     // Index compact (≈ 5 Mo) : chaque entrée = clé × 2^19 + position, triées ; recherche par dichotomie.
     if (ids.length >= P) throw new Error('corpus trop grand pour l\'index');
     const build = (n: number) => { const a = new Float64Array(ids.length); let m = 0; for (let i = 0; i < ids.length; i++) { const k = this.key(i, n); if (k >= 0) a[m++] = k * P + i; } return a.slice(0, m).sort(); };
@@ -83,7 +84,7 @@ export class LetterLocator {
    * Distance d'édition des L dernières lettres entendues contre le texte, fin d'alignement dans [e0, e1], début libre.
    * Renvoie la meilleure fin (à égalité : la plus proche de `pref`) et son coût.
    */
-  private align(L: number, e0: number, e1: number, pref: number): { e: number; c: number } {
+  private align(L: number, e0: number, e1: number, pref: number, advCost = 0): { e: number; c: number } {
     const H = this.H, h0 = H.length - L, s0 = Math.max(0, e0 - L - 8), n = e1 - s0 + 1, ids = this.ids;
     if (n <= 0) return { e: -1, c: Infinity };
     let prev = new Float32Array(n + 1), cur = new Float32Array(n + 1); // prev[j] : coût avec texte se terminant à s0+j-1 (j=0 : vide)
@@ -92,8 +93,10 @@ export class LetterLocator {
       for (let j = 1; j <= n; j++) { const t = ids[s0 + j - 1]; let c = prev[j - 1] + this.sub(h, t); const ins = prev[j] + 1; if (ins < c) c = ins; const del = cur[j - 1] + 1; if (del < c) c = del; cur[j] = c; }
       const x = prev; prev = cur; cur = x;
     }
-    let be = -1, bc = Infinity;
-    for (let e = Math.max(e0, s0); e <= e1; e++) { const c = prev[e - s0 + 1]; if (c < bc - 1e-6 || (Math.abs(c - bc) < 1e-6 && Math.abs(e - pref) < Math.abs(be - pref))) { bc = c; be = e; } }
+    // advCost : chaque lettre d'avance au-delà de `pref` doit faire gagner au moins advCost erreur ; une vraie récitation en fait
+    // gagner ≈ 1 par lettre, du bruit (souffle, écho, pause) presque rien → la position n'avance pas dans le verset suivant.
+    let be = -1, bc = Infinity, bs = Infinity;
+    for (let e = Math.max(e0, s0); e <= e1; e++) { const c = prev[e - s0 + 1], sc = c + advCost * Math.max(0, e - pref); if (sc < bs - 1e-6 || (Math.abs(sc - bs) < 1e-6 && Math.abs(e - pref) < Math.abs(be - pref))) { bs = sc; bc = c; be = e; } }
     return { e: be, c: bc };
   }
   private candidates(): number[] {
@@ -111,7 +114,7 @@ export class LetterLocator {
     const o = this.o, L = Math.min(o.K, this.H.length), N = this.ids.length;
     // 1) suivi local
     let local: { e: number; c: number } | null = null;
-    if (this.p >= -1 && (this.locked || this.p >= 0)) local = this.align(L, Math.max(0, this.p - o.back), Math.min(N - 1, this.p + o.fwd), this.p + 1);
+    if (this.p >= -1 && (this.locked || this.p >= 0)) local = this.align(L, Math.max(0, this.p - o.back), Math.min(N - 1, this.p + o.fwd), this.p, this.locked ? o.advCost : 0); // à égalité on reste ; une avance doit se justifier (le bruit ne fait pas avancer)
     // 2) autres endroits
     const cands = this.candidates(); let g1 = { e: -1, c: Infinity }, g2c = Infinity;
     const scored: { e: number; c: number }[] = [];

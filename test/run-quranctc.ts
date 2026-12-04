@@ -56,9 +56,14 @@ function fakeWorker(get: () => Spoken[], err: { sub: number; del: number; weak: 
 }
 function mulberry(a: number) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let x = Math.imul(a ^ a >>> 15, 1 | a); x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x; return ((x ^ x >>> 14) >>> 0) / 4294967296; }; }
 
-async function scenario(name: string, segs: { s: number; a: number; aEnd?: number; basmala?: boolean }[], err = { sub: 0.08, del: 0.05, weak: 0.1 }, lps = 9, seed = 7, goto?: [number, number]) {
+async function scenario(name: string, segs: { s: number; a: number; aEnd?: number; basmala?: boolean; noise?: number }[], err = { sub: 0.08, del: 0.05, weak: 0.1 }, lps = 9, seed = 7, goto?: [number, number]) {
   const rnd = mulberry(seed); let sp: Spoken[] = []; let tcur = 0.5; const wordAt: { idx: number; at: number }[] = [];
+  const pauses: { t0: number; t1: number; lastWord: number }[] = [];
   for (const g of segs) {
+    if (g.noise) { // pause avec bruit : lettres au hasard (souffle, écho de la mosquée, toux…), ~5 par seconde
+      const n = Math.round(g.noise * 5); for (let k = 0; k < n; k++) sp.push({ at: tcur + k / 5, id: 2 + Math.floor(rnd() * 29) });
+      pauses.push({ t0: tcur, t1: tcur + g.noise, lastWord: wordAt[wordAt.length - 1].idx }); tcur += g.noise + 0.3; continue;
+    }
     const v0 = q.indexOf(g.s, g.a, 0), vEnd = q.indexOf(g.s, g.aEnd ?? g.a, 0), last = q.verseEnd(vEnd);
     let u0 = lc.wordFirst[v0]; if (g.basmala) while (u0 > 0 && lc.basmala[u0 - 1]) u0--;
     const u1 = lc.wordFirst[last] + rasmLen(last);
@@ -80,9 +85,11 @@ async function scenario(name: string, segs: { s: number; a: number; aEnd?: numbe
   const lags: number[] = []; let found = 0;
   for (const w of wordAt) { let best = Infinity; for (const [i, at] of reached) if (i >= w.idx && i <= w.idx + 6 && at >= w.at) best = Math.min(best, at - w.at); if (best < Infinity) { found++; lags.push(best); } }
   lags.sort((a, b) => a - b); const med = lags.length ? lags[lags.length >> 1] : NaN, p90 = lags.length ? lags[Math.floor(lags.length * 0.9)] : NaN;
-  const fin = s.view().position, lastSeg = segs[segs.length - 1];
+  const fin = s.view().position, lastSeg = segs.filter(g => !g.noise).slice(-1)[0];
   const okEnd = !!fin && fin.surah === lastSeg.s && fin.ayah === (lastSeg.aEnd ?? lastSeg.a);
-  return { name, cover: found / wordAt.length, med, p90, okEnd, fin: fin ? `${fin.surah}:${fin.ayah}:${fin.word}` : '—', firstLock: [...reached.values()][0] - wordAt[0].at };
+  // avance pendant les pauses : mots dépassés au-delà du dernier mot récité, avant la reprise
+  let ahead = 0; for (const pz of pauses) for (const [i, at] of reached) if (at > pz.t0 && at <= pz.t1 + 0.3 && i > pz.lastWord) ahead = Math.max(ahead, i - pz.lastWord);
+  return { ahead, name, cover: found / wordAt.length, med, p90, okEnd, fin: fin ? `${fin.surah}:${fin.ayah}:${fin.word}` : '—', firstLock: [...reached.values()][0] - wordAt[0].at };
 }
 function rasmLen(w: number) { let n = 0; for (let u = lc.wordFirst[w]; u < lc.units.length && lc.unitWord[u] === w && !lc.basmala[u]; u++) n++; return n; }
 
@@ -98,6 +105,10 @@ const R = [
   await scenario('Verset répété : 112:1–3 puis 112:2–4', [{ s: 112, a: 1, aEnd: 3 }, { s: 112, a: 2, aEnd: 4 }], undefined, 9, 3, [112, 1]),
   await scenario('Hifz, départ connu (goto 78:1)', [{ s: 78, a: 1, aEnd: 5 }], undefined, 9, 7, [78, 1]),
 ];
+for (const [nm, sg] of [['Pause bruitée de 4 s entre deux versets : 2:21 · bruit · 2:22', [{ s: 2, a: 21 }, { s: 2, a: 21, noise: 4 }, { s: 2, a: 22 }]], ['Pause bruitée de 6 s : 67:1–2 · bruit · 67:3', [{ s: 67, a: 1, aEnd: 2 }, { s: 67, a: 1, noise: 6 }, { s: 67, a: 3 }]]] as const) {
+  const r = await scenario(nm, sg as never, undefined, 9, 13);
+  t(nm + ' : pas d\'avance avant la reprise', r.ahead <= 1 && r.okEnd, `avance pendant la pause ${r.ahead} mot(s), mots suivis ${(r.cover * 100).toFixed(0)} %, fin ${r.fin}`);
+}
 for (const r of R) t(r.name, r.cover >= 0.85 && r.okEnd && r.med <= 0.8,
   `mots suivis ${(r.cover * 100).toFixed(0)} %, retard médian ${r.med.toFixed(2)} s, 90 % ≤ ${r.p90.toFixed(2)} s, 1re position après ${r.firstLock.toFixed(1)} s, fin ${r.fin}`);
 
