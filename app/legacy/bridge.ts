@@ -393,7 +393,7 @@ function hudScroll(hud: HTMLElement, instant = false) {
   const pg = c.querySelector('.bh-pg i') as HTMLElement | null; if (pg) pg.style.width = Math.round(Math.max(0, Math.min(1, hudFrac)) * 100) + '%';
   const tr = c.querySelector('.bh-tr') as HTMLElement | null, ar = c.querySelector('.bh-ar') as HTMLElement | null, wd = c.querySelector('.bh-ar span.bw-c') as HTMLElement | null, beh: ScrollBehavior = instant ? 'auto' : 'smooth';
   const snap = (el: HTMLElement, y: number) => { const lh = parseFloat(getComputedStyle(el).lineHeight) || 1; return Math.max(0, Math.min(el.scrollHeight - el.clientHeight, Math.round(y / lh) * lh)); }; // une ligne entière à la fois
-  if (tr) tr.scrollTo({ top: snap(tr, (tr.scrollHeight - tr.clientHeight) * Math.max(0, Math.min(1, hudFrac))), behavior: beh });
+  if (tr) tr.scrollTo({ top: snap(tr, tr.scrollHeight * Math.max(0, Math.min(1, hudFrac)) - tr.clientHeight * 0.35), behavior: beh }); // le passage en cours reste au tiers haut : le début du verset est visible au début de la récitation
   if (ar && wd) ar.scrollTo({ top: snap(ar, wd.offsetTop - ar.offsetTop - ar.clientHeight * 0.3), behavior: beh });
 }
 function hudPhrase(p: (typeof PH)[number]) {
