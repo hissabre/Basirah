@@ -9,10 +9,11 @@ import { spawnClassicWorker } from '../../src/engine/quran-ctc.ts';
 import { QuranSpotter } from '../../src/khutbah/quran-spot.ts';
 import { cleanSegment } from '../../src/khutbah/clean.ts';
 import { formulaSplit } from '../../src/khutbah/formulas.ts';
+import { judge, canTranslate, type Conf } from '../../src/khutbah/guard.ts';
 
 type Verse = { n: number; a: number; ar: string; name: string } & Record<string, unknown>;
 export interface KhCtx { V: () => Verse[]; lang: () => string; base: string; st: (s: string) => void }
-type Unit = { id: number; kind: 'tr' | 'q'; ar: string; tr: string; via?: string; i0?: number; i1?: number; err?: string; open?: boolean; fixed?: boolean; t1?: number; trSrc?: string; tries?: number; partialQ?: boolean };
+type Unit = { id: number; kind: 'tr' | 'q'; ar: string; tr: string; via?: string; i0?: number; i1?: number; err?: string; open?: boolean; fixed?: boolean; t1?: number; trSrc?: string; tries?: number; partialQ?: boolean; unsure?: string };
 
 const esc = (s: string) => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
 const LNAME: Record<string, string> = { en: 'English', fr: 'French', ur: 'Urdu', id: 'Indonesian', ms: 'Malay', tr: 'Turkish', fa: 'Persian', bn: 'Bengali', ha: 'Hausa', ru: 'Russian', es: 'Spanish', de: 'German', it: 'Italian', zh: 'Chinese', hi: 'Hindi', sw: 'Swahili', so: 'Somali', bs: 'Bosnian', sq: 'Albanian', nl: 'Dutch', pt: 'Portuguese', ta: 'Tamil', ml: 'Malayalam', ps: 'Pashto', uz: 'Uzbek', az: 'Azerbaijani', ku: 'Kurdish' };
@@ -20,8 +21,8 @@ const LNAME: Record<string, string> = { en: 'English', fr: 'French', ur: 'Urdu',
 // ───────────────────────── traduction ─────────────────────────
 type NativeLlm = { llmState?: () => string; llmChat?: (id: number, sys: string, user: string, max: number) => void; llmDownload?: () => void; llmDownloadModel?: (k: string) => void; llmCancel?: () => void };
 const N = (): NativeLlm | null => (window as unknown as { BasirahLlm?: NativeLlm }).BasirahLlm ?? null;
-let llmId = 0; const llmWait = new Map<number, (r: { text?: string; err?: string }) => void>();
-(window as unknown as { __llmDone: (id: number, text: string, err: string) => void }).__llmDone = (id, text, err) => { const f = llmWait.get(id); llmWait.delete(id); f?.({ text, err }); };
+let llmId = 0; const llmWait = new Map<number, (r: { text?: string; err?: string; conf?: Conf }) => void>();
+(window as unknown as { __llmDone: (id: number, text: string, err: string, conf?: Conf) => void }).__llmDone = (id, text, err, conf) => { const f = llmWait.get(id); llmWait.delete(id); f?.({ text, err, conf }); };
 export function llmState(): { state: string; pct?: number; size?: number; err?: string; model?: string } | null {
   try { const n = N(); if (!n?.llmState) return null; return JSON.parse(n.llmState()); } catch { return null; }
 }
@@ -35,20 +36,22 @@ async function chromeTranslator(to: string): Promise<{ translate(t: string): Pro
 /** Retire ce que le modèle ajoute autour de la traduction (« Voici la traduction : », guillemets, notes). */
 export function tidy(t: string): string {
   t = t.replace(/<think>[\s\S]*?<\/think>/g, '').trim();
-  const lines = t.split(/\n+/).map(x => x.trim()).filter(x => x && !/^(I understand|Here is|Here's|Sure|Note:|Voici|Je comprends|Remarque|Translation:|Traduction ?:)/i.test(x));
-  t = (lines.length ? lines : [t]).join(' ');
-  const q = t.match(/^[^"«]*?:\s*["«“](.+?)["»”]?\s*$/); if (q) t = q[1];
+  const lines = t.split(/\n+/).map(x => x.trim()).filter(x => x && !/^(I understand|Here is|Here's|Sure|Note:|Please note|Voici|Je comprends|Remarque|Veuillez noter|Translation:|Traduction ?:)/i.test(x));
+  t = (lines.length ? lines : [t]).join(' ').replace(/\s*(Please note|Note:|Veuillez noter|Remarque ?:)[\s\S]*$/i, '');
+  const q = t.match(/^[^"«“]*?:\s*["«“](.+?)["»”]?\s*$/); if (q) t = q[1];
+  // « La phrase … se traduit par : X » / « The current sentence translates to X »
+  t = t.replace(/^(the current sentence|current sentence|the sentence|this sentence|la phrase( actuelle)?|as translated faithfully|i will translate[^:]*|firstly[^:]*)[^:]*:\s*/i, '');
   return t.replace(/^["«“]\s*|\s*["»”]$/g, '').trim();
 }
-async function translate(ar: string, to: string, ctx: { ar: string; tr: string }[] = []): Promise<{ text: string; via: string }> {
+async function translate(ar: string, to: string, ctx: { ar: string; tr: string }[] = []): Promise<{ text: string; via: string; unsure?: string }> {
   const ls = llmState();
   if (ls?.state === 'ready' && N()?.llmChat) {
     const L = LNAME[to] ?? to;
-    const sys = `You are a live interpreter for a Friday sermon (khutbah) or religious lesson at al-Masjid al-Haram, translating Arabic speech into ${L} for pilgrims. You receive the sentence the speaker is currently saying, possibly still incomplete. Translate it faithfully and completely, without adding anything. Never repeat or re-translate the context. Use the usual Islamic terms (Allah, the Prophet ﷺ). The Arabic comes from speech recognition and may contain errors. Reply with the ${L} translation only.`;
+    const sys = `You are a live interpreter for a Friday sermon (khutbah) or religious lesson at al-Masjid al-Haram, translating Arabic speech into ${L} for pilgrims. You receive the sentence the speaker is currently saying, possibly still incomplete. Translate it faithfully, without adding anything. Use the usual Islamic terms (Allah, the Prophet ﷺ). The Arabic comes from speech recognition and may contain errors: if a word is unclear, leave it out rather than guessing, and never invent people, animals, places or events that are not in the Arabic. If the whole sentence cannot be understood, reply with exactly: ...`;
     void ctx; // le contexte de la phrase précédente se retrouvait dans la traduction : retiré
     const id = ++llmId;
-    const r = await new Promise<{ text?: string; err?: string }>(res => { llmWait.set(id, res); N()!.llmChat!(id, sys, 'Current sentence:\n' + ar, 160); });
-    if (r.text) return { text: tidy(r.text), via: 'traducteur hors ligne' };
+    const r = await new Promise<{ text?: string; err?: string; conf?: Conf }>(res => { llmWait.set(id, res); N()!.llmChat!(id, sys, 'Current sentence:\n' + ar, 160); });
+    if (r.text) { const text = tidy(r.text), g = judge(ar, text, r.conf); return { text, via: 'traducteur hors ligne', unsure: g.ok ? undefined : g.why }; }
     if (r.err) throw new Error(r.err);
   }
   const c = await chromeTranslator(to);
@@ -92,7 +95,7 @@ export function createKhutbah(ctx: KhCtx) {
         return `<div class="kh-card kh-q${last ? ' kh-cur' : ''}${tr.length > 230 ? ' kh-long' : ''}"><div class="kh-ref">${lg === 'fr' ? 'Coran' : 'Qurʾān'} · ${esc(v0.name)} ${ref}</div>`
           + (tr ? `<div class="kh-tr">${esc(tr)}</div>` : '') + `<div class="kh-ar" dir="rtl" lang="ar">${esc(u.ar)}</div></div>`;
       }
-      const t = u.tr ? `<div class="kh-tr">${esc(u.tr)}</div>` : (lg ? `<div class="kh-tr kh-wait">${u.err ? '⚠ ' + esc(u.err) : 'traduction…'}</div>` : '');
+      const t = u.tr ? `<div class="kh-tr">${esc(u.tr)}</div>` : (lg ? `<div class="kh-tr kh-wait">${u.err ? '⚠ ' + esc(u.err) : u.unsure && u.trSrc === u.ar ? (u.unsure === 'trop court' ? (u.open ? '…' : '') : lg === 'fr' ? '— passage non traduit (incertain) —' : '— not translated (unclear) —') : 'traduction…'}</div>` : '');
       return `<div class="kh-card${last ? ' kh-cur' : ''}${u.tr.length > 230 ? ' kh-long' : ''}">${t}<div class="kh-ar" dir="rtl" lang="ar">${esc(u.ar)}</div></div>`;
     };
     const via = lg ? (lastVia ? 'Traduction : ' + lastVia : lastErr ? 'Traduction indisponible : ' + lastErr : '') : 'Choisissez une langue de traduction dans les réglages';
@@ -104,14 +107,18 @@ export function createKhutbah(ctx: KhCtx) {
   /** Une seule traduction à la fois, toujours la phrase la plus récente d'abord (le texte suit l'imam) ;
    *  les phrases plus anciennes sont traduites ensuite, quand le traducteur est libre. */
   let inflight = false, nDone = 0, msSum = 0;
-  const needs = (u: Unit) => !u.fixed && u.kind === 'tr' && u.ar !== u.trSrc && (u.tries ?? 0) < 2;
+  const needs = (u: Unit) => {
+    if (u.fixed || u.kind !== 'tr' || u.ar === u.trSrc || (u.tries ?? 0) >= 2) return false;
+    const g = canTranslate(u.ar); if (g.ok) return true;
+    u.unsure = g.why; u.trSrc = u.ar; u.tr = ''; return false; // garde-fou : arabe trop court ou non reconnu → pas envoyé au traducteur
+  };
   function schedule() {
     const lg = to(); if (inflight || !lg) return;
     let u: Unit | undefined; for (let i = units.length - 1; i >= 0; i--) if (needs(units[i])) { u = units[i]; break; }
     if (!u) return;
     inflight = true; const src = u.ar, t0 = performance.now(), uu = u;
     const prevU = units.slice(0, units.indexOf(uu)).filter(x => x.kind === 'tr' && x.tr).slice(-1).map(x => ({ ar: x.ar, tr: x.tr }));
-    translate(src, lg, prevU).then(r => { uu.tr = r.text; uu.trSrc = src; uu.via = r.via; uu.err = undefined; lastVia = r.via; lastErr = ''; nDone++; msSum += performance.now() - t0; })
+    translate(src, lg, prevU).then(r => { uu.unsure = r.unsure; uu.tr = r.unsure ? '' : r.text; uu.trSrc = src; uu.via = r.via; uu.err = undefined; lastVia = r.via; lastErr = ''; nDone++; msSum += performance.now() - t0; })
       .catch(e => { uu.tries = (uu.tries ?? 0) + 1; const m = String((e as Error).message || e).slice(0, 140); if (!uu.tr) uu.err = m; lastErr = m; if (uu.tries >= 2) uu.trSrc = src; })
       .finally(() => { inflight = false; paint(); schedule(); });
   }
