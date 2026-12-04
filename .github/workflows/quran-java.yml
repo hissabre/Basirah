@@ -14,7 +14,7 @@ jobs:
       - run: |
           set -e; mkdir -p t && cd t
           curl -fsSL --retry 3 -o m.onnx https://huggingface.co/Abdou/quran-asr-tiny/resolve/main/model.int8.onnx
-          pip install -q numpy onnx onnxruntime==1.22.0
+          pip install -q numpy onnx onnxruntime
           python3 ../tools/quran/ref.py m.onnx | tee ../quran-java.txt
           curl -fsSL -o ort.jar https://repo1.maven.org/maven2/com/microsoft/onnxruntime/onnxruntime/1.22.0/onnxruntime-1.22.0.jar
           mkdir -p cls && javac -d cls -cp ort.jar ../android/app/src/main/java/app/basirah/glasses/QuranCore.java ../tools/quran/QuranCoreTest.java
