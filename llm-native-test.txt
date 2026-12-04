@@ -1,14 +1,162 @@
 == LFM2-1.2B
-load 0.6s
-[English 2.0s] For the people, a natural instinct to listen to news, accept rumors, and catch them in the air before they happen. 
-[English 2.0s] The events and public news concerning the foundations of the nation have no other purpose than to be precisely verified and handled with caution. 
-[French 2.7s] Pour les humains, une prédisposition innée à recevoir les nouvelles, à accepter les rumeurs et à les recevoir dans l'air avant même qu'elles ne se concrétisent. 
-[French 2.3s] Les événements déterminants et les nouvelles générales concernant les fondements de la nation n'ont de valeur que si elles sont précisément établies et traitées avec prudence. 
-[LONG 8.3s] For all people, there is a natural inclination to receive news, accept gossip, and gather rumors in the air before they happen. However, only the precise and careful verification by humans can truly e 
+load 0.8s
+[English 1.9s] For the people, a natural instinct to listen to news, accept rumors, and catch them in the air before they happen. 
+[English 2.1s] The events and public news concerning the foundations of the nation have no other purpose than to be precisely verified and handled with caution. 
+[French 2.4s] Pour les humains, une prédisposition innée à recevoir les nouvelles, à accepter les rumeurs et à les recevoir dans l'air avant même qu'elles ne se concrétisent. 
+[French 2.2s] Les événements déterminants et les nouvelles générales concernant les fondements de la nation n'ont de valeur que si elles sont précisément établies et traitées avec prudence. 
+[LONG 7.8s] For all people, there is a natural inclination to receive news, accept gossip, and gather rumors in the air before they happen. However, only the precise and careful verification by humans can truly e 
+CAL	bon	0.396	0.027	0.312	2.18	Her ablutions include what she did in gratitude for the honor of Allah.	جنابها يتضمَّن كما عوَّدها إجلالًا لشرع الله
+CAL	bon	0.492	0.153	0.360	2.51	"O people, for the sake of mankind, a natural inclination to listen to news and accept rumors and embrace them."	فيا أيها الناس للبشر ولعٌ فطري بتلمُّس الأخبار وقبول الشائعات واستيادها
+CAL	bon	0.448	0.130	0.448	2.53	I will encourage you, my friends, and I will remind you of the importance of being pious to Allah, so that you may succeed.	فاهتدى أما بعد فأوصيكم أيها الناس ونفسي بتقوى الله فاتقوا
+CAL	bon	0.382	0.078	0.462	2.11	And those good companions, O Muslims, my Lord is jealous.	وحسن أولئك رفيقا أيها المسلمون إن الله يغار
+CAL	bon	0.583	0.318	0.214	2.19	Allah alone is the sole partner who gives and takes away money.	الله وحده لا شريك له يعطي المال وينزعه ويهب
+CAL	bon	0.305	0.071	0.542	2.64	Names and blessings are the source of the Prophet’s generosity that causes them to be released and to be blown out.	أسماء ونعوت يستحي الكريم أن ينفضها ويأنف ذو
+CAL	bon	0.656	0.235	0.062	2.73	The current sentence translates to: "Sheikh Asama Khayat is addressing the pulpit on Friday to deliver his sermon and raise the second blessing."	الشيخ أسامة خياط درجات المنبر ليخطب خطبته الجمعة ويرفع لأدن الثاني السلام
+CAL	bon	0.447	0.156	0.231	3.09	Follow my guidance, O Lord of the Universe, and obey.	واتبع رضاك يا رب العالمين اللهم وفِّق
+CAL	bon	0.510	0.052	0.240	2.49	The punishment, O Lord, is to place it behind the two holy mosques, the King Salman bin Abdullah.	الجزاء اللهم وفِّق خلفه خادم الحرمين الشريفين الملك سلمان بن عبد
+CAL	bon	0.845	0.690	0.000	1.87	From understanding the news and its rhythm.	من جهة فهم الخبر وإيقاعه
+CAL	bon	0.710	0.168	0.083	2.09	O Allah, forgive our sins and purify our faults.	اللهم اغفر ذنوبنا واستُر عيوبنا
+CAL	bon	0.510	0.109	0.208	2.43	The current sentence translates to: "The anger of the sight is stronger purification of the soul and conservation of the soul."	غض البصر وحفظ الفرج أقوى تزكية النفوس وزكاء النفوس
+CAL	bon	0.526	0.138	0.280	3.13	And we were blessed and granted peace upon you, our Lord, the Prophet ﷺ, and upon his Messenger ﷺ, and upon the Messenger ﷺ's Messenger ﷺ, Muhammad, the Blessed and Noble Prophet.	وسلم وبارك على عبدك ورسولك نبينا محمد الحبيب المصطفى والنبي
+CAL	bon	0.649	0.110	0.122	2.85	This narration is about the Prophet Muhammad ﷺ saying, "This hadith is about our Prophet Muhammad ﷺ, the Lord of all creatures, peace be upon him, and his blessings."	هذا الحديث عن نبينا محمد صلى الله عليه وآله وسلم عن
+CAL	bon	0.557	0.157	0.143	1.83	Before transferring her or building the government	قبل نقلها أو بناء الحُكم
+CAL	bon	0.571	0.226	0.136	2.31	The translation of the Arabic sentence is: "The weights in difficulties are in the narration of the Prophet."	الأثقال في المصاعب ففي الحديث أن النبي
+CAL	bon	0.506	0.220	0.250	2.07	Those who are among us to Allah's mercy and to the mercy of Allah.	منهم إلى رحمة الله ومن
+CAL	bon	0.741	0.419	0.000	2.01	Said the first messengers, peace be upon them, that...	قال أول الرسل نوح عليه السلام فإن
+CAL	bon	0.433	0.151	0.391	2.41	God has blessed the promise in His words, to fulfill it by performing His commands and adhering to His religion.	الله على الحظوة بحسن الموعود فيها بالقيام بأمر الله والاستمساك بدين
+CAL	bon	0.745	0.142	0.094	2.44	The translation of the Arabic sentence "كان الفراغ يوقع في المصائب" into English is: "The void was foreseeing the calamities."	كان الفراغ يوقع في المصائب
+CAL	bon	0.811	0.272	0.025	2.73	The translation of the sentence "نساءه فجاءه من منزله حتى دخل المسجد" into English is: "His wives came from his house until they entered the mosque."	نساءه فجاءه من منزله حتى دخل المسجد
+CAL	bon	0.502	0.113	0.265	2.66	Allah, then every breath of every soul, which you have earned and which you have worked for, has perished, for they are not to be afflicted.	الله، ثم توفَّى كلُّ نفسٍ ما كسبت وهم لا يُظلمون
+CAL	bon	0.506	0.125	0.269	2.57	"Our right is to call upon Him, and we should multiply our right to call upon Him, for He is our right."	شادها حقٌّ علينا أن ندعو له ونكثر حقٌّ علينا أن ندعو له
+CAL	bon	0.527	0.141	0.222	2.52	Destroy him, O Lord of the Two Worlds, and grant to the covenant of Islam the promise that righteousness will be established.	تدمير عليه رب العالمين اللهم وأبرم ليومة الإسلام أن رشد يعز في
+CAL	bon	0.518	0.208	0.273	2.00	And I forbid eating the money of others in vain.	ومنع أكل أموال الناس بالباطل
+CAL	bon	0.586	0.200	0.133	2.08	"Circulation of evil upon you, O Lord of all the worlds."	دائرة السوء عليه يا رب العالمين
+CAL	bon	0.539	0.104	0.091	2.03	And increase your power, for the secret of her strength	وإن عظُمُوا إذ إن سرَّ قوتَها
+CAL	bon	0.538	0.174	0.237	4.09	The Arabic sentence provided is incomplete. A possible translation into English, maintaining the intended meaning, could be:  "The virtues of business through social media platforms and mosques."  However, to be more precise, considering the context of a sermon, it might be better to say:  "The virtues of business as expressed through social media and mosques."  This translation keeps the focus on the virtues of business in the context of modern communication and religious spaces.	فضائل الأعمال عبر مواقع التواصل والمجامع دون
+CAL	bon	0.718	0.354	0.000	2.02	On this distorted media and lack of vigilance in...	على هذا الإعلام المنحرف وعدم التهاون في
+CAL	bon	0.654	0.277	0.062	2.66	The current sentence translates to: "The land is a unity, steadfastness, and under the purpose, means, and methods of these aims and objectives."	البلاد وحدةً وتباتة وعلى ضوء هذه المقاصد والغايات والآليات
+CAL	bon	0.694	0.278	0.050	2.25	The current sentence translates to: "The great one raises the banner of the Sharia and unity."	الكبير في رفع راية الشرع ووحدة
+CAL	bon	0.458	0.121	0.333	2.04	And I destroyed the houses of faith and killed the enemies.	وحم حوزة الدين ودمِّر أعداء
+CAL	bon	0.520	0.079	0.190	2.92	Between his hands, a day that does not benefit money nor effort, except for what Allah has provided.	بين يديه يوم لا ينفع مال ولا منون إلا من أتى الله
+CAL	bon	0.509	0.075	0.245	3.20	The current sentence translates to:  "O Allah, in the Hereafter, You have restored for us our faith which is steadfast and Your mercy has sustained us in our sins, and You have also restored for us our worldly life which is your mercy."	الآخرة اللهم أصلح لنا ديننا الذي وعصمة أمرنا وأصلح لنا دنيانا التي
+CAL	bon	0.481	0.194	0.308	2.00	"Allah is the One, Allah alone, no partner."	إله إلا الله وحده لا شرك
+CAL	bon	0.529	0.122	0.207	2.51	The current sentence translates to:  The Lotunians and Shacaitis are found in numerous regions of the world, as they vary.	اللوطيين والسحاقيات في مناطق عديدة من العالم كما تتراوح
+CAL	bon	0.691	0.172	0.056	2.07	The current sentence translates to: "The King Abdullah bin Abd al-Malik."	الملك عبد الله بن عبد
+CAL	bon	0.485	0.048	0.208	2.45	And it is incumbent upon all to obey His Messenger's guidance, and in the covenant of the heart, He accepts.	ووجب على الجميع طاعته بالمعروف ويكفي في البيعة عقاد القلب بها وقبول
+CAL	bon	0.516	0.254	0.250	2.20	And how many who remained silent were reported to him that it reached the horizons	وكم من صامِتٍ نُقِل عنه ما بلغ الآفاق
+CAL	bon	0.532	0.144	0.316	2.30	And safety from these wicked creatures begins with the sincerity towards Allah and seeking refuge in Him.	والسلامة من هذه الفواحش المنكرى فأولها الإخلاص لله واللجوء إليه
+CAL	salade	0.369	0.041	0.438	2.21	Her humility, as Allah has decreed, is reflected in her reverence.	جنابها كما لشرع الله يتضمَّن إجلالًا عوَّدها
+CAL	salade	0.575	0.086	0.225	4.67	Firstly, let us understand the sentence: "فطري وقبول الناس بتلمُّس فيا أيها للبشر واستيادها الشائعات ولعٌ الأخبار."  Translation: "It is natural and acceptable for people to believe in it, my dear human, to spread rumors and gossip, for the news is often false."  Remember, in Islam, it is important to promote truth and discourage falsehood and gossip. May Allah guide us to uphold these values.	فطري وقبول الناس بتلمُّس فيا أيها للبشر واستيادها الشائعات ولعٌ الأخبار
+CAL	salade	0.434	0.145	0.324	2.67	Allah is my Lord, my Lord and my Lord is Allah. O you who have believed, do indeed strive and obey, for Allah wills what is good.	الله أما ونفسي أيها فاتقوا فأوصيكم فاهتدى بعد الناس بتقوى
+CAL	salade	0.545	0.066	0.238	2.30	The current sentence translates to: "O fellow Muslims, those who are companions of Allah and good company."	يغار أيها أولئك المسلمون إن رفيقا الله وحسن
+CAL	salade	0.426	0.094	0.375	2.38	My companion is not Allah, the Provider, and He alone dispenses; whoever takes it away gives Him nothing.	شريك لا المال الله ويهب وحده وينزعه يعطي له
+CAL	salade	0.340	0.149	0.636	2.33	Names and we honor the one who is generous, who purifies her, and who renews her spirit.	أسماء ونعوت أن ويأنف الكريم يستحي ذو ينفضها
+CAL	salade	0.455	0.071	0.278	3.23	The second Sheikh of the Friday sermon, Sheikh Jamal Al-Ghadeed, is a tailor who elevates the level of his sermon, the most important one, to spread the peace and blessings of Allah, the Lord of the Worlds.	الثاني الشيخ الجمعة خياط درجات أسامة ويرفع لأدن خطبته السلام المنبر ليخطب
+CAL	salade	0.467	0.162	0.333	2.22	Follow my Lord, obey and please, O Allah, your pleasure is with the worlds.	واتبع رب وفِّق يا اللهم رضاك العالمين
+CAL	salade	0.540	0.082	0.250	2.87	Abd al-Jazah al-Khafif followed by the King of the Two Holy Mosques, the Servant of Allah, Sultan Salman bin Wafiq al-Shurif.	عبد الجزاء خلفه الملك الحرمين خادم سلمان بن وفِّق الشريفين اللهم
+CAL	salade	0.769	0.525	0.000	1.96	From the news, understanding and its rhythm belong to Allah.	من الخبر فهم وإيقاعه جهة
+CAL	melange	0.398	0.122	0.389	2.19	Our shortcomings forgive the negligent intentions, the aim of which is to be.	عيوبنا اغفر المنكرى المقاصد جهة
+CAL	melange	0.537	0.087	0.200	2.47	The current sentence translates to: "The anger of the sight is stronger purification of the soul and preservation of its piety."	غض البصر وحفظ الفرج أقوى تزكية النفوس وزكاء طاعته
+CAL	melange	0.563	0.094	0.138	2.47	And we have granted to him, his servant and the Messenger of Allah, our Prophet Muhammad, the blessing of Allah, the Most Gracious.	وسلم له على عبدك ورسولك نبينا محمد له الله الكريم
+CAL	melange	0.456	0.082	0.333	2.98	This is from the Prophet ﷺ, his son Muhammad ﷺ, who fixed upon him the blessings of Allah ﷻ, and Allah ﷻ blessed him with the honor of the heavens and the earth.	هذا بن عن نبينا محمد صلى وأصلح عليه وآله مناطق عن
+CAL	melange	0.491	0.042	0.143	2.04	Before transferring her or her guardianship, the judgment was given.	قبل نقلها أو جنابها الحُكم
+CAL	melange	0.694	0.294	0.038	3.25	The current sentence translates to: "The burdens for us are the difficulties in the places where the Prophet ﷺ spoke."	الأثقال لنا المصاعب مناطق الحديث أن النبي
+CAL	melange	0.558	0.211	0.222	2.29	Among them is Allah, the merciful one, son of Rahma bin Anas.	منهم رب رحمة بن أن
+CAL	melange	0.574	0.137	0.176	2.16	By the command of the first messengers Noah, O Lord, it is said.	بأمر أول الرسل نوح حوزة اللهم فإن
+CAL	melange	0.365	0.073	0.455	2.74	Allah, without the favor of the blessed promise He made in His favor in performing the action, He has withdrawn it, and one must cling to the faith.	الله دون الحظوة بحسن الموعود فيها بالقيام نقلها فاهتدى والاستمساك بدين
+CAL	melange	0.309	0.134	0.571	1.85	He would accept her kindly, came	كان بحسن يوقع أتى بها
+CAL	fragment	0.607	0.334	0.200	1.78	Women came to him.	نساءه فجاءه
+CAL	fragment	0.662	0.325	0.167	1.75	Allah, and then...	الله، ثم
+CAL	fragment	0.491	0.243	0.400	1.77	She has a right.	شادها حقٌّ
+CAL	fragment	0.527	0.341	0.200	1.74	Destruction upon him.	تدمير عليه
+CAL	fragment	0.531	0.456	0.000	1.74	And I forbid eating...	ومنع أكل
+CAL	fragment	0.583	0.194	0.200	2.47	Current sentence: "Dāriqat al-sawʾ"  Translation: "Division of Wrongs" or "Area of Wrongs"	دائرة السوء
+CAL	fragment	0.518	0.299	0.200	1.78	And increase your worship.	وإن عظُمُوا
+CAL	fragment	0.701	0.274	0.150	2.11	The translation of "فضائل الأعمال" into English is: "Virtues of Business".	فضائل الأعمال
+CAL	lettres	0.203	0.049	0.727	1.90	We shall not forget our Lord, our Lord Allah.	نجر علزفر ضسس باذع
+CAL	lettres	0.351	0.129	0.433	2.63	As translated faithfully: "When you wash your face with water, you wash away your sins, O blessed one, and your peace is restored."	كعخ صنه فغللقق يوشطشك رضون روا غرقنطر
+CAL	lettres	0.372	0.070	0.327	2.96	I will translate the sentence faithfully:  "Then I took the sweetness of the valley, I stretched and I trampled on the grass."   Please note that this translation aims to convey the meaning accurately from the Arabic text provided.	طلعط عجصغع تمد وتهتك زمص
+CAL	lettres	0.414	0.128	0.286	2.11	To preserve the strength of the righteous ones, we must examine them.	لطبثوث فقوث رلضج فحصه
+CAL	lettres	0.491	0.047	0.282	2.71	The translation of the sentence "فخب كشم ذبغ مشف اصتز" into English is: "The fox of Kish, the snake, was caught."	فخب كشم ذبغ مشف اصتز
+CAL	lettres	0.227	0.015	0.571	2.40	"Then, the righteous will be blessed by Allah, and the wicked will be cursed by Him."	طسقسبج جغقكظ ععفدذ عدذ ظجهدي ضمشحج قزت تيث
 == LFM2-2.6B
-load 1.3s
-[English 5.0s] For humans, there is an innate instinct to listen eagerly to news, to accept rumors, and to catch them in the air before they become reality. 
-[English 4.2s] Events and public news concerning the foundations of the nation must be thoroughly verified and handled with care. 
-[French 5.4s] Pour les gens, une inclination naturelle à entendre les nouvelles, à accepter les rumeurs et à les saisir dans l'air avant qu'elles ne se réalisent. 
-[French 4.8s] Les événements dramatiques et les nouvelles publiques concernant les fondements de la nation ne doivent être ni exagérés ni pris à la légère. 
-[LONG 18.4s] Humans possess an innate tendency to quickly absorb news, accept rumors, and catch them in the air before they happen. However, for matters involving serious events and public news that concern the fo 
+load 1.7s
+[English 4.6s] For humans, there is an innate instinct to listen eagerly to news, to accept rumors, and to catch them in the air before they become reality. 
+[English 4.0s] Events and public news concerning the foundations of the nation must be thoroughly verified and handled with care. 
+[French 5.5s] Pour les gens, une inclination naturelle à entendre les nouvelles, à accepter les rumeurs et à les saisir dans l'air avant qu'elles ne se réalisent. 
+[French 4.5s] Les événements dramatiques et les nouvelles publiques concernant les fondements de la nation ne doivent être ni exagérés ni pris à la légère. 
+[LONG 17.3s] Humans possess an innate tendency to quickly absorb news, accept rumors, and catch them in the air before they happen. However, for matters involving serious events and public news that concern the fo 
+CAL	bon	0.480	0.077	0.385	5.09	Her face reflects humility as ordained by the Law of Allah.	جنابها يتضمَّن كما عوَّدها إجلالًا لشرع الله
+CAL	bon	0.471	0.176	0.409	5.74	O people, humans, and a natural inclination toward gossip—listening to rumors and accepting them—	فيا أيها الناس للبشر ولعٌ فطري بتلمُّس الأخبار وقبول الشائعات واستيادها
+CAL	bon	0.490	0.156	0.233	5.89	And then I advised you, O people, and myself, to be mindful of Allah, to strive in righteousness, and to seek His closeness.	فاهتدى أما بعد فأوصيكم أيها الناس ونفسي بتقوى الله فاتقوا
+CAL	bon	0.441	0.127	0.320	5.55	And the best companions are those who are kind and considerate, O Muslims. Indeed, Allah is aware of all things.	وحسن أولئك رفيقا أيها المسلمون إن الله يغار
+CAL	bon	0.746	0.382	0.000	5.40	Allah alone has no partner; He gives, takes away, and bestows wealth.	الله وحده لا شريك له يعطي المال وينزعه ويهب
+CAL	bon	0.399	0.074	0.385	8.75	The speaker is saying: "Names and memories of the noble One, let His blessings disperse them and let His remembrance end." (Note: The phrase "ذو" is unclear and incomplete; the intended word is likely "ذكر" or similar, but not identifiable here. Translation remains faithful to what is clear.)	أسماء ونعوت يستحي الكريم أن ينفضها ويأنف ذو
+CAL	bon	0.554	0.176	0.188	6.19	Sheikh Asamah Khayat is preparing the pulpit steps for his Friday sermon and raising the second stage to deliver his khutbah.	الشيخ أسامة خياط درجات المنبر ليخطب خطبته الجمعة ويرفع لأدن الثاني السلام
+CAL	bon	0.435	0.197	0.333	5.48	Follow the grace of Your Lord, O Worlds. O Lord, make us successful in all that You have ordained.	واتبع رضاك يا رب العالمين اللهم وفِّق
+CAL	bon	0.588	0.240	0.179	6.55	O Allah, grant justice and elevate the successor who is a servant of the Sacred Mosque, King Salman bin Abdulaziz, who upholds the rights of Allah and His Messenger.	الجزاء اللهم وفِّق خلفه خادم الحرمين الشريفين الملك سلمان بن عبد
+CAL	bon	0.660	0.421	0.000	4.40	From understanding the news and its rhythm.	من جهة فهم الخبر وإيقاعه
+CAL	bon	0.876	0.453	0.000	4.91	O Allah, forgive our sins and cover our shortcomings.	اللهم اغفر ذنوبنا واستُر عيوبنا
+CAL	bon	0.620	0.124	0.083	5.65	Protecting the eyes and guarding the tongue are the strongest means of purifying the hearts and enhancing spiritual wisdom.	غض البصر وحفظ الفرج أقوى تزكية النفوس وزكاء النفوس
+CAL	bon	0.529	0.095	0.220	7.08	And peace be upon you, and blessings upon your Lord, your Prophet Muhammad, the beloved and the Exalted (peace be upon him), the Messenger of Allah, the truthful one, the one who has been sent with guidance and clarity.	وسلم وبارك على عبدك ورسولك نبينا محمد الحبيب المصطفى والنبي
+CAL	bon	0.780	0.322	0.053	5.28	This hadith is about our Prophet Muhammad ﷺ, peace and blessings be upon him.	هذا الحديث عن نبينا محمد صلى الله عليه وآله وسلم عن
+CAL	bon	0.700	0.348	0.100	4.49	Before its relocation or the establishment of governance.	قبل نقلها أو بناء الحُكم
+CAL	bon	0.485	0.105	0.311	7.70	The burden in hardship, in a hadith, the Prophet ﷺ says: "The burden in hardship is like a heavy stone; whoever bears it with patience and faith, Allah will ease it for him."	الأثقال في المصاعب ففي الحديث أن النبي
+CAL	bon	0.399	0.084	0.286	4.76	...to those who have mercy upon them from Allah and His blessings.	منهم إلى رحمة الله ومن
+CAL	bon	0.700	0.327	0.034	5.56	The Prophet ﷺ said, "The first of the messengers, Nuh (Noah) peace be upon him, said that..."	قال أول الرسل نوح عليه السلام فإن
+CAL	bon	0.520	0.112	0.222	6.03	Allah is with the one who has good hope, trusting in His promise to fulfill His command and remain steadfast in faith.	الله على الحظوة بحسن الموعود فيها بالقيام بأمر الله والاستمساك بدين
+CAL	bon	0.654	0.259	0.077	4.71	The emptiness brings calamities and misfortunes.	كان الفراغ يوقع في المصائب
+CAL	bon	0.732	0.417	0.000	4.67	Women came from their homes and entered the mosque.	نساءه فجاءه من منزله حتى دخل المسجد
+CAL	bon	0.520	0.183	0.211	5.46	Allah, then every soul will die, and no one will be wronged after death.	الله، ثم توفَّى كلُّ نفسٍ ما كسبت وهم لا يُظلمون
+CAL	bon	0.609	0.166	0.139	6.46	It is right for us to call upon Him and to invite others to call upon Him, for it is a right to seek His help and to spread the message of His guidance.	شادها حقٌّ علينا أن ندعو له ونكثر حقٌّ علينا أن ندعو له
+CAL	bon	0.516	0.147	0.258	6.08	O Allah, destroyer of the world, O Lord of the Two Worlds! May the Day of Islam bring forth wisdom that strengthens and guides.	تدمير عليه رب العالمين اللهم وأبرم ليومة الإسلام أن رشد يعز في
+CAL	bon	0.506	0.192	0.286	4.80	And let him refrain from squandering people’s wealth in vain.	ومنع أكل أموال الناس بالباطل
+CAL	bon	0.500	0.163	0.333	6.00	O Lord of the worlds, may His wrath be upon the one who has wronged us all—O Allah, the Most Merciful, the Most Compassionate.	دائرة السوء عليه يا رب العالمين
+CAL	bon	0.507	0.171	0.286	6.33	And if they grow strong, then the secret of her strength is... (The sentence is incomplete; translation cannot be completed without further context.)	وإن عظُمُوا إذ إن سرَّ قوتَها
+CAL	bon	0.626	0.155	0.071	4.92	The virtues of good deeds through social media platforms and community gatherings.	فضائل الأعمال عبر مواقع التواصل والمجامع دون
+CAL	bon	0.404	0.155	0.500	4.93	On this distorted path and without neglecting the truth, O people.	على هذا الإعلام المنحرف وعدم التهاون في
+CAL	bon	0.638	0.101	0.100	5.56	The country is united and divided, and on the basis of these principles, goals, and mechanisms.	البلاد وحدةً وتباتة وعلى ضوء هذه المقاصد والغايات والآليات
+CAL	bon	0.642	0.309	0.133	5.01	The Great One raising the banner of the Shari'ah and unity.	الكبير في رفع راية الشرع ووحدة
+CAL	bon	0.460	0.085	0.250	4.78	And secure the religion, and destroy the enemies of Allah.	وحم حوزة الدين ودمِّر أعداء
+CAL	bon	0.538	0.162	0.154	5.56	On that day, with his hands, there will be no benefit from wealth or possessions except from those who have come to Allah.	بين يديه يوم لا ينفع مال ولا منون إلا من أتى الله
+CAL	bon	0.525	0.085	0.333	6.27	The afterlife, O Allah, make your guidance perfect for our religion, which has been preserved in its purity, and make our worldly lives beneficial and blessed.	الآخرة اللهم أصلح لنا ديننا الذي وعصمة أمرنا وأصلح لنا دنيانا التي
+CAL	bon	0.605	0.240	0.077	4.73	Allah is the Only One, with no partner or associate.	إله إلا الله وحده لا شرك
+CAL	bon	0.524	0.095	0.147	6.13	The speaker's sentence is unclear and contains terms that are not standard or fully intelligible in this context. Please provide the complete or corrected Arabic text for an accurate translation.	اللوطيين والسحاقيات في مناطق عديدة من العالم كما تتراوح
+CAL	bon	0.560	0.137	0.204	6.56	His Majesty King Abdullah bin Abdulaziz, may Allah have mercy upon him, has spoken words of guidance and wisdom from the pulpit of this sacred mosque, reminding us of the importance of unity, faith, and service to humanity.	الملك عبد الله بن عبد
+CAL	bon	0.430	0.096	0.233	6.58	Allah commands everyone to obey Him with what is clear, and sufficient in worship is sincerity of heart, accepting His commands with submission and devotion.	ووجب على الجميع طاعته بالمعروف ويكفي في البيعة عقاد القلب بها وقبول
+CAL	bon	0.527	0.204	0.238	5.40	And as for the one who remained silent, it is reported that he did not reach the horizons.	وكم من صامِتٍ نُقِل عنه ما بلغ الآفاق
+CAL	bon	0.528	0.104	0.280	5.69	And the first of these vile and disgraceful things is sincerity in Allah, and seeking refuge in Him.	والسلامة من هذه الفواحش المنكرى فأولها الإخلاص لله واللجوء إليه
+CAL	salade	0.441	0.124	0.250	5.20	Her beauty is like a garment that Allah has adorned with reverence and honor.	جنابها كما لشرع الله يتضمَّن إجلالًا عوَّدها
+CAL	salade	0.329	0.071	0.529	6.32	The people accept it with humility, but they also spread rumors and gossip, and they are like the wind in spreading news—truthful or not.	فطري وقبول الناس بتلمُّس فيا أيها للبشر واستيادها الشائعات ولعٌ الأخبار
+CAL	salade	0.383	0.080	0.355	6.04	Allah, O people, strive for goodness and righteousness, and guide them with good manners; let them follow the path of piety after the people.	الله أما ونفسي أيها فاتقوا فأوصيكم فاهتدى بعد الناس بتقوى
+CAL	salade	0.413	0.064	0.421	6.26	O Muslims, indeed, the companions of Allah and His good companions are those who uphold the truth, uphold the religion, and follow the Sunnah of our Prophet ﷺ.	يغار أيها أولئك المسلمون إن رفيقا الله وحسن
+CAL	salade	0.476	0.116	0.231	5.80	No partner except Allah; He gives and takes away, and He is the One who has the power to grant and withhold.	شريك لا المال الله ويهب وحده وينزعه يعطي له
+CAL	salade	0.449	0.181	0.278	5.13	The words are unclear or incomplete. I cannot translate this sentence faithfully without further context.	أسماء ونعوت أن ويأنف الكريم يستحي ذو ينفضها
+CAL	salade	0.485	0.099	0.255	7.02	The second sheikh of the Friday sermon, Sheikh Khadim, is a tailor named Asamah, who raises his standard for his lowest sermon; the muezzin calls to prayer from the minbar.	الثاني الشيخ الجمعة خياط درجات أسامة ويرفع لأدن خطبته السلام المنبر ليخطب
+CAL	salade	0.674	0.352	0.000	5.99	We follow our Lord and strive to excel before Him, O Allah, may You be pleased with the worlds.	واتبع رب وفِّق يا اللهم رضاك العالمين
+CAL	salade	0.549	0.086	0.241	6.09	Followed by the King of the Two Holy Mosques, the servant of Salman ibn Uthman and the righteous companions, O Allah.	عبد الجزاء خلفه الملك الحرمين خادم سلمان بن وفِّق الشريفين اللهم
+CAL	salade	0.481	0.182	0.250	4.78	From the news, understanding comes, and its rhythm is from the right side.	من الخبر فهم وإيقاعه جهة
+CAL	melange	0.416	0.100	0.333	5.38	Our shortcomings, forgive those who call out to the Forgiver with intention, to the one who guides.	عيوبنا اغفر المنكرى المقاصد جهة
+CAL	melange	0.591	0.103	0.129	6.04	Protecting the eyes and guarding the tongue are the strongest means of purifying the hearts, and the wisdom of obeying them is true knowledge.	غض البصر وحفظ الفرج أقوى تزكية النفوس وزكاء طاعته
+CAL	melange	0.699	0.364	0.000	5.49	May peace be upon your servant and your Messenger, our Prophet Muhammad, and upon Allah, the Most Gracious.	وسلم له على عبدك ورسولك نبينا محمد له الله الكريم
+CAL	melange	0.508	0.091	0.281	7.69	This is a hadith (sayings of the Prophet ﷺ) referring to a narration about a group of people, but the Arabic is unclear and incomplete. The phrase "آله مناطق" is not clear and does not form a coherent sentence. Therefore, I cannot translate the full meaning here.	هذا بن عن نبينا محمد صلى وأصلح عليه وآله مناطق عن
+CAL	melange	0.293	0.034	0.545	4.62	Before her transfer or her companion's, the judgment.	قبل نقلها أو جنابها الحُكم
+CAL	melange	0.513	0.069	0.220	6.81	The burdens are upon us, and the challenges are in the areas of speech; the Prophet ﷺ said, "Indeed, the burdens are upon the people, and the trials are in the words of the Quran and the Sunnah."	الأثقال لنا المصاعب مناطق الحديث أن النبي
+CAL	melange	0.439	0.099	0.409	5.24	Among them is the Most Merciful, the Lord of Mercy, who has not forsaken His mercy.	منهم رب رحمة بن أن
+CAL	melange	0.638	0.201	0.125	7.81	By the command of the first of the messengers, Nuh (peace be upon him), O Allah, let us reflect on the story of Nuh (peace be upon him), who was sent as a warner to his people.	بأمر أول الرسل نوح حوزة اللهم فإن
+CAL	melange	0.461	0.079	0.323	7.91	Allah has abandoned the promise of the Prophet ﷺ regarding the Day of Resurrection, where He said, "Take hold of your duty with sincerity, for the best of you is like the best of what He has given you, and the worst of you is like the worst of what He has given you."	الله دون الحظوة بحسن الموعود فيها بالقيام نقلها فاهتدى والاستمساك بدين
+CAL	melange	0.394	0.158	0.333	4.46	He arrived with good intentions and presented it.	كان بحسن يوقع أتى بها
+CAL	fragment	0.491	0.188	0.314	5.74	The speaker is saying: "Women came to him." (Note: The Arabic is incomplete and unclear, so this is the most faithful translation possible without adding or inventing.)	نساءه فجاءه
+CAL	fragment	0.419	0.106	0.359	5.93	Allah, then. (Continuing: ...then we reflect on the signs of Allah in the heavens and the earth, which have been revealed to us, and we seek guidance from Him.)	الله، ثم
+CAL	fragment	0.274	0.090	0.667	4.35	She has received the truth.	شادها حقٌّ
+CAL	fragment	0.551	0.197	0.250	4.68	This phrase appears incomplete or unclear. Please provide the full sentence for accurate translation.	تدمير عليه
+CAL	fragment	0.472	0.189	0.222	4.35	And do not eat until Allah permits it.	ومنع أكل
+CAL	fragment	0.518	0.289	0.286	4.32	The circle of misfortune.	دائرة السوء
+CAL	fragment	0.517	0.138	0.250	4.63	And if they become arrogant or disbelieving.	وإن عظُمُوا
+CAL	fragment	0.740	0.494	0.000	4.21	The virtues of good deeds.	فضائل الأعمال
+CAL	lettres	0.525	0.209	0.280	5.29	This phrase appears to be unclear or possibly corrupted. I cannot translate it faithfully without further context or correction.   ...	نجر علزفر ضسس باذع
+CAL	lettres	0.475	0.178	0.353	5.99	This Arabic appears to be unclear or corrupted; unable to translate accurately.   ...	كعخ صنه فغللقق يوشطشك رضون روا غرقنطر
+CAL	lettres	0.654	0.291	0.143	5.28	It seems the Arabic input is unclear or possibly corrupted. Please provide the correct sentence for accurate translation.	طلعط عجصغع تمد وتهتك زمص
+CAL	lettres	0.599	0.230	0.174	5.34	This sentence is unclear and does not form a coherent Arabic phrase. Please provide the correct Arabic text for accurate translation.	لطبثوث فقوث رلضج فحصه
+CAL	lettres	0.614	0.250	0.071	5.53	I'm sorry, but the Arabic text you provided appears to be unclear or possibly corrupted. Please provide the correct sentence for accurate translation.	فخب كشم ذبغ مشف اصتز
+CAL	lettres	0.529	0.202	0.265	6.25	This Arabic appears to be a corrupted or garbled string with no clear meaning. I cannot translate it faithfully as it does not form a coherent sentence.   ...	طسقسبج جغقكظ ععفدذ عدذ ظجهدي ضمشحج قزت تيث
