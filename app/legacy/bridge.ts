@@ -8,6 +8,7 @@ import { QuranDB } from '../../src/quran/db.ts';
 import { Session, type Mode } from '../../src/session/session.ts';
 import { AudioCapture } from '../../src/audio/capture.ts';
 import { QuranCtcEngine, spawnClassicWorker } from '../../src/engine/quran-ctc.ts';
+import { hasNativeQuran, nativeQuranWorker } from '../../src/engine/quran-native.ts';
 import { QURAN_CTC_WORKER_SRC } from '../../src/engine/quran-ctc-worker-src.ts';
 import { rasmLetters } from '../../src/quran/letters.ts';
 import { startOnboarding, onboardingSeen } from './onboarding.ts';
@@ -71,7 +72,7 @@ function load(): Promise<void> {
     await waitQuran();
     q = new QuranDB({ riwaya: 'hafs', source: 'Tanzil (texte de l\'interface)', verses: V.map(v => [v.n, v.a, v.ar] as [number, number, string]) });
     session = new Session({ quran: q });
-    engine = new QuranCtcEngine({ spawn: () => spawnClassicWorker(QURAN_CTC_WORKER_SRC),
+    engine = new QuranCtcEngine({ spawn: () => hasNativeQuran() ? nativeQuranWorker(() => spawnClassicWorker(QURAN_CTC_WORKER_SRC)) : spawnClassicWorker(QURAN_CTC_WORKER_SRC), // application Android : modèle en natif, plusieurs cœurs
       models: ['model.int8.onnx', 'model.int8.parts.json'].map(f => new URL('models/quran-asr-tiny/' + f, base).href).concat(['https://huggingface.co/Abdou/quran-asr-tiny/resolve/main/model.int8.onnx']),
       tokens: [new URL('models/quran-asr-tiny/tokens.txt', base).href, 'https://huggingface.co/Abdou/quran-asr-tiny/resolve/main/tokens.txt'],
       ort: [new URL('vendor/ort/', base).href, 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.27.0/dist/'] });

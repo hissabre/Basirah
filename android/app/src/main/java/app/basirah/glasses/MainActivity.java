@@ -58,6 +58,7 @@ public class MainActivity extends Activity {
     WebView.setWebContentsDebuggingEnabled(true); // version d'essai : permet le test automatique sur émulateur
     llm = new Llm(this, web); web.addJavascriptInterface(llm, "BasirahLlm");
     asr = new KhutbahAsr(this, web); web.addJavascriptInterface(asr, "BasirahAsr");
+    web.addJavascriptInterface(new QuranNative(this, web), "BasirahQuran");
     web.loadUrl(getString(R.string.start_url));
   }
   private static String mime(String p) {
