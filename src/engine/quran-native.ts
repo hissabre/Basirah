@@ -7,7 +7,7 @@ import type { WorkerLike } from './whisper.ts';
 
 type NQ = { qAvailable(): boolean; qInit(): void; qRun(id: number, b64: string, T: number): void };
 const NQ = (): NQ | null => (window as unknown as { BasirahQuran?: NQ }).BasirahQuran ?? null;
-export const hasNativeQuran = () => { try { return !!NQ()?.qAvailable(); } catch { return false; } };
+export const hasNativeQuran = () => { try { if (localStorage.getItem('qWasm') === '1') return false; return !!NQ()?.qAvailable(); } catch { return false; } }; // qWasm=1 : comparaison avec le WebAssembly (tests)
 
 const waits = new Map<number, (o: Record<string, unknown>) => void>(); let qid = 0;
 (window as unknown as { __qNat: (id: number, j: string) => void }).__qNat = (id, j) => { const f = waits.get(id); waits.delete(id); f?.(JSON.parse(j)); };

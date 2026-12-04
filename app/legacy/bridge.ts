@@ -76,7 +76,7 @@ function load(): Promise<void> {
       models: ['model.int8.onnx', 'model.int8.parts.json'].map(f => new URL('models/quran-asr-tiny/' + f, base).href).concat(['https://huggingface.co/Abdou/quran-asr-tiny/resolve/main/model.int8.onnx']),
       tokens: [new URL('models/quran-asr-tiny/tokens.txt', base).href, 'https://huggingface.co/Abdou/quran-asr-tiny/resolve/main/tokens.txt'],
       ort: [new URL('vendor/ort/', base).href, 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.27.0/dist/'] });
-    session.attachEngine(engine, 'ctc');
+    session.attachEngine(engine, 'ctc'); (window as unknown as { __qEngine: unknown }).__qEngine = engine; // diagnostic et tests
     engine.on('state', (s, w) => { if (s === 'loading-model') st('Moteur Basirah : ' + w); if (s === 'error') st('Erreur moteur : ' + w); });
     session.onUpdate(v => {
       if (!on) return;
@@ -110,6 +110,19 @@ function steady(e: number, s: number, a: number): boolean {
   } else holdKey = '';
   return true;
 }
+/** Test automatique (émulateur) : joue un enregistrement (PCM 16 kHz, base64 int16) dans le moteur Coran, en temps réel, sans micro. */
+(window as unknown as { __qTest: unknown }).__qTest = async (b64: string) => {
+  await load(); syncMode(); session?.reset(); on = true;
+  const b = atob(b64), n = b.length >> 1, pcm = new Float32Array(n);
+  for (let i = 0; i < n; i++) { let v = b.charCodeAt(2 * i) | (b.charCodeAt(2 * i + 1) << 8); if (v > 32767) v -= 65536; pcm[i] = v / 32768; }
+  const log: string[] = []; (window as unknown as { __qLog: string[] }).__qLog = log; const t0 = performance.now(); let shown = '';
+  for (let i = 0, t = 0; i < n; i += 1600, t += 0.1) {
+    engine?.pushAudio(pcm.subarray(i, Math.min(n, i + 1600)), t);
+    const v = last >= 0 ? V[W[last].k] : null, k = v ? v.n + ':' + v.a : ''; if (k !== shown) { shown = k; log.push(((performance.now() - t0) / 1000).toFixed(1) + 's audio ' + t.toFixed(1) + 's → ' + k); }
+    await new Promise(r => setTimeout(r, Math.max(0, t0 + (t + 0.1) * 1000 - performance.now())));
+  }
+  on = false; return log;
+};
 function syncMode() { if (session) session.setMode(MODE[document.body.dataset.mode || 'salah'] ?? 'prayer'); }
 
 function micMeter() {

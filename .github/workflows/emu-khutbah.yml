@@ -27,6 +27,9 @@ jobs:
           ls -la app.apk
           curl -fsSL -o LFM2-1.2B-Q4_K_M.gguf https://huggingface.co/LiquidAI/LFM2-1.2B-GGUF/resolve/main/LFM2-1.2B-Q4_K_M.gguf
           git clone -q -b fc-ref --depth 1 https://github.com/${{ github.repository }} ref && cp ref/khutbah3min.wav .
+          for a in 001 002 003 004 005 006 007; do curl -fsSL --retry 3 -o f$a.mp3 https://everyayah.com/data/Alafasy_128kbps/001$a.mp3; done
+          sudo apt-get update -q >/dev/null && sudo apt-get install -y -q ffmpeg >/dev/null
+          ffmpeg -loglevel error -i "concat:f001.mp3|f002.mp3|f003.mp3|f004.mp3|f005.mp3|f006.mp3|f007.mp3" -ac 1 -ar 16000 -sample_fmt s16 -map_metadata -1 -fflags +bitexact -flags:a +bitexact fatiha.wav && ls -la fatiha.wav
           pip install -q websocket-client
       - uses: reactivecircus/android-emulator-runner@v2
         with:
