@@ -51,7 +51,11 @@ function build(version: string) {
     { id: 'color', label: 'Couleur', values: () => [['green', 'Vert'], ['white', 'Blanc'], ['color', 'Cyan']], get: () => document.body.dataset.sgm || 'green', set: v => W.__sgm?.(v) },
     { id: 'eng', label: 'Reconnaissance', info: () => 'Sur les lunettes · aucun son envoyé' },
     { id: 'adv', label: 'Réglages avancés', info: () => 'Ouvrir le menu complet', act: () => { close(); W.__hud?.(0); } },
-    { id: 'about', label: 'Version', info: () => 'Basirah ' + version },
+    ...(INMO ? [
+      { id: 'keys', label: 'Boutons (anneau, pavé)', info: () => Object.keys(kmap()).length ? 'Personnalisés · attribuer' : 'Par défaut · attribuer', act: startLearn },
+      { id: 'keysReset', label: 'Boutons par défaut', info: () => 'Rétablir', act: () => { LSs('inmoKeys', '{}'); pushLearned(); paint(); } },
+    ] as Row[] : []),
+    { id: 'about', label: 'Version', info: () => 'Basirah ' + version + (INMO ? ' · INMO Air 2' : '') },
   ];
 }
 function valueOf(r: Row) {
@@ -85,12 +89,84 @@ export function menuKey(k: string) {
   else if (k === 'back' || k === 'mode') { close(); return; }
   paint();
 }
+// ═══ INMO Air 2 : boutons de l'anneau, pavés tactiles et touche universelle ═══
+export const INMO = /[?&]inmo=1/.test(location.search);
+const ACTIONS: [string, string][] = [['ok', 'OK · écouter / arrêter'], ['right', 'Verset suivant'], ['left', 'Verset précédent'], ['up', 'Mode précédent'], ['down', 'Mode suivant'], ['back', 'Réglages / retour']];
+type KMap = Record<string, string>;
+const kmap = (): KMap => { try { return JSON.parse(LSg('inmoKeys', '{}')) as KMap; } catch { return {}; } };
+function pushLearned() {
+  const codes = Object.keys(kmap()).filter(c => /^\d+$/.test(c));
+  (window as unknown as { BasirahKeys?: { setLearned(c: string): void } }).BasirahKeys?.setLearned(codes.join(','));
+}
+const klog: string[] = [];
+let learn: { step: number; map: KMap; timer: number } | null = null;
+const knames = (): KMap => { try { return JSON.parse(LSg('inmoKeyNames', '{}')) as KMap; } catch { return {}; } };
+const kname = (c: string) => (knames()[c] ?? c).replace('KEYCODE_', '');
+export const learning = () => !!learn;
+function paintLearn(msg = '') {
+  const el = document.getElementById('gkeys'); if (!el || !learn) return;
+  const done = learn.step >= ACTIONS.length;
+  el.innerHTML = `<div class="gs-hd"><span class="gs-t">Boutons</span><span class="gs-k">${done ? 'Terminé · appuyez sur un bouton pour fermer' : `Étape ${learn.step + 1} / ${ACTIONS.length} · 10 s sans appui = garder le réglage actuel`}</span></div>`
+    + (done ? '' : `<div class="gk-ask">Appuyez sur le bouton ou faites le geste pour :<b>${esc(ACTIONS[learn.step][1])}</b></div>`)
+    + `<div class="gs-list">${ACTIONS.map(([a, l], i) => { const codes = Object.entries(learn!.map).filter(([, x]) => x === a).map(([c]) => c); return `<div class="gs-row${i === learn!.step ? ' gs-on' : ''}"><span class="gs-l">${esc(l)}</span><span class="gs-v">${codes.length ? esc(codes.map(kname).join(' · ')) : 'par défaut'}</span></div>`; }).join('')}</div>`
+    + `<div class="gk-log">${msg ? esc(msg) + ' · ' : ''}Derniers appuis : ${esc(klog.slice(-4).join(' · ') || '—')}</div>`;
+}
+function armTimer() { if (!learn) return; clearTimeout(learn.timer); learn.timer = window.setTimeout(() => { if (!learn) return; learn.step++; paintLearn('gardé par défaut'); if (learn.step < ACTIONS.length) armTimer(); }, 10000); }
+function startLearn() {
+  close(); learn = { step: 0, map: {}, timer: 0 };
+  let el = document.getElementById('gkeys'); if (!el) { el = document.createElement('div'); el.id = 'gkeys'; document.body.appendChild(el); }
+  el.hidden = false; paintLearn(); armTimer();
+}
+function endLearn() {
+  if (!learn) return; clearTimeout(learn.timer);
+  const m = { ...kmap() }; for (const [c, a] of Object.entries(learn.map)) { for (const k of Object.keys(m)) if (m[k] === a && !(k in learn.map)) delete m[k]; m[c] = a; }
+  LSs('inmoKeys', JSON.stringify(m)); pushLearned(); learn = null;
+  const el = document.getElementById('gkeys'); if (el) el.hidden = true;
+}
+/** Chaque appui (code Android ou geste « g-… ») passe ici ; retourne 'ok', 'pass' (non géré) ou 'exit' (quitter l'application). */
+export function keyRaw(code: string | number, name: string, def: string, run: (a: string) => void, back: () => boolean): string {
+  const c = String(code); klog.push(name.replace('KEYCODE_', '')); if (klog.length > 12) klog.shift();
+  if (learn) {
+    if (learn.step >= ACTIONS.length) { endLearn(); return 'ok'; }
+    learn.map[c] = ACTIONS[learn.step][0]; LSs('inmoKeyNames', JSON.stringify({ ...knames(), [c]: name })); learn.step++; paintLearn(name + ' → ' + ACTIONS[learn.step - 1][1]);
+    if (learn.step < ACTIONS.length) armTimer(); else clearTimeout(learn.timer);
+    return 'ok';
+  }
+  const a = kmap()[c] ?? def; if (!a) return 'pass';
+  if (a === 'back') return back() ? 'ok' : 'exit';
+  run(a); return 'ok';
+}
+/** Pavé tactile vu comme un écran tactile : glissements et double appui deviennent des commandes (si l'INMO envoie des mouvements plutôt que des touches). */
+export function installGestures(send: (code: string, name: string, def: string) => void) {
+  let x0 = 0, y0 = 0, t0 = 0, lastTap = 0, tapTimer = 0;
+  addEventListener('touchstart', e => { const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; t0 = Date.now(); }, { passive: true, capture: true });
+  addEventListener('touchend', e => {
+    if (!document.body.classList.contains('sg') && !menuOpen() && !learn) return;
+    const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0, ad = Math.max(Math.abs(dx), Math.abs(dy));
+    if (ad > 40 && Date.now() - t0 < 900) {
+      e.preventDefault(); e.stopPropagation();
+      if (Math.abs(dx) > Math.abs(dy)) send(dx < 0 ? 'g-left' : 'g-right', dx < 0 ? 'glisser ←' : 'glisser →', dx < 0 ? 'right' : 'left');
+      else send(dy < 0 ? 'g-up' : 'g-down', dy < 0 ? 'glisser ↑' : 'glisser ↓', dy < 0 ? 'up' : 'down');
+      return;
+    }
+    if (ad <= 15) { // appui : simple = OK, double = retour (comme le pavé droit de l'INMO)
+      e.preventDefault(); e.stopPropagation();
+      const now = Date.now();
+      if (now - lastTap < 320) { clearTimeout(tapTimer); lastTap = 0; send('g-tap2', 'double appui', 'back'); return; }
+      lastTap = now; tapTimer = window.setTimeout(() => send('g-tap', 'appui', 'ok'), 320);
+    }
+  }, { passive: false, capture: true });
+}
 export function initGlasses() {
-  applySize();
+  applySize(); if (INMO) pushLearned();
   const css = document.createElement('style'); css.textContent = GLASSES_CSS; document.head.appendChild(css);
 }
 
 const GLASSES_CSS = `
+#gkeys{position:fixed;inset:0;z-index:950;background:#000;color:var(--sgc,#7dffa8);display:flex;flex-direction:column;padding:6vh 8vw 5vh;gap:2.4vh;font-family:system-ui,sans-serif}
+#gkeys[hidden]{display:none}
+.gk-ask{font-size:min(3.8vh,2.4vw);display:flex;flex-direction:column;gap:1vh}.gk-ask b{font-size:min(6vh,3.8vw)}
+.gk-log{font-size:min(2.6vh,1.6vw);opacity:.85}
 body.sg #hud .idle.gh{font-size:inherit!important;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3.2vh;min-height:84vh;color:var(--sgc,#7dffa8);letter-spacing:0}
 body.sg #hud .idle.gh::after{content:none!important}
 .gh-top{display:flex;flex-direction:column;align-items:center;gap:1.8vh;opacity:.9}

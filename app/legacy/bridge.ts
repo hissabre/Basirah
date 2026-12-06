@@ -13,7 +13,7 @@ import { QURAN_CTC_WORKER_SRC } from '../../src/engine/quran-ctc-worker-src.ts';
 import { rasmLetters } from '../../src/quran/letters.ts';
 import { startOnboarding, onboardingSeen } from './onboarding.ts';
 import { createKhutbah, KHUTBAH_CSS, llmState } from './khutbah.ts';
-import { initGlasses, homeHtml, openMenu, menuKey, menuOpen, close as closeMenu, hudSize } from './glasses.ts';
+import { initGlasses, homeHtml, openMenu, menuKey, menuOpen, close as closeMenu, hudSize, INMO, keyRaw, installGestures, learning } from './glasses.ts';
 const VERSION = '1.0 bêta';
 
 // Globales de l'interface (scripts classiques de la page)
@@ -220,7 +220,8 @@ function idleHelp() {
 setInterval(idleHelp, 500);
 // Clic / toucher dans l'affichage tête haute = écouter / arrêter
 document.addEventListener('click', e => {
-  if (!e.isTrusted || (!document.body.classList.contains('sg') && !menuOpen()) || document.getElementById('splash')) return; // clics réels seulement (pas ceux que l'app déclenche elle-même)
+  if (!e.isTrusted || (!document.body.classList.contains('sg') && !menuOpen() && !learning()) || document.getElementById('splash')) return; // clics réels seulement (pas ceux que l'app déclenche elle-même)
+  if (INMO && (e as PointerEvent).pointerType === 'touch') { e.stopPropagation(); e.preventDefault(); return; } // déjà traité comme geste
   e.stopPropagation(); e.preventDefault(); if (menuOpen()) menuKey('ok'); else toggleListen();
 }, true);
 
@@ -250,6 +251,10 @@ function key(k: string) {
   else if (k === 'ok') (document.activeElement as HTMLElement | null)?.click();
 }
 (window as unknown as { basirahKey: (k: string) => void }).basirahKey = k => { if (!k.startsWith('touche')) key(k); };
+// INMO Air 2 : toutes les touches arrivent brutes (code + nom), puis passent par la table apprise (Réglages → Boutons)
+const rawKey = (code: string | number, name: string, def: string) => keyRaw(code, name, def, a => key(a), () => (window as unknown as { basirahBack: () => boolean }).basirahBack());
+(window as unknown as { basirahKeyRaw: typeof rawKey }).basirahKeyRaw = rawKey;
+if (INMO) installGestures((c, n, d) => { if (rawKey(c, n, d) === 'exit') { /* rien : l'application reste ouverte */ } });
 (window as unknown as { basirahBack: () => boolean }).basirahBack = () => {
   const b = document.body;
   if (document.getElementById('pks')) { document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); return true; }

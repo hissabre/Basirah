@@ -59,6 +59,7 @@ public class MainActivity extends Activity {
     llm = new Llm(this, web); web.addJavascriptInterface(llm, "BasirahLlm");
     asr = new KhutbahAsr(this, web); web.addJavascriptInterface(asr, "BasirahAsr");
     web.addJavascriptInterface(new QuranNative(this, web), "BasirahQuran");
+    web.addJavascriptInterface(new Keys(), "BasirahKeys");
     web.loadUrl(getString(R.string.start_url));
   }
   private static String mime(String p) {
@@ -76,9 +77,16 @@ public class MainActivity extends Activity {
   @Override public void onWindowFocusChanged(boolean f) { super.onWindowFocusChanged(f); if (f) immersive(); }
 
   /** Anneau / pavé tactile / télécommande : chaque touche devient une commande de la page. Les touches inconnues sont signalées (Aide). */
+  // INMO Air 2 : touches brutes envoyées à la page (apprentissage des boutons de l'anneau et du pavé) ; le volume reste au système
+  private boolean inmo() { return getPackageName().endsWith(".inmo"); }
+  private final java.util.Set<Integer> learned = java.util.Collections.synchronizedSet(new java.util.HashSet<>());
+  final class Keys {
+    @android.webkit.JavascriptInterface public void setLearned(String csv) { learned.clear(); for (String x : csv.split(",")) try { learned.add(Integer.parseInt(x.trim())); } catch (Exception ignored) {} }
+  }
   @Override public boolean dispatchKeyEvent(KeyEvent e) {
     int k = e.getKeyCode();
-    if (k == KeyEvent.KEYCODE_POWER) return super.dispatchKeyEvent(e);
+    if (k == KeyEvent.KEYCODE_POWER || k == KeyEvent.KEYCODE_HOME) return super.dispatchKeyEvent(e);
+    if (inmo() && (k == KeyEvent.KEYCODE_VOLUME_UP || k == KeyEvent.KEYCODE_VOLUME_DOWN || k == KeyEvent.KEYCODE_VOLUME_MUTE) && !learned.contains(k)) return super.dispatchKeyEvent(e);
     String a = null;
     switch (k) {
       // Volume + : écouter / arrêter ; Volume − : changer de mode (boutons présents sur les lunettes et dans l'émulateur)
@@ -91,6 +99,15 @@ public class MainActivity extends Activity {
       case KeyEvent.KEYCODE_DPAD_CENTER: case KeyEvent.KEYCODE_ENTER: case KeyEvent.KEYCODE_NUMPAD_ENTER: case KeyEvent.KEYCODE_SPACE:
       case KeyEvent.KEYCODE_BUTTON_A: case KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE: case KeyEvent.KEYCODE_HEADSETHOOK: a = "ok"; break;
       case KeyEvent.KEYCODE_BACK: case KeyEvent.KEYCODE_ESCAPE: case KeyEvent.KEYCODE_BUTTON_B: a = "back"; break;
+    }
+    if (inmo()) {
+      if (k == KeyEvent.KEYCODE_VOLUME_UP || k == KeyEvent.KEYCODE_VOLUME_DOWN) a = null;
+      boolean mine = a != null || learned.contains(k);
+      if (e.getAction() == KeyEvent.ACTION_DOWN && e.getRepeatCount() == 0) {
+        final String name = KeyEvent.keyCodeToString(k);
+        web.evaluateJavascript("window.basirahKeyRaw?window.basirahKeyRaw(" + k + ",'" + name + "','" + (a == null ? "" : a) + "'):'pass'", v -> { if ("\"exit\"".equals(v)) finish(); });
+      }
+      return mine || super.dispatchKeyEvent(e);
     }
     if (e.getAction() != KeyEvent.ACTION_DOWN) return a != null || super.dispatchKeyEvent(e);
     if (a == null) { js("window.basirahKey&&window.basirahKey('touche " + k + "')"); return super.dispatchKeyEvent(e); }

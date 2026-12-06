@@ -13,7 +13,6 @@ android {
     versionCode = Integer.parseInt(System.getenv('GITHUB_RUN_NUMBER') ?: '1')
     versionName = '0.1.' + (System.getenv('GITHUB_RUN_NUMBER') ?: '0')
     if (!project.hasProperty('noNative')) {
-      ndk { abiFilters 'arm64-v8a', 'x86_64' }
       externalNativeBuild {
         cmake {
           arguments '-DLLAMA_TAG=b12859', '-DCMAKE_BUILD_TYPE=Release', '-DANDROID_STL=c++_static'
@@ -53,16 +52,29 @@ android {
   productFlavors {
     glasses {
       dimension 'device'
+      ndk { abiFilters 'arm64-v8a', 'x86_64' }
       manifestPlaceholders = [orientation: 'landscape']
       resValue 'string', 'app_name', 'Basirah'
       resValue 'string', 'start_url', 'https://appassets.androidplatform.net/assets/www/app.html?glasses=1'
     }
     phone {
       dimension 'device'
+      ndk { abiFilters 'arm64-v8a', 'x86_64' }
       applicationIdSuffix '.phone'
       manifestPlaceholders = [orientation: 'unspecified']
       resValue 'string', 'app_name', 'Basirah'
       resValue 'string', 'start_url', 'https://appassets.androidplatform.net/assets/www/app.html?phone=1'
+    }
+    // INMO Air 2 (IMOS 2.0, Android 9, processeur UNISOC) : code ARM 32 et 64 bits ; boutons de l'anneau et du pavé appris ;
+    // le traducteur de khutbah (64 bits seulement) reste sur le téléphone.
+    inmo {
+      dimension 'device'
+      applicationIdSuffix '.inmo'
+      ndk { abiFilters 'armeabi-v7a', 'arm64-v8a' }
+      if (!project.hasProperty('noNative')) { externalNativeBuild { cmake { abiFilters 'arm64-v8a' } } }
+      manifestPlaceholders = [orientation: 'landscape']
+      resValue 'string', 'app_name', 'Basirah INMO'
+      resValue 'string', 'start_url', 'https://appassets.androidplatform.net/assets/www/app.html?glasses=1&inmo=1'
     }
   }
 
