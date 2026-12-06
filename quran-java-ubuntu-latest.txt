@@ -1,0 +1,17 @@
+== x86_64
+ops {'Constant': 308, 'Sub': 22, 'Div': 9, 'Unsqueeze': 64, 'Cast': 93, 'Conv': 8, 'Sigmoid': 26, 'Add': 95, 'Mul': 208, 'Shape': 35, 'Transpose': 31, 'Gather': 23, 'Concat': 37, 'Reshape': 25, 'DynamicQuantizeLinear': 50, 'MatMulInteger': 50, 'Range': 2, 'GreaterOrEqual': 1, 'Not': 1, 'Cos': 1, 'Sin': 1, 'LayerNormalization': 30, 'Split': 12, 'Squeeze': 18, 'Slice': 36, 'MatMul': 12, 'Where': 6, 'Softmax': 6, 'LogSoftmax': 1}
+python n (149, 31)
+load 128 ms  in=x,x_lens out=log_probs,log_probs_len lensI64=true threads=1
+T=600 -> n=149 V=31 ; écart max 2.08e-01 ; même lettre choisie 149/149 images
+fenêtre 2.4 s : 32.5 ms par passe
+fenêtre 6.0 s : 81.6 ms par passe
+fenêtre 8.0 s : 111.4 ms par passe
+fenêtre 8.8 s : 124.8 ms par passe
+exit 0
+load 130 ms  in=x,x_lens out=log_probs,log_probs_len lensI64=true threads=3
+T=600 -> n=149 V=31 ; écart max 2.08e-01 ; même lettre choisie 149/149 images
+fenêtre 2.4 s : 24.6 ms par passe
+fenêtre 6.0 s : 58.8 ms par passe
+fenêtre 8.0 s : 80.1 ms par passe
+fenêtre 8.8 s : 90.3 ms par passe
+exit 0
