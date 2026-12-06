@@ -233,7 +233,21 @@ function moveFocus(d: number) {
   const f = focusables(); if (!f.length) return; const i = f.indexOf(document.activeElement as HTMLElement);
   const n = f[(i + d + f.length) % f.length]; n.focus(); n.scrollIntoView?.({ block: 'nearest' });
 }
+/** Message laissé par un arrêt de l'application (lu une fois au démarrage) : à photographier et envoyer. */
+function crashNote() {
+  let t = ''; try { t = (window as unknown as { BasirahKeys?: { lastCrash?: () => string } }).BasirahKeys?.lastCrash?.() ?? ''; } catch { /* */ }
+  if (!t.trim()) return;
+  const d = document.createElement('div'); d.id = 'crashNote';
+  d.innerHTML = `<b>Incident précédent</b><pre></pre><span>Photographiez ce message et envoyez-le. Appuyez sur un bouton pour continuer.</span>`;
+  (d.querySelector('pre') as HTMLElement).textContent = t.trim().slice(0, 1500);
+  const css = document.createElement('style'); css.textContent = '#crashNote{position:fixed;inset:4vh 4vw;z-index:2000;background:#000;color:#ffd27a;border:2px solid #ffd27a;border-radius:14px;padding:3vh 3vw;font:min(2.6vh,15px)/1.35 system-ui,sans-serif;display:flex;flex-direction:column;gap:1.4vh;overflow:hidden}#crashNote b{font-size:1.4em}#crashNote pre{white-space:pre-wrap;word-break:break-word;flex:1;overflow:hidden;margin:0;font:inherit;font-family:monospace;font-size:.85em;color:#fff}';
+  document.head.appendChild(css); document.body.appendChild(d);
+  const off = () => { d.remove(); removeEventListener('click', off, true); };
+  addEventListener('click', off, true);
+}
+setTimeout(crashNote, 4500);
 function key(k: string) {
+  if ($('crashNote')) { $('crashNote')!.remove(); return; }
   const b = document.body, hud = b.classList.contains('sg');
   if ($('splash')) { (window as unknown as { __splashClose?: () => void }).__splashClose?.(); return; }
   if (menuOpen()) { menuKey(k); return; }

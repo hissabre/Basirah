@@ -23,11 +23,24 @@ import java.util.Map;
 
 /** Basirah pour lunettes : la page (assets/www) est servie en https local, micro autorisé, anneau → commandes de la page. */
 public class MainActivity extends Activity {
-  private WebView web; private PermissionRequest pending; private Llm llm; private KhutbahAsr asr;
+  private WebView web; private PermissionRequest pending; private Llm llm; private KhutbahAsr asr; private QuranNative qn;
   private static final String HOST = "appassets.androidplatform.net";
 
+  static byte[] readFile(java.io.File f) throws java.io.IOException {
+    try (java.io.FileInputStream in = new java.io.FileInputStream(f)) { java.io.ByteArrayOutputStream o = new java.io.ByteArrayOutputStream(); byte[] b = new byte[8192]; int n; while ((n = in.read(b)) > 0) o.write(b, 0, n); return o.toByteArray(); }
+  }
+  /** Message à montrer au prochain affichage (arrêt de l'application, moteur désactivé…). */
+  static void note(android.content.Context c, String t) {
+    try (java.io.FileOutputStream o = new java.io.FileOutputStream(new java.io.File(c.getFilesDir(), "last-crash.txt"), true)) { o.write((t + "\n").getBytes("UTF-8")); } catch (Exception ignored) {}
+  }
   @Override protected void onCreate(Bundle b) {
     super.onCreate(b);
+    final Thread.UncaughtExceptionHandler prev = Thread.getDefaultUncaughtExceptionHandler();
+    Thread.setDefaultUncaughtExceptionHandler((th, ex) -> {
+      java.io.StringWriter sw = new java.io.StringWriter(); ex.printStackTrace(new java.io.PrintWriter(sw));
+      String st = sw.toString(); note(this, "Arrêt de l'application (" + th.getName() + ") : " + st.substring(0, Math.min(1200, st.length())));
+      if (prev != null) prev.uncaughtException(th, ex);
+    });
     getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON | WindowManager.LayoutParams.FLAG_FULLSCREEN);
     web = new WebView(this); web.setBackgroundColor(0xFF000000); setContentView(web); immersive();
     WebSettings s = web.getSettings();
@@ -43,7 +56,7 @@ public class MainActivity extends Activity {
     web.setWebViewClient(new WebViewClient() {
       @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest req) { return loader.shouldInterceptRequest(req.getUrl()); }
       // La page a planté (mémoire) : on la recharge au lieu de fermer l'application
-      @Override public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) { web = null; recreate(); return true; }
+      @Override public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) { note(MainActivity.this, "L'affichage s'est arrêté" + (Build.VERSION.SDK_INT >= 26 && !d.didCrash() ? " (mémoire insuffisante)" : " (plantage)") + " et a été relancé."); web = null; recreate(); return true; }
     });
     web.setWebChromeClient(new WebChromeClient() {
       @Override public void onPermissionRequest(PermissionRequest req) {
@@ -58,7 +71,7 @@ public class MainActivity extends Activity {
     WebView.setWebContentsDebuggingEnabled(true); // version d'essai : permet le test automatique sur émulateur
     llm = new Llm(this, web); web.addJavascriptInterface(llm, "BasirahLlm");
     asr = new KhutbahAsr(this, web); web.addJavascriptInterface(asr, "BasirahAsr");
-    web.addJavascriptInterface(new QuranNative(this, web), "BasirahQuran");
+    qn = new QuranNative(this, web); web.addJavascriptInterface(qn, "BasirahQuran");
     web.addJavascriptInterface(new Keys(), "BasirahKeys");
     web.loadUrl(getString(R.string.start_url));
   }
@@ -81,6 +94,11 @@ public class MainActivity extends Activity {
   private boolean inmo() { return getPackageName().endsWith(".inmo"); }
   private final java.util.Set<Integer> learned = java.util.Collections.synchronizedSet(new java.util.HashSet<>());
   final class Keys {
+    /** Dernier arrêt ou incident (vide si aucun) ; effacé une fois lu. */
+    @android.webkit.JavascriptInterface public String lastCrash() {
+      java.io.File f = new java.io.File(getFilesDir(), "last-crash.txt"); if (!f.exists()) return "";
+      try { String t = new String(MainActivity.readFile(f), "UTF-8"); f.delete(); return t; } catch (Throwable e) { f.delete(); return ""; }
+    }
     @android.webkit.JavascriptInterface public void setLearned(String csv) { learned.clear(); for (String x : csv.split(",")) try { learned.add(Integer.parseInt(x.trim())); } catch (Exception ignored) {} }
   }
   @Override public boolean dispatchKeyEvent(KeyEvent e) {
@@ -115,5 +133,6 @@ public class MainActivity extends Activity {
     js("window.basirahKey&&window.basirahKey('" + a + "')"); return true;
   }
   private void js(String s) { web.evaluateJavascript(s, null); }
-  @Override protected void onDestroy() { try { if (asr != null) asr.asrStop(); if (llm != null) llm.close(); if (web != null) web.destroy(); } catch (Exception ignored) {} super.onDestroy(); }
+  @Override protected void onStop() { if (qn != null) qn.clearBusy(); super.onStop(); }
+  @Override protected void onDestroy() { try { if (qn != null) qn.clearBusy(); if (asr != null) asr.asrStop(); if (llm != null) llm.close(); if (web != null) web.destroy(); } catch (Exception ignored) {} super.onDestroy(); }
 }
