@@ -1,96 +1,97 @@
-pid 2691
-pid 2691 sockets []
+pid 2642
+pid 2642 sockets ['webview_devtools_remote_2642']
 page https://appassets.androidplatform.net/assets/www/app.html?phone=1
-llm {"state":"ready","size":730893248,"model":"fast","lastMs":0,"free":6878867456}
+llm {"state":"ready","size":730893248,"model":"fast","lastMs":0,"free":6882873344}
 asr {"state":"idle","rtf":0}
 lang avant fr.hamidullah
 choix fr.hamidullah
 lang après fr.hamidullah
 start ok
 [  5s] TR  ونعوذ بالله من شرور أنفسنا => Et nous cherchons refuge auprès d’Allah contre le mal de nos âmes (formule vérifiée)
-[  5s] stats {"nDone": 0, "msAvg": 0, "pending": 0} lastMs=0 llm=ready asr={"state":"listening","rtf":0.03996482412698413} mem: TOTAL PSS:   343120            TOTAL RSS:   501728      TOTAL SWAP (KB):        
+[  5s] stats {"nDone": 0, "msAvg": 0, "pending": 0} lastMs=0 llm=ready asr={"state":"listening","rtf":0.030313056507936507} mem: TOTAL PSS:   341316            TOTAL RSS:   499396      TOTAL SWAP (KB):        
 [ 10s] TR  ومن سيئات أعمالنا => et contre nos mauvaises actions. (formule vérifiée)
-[ 10s] stats {"nDone": 0, "msAvg": 0, "pending": 0} lastMs=0 llm=ready asr={"state":"listening","rtf":0.04664354444444445} mem: TOTAL PSS:   342497            TOTAL RSS:   501408      TOTAL SWAP (KB):        
-[ 16s] TR  من يهده الله فلا مضل له => Celui qu’Allah guide, nul ne peut l’égarer, (formule vérifiée)
-[ 16s] TR  ومن يُضلِل فلا هاديَ له => et celui qu’Il égare, nul ne peut le guider. (formule vérifiée)
-[ 16s] stats {"nDone": 0, "msAvg": 0, "pending": 0} lastMs=0 llm=ready asr={"state":"listening","rtf":0.04328858347107438} mem: TOTAL PSS:   343916            TOTAL RSS:   502896      TOTAL SWAP (KB):        
+[ 10s] stats {"nDone": 0, "msAvg": 0, "pending": 0} lastMs=0 llm=ready asr={"state":"listening","rtf":0.031457897736625516} mem: TOTAL PSS:   342425            TOTAL RSS:   500912      TOTAL SWAP (KB):        
+[ 15s] TR  من يهده الله فلا مضل له => Celui qu’Allah guide, nul ne peut l’égarer, (formule vérifiée)
+[ 15s] TR  ومن يُضلِل فلا هاديَ له => et celui qu’Il égare, nul ne peut le guider. (formule vérifiée)
+[ 15s] stats {"nDone": 0, "msAvg": 0, "pending": 0} lastMs=0 llm=ready asr={"state":"listening","rtf":0.0323491569214876} mem: TOTAL PSS:   342146            TOTAL RSS:   500692      TOTAL SWAP (KB):        
 [ 21s] TR  وأشهد أن لا إله إلا الله وحده لا شريك له => J’atteste qu’il n’y a de divinité qu’Allah, Seul, sans associé, (formule vérifiée)
-[ 21s] stats {"nDone": 0, "msAvg": 0, "pending": 0} lastMs=0 llm=ready asr={"state":"listening","rtf":0.04195074568265683} mem: TOTAL PSS:   349645            TOTAL RSS:   508628      TOTAL SWAP (KB):        
+[ 21s] stats {"nDone": 0, "msAvg": 0, "pending": 0} lastMs=0 llm=ready asr={"state":"listening","rtf":0.03289310590405904} mem: TOTAL PSS:   348811            TOTAL RSS:   507340      TOTAL SWAP (KB):        
 [ 26s] TR  وأشهد أن محمدًا عبده ورسوله => et j’atteste que Muhammad est Son serviteur et Son messager. (formule vérifiée)
-[ 26s] stats {"nDone": 0, "msAvg": 0, "pending": 0} lastMs=0 llm=ready asr={"state":"listening","rtf":0.04125941906729634} mem: TOTAL PSS:   347417            TOTAL RSS:   506400      TOTAL SWAP (KB):        
-[ 31s] stats {"nDone": 0, "msAvg": 0, "pending": 0} lastMs=0 llm=ready asr={"state":"listening","rtf":0.040344363532219575} mem: TOTAL PSS:   348893            TOTAL RSS:   507884      TOTAL SWAP (KB):        
-[ 36s] stats {"nDone": 0, "msAvg": 0, "pending": 0} lastMs=0 llm=ready asr={"state":"listening","rtf":0.04027435585241731} mem: TOTAL PSS:   347688            TOTAL RSS:   506664      TOTAL SWAP (KB):        
+[ 26s] stats {"nDone": 0, "msAvg": 0, "pending": 0} lastMs=0 llm=ready asr={"state":"listening","rtf":0.032349403128689495} mem: TOTAL PSS:   347727            TOTAL RSS:   506256      TOTAL SWAP (KB):        
+[ 31s] stats {"nDone": 0, "msAvg": 0, "pending": 0} lastMs=0 llm=ready asr={"state":"listening","rtf":0.03163571670644392} mem: TOTAL PSS:   349161            TOTAL RSS:   507704      TOTAL SWAP (KB):        
+[ 36s] stats {"nDone": 0, "msAvg": 0, "pending": 0} lastMs=0 llm=ready asr={"state":"listening","rtf":0.03141277150127227} mem: TOTAL PSS:   347831            TOTAL RSS:   506368      TOTAL SWAP (KB):        
 [ 41s] TR  يَا أَيُّهَا النَّاسُ => Ô gens, (formule vérifiée)
-[ 41s] stats {"nDone": 0, "msAvg": 0, "pending": 0} lastMs=0 llm=ready asr={"state":"listening","rtf":0.040323629320388354} mem: TOTAL PSS:   348428            TOTAL RSS:   507416      TOTAL SWAP (KB):        
-[ 46s] stats {"nDone": 0, "msAvg": 0, "pending": 0} lastMs=0 llm=ready asr={"state":"listening","rtf":0.040701385040916534} mem: TOTAL PSS:   347232            TOTAL RSS:   506208      TOTAL SWAP (KB):        
-[ 51s] stats {"nDone": 0, "msAvg": 0, "pending": 0} lastMs=0 llm=ready asr={"state":"listening","rtf":0.04099130101538462} mem: TOTAL PSS:   347276            TOTAL RSS:   506252      TOTAL SWAP (KB):        
-[ 56s] stats {"nDone": 0, "msAvg": 0, "pending": 0} lastMs=0 llm=ready asr={"state":"listening","rtf":0.04114971904065517} mem: TOTAL PSS:   347308            TOTAL RSS:   506284      TOTAL SWAP (KB):        
-[ 61s] stats {"nDone": 0, "msAvg": 0, "pending": 0} lastMs=0 llm=ready asr={"state":"listening","rtf":0.04114971904065517} mem: TOTAL PSS:   347517            TOTAL RSS:   506504      TOTAL SWAP (KB):        
-[ 66s] stats {"nDone": 0, "msAvg": 0, "pending": 0} lastMs=0 llm=ready asr={"state":"listening","rtf":0.040580506335403735} mem: TOTAL PSS:   351808            TOTAL RSS:   510800      TOTAL SWAP (KB):        
-[ 71s] stats {"nDone": 0, "msAvg": 0, "pending": 0} lastMs=0 llm=ready asr={"state":"listening","rtf":0.04083921194029851} mem: TOTAL PSS:   349757            TOTAL RSS:   508736      TOTAL SWAP (KB):        
+[ 41s] stats {"nDone": 0, "msAvg": 0, "pending": 0} lastMs=0 llm=ready asr={"state":"listening","rtf":0.031189495441795233} mem: TOTAL PSS:   348619            TOTAL RSS:   507200      TOTAL SWAP (KB):        
+[ 46s] stats {"nDone": 0, "msAvg": 0, "pending": 0} lastMs=0 llm=ready asr={"state":"listening","rtf":0.03146512806153846} mem: TOTAL PSS:   347895            TOTAL RSS:   506472      TOTAL SWAP (KB):        
+[ 51s] stats {"nDone": 0, "msAvg": 0, "pending": 0} lastMs=0 llm=ready asr={"state":"listening","rtf":0.031470838871014914} mem: TOTAL PSS:   347449            TOTAL RSS:   506024      TOTAL SWAP (KB):        
+[ 56s] stats {"nDone": 0, "msAvg": 0, "pending": 0} lastMs=0 llm=ready asr={"state":"listening","rtf":0.031470838871014914} mem: TOTAL PSS:   347001            TOTAL RSS:   505564      TOTAL SWAP (KB):        
+[ 61s] stats {"nDone": 0, "msAvg": 0, "pending": 0} lastMs=0 llm=ready asr={"state":"listening","rtf":0.031470838871014914} mem: TOTAL PSS:   348625            TOTAL RSS:   507200      TOTAL SWAP (KB):        
+[ 66s] stats {"nDone": 0, "msAvg": 0, "pending": 0} lastMs=0 llm=ready asr={"state":"listening","rtf":0.031327513649494466} mem: TOTAL PSS:   351367            TOTAL RSS:   509948      TOTAL SWAP (KB):        
+[ 71s] stats {"nDone": 0, "msAvg": 0, "pending": 0} lastMs=0 llm=ready asr={"state":"listening","rtf":0.031327513649494466} mem: TOTAL PSS:   349533            TOTAL RSS:   508100      TOTAL SWAP (KB):        
 [ 76s] TR  أما بعد => Ensuite : (formule vérifiée)
-[ 76s] stats {"nDone": 0, "msAvg": 0, "pending": 0} lastMs=0 llm=ready asr={"state":"listening","rtf":0.041158025053178934} mem: TOTAL PSS:   349744            TOTAL RSS:   508740      TOTAL SWAP (KB):        
-[ 81s] TR  فيا أيها الناس => Ô gens, (formule vérifiée)
-[ 81s] stats {"nDone": 0, "msAvg": 0, "pending": 1} lastMs=0 llm=ready asr={"state":"listening","rtf":0.04136090490433254} mem: TOTAL PSS:  1613163            TOTAL RSS:  1772332      TOTAL SWAP (KB):        
-[ 87s] TR  للبشر ولعٌ فِطريٌّ بتلمُّس الأخبار وقبول الشائعات => Pour l'humanité, un mal inné, qui se nourrit des nouvelles. (traducteur hors ligne)
-[ 87s] stats {"nDone": 2, "msAvg": 1992.2000000000044, "pending": 1} lastMs=1716 llm=ready asr={"state":"listening","rtf":0.041690986840471775} mem: TOTAL PSS:  1611230            TOTAL RSS:  1770392      TOTAL SWAP (KB):        
-[ 92s] TR  للبشر ولعٌ فِطريٌّ بتلمُّس الأخبار وقبول الشائعات => Pour l'humanité, un mal naturel naissant par la propagation des nouvelles et l'acceptation des rumeurs. (traducteur hors ligne)
-[ 92s] TR  واصطيادها في الهواء قبل وقوعها => Et la chasser dans les airs avant qu'elle ne se produise. (traducteur hors ligne)
-[ 92s] stats {"nDone": 4, "msAvg": 1877.599999999995, "pending": 1} lastMs=1587 llm=ready asr={"state":"listening","rtf":0.04160382984591975} mem: TOTAL PSS:  1612419            TOTAL RSS:  1771584      TOTAL SWAP (KB):        
-[ 97s] TR  في حين أنهم قد اعتادوا الكسل المُفرِط => Bien qu'ils aient pu s'habituer à l'ivresse excessive... (traducteur hors ligne)
-[ 97s] stats {"nDone": 6, "msAvg": 1918.2999999999956, "pending": 0} lastMs=1625 llm=ready asr={"state":"listening","rtf":0.04176679940636807} mem: TOTAL PSS:  1611529            TOTAL RSS:  1770696      TOTAL SWAP (KB):        
-[102s] TR  عن التثبت والأناة والتُّؤَدَة والتبيُّن => Sur la Tawhid, l'Anna, l'Ahdaqah et le Tawwud. (traducteur hors ligne)
-[102s] stats {"nDone": 7, "msAvg": 1911.7571428571391, "pending": 0} lastMs=1870 llm=ready asr={"state":"listening","rtf":0.04165741946446964} mem: TOTAL PSS:  1612057            TOTAL RSS:  1771220      TOTAL SWAP (KB):        
-[107s] TR  هكذا معظمُ الناس إلا من رحم الله وقليلٌ ما هم => Voici donc la plupart des gens, sauf ceux qui ont la bonté de Dieu. (traducteur hors ligne)
-[107s] stats {"nDone": 8, "msAvg": 1892.337499999996, "pending": 1} lastMs=1749 llm=ready asr={"state":"listening","rtf":0.0416842985322272} mem: TOTAL PSS:  1612725            TOTAL RSS:  1771896      TOTAL SWAP (KB):        
-[112s] TR  هكذا معظمُ الناس إلا من رحم الله وقليلٌ ما هم ولقد صدقَ الله => Voici donc la plupart des gens, sauf ceux qui ont la bonté de Dieu et un peu moins, car ils ont témoigné de la bonté de  (traducteur hors ligne)
-[112s] stats {"nDone": 10, "msAvg": 1968.0699999999938, "pending": 0} lastMs=2263 llm=ready asr={"state":"listening","rtf":0.04265054042262087} mem: TOTAL PSS:  1611909            TOTAL RSS:  1771084      TOTAL SWAP (KB):        
-[117s] stats {"nDone": 10, "msAvg": 1968.0699999999938, "pending": 0} lastMs=2263 llm=ready asr={"state":"listening","rtf":0.042593900960827796} mem: TOTAL PSS:  1611322            TOTAL RSS:  1770492      TOTAL SWAP (KB):        
-[122s] TR  إن من المُقرِّر عقلاً وشرعًا إن من المُقرَّر عقلاً وشرعًا => Il est doté d'intellect et de sainteté. (traducteur hors ligne)
-[122s] stats {"nDone": 11, "msAvg": 1962.3727272727212, "pending": 1} lastMs=1903 llm=ready asr={"state":"listening","rtf":0.04227464886473097} mem: TOTAL PSS:  1612698            TOTAL RSS:  1771880      TOTAL SWAP (KB):        
+[ 76s] TR  فيا أيها الناس => Ô gens, (formule vérifiée)
+[ 76s] stats {"nDone": 0, "msAvg": 0, "pending": 0} lastMs=0 llm=ready asr={"state":"listening","rtf":0.03156706742424242} mem: TOTAL PSS:   350199            TOTAL RSS:   508780      TOTAL SWAP (KB):        
+[ 81s] TR  للبشر ولعٌ فِطريٌّ => Pour l'humanité, une malédiction ancestrale. (traducteur hors ligne)
+[ 81s] stats {"nDone": 1, "msAvg": 1549.1000000000058, "pending": 0} lastMs=1073 llm=ready asr={"state":"listening","rtf":0.031447707257532445} mem: TOTAL PSS:  1609638            TOTAL RSS:  1768396      TOTAL SWAP (KB):        
+[ 86s] TR  للبشر ولعٌ فِطريٌّ بتلمُّس الأخبار وقبول الشائعات => Pour l'humanité, un mal naturel naissant par la propagation des nouvelles et l'acceptation des rumeurs. (traducteur hors ligne)
+[ 86s] stats {"nDone": 3, "msAvg": 1412.900000000004, "pending": 0} lastMs=1430 llm=ready asr={"state":"listening","rtf":0.0315227104283054} mem: TOTAL PSS:  1611786            TOTAL RSS:  1770544      TOTAL SWAP (KB):        
+[ 91s] TR  واصطيادها في الهواء قبل وقوعها => Et la chasser dans les airs avant qu'elle ne se produise. (traducteur hors ligne)
+[ 91s] stats {"nDone": 4, "msAvg": 1358.7500000000036, "pending": 1} lastMs=1194 llm=ready asr={"state":"listening","rtf":0.03138435801788093} mem: TOTAL PSS:  1612336            TOTAL RSS:  1771096      TOTAL SWAP (KB):        
+[ 96s] TR  في حين أنهم قد اعتادوا الكسل المُفرِط => Bien qu'ils aient pu s'habituer à l'ivresse excessive... (traducteur hors ligne)
+[ 96s] stats {"nDone": 6, "msAvg": 1376.7166666666697, "pending": 0} lastMs=1182 llm=ready asr={"state":"listening","rtf":0.031489467943874805} mem: TOTAL PSS:  1611824            TOTAL RSS:  1770588      TOTAL SWAP (KB):        
+[101s] TR  عن التثبت والأناة والتُّؤَدَة والتبيُّن => Sur la Tawhid, l'Anna, l'Ahdaqah et le Tawwud. (traducteur hors ligne)
+[101s] stats {"nDone": 7, "msAvg": 1374.2571428571453, "pending": 0} lastMs=1357 llm=ready asr={"state":"listening","rtf":0.03141995968074151} mem: TOTAL PSS:  1612280            TOTAL RSS:  1771060      TOTAL SWAP (KB):        
+[106s] TR  هكذا معظمُ الناس إلا من رحم الله وقليلٌ ما هم => Voici donc la plupart des gens, sauf ceux qui ont la bonté de Dieu et un peu peu, car ils ne sont pas les bienheureux. (traducteur hors ligne)
+[106s] stats {"nDone": 9, "msAvg": 1385.7444444444425, "pending": 0} lastMs=1557 llm=ready asr={"state":"listening","rtf":0.03124637415443523} mem: TOTAL PSS:  1612922            TOTAL RSS:  1771744      TOTAL SWAP (KB):        
+[111s] TR  هكذا معظمُ الناس إلا من رحم الله وقليلٌ ما هم ولقد صدقَ الله => Voici donc la plupart des gens, sauf ceux qui ont la bonté de Dieu et un peu moins, car ils ont témoigné de la bonté de  (traducteur hors ligne)
+[111s] stats {"nDone": 10, "msAvg": 1408.1599999999976, "pending": 0} lastMs=1608 llm=ready asr={"state":"listening","rtf":0.03129645262997872} mem: TOTAL PSS:  1612112            TOTAL RSS:  1770924      TOTAL SWAP (KB):        
+[116s] stats {"nDone": 10, "msAvg": 1408.1599999999976, "pending": 1} lastMs=1608 llm=ready asr={"state":"listening","rtf":0.031230254945838084} mem: TOTAL PSS:  1612361            TOTAL RSS:  1771200      TOTAL SWAP (KB):        
+[122s] TR  إن من المُقرِّر عقلاً وشرعًا إن من المُقرَّر عقلاً وشرعًا => Il est d'abord à la sagesse et à la justice, puis à la sagesse et à la justice. (traducteur hors ligne)
+[122s] stats {"nDone": 12, "msAvg": 1407.1666666666667, "pending": 0} lastMs=1397 llm=ready asr={"state":"listening","rtf":0.03114993239300949} mem: TOTAL PSS:  1613115            TOTAL RSS:  1771952      TOTAL SWAP (KB):        
 [127s] TR  إن من المُقرِّر عقلاً وشرعًا إن من المُقرَّر عقلاً وشرعًا أن => Le prophète, à la fois sagesse et droit de la loi, il a enseigné que les événements prédéterminés (traducteur hors ligne)
-[127s] stats {"nDone": 13, "msAvg": 2004.0153846153798, "pending": 0} lastMs=2474 llm=ready asr={"state":"listening","rtf":0.042355655653547444} mem: TOTAL PSS:  1614032            TOTAL RSS:  1773216      TOTAL SWAP (KB):        
-[132s] TR  لأخبار العامة أن الحوادث المستحكمة والأخبار العامة => Pour informer les gens que les incidents déjà résolus sont connus (traducteur hors ligne)
-[132s] stats {"nDone": 14, "msAvg": 1971.0214285714246, "pending": 1} lastMs=1540 llm=ready asr={"state":"listening","rtf":0.042290921262123686} mem: TOTAL PSS:  1614304            TOTAL RSS:  1773488      TOTAL SWAP (KB):        
-[138s] TR  لأخبار العامة أن الحوادث المستحكمة والأخبار العامة التي تتعل => Pour informer les gens que les incidents résolus et les nouvelles générales qui concernent les fondements de la nation. (traducteur hors ligne)
-[138s] stats {"nDone": 16, "msAvg": 1964.306249999995, "pending": 0} lastMs=1976 llm=ready asr={"state":"listening","rtf":0.04215765329283109} mem: TOTAL PSS:  1614756            TOTAL RSS:  1773936      TOTAL SWAP (KB):        
-[143s] TR  لأخبار العامة أن الحوادث المستحكمة والأخبار العامة التي تتعل => Pour que les informations générales soient connues, les incidents résolus et les nouvelles générales qui concernent les  (traducteur hors ligne)
-[143s] stats {"nDone": 17, "msAvg": 1996.0999999999947, "pending": 0} lastMs=2503 llm=ready asr={"state":"listening","rtf":0.04231426820180512} mem: TOTAL PSS:  1616056            TOTAL RSS:  1775240      TOTAL SWAP (KB):        
-[148s] TR  ونبذُ العجلة من تصديقِها إلى إيقاعِها => Et on ne laisse pas la croyance à l'issue de sa foi. (traducteur hors ligne)
-[148s] stats {"nDone": 18, "msAvg": 1977.4333333333286, "pending": 0} lastMs=1658 llm=ready asr={"state":"listening","rtf":0.042190406209994376} mem: TOTAL PSS:  1615758            TOTAL RSS:  1774940      TOTAL SWAP (KB):        
-[153s] TR  ونبذُ العجلة من تصديقِها إلى إيقاعِها حتى يجتِعَ فيها شُروطُ => Et ne laisse pas la croyance à sa tête jusqu'à ce que son rythme lui permette de s'y conformer. (traducteur hors ligne)
-[153s] stats {"nDone": 19, "msAvg": 1979.4578947368389, "pending": 1} lastMs=2014 llm=ready asr={"state":"listening","rtf":0.042111169733889064} mem: TOTAL PSS:  1616342            TOTAL RSS:  1775512      TOTAL SWAP (KB):        
-[158s] TR  ونبذُ العجلة من تصديقِها إلى إيقاعِها حتى يجتِعَ فيها شُروطُ => Et ne laisse pas sa foi se briser jusqu'à ce qu'elle ne puisse plus résister aux obstacles qui lui sont en place. (traducteur hors ligne)
-[158s] TR  من خلال نفسٍ مُتَّئِدةٍ نبيلةٍ => Par le même (traducteur hors ligne)
-[158s] stats {"nDone": 21, "msAvg": 1951.8952380952355, "pending": 1} lastMs=1243 llm=ready asr={"state":"listening","rtf":0.04210551121196492} mem: TOTAL PSS:  1615582            TOTAL RSS:  1774752      TOTAL SWAP (KB):        
-[163s] TR  من خلال نفسٍ مُتَّئِدةٍ نبيلةٍ تُحسِن التصرف في الأزمات بعيد => Par le biais d'une personne noblement vertueuse qui améliore la conduite en temps de crise. (traducteur hors ligne)
-[163s] stats {"nDone": 23, "msAvg": 1931.82608695652, "pending": 1} lastMs=1890 llm=ready asr={"state":"listening","rtf":0.04211136119804643} mem: TOTAL PSS:  1615659            TOTAL RSS:  1774828      TOTAL SWAP (KB):        
-[168s] TR  من خلال نفسٍ مُتَّئِدةٍ نبيلةٍ تُحسِن التصرف في الأزمات بعيد => Par le biais d'une personne noblement vertueuse, qui améliore la conduite en période de crise, loin de la déception et d (traducteur hors ligne)
-[168s] stats {"nDone": 25, "msAvg": 1966.455999999998, "pending": 1} lastMs=2507 llm=ready asr={"state":"listening","rtf":0.04273254024227393} mem: TOTAL PSS:  1617924            TOTAL RSS:  1777272      TOTAL SWAP (KB):        
-[173s] TR  بالحقوق والذِّمم والأعراض لأن من الناس => Par les droits, les jugements et les symptômes dus aux gens. (traducteur hors ligne)
-[173s] stats {"nDone": 27, "msAvg": 1935.82222222222, "pending": 0} lastMs=1577 llm=ready asr={"state":"listening","rtf":0.0427702511557694} mem: TOTAL PSS:  1615637            TOTAL RSS:  1774980      TOTAL SWAP (KB):        
-[178s] TR  بالحقوق والذِّمم والأعراض لأن من الناس من يجعل من العجلة في  => Par les droits, les jugements et les symptômes, car les gens font tourner en rond à recevoir les nouvelles et les rumeur (traducteur hors ligne)
-[178s] stats {"nDone": 28, "msAvg": 1942.7964285714256, "pending": 1} lastMs=2129 llm=ready asr={"state":"listening","rtf":0.04251659463983616} mem: TOTAL PSS:  1617234            TOTAL RSS:  1776588      TOTAL SWAP (KB):        
-[183s] TR  وإيقاعها على خلاف حقيقتها ستارًا ستارًا يوارون به => Et son rythme contraste avec sa réalité, étoile étoile. (traducteur hors ligne)
-[183s] stats {"nDone": 31, "msAvg": 1913.4193548387072, "pending": 1} lastMs=1744 llm=ready asr={"state":"listening","rtf":0.04380025354228164} mem: TOTAL PSS:  1616660            TOTAL RSS:  1776004      TOTAL SWAP (KB):        
-[188s] TR  وإيقاعها على خلاف حقيقتها ستارًا ستارًا يوارون به ستارًا يوا => Et son rythme contraste avec sa réalité, un étoile qui disparaît. (traducteur hors ligne)
-[188s] stats {"nDone": 32, "msAvg": 1907.3374999999974, "pending": 1} lastMs=1717 llm=ready asr={"state":"listening","rtf":0.043672205543782316} mem: TOTAL PSS:  1616710            TOTAL RSS:  1776040      TOTAL SWAP (KB):        
-[194s] TR  وإيقاعها على خلاف حقيقتها ستارًا ستارًا يوارون به ستارًا يوا => Et son rythme contraste avec sa réalité, un étoile qui disparaît, un spectacle qui se perd dans l'illusion, dépourvu de  (traducteur hors ligne)
-[194s] stats {"nDone": 34, "msAvg": 1944.2117647058797, "pending": 0} lastMs=2764 llm=ready asr={"state":"ready","rtf":0.043677925062552116} mem: TOTAL PSS:  1615962            TOTAL RSS:  1775304      TOTAL SWAP (KB):        
-[199s] stats {"nDone": 34, "msAvg": 1944.2117647058797, "pending": 0} lastMs=2764 llm=ready asr={"state":"ready","rtf":0.043677925062552116} mem: TOTAL PSS:  1609490            TOTAL RSS:  1768820      TOTAL SWAP (KB):        
-[204s] stats {"nDone": 34, "msAvg": 1944.2117647058797, "pending": 0} lastMs=2764 llm=ready asr={"state":"ready","rtf":0.043677925062552116} mem: TOTAL PSS:  1609490            TOTAL RSS:  1768820      TOTAL SWAP (KB):        
-[209s] stats {"nDone": 34, "msAvg": 1944.2117647058797, "pending": 0} lastMs=2764 llm=ready asr={"state":"ready","rtf":0.043677925062552116} mem: TOTAL PSS:  1609494            TOTAL RSS:  1768824      TOTAL SWAP (KB):        
-[214s] stats {"nDone": 34, "msAvg": 1944.2117647058797, "pending": 0} lastMs=2764 llm=ready asr={"state":"ready","rtf":0.043677925062552116} mem: TOTAL PSS:  1609490            TOTAL RSS:  1768820      TOTAL SWAP (KB):        
-[219s] stats {"nDone": 34, "msAvg": 1944.2117647058797, "pending": 0} lastMs=2764 llm=ready asr={"state":"ready","rtf":0.043677925062552116} mem: TOTAL PSS:  1609495            TOTAL RSS:  1768824      TOTAL SWAP (KB):        
-[224s] stats {"nDone": 34, "msAvg": 1944.2117647058797, "pending": 0} lastMs=2764 llm=ready asr={"state":"ready","rtf":0.043677925062552116} mem: TOTAL PSS:  1609490            TOTAL RSS:  1768820      TOTAL SWAP (KB):        
-[229s] stats {"nDone": 34, "msAvg": 1944.2117647058797, "pending": 0} lastMs=2764 llm=ready asr={"state":"ready","rtf":0.043677925062552116} mem: TOTAL PSS:  1609490            TOTAL RSS:  1768820      TOTAL SWAP (KB):        
-[234s] stats {"nDone": 34, "msAvg": 1944.2117647058797, "pending": 0} lastMs=2764 llm=ready asr={"state":"ready","rtf":0.043677925062552116} mem: TOTAL PSS:  1609494            TOTAL RSS:  1768824      TOTAL SWAP (KB):        
-[239s] stats {"nDone": 34, "msAvg": 1944.2117647058797, "pending": 0} lastMs=2764 llm=ready asr={"state":"ready","rtf":0.043677925062552116} mem: TOTAL PSS:  1609491            TOTAL RSS:  1768820      TOTAL SWAP (KB):        
-[244s] stats {"nDone": 34, "msAvg": 1944.2117647058797, "pending": 0} lastMs=2764 llm=ready asr={"state":"ready","rtf":0.043677925062552116} mem: TOTAL PSS:  1609490            TOTAL RSS:  1768820      TOTAL SWAP (KB):        
-[249s] stats {"nDone": 34, "msAvg": 1944.2117647058797, "pending": 0} lastMs=2764 llm=ready asr={"state":"ready","rtf":0.043677925062552116} mem: TOTAL PSS:  1609494            TOTAL RSS:  1768824      TOTAL SWAP (KB):        
-[254s] stats {"nDone": 34, "msAvg": 1944.2117647058797, "pending": 0} lastMs=2764 llm=ready asr={"state":"ready","rtf":0.043677925062552116} mem: TOTAL PSS:  1609490            TOTAL RSS:  1768820      TOTAL SWAP (KB):        
-[259s] stats {"nDone": 34, "msAvg": 1944.2117647058797, "pending": 0} lastMs=2764 llm=ready asr={"state":"ready","rtf":0.043677925062552116} mem: TOTAL PSS:  1609494            TOTAL RSS:  1768824      TOTAL SWAP (KB):        
-[264s] stats {"nDone": 34, "msAvg": 1944.2117647058797, "pending": 0} lastMs=2764 llm=ready asr={"state":"ready","rtf":0.043677925062552116} mem: TOTAL PSS:  1609490            TOTAL RSS:  1768820      TOTAL SWAP (KB):        
+[127s] stats {"nDone": 13, "msAvg": 1437.9153846153843, "pending": 0} lastMs=1805 llm=ready asr={"state":"listening","rtf":0.031154933644859807} mem: TOTAL PSS:  1614449            TOTAL RSS:  1773272      TOTAL SWAP (KB):        
+[132s] TR  لأخبار العامة أن الحوادث المستحكمة والأخبار العامة => Pour informer les gens que les incidents résolus et les nouvelles générales sont à portée de main. (traducteur hors ligne)
+[132s] stats {"nDone": 15, "msAvg": 1408.7133333333322, "pending": 0} lastMs=1323 llm=ready asr={"state":"listening","rtf":0.031166350258218917} mem: TOTAL PSS:  1614623            TOTAL RSS:  1773460      TOTAL SWAP (KB):        
+[137s] TR  لأخبار العامة أن الحوادث المستحكمة والأخبار العامة التي تتعل => Pour informer les gens que les incidents résolus et les nouvelles générales qui concernent les fondements de la nation. (traducteur hors ligne)
+[137s] stats {"nDone": 16, "msAvg": 1411.0874999999996, "pending": 0} lastMs=1444 llm=ready asr={"state":"listening","rtf":0.03107258832320777} mem: TOTAL PSS:  1615009            TOTAL RSS:  1773844      TOTAL SWAP (KB):        
+[142s] TR  لأخبار العامة أن الحوادث المستحكمة والأخبار العامة التي تتعل => Pour que les informations générales soient connues, les incidents résolus et les nouvelles générales qui concernent les  (traducteur hors ligne)
+[142s] stats {"nDone": 17, "msAvg": 1440.3529411764705, "pending": 0} lastMs=1907 llm=ready asr={"state":"listening","rtf":0.03102622588521175} mem: TOTAL PSS:  1615837            TOTAL RSS:  1774660      TOTAL SWAP (KB):        
+[147s] TR  ونبذُ العجلة من تصديقِها إلى إيقاعِها حتى يجتِعَ فيها شُروطُ => Et on ne laisse pas la croyance à l'issue de sa foi. (traducteur hors ligne)
+[147s] stats {"nDone": 18, "msAvg": 1428.5388888888879, "pending": 1} lastMs=1224 llm=ready asr={"state":"listening","rtf":0.030910991181619257} mem: TOTAL PSS:  1616827            TOTAL RSS:  1775664      TOTAL SWAP (KB):        
+[152s] TR  ونبذُ العجلة من تصديقِها إلى إيقاعِها حتى يجتِعَ فيها شُروطُ => Et ne laisse pas sa foi se briser jusqu'à ce qu'elle ne puisse plus résister aux obstacles qui lui sont en place. (traducteur hors ligne)
+[152s] stats {"nDone": 20, "msAvg": 1437.689999999998, "pending": 1} lastMs=1568 llm=ready asr={"state":"listening","rtf":0.03090627841052632} mem: TOTAL PSS:  1616175            TOTAL RSS:  1775016      TOTAL SWAP (KB):        
+[157s] TR  من خلال نفسٍ مُتَّئِدةٍ نبيلةٍ تُحسِن التصرف في الأزمات => Par le biais d'une voie noble et éminente. (traducteur hors ligne)
+[157s] stats {"nDone": 22, "msAvg": 1399.1272727272697, "pending": 1} lastMs=1156 llm=ready asr={"state":"listening","rtf":0.030909331601293985} mem: TOTAL PSS:  1615505            TOTAL RSS:  1774340      TOTAL SWAP (KB):        
+[162s] TR  من خلال نفسٍ مُتَّئِدةٍ نبيلةٍ تُحسِن التصرف في الأزمات بعيد => Par le biais d'une personne noblement vertueuse qui améliore la conduite en période de crise, à l'abri de l'épreuve. (traducteur hors ligne)
+[162s] stats {"nDone": 24, "msAvg": 1408.137499999997, "pending": 0} lastMs=1582 llm=ready asr={"state":"listening","rtf":0.030937643675869642} mem: TOTAL PSS:  1616123            TOTAL RSS:  1774960      TOTAL SWAP (KB):        
+[167s] TR  من خلال نفسٍ مُتَّئِدةٍ نبيلةٍ تُحسِن التصرف في الأزمات بعيد => Par le biais d'une personne noblement vertueuse, qui améliore la conduite en période de crise, loin de la déception et d (traducteur hors ligne)
+[167s] TR  بالحقوق والذِّمم والأعراض => Par les droits, les jugements et les symptômes. (traducteur hors ligne)
+[167s] stats {"nDone": 26, "msAvg": 1415.3269230769208, "pending": 0} lastMs=1132 llm=ready asr={"state":"listening","rtf":0.03148759146318201} mem: TOTAL PSS:  1616919            TOTAL RSS:  1775760      TOTAL SWAP (KB):        
+[172s] TR  بالحقوق والذِّمم والأعراض لأن من الناس من يجعل من العجلة في  => Par les droits, les jugements et les symptômes dus aux gens. (traducteur hors ligne)
+[172s] stats {"nDone": 27, "msAvg": 1405.2777777777756, "pending": 1} lastMs=1140 llm=ready asr={"state":"listening","rtf":0.031400684906004755} mem: TOTAL PSS:  1616511            TOTAL RSS:  1775348      TOTAL SWAP (KB):        
+[177s] TR  بالحقوق والذِّمم والأعراض لأن من الناس من يجعل من العجلة في  => Par les droits, les jugements et les symptômes, car les gens font tourner en rond à recevoir les nouvelles et les rumeur (traducteur hors ligne)
+[177s] TR  وإيقاعها على خلاف حقيقتها ستارًا => Et son rythme diffère de sa réalité. (traducteur hors ligne)
+[177s] stats {"nDone": 29, "msAvg": 1400.6965517241354, "pending": 1} lastMs=1043 llm=ready asr={"state":"listening","rtf":0.03142606775048597} mem: TOTAL PSS:  1617237            TOTAL RSS:  1776084      TOTAL SWAP (KB):        
+[182s] TR  وإيقاعها على خلاف حقيقتها ستارًا ستارًا يوارون به => Et son rythme contraste avec sa réalité, un étoile qui disparaît. (traducteur hors ligne)
+[182s] stats {"nDone": 32, "msAvg": 1381.1156249999976, "pending": 0} lastMs=1236 llm=ready asr={"state":"listening","rtf":0.031518996579267246} mem: TOTAL PSS:  1616231            TOTAL RSS:  1775068      TOTAL SWAP (KB):        
+[187s] TR  وإيقاعها على خلاف حقيقتها ستارًا ستارًا يوارون به ستارًا يوا => Et son rythme contraste avec sa réalité, un étoile qui disparaît dans un autre, un autre qui disparaît encore par ses dé (traducteur hors ligne)
+[187s] stats {"nDone": 33, "msAvg": 1392.0060606060583, "pending": 1} lastMs=1738 llm=ready asr={"state":"ready","rtf":0.031449732151793176} mem: TOTAL PSS:  1616889            TOTAL RSS:  1775724      TOTAL SWAP (KB):        
+[192s] TR  وإيقاعها على خلاف حقيقتها ستارًا ستارًا يوارون به ستارًا يوا => Et son rythme contraste avec sa réalité, un étoile qui disparaît, un spectacle qui se perd dans l'illusion, dépourvu de  (traducteur hors ligne)
+[192s] stats {"nDone": 34, "msAvg": 1415.06176470588, "pending": 0} lastMs=2170 llm=ready asr={"state":"ready","rtf":0.031449732151793176} mem: TOTAL PSS:  1609813            TOTAL RSS:  1768636      TOTAL SWAP (KB):        
+[198s] stats {"nDone": 34, "msAvg": 1415.06176470588, "pending": 0} lastMs=2170 llm=ready asr={"state":"ready","rtf":0.031449732151793176} mem: TOTAL PSS:  1609797            TOTAL RSS:  1768620      TOTAL SWAP (KB):        
+[203s] stats {"nDone": 34, "msAvg": 1415.06176470588, "pending": 0} lastMs=2170 llm=ready asr={"state":"ready","rtf":0.031449732151793176} mem: TOTAL PSS:  1609797            TOTAL RSS:  1768620      TOTAL SWAP (KB):        
+[208s] stats {"nDone": 34, "msAvg": 1415.06176470588, "pending": 0} lastMs=2170 llm=ready asr={"state":"ready","rtf":0.031449732151793176} mem: TOTAL PSS:  1609801            TOTAL RSS:  1768624      TOTAL SWAP (KB):        
+[213s] stats {"nDone": 34, "msAvg": 1415.06176470588, "pending": 0} lastMs=2170 llm=ready asr={"state":"ready","rtf":0.031449732151793176} mem: TOTAL PSS:  1609797            TOTAL RSS:  1768620      TOTAL SWAP (KB):        
+[218s] stats {"nDone": 34, "msAvg": 1415.06176470588, "pending": 0} lastMs=2170 llm=ready asr={"state":"ready","rtf":0.031449732151793176} mem: TOTAL PSS:  1609797            TOTAL RSS:  1768620      TOTAL SWAP (KB):        
+[223s] stats {"nDone": 34, "msAvg": 1415.06176470588, "pending": 0} lastMs=2170 llm=ready asr={"state":"ready","rtf":0.031449732151793176} mem: TOTAL PSS:  1609801            TOTAL RSS:  1768624      TOTAL SWAP (KB):        
+[228s] stats {"nDone": 34, "msAvg": 1415.06176470588, "pending": 0} lastMs=2170 llm=ready asr={"state":"ready","rtf":0.031449732151793176} mem: TOTAL PSS:  1609797            TOTAL RSS:  1768620      TOTAL SWAP (KB):        
+[233s] stats {"nDone": 34, "msAvg": 1415.06176470588, "pending": 0} lastMs=2170 llm=ready asr={"state":"ready","rtf":0.031449732151793176} mem: TOTAL PSS:  1609801            TOTAL RSS:  1768624      TOTAL SWAP (KB):        
+[238s] stats {"nDone": 34, "msAvg": 1415.06176470588, "pending": 0} lastMs=2170 llm=ready asr={"state":"ready","rtf":0.031449732151793176} mem: TOTAL PSS:  1609797            TOTAL RSS:  1768620      TOTAL SWAP (KB):        
+[243s] stats {"nDone": 34, "msAvg": 1415.06176470588, "pending": 0} lastMs=2170 llm=ready asr={"state":"ready","rtf":0.031449732151793176} mem: TOTAL PSS:  1609797            TOTAL RSS:  1768620      TOTAL SWAP (KB):        
+[248s] stats {"nDone": 34, "msAvg": 1415.06176470588, "pending": 0} lastMs=2170 llm=ready asr={"state":"ready","rtf":0.031449732151793176} mem: TOTAL PSS:  1609801            TOTAL RSS:  1768624      TOTAL SWAP (KB):        
+[253s] stats {"nDone": 34, "msAvg": 1415.06176470588, "pending": 0} lastMs=2170 llm=ready asr={"state":"ready","rtf":0.031449732151793176} mem: TOTAL PSS:  1609797            TOTAL RSS:  1768620      TOTAL SWAP (KB):        
+[258s] stats {"nDone": 34, "msAvg": 1415.06176470588, "pending": 0} lastMs=2170 llm=ready asr={"state":"ready","rtf":0.031449732151793176} mem: TOTAL PSS:  1609797            TOTAL RSS:  1768620      TOTAL SWAP (KB):        
+[263s] stats {"nDone": 34, "msAvg": 1415.06176470588, "pending": 0} lastMs=2170 llm=ready asr={"state":"ready","rtf":0.031449732151793176} mem: TOTAL PSS:  1609801            TOTAL RSS:  1768624      TOTAL SWAP (KB):        
 
 === CARTES FINALES ===
 tr | ونعوذ بالله من شرور أنفسنا | Et nous cherchons refuge auprès d’Allah contre le mal de nos âmes | formule vérifiée
@@ -127,48 +128,48 @@ tr | وإيقاعها على خلاف حقيقتها ستارًا ستارًا �
    22.3s audio 22.3s → 1:5
    28.9s audio 28.9s → 1:6
    34.9s audio 34.9s → 1:7
-stats {"queued":1,"lastLatencyMs":145.59999999997672,"passeMediane":151,"pas":0.24,"passes":154,"fenetre":8,"silences":0,"images":31126,"modele":"natif","jetons":"app","runtime":"ONNX Runtime Android (natif)","threads":3,"io":{"inputs":"x,x_lens","outputs":"log_probs,log_probs_len","V":31,"framesPerSec":24},"chauffeMs":18,"echelle":{"scale":1,"s1":4.1,"s32768":1.08}}
-mem TOTAL PSS:  1689644            TOTAL RSS:  1849076      TOTAL SWAP (KB):        0
+stats {"queued":1,"lastLatencyMs":104.89999999996508,"passeMediane":106,"pas":0.24,"passes":154,"fenetre":8,"silences":0,"images":31126,"modele":"natif","jetons":"app","runtime":"ONNX Runtime Android (natif)","threads":3,"io":{"inputs":"x,x_lens","outputs":"log_probs,log_probs_len","V":31,"framesPerSec":24},"chauffeMs":17,"echelle":{"scale":1,"s1":4.1,"s32768":1.08}}
+mem TOTAL PSS:  1691195            TOTAL RSS:  1850280      TOTAL SWAP (KB):        0
 -- WEBASSEMBLY -- natif disponible : False
-   9.0s audio 9.0s → 1:2
-   13.9s audio 13.9s → 1:3
-   19.5s audio 19.5s → 1:4
-   22.5s audio 22.5s → 1:5
-   29.4s audio 29.4s → 1:6
-   35.9s audio 35.9s → 1:7
-stats {"queued":0,"lastLatencyMs":394.29999999998836,"passeMediane":396,"pas":0.45,"passes":99,"fenetre":8,"silences":0,"images":19392,"modele":"https://appassets.androidplatform.net/assets/www/models/quran-asr-tiny/model.int8.onnx","jetons":"https://appassets.androidplatform.net/assets/www/models/quran-asr-tiny/tokens.txt","runtime":"https://appassets.androidplatform.net/assets/www/vendor/ort/ort.wasm.min.js","threads":1,"io":{"inputs":["x","x_lens"],"outputs":["log_probs","log_probs_len"],"V":31,"framesPerSec":24},"chauffeMs":327,"echelle":{"scale":1,"s1":4.1,"s32768":1.08}}
-mem TOTAL PSS:  1687638            TOTAL RSS:  1847244      TOTAL SWAP (KB):        0
+   8.5s audio 8.5s → 1:2
+   13.7s audio 13.7s → 1:3
+   22.5s audio 22.5s → 1:4
+   22.9s audio 22.9s → 1:5
+   29.3s audio 29.3s → 1:6
+   35.6s audio 35.6s → 1:7
+stats {"queued":1,"lastLatencyMs":261.70000000001164,"passeMediane":263,"pas":0.3,"passes":125,"fenetre":8,"silences":0,"images":24777,"modele":"https://appassets.androidplatform.net/assets/www/models/quran-asr-tiny/model.int8.onnx","jetons":"https://appassets.androidplatform.net/assets/www/models/quran-asr-tiny/tokens.txt","runtime":"https://appassets.androidplatform.net/assets/www/vendor/ort/ort.wasm.min.js","threads":1,"io":{"inputs":["x","x_lens"],"outputs":["log_probs","log_probs_len"],"V":31,"framesPerSec":24},"chauffeMs":234,"echelle":{"scale":1,"s1":4.1,"s32768":1.08}}
+mem TOTAL PSS:  1691129            TOTAL RSS:  1850356      TOTAL SWAP (KB):        0
 
 === CRASH BUFFER ===
 
 === LOGCAT (erreurs / plantages) ===
-12-04 23:41:43.410 V/SplashScreenExceptionList(  529): SplashScreen checking exception for package app.basirah.glasses.phone (target sdk:34) -> false
-12-04 23:41:43.411 I/ActivityTaskManager(  529): Add Task{f64e103 #8 type=standard A=10141:app.basirah.glasses.phone} to hidden list because adding Task{3159b00 #9 type=standard A=10141:app.basirah.glasses.phone}
-12-04 23:41:43.414 I/ActivityTaskManager(  529): START u0 {flg=0x10000000 cmp=app.basirah.glasses.phone/app.basirah.glasses.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
-12-04 23:41:43.420 I/ActivityManager(  529): Start proc 2691:app.basirah.glasses.phone/u0a141 for next-top-activity {app.basirah.glasses.phone/app.basirah.glasses.MainActivity}
-12-04 23:41:43.432 D/CoreBackPreview(  529): Window{4b9672c u0 Splash Screen app.basirah.glasses.phone}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@65a69fb, mPriority=0, mIsAnimationCallback=false}
-12-04 23:41:43.504 V/GraphicsEnvironment( 2691): ANGLE GameManagerService for app.basirah.glasses.phone: false
-12-04 23:41:43.504 V/GraphicsEnvironment( 2691): app.basirah.glasses.phone is not listed in per-application setting
-12-04 23:41:43.796 V/WindowManager(  529): Sent Transition #7 createdAt=12-04 23:41:43.296 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=app.basirah.glasses.phone/app.basirah.glasses.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{app.basirah.glasses.phone/app.basirah.glasses.MainActivity} numActivities=0 lastActiveTime=27633 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{a757b88 Task{f64e103 #8 type=standard A=10141:app.basirah.glasses.phone}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
-12-04 23:41:43.796 V/WindowManager(  529):     info={id=7 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{8c4d5e2 Task{3159b00 #9 type=standard A=10141:app.basirah.glasses.phone}}} m=OPEN f=MOVE_TO_TOP leash=Surface(name=Task=9)/@0xedf6fc4 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{a757b88 Task{f64e103 #8 type=standard A=10141:app.basirah.glasses.phone}}} m=CLOSE f=NONE leash=Surface(name=Task=8)/@0x80d777a sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
-12-04 23:41:43.797 W/WindowManager(  529): Failed to deliver inset control state change to w=Window{41aa9dd u0 app.basirah.glasses.phone/app.basirah.glasses.MainActivity EXITING}
-12-04 23:41:43.804 W/WindowManager(  529): Failed to deliver inset control state change to w=Window{41aa9dd u0 app.basirah.glasses.phone/app.basirah.glasses.MainActivity EXITING}
-12-04 23:41:43.819 W/WindowManager(  529): Exception thrown during dispatchAppVisibility Window{41aa9dd u0 app.basirah.glasses.phone/app.basirah.glasses.MainActivity EXITING}
-12-04 23:41:43.847 I/cr_VariationsUtils( 2691): Failed reading seed file "/data/user/0/app.basirah.glasses.phone/app_webview/variations_seed_new"
-12-04 23:41:43.847 I/cr_VariationsUtils( 2691): Failed reading seed file "/data/user/0/app.basirah.glasses.phone/app_webview/variations_seed"
-12-04 23:41:43.860 I/ActivityManager(  529): Start proc 2731:com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {app.basirah.glasses.phone/org.chromium.content.app.SandboxedProcessService0:0}
-12-04 23:41:43.878 I/cr_WebViewApkApp( 2731): Launched version=113.0.5672.136 minSdkVersion=1 isBundle=false processName=com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
-12-04 23:41:43.904 D/ConnectivityService(  529): requestNetwork for uid/pid:10141/2691 activeRequest: null callbackRequest: 56 [NetworkRequest [ REQUEST id=57, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: app.basirah.glasses.phone UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
-12-04 23:41:43.905 D/WifiNetworkFactory(  529): got request NetworkRequest [ REQUEST id=57, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: app.basirah.glasses.phone UnderlyingNetworks: Null] ]
-12-04 23:41:43.905 D/UntrustedWifiNetworkFactory(  529): got request NetworkRequest [ REQUEST id=57, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: app.basirah.glasses.phone UnderlyingNetworks: Null] ]
-12-04 23:41:43.905 D/OemPaidWifiNetworkFactory(  529): got request NetworkRequest [ REQUEST id=57, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: app.basirah.glasses.phone UnderlyingNetworks: Null] ]
-12-04 23:41:43.905 D/MultiInternetWifiNetworkFactory(  529): got request NetworkRequest [ REQUEST id=57, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: app.basirah.glasses.phone UnderlyingNetworks: Null] ]
-12-04 23:41:43.984 D/CoreBackPreview(  529): Window{3d7799e u0 app.basirah.glasses.phone/app.basirah.glasses.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@d1a90e4, mPriority=0, mIsAnimationCallback=false}
-12-04 23:41:44.065 W/chromium( 2691): [WARNING:display_webview.cc(32)] WebView overlays are enabled!
-12-04 23:41:44.123 I/ActivityTaskManager(  529): Displayed app.basirah.glasses.phone/app.basirah.glasses.MainActivity for user 0: +717ms
-12-04 23:41:44.137 D/CoreBackPreview(  529): Window{4b9672c u0 Splash Screen app.basirah.glasses.phone EXITING}: Setting back callback null
-12-04 23:41:44.137 W/InputManager-JNI(  529): Input channel object '4b9672c Splash Screen app.basirah.glasses.phone (client)' was disposed without first being removed with the input manager!
-12-04 23:41:44.158 I/ImeTracker(  529): app.basirah.glasses.phone:74b960c2: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
-12-04 23:41:44.158 I/ImeTracker(  529): app.basirah.glasses.phone:74b960c2: onCancelled at PHASE_SERVER_SHOULD_HIDE
-12-04 23:41:48.899 I/chromium( 2691): [INFO:CONSOLE(1401)] "index Coran 209 ms", source: https://appassets.androidplatform.net/assets/www/app.html?phone=1 (1401)
-12-04 23:47:05.243 I/chromium( 2691): [INFO:CONSOLE(1401)] "index Coran 281 ms", source: https://appassets.androidplatform.net/assets/www/app.html?phone=1 (1401)
+12-06 16:44:21.442 V/SplashScreenExceptionList(  537): SplashScreen checking exception for package app.basirah.glasses.phone (target sdk:34) -> false
+12-06 16:44:21.446 I/ActivityTaskManager(  537): Add Task{1d0c839 #8 type=standard A=10141:app.basirah.glasses.phone} to hidden list because adding Task{40d20d1 #9 type=standard A=10141:app.basirah.glasses.phone}
+12-06 16:44:21.447 I/ActivityTaskManager(  537): START u0 {flg=0x10000000 cmp=app.basirah.glasses.phone/app.basirah.glasses.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-06 16:44:21.456 I/ActivityManager(  537): Start proc 2642:app.basirah.glasses.phone/u0a141 for next-top-activity {app.basirah.glasses.phone/app.basirah.glasses.MainActivity}
+12-06 16:44:21.465 D/CoreBackPreview(  537): Window{e72d7a4 u0 Splash Screen app.basirah.glasses.phone}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@ad7ca10, mPriority=0, mIsAnimationCallback=false}
+12-06 16:44:21.617 V/GraphicsEnvironment( 2642): ANGLE GameManagerService for app.basirah.glasses.phone: false
+12-06 16:44:21.617 V/GraphicsEnvironment( 2642): app.basirah.glasses.phone is not listed in per-application setting
+12-06 16:44:21.708 V/WindowManager(  537): Sent Transition #7 createdAt=12-06 16:44:21.312 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=app.basirah.glasses.phone/app.basirah.glasses.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{app.basirah.glasses.phone/app.basirah.glasses.MainActivity} numActivities=0 lastActiveTime=23112 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{f5563de Task{1d0c839 #8 type=standard A=10141:app.basirah.glasses.phone}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-06 16:44:21.708 V/WindowManager(  537):     info={id=7 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{b7854b Task{40d20d1 #9 type=standard A=10141:app.basirah.glasses.phone}}} m=OPEN f=MOVE_TO_TOP leash=Surface(name=Task=9)/@0x7fa3cc5 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{f5563de Task{1d0c839 #8 type=standard A=10141:app.basirah.glasses.phone}}} m=CLOSE f=NONE leash=Surface(name=Task=8)/@0x85b7660 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-06 16:44:21.708 W/WindowManager(  537): Failed to deliver inset control state change to w=Window{a8f3c07 u0 app.basirah.glasses.phone/app.basirah.glasses.MainActivity EXITING}
+12-06 16:44:21.711 W/WindowManager(  537): Failed to deliver inset control state change to w=Window{a8f3c07 u0 app.basirah.glasses.phone/app.basirah.glasses.MainActivity EXITING}
+12-06 16:44:21.729 W/WindowManager(  537): Exception thrown during dispatchAppVisibility Window{a8f3c07 u0 app.basirah.glasses.phone/app.basirah.glasses.MainActivity EXITING}
+12-06 16:44:21.751 I/cr_VariationsUtils( 2642): Failed reading seed file "/data/user/0/app.basirah.glasses.phone/app_webview/variations_seed_new"
+12-06 16:44:21.751 I/cr_VariationsUtils( 2642): Failed reading seed file "/data/user/0/app.basirah.glasses.phone/app_webview/variations_seed"
+12-06 16:44:21.765 I/ActivityManager(  537): Start proc 2678:com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {app.basirah.glasses.phone/org.chromium.content.app.SandboxedProcessService0:0}
+12-06 16:44:21.777 I/cr_WebViewApkApp( 2678): Launched version=113.0.5672.136 minSdkVersion=1 isBundle=false processName=com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-06 16:44:21.787 D/ConnectivityService(  537): requestNetwork for uid/pid:10141/2642 activeRequest: null callbackRequest: 56 [NetworkRequest [ REQUEST id=57, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: app.basirah.glasses.phone UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-06 16:44:21.788 D/WifiNetworkFactory(  537): got request NetworkRequest [ REQUEST id=57, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: app.basirah.glasses.phone UnderlyingNetworks: Null] ]
+12-06 16:44:21.788 D/UntrustedWifiNetworkFactory(  537): got request NetworkRequest [ REQUEST id=57, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: app.basirah.glasses.phone UnderlyingNetworks: Null] ]
+12-06 16:44:21.788 D/OemPaidWifiNetworkFactory(  537): got request NetworkRequest [ REQUEST id=57, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: app.basirah.glasses.phone UnderlyingNetworks: Null] ]
+12-06 16:44:21.788 D/MultiInternetWifiNetworkFactory(  537): got request NetworkRequest [ REQUEST id=57, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: app.basirah.glasses.phone UnderlyingNetworks: Null] ]
+12-06 16:44:21.848 D/CoreBackPreview(  537): Window{3335b56 u0 app.basirah.glasses.phone/app.basirah.glasses.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@74c5acf, mPriority=0, mIsAnimationCallback=false}
+12-06 16:44:21.947 W/chromium( 2642): [WARNING:display_webview.cc(32)] WebView overlays are enabled!
+12-06 16:44:21.988 I/ActivityTaskManager(  537): Displayed app.basirah.glasses.phone/app.basirah.glasses.MainActivity for user 0: +551ms
+12-06 16:44:21.998 W/InputManager-JNI(  537): Input channel object 'e72d7a4 Splash Screen app.basirah.glasses.phone (client)' was disposed without first being removed with the input manager!
+12-06 16:44:22.002 D/CoreBackPreview(  537): Window{e72d7a4 u0 Splash Screen app.basirah.glasses.phone EXITING}: Setting back callback null
+12-06 16:44:22.006 I/ImeTracker(  537): app.basirah.glasses.phone:1b2face6: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-06 16:44:22.007 I/ImeTracker(  537): app.basirah.glasses.phone:1b2face6: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-06 16:44:25.732 I/chromium( 2642): [INFO:CONSOLE(1405)] "index Coran 168 ms", source: https://appassets.androidplatform.net/assets/www/app.html?phone=1 (1405)
+12-06 16:49:40.184 I/chromium( 2642): [INFO:CONSOLE(1405)] "index Coran 293 ms", source: https://appassets.androidplatform.net/assets/www/app.html?phone=1 (1405)
