@@ -317,8 +317,10 @@ addEventListener('keydown', e => {
   } else if (GLASSES && e.key === 'Escape' && !document.getElementById('pks')) { (window as unknown as { basirahBack: () => boolean }).basirahBack(); }
 });
 install();
+if (!GLASSES) try { (window as unknown as { BasirahKeys?: { ready?(): void } }).BasirahKeys?.ready?.(); } catch { /* */ }
 if (GLASSES) {
   initGlasses();
+  try { (window as unknown as { BasirahKeys?: { ready?(): void } }).BasirahKeys?.ready?.(); } catch { /* */ }
   (window as unknown as { __hudRefresh: () => void }).__hudRefresh = () => {
     const h = $('hud'); if (h) h.dataset.key = '';
     try { if (last >= 0) (window as unknown as { render: (e: number) => void }).render(last); } catch { /* */ }

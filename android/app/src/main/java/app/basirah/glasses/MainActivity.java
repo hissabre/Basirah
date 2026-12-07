@@ -104,9 +104,18 @@ public class MainActivity extends Activity {
     web.setWebViewClient(new WebViewClient() {
       @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest req) { return loader.shouldInterceptRequest(req.getUrl()); }
       // La page a planté (mémoire) : on la recharge au lieu de fermer l'application
-      @Override public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) { note(MainActivity.this, "L'affichage s'est arrêté" + (Build.VERSION.SDK_INT >= 26 && !d.didCrash() ? " (mémoire insuffisante)" : " (plantage)") + " et a été relancé."); web = null; recreate(); return true; }
+      @Override public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) {
+        String why = "L'affichage s'est arrêté" + (Build.VERSION.SDK_INT >= 26 && !d.didCrash() ? " (mémoire insuffisante)" : " (plantage)");
+        long now = System.currentTimeMillis(); android.content.SharedPreferences sp = getSharedPreferences("diag", 0); long prev = sp.getLong("gone", 0); sp.edit().putLong("gone", now).apply();
+        if (now - prev < 90000) { note(MainActivity.this, why + " deux fois de suite : affichage de secours."); try { ((android.view.ViewGroup) v.getParent()).removeView(v); v.destroy(); } catch (Throwable ignored) {} web = null; diagScreen(why + " deux fois de suite."); return true; }
+        note(MainActivity.this, why + " et a été relancé."); web = null; recreate(); return true; }
+      @Override public void onReceivedError(WebView v, WebResourceRequest req, android.webkit.WebResourceError e) { if (req.isForMainFrame() && Build.VERSION.SDK_INT >= 23) consoleErr("Chargement de la page impossible : " + e.getDescription()); }
     });
     web.setWebChromeClient(new WebChromeClient() {
+      @Override public boolean onConsoleMessage(android.webkit.ConsoleMessage m) {
+        if (m.messageLevel() == android.webkit.ConsoleMessage.MessageLevel.ERROR) consoleErr(m.message() + " (ligne " + m.lineNumber() + ")");
+        return super.onConsoleMessage(m);
+      }
       @Override public void onPermissionRequest(PermissionRequest req) {
         runOnUiThread(() -> {
           if (Build.VERSION.SDK_INT < 23 || checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) req.grant(req.getResources());
@@ -123,7 +132,36 @@ public class MainActivity extends Activity {
     web.addJavascriptInterface(new Keys(), "BasirahKeys");
     link = new BtLink(this, web, !getPackageName().endsWith(".phone")); web.addJavascriptInterface(link, "BasirahLink");
     web.loadUrl(getString(R.string.start_url));
+    pageReady = false; final WebView started = web;
+    new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> { if (!pageReady && web == started && !isFinishing()) diagScreen("L'interface n'a pas démarré après 40 secondes."); }, 40000);
   }
+  // ── Écran de secours, sans la page : montre pourquoi l'application ne démarre pas et permet d'envoyer le rapport ──
+  volatile boolean pageReady = false; private final StringBuilder consoleErrs = new StringBuilder(); private String diagText = ""; private boolean diagOn = false;
+  void consoleErr(String t) { synchronized (consoleErrs) { if (consoleErrs.length() < 3000) consoleErrs.append(t.length() > 400 ? t.substring(0, 400) : t).append('\n'); } }
+  String diagReport(String why) {
+    StringBuilder r = new StringBuilder("Basirah · rapport de démarrage\n").append(why).append("\n\n");
+    try { r.append(new Keys().deviceInfo()).append("\n"); } catch (Throwable ignored) {}
+    synchronized (consoleErrs) { if (consoleErrs.length() > 0) r.append("\nErreurs de la page :\n").append(consoleErrs); }
+    try { java.io.File h = new java.io.File(getFilesDir(), "crash-history.txt"); if (h.exists()) { String t = new String(readFile(h), "UTF-8"); r.append("\nIncidents :\n").append(t.length() > 2500 ? t.substring(0, 2500) : t); } } catch (Throwable ignored) {}
+    return r.toString();
+  }
+  void diagScreen(String why) {
+    runOnUiThread(() -> {
+      if (diagOn) return; diagOn = true; diagText = diagReport(why); note(this, why);
+      android.widget.LinearLayout col = new android.widget.LinearLayout(this); col.setOrientation(android.widget.LinearLayout.VERTICAL); col.setBackgroundColor(0xFF000000); col.setPadding(28, 20, 28, 20);
+      android.widget.TextView hd = new android.widget.TextView(this); hd.setText("Basirah ne démarre pas"); hd.setTextColor(0xFFFFD27A); hd.setTextSize(20); col.addView(hd);
+      android.widget.TextView hint = new android.widget.TextView(this); hint.setText("OK (toucher la branche) : envoyer ce rapport (WhatsApp, e-mail…) · Retour : réessayer · ou photographiez l'écran"); hint.setTextColor(0xFFFFD27A); hint.setTextSize(13); col.addView(hint);
+      android.widget.ScrollView sv = new android.widget.ScrollView(this); android.widget.TextView body = new android.widget.TextView(this);
+      body.setText(diagText); body.setTextColor(0xFFFFFFFF); body.setTextSize(11); body.setTypeface(android.graphics.Typeface.MONOSPACE); sv.addView(body);
+      col.addView(sv, new android.widget.LinearLayout.LayoutParams(-1, 0, 1f));
+      android.widget.LinearLayout row = new android.widget.LinearLayout(this);
+      android.widget.Button send = new android.widget.Button(this); send.setText("Envoyer le rapport"); send.setOnClickListener(x -> diagShare()); row.addView(send);
+      android.widget.Button retry = new android.widget.Button(this); retry.setText("Réessayer"); retry.setOnClickListener(x -> diagRetry()); row.addView(retry);
+      col.addView(row); setContentView(col); send.requestFocus();
+    });
+  }
+  private void diagShare() { if (!new Keys().share(diagText)) android.widget.Toast.makeText(this, "Aucune application pour l'envoyer : photographiez l'écran", android.widget.Toast.LENGTH_LONG).show(); }
+  private void diagRetry() { getSharedPreferences("diag", 0).edit().putLong("gone", 0).apply(); diagOn = false; recreate(); }
   private static String mime(String p) {
     p = p.toLowerCase();
     if (p.endsWith(".html")) return "text/html"; if (p.endsWith(".js") || p.endsWith(".mjs")) return "text/javascript";
@@ -134,7 +172,7 @@ public class MainActivity extends Activity {
     if (pending != null) { if (res.length > 0 && res[0] == PackageManager.PERMISSION_GRANTED) pending.grant(pending.getResources()); else pending.deny(); pending = null; }
   }
   private void immersive() {
-    web.setSystemUiVisibility(View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY | View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_LAYOUT_STABLE);
+    View dv = web != null ? web : getWindow().getDecorView(); dv.setSystemUiVisibility(View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY | View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_LAYOUT_STABLE);
   }
   @Override public void onWindowFocusChanged(boolean f) { super.onWindowFocusChanged(f); if (f) immersive(); }
 
@@ -210,6 +248,8 @@ public class MainActivity extends Activity {
         new java.io.File(d, "boot.pending").delete(); return "ok";
       } catch (Exception e) { return "err " + e.getMessage(); }
     }
+    /** L'écran des lunettes (ou du téléphone) est affiché : pas besoin de l'écran de secours. */
+    @android.webkit.JavascriptInterface public void ready() { pageReady = true; }
     /** L'interface a bien démarré : la mise à jour est confirmée. */
     @android.webkit.JavascriptInterface public void bootOk() { new java.io.File(getFilesDir(), "upd/boot.pending").delete(); }
     /** Revenir à la version intégrée à l'application. */
@@ -217,7 +257,14 @@ public class MainActivity extends Activity {
     @android.webkit.JavascriptInterface public boolean updActive() { return new java.io.File(getFilesDir(), "upd/app.html").exists(); }
     @android.webkit.JavascriptInterface public void setLearned(String csv) { learned.clear(); for (String x : csv.split(",")) try { learned.add(Integer.parseInt(x.trim())); } catch (Exception ignored) {} }
   }
+  private boolean diagKey(android.view.KeyEvent e) {
+    if (!diagOn) return false; int c = e.getKeyCode();
+    if (c == android.view.KeyEvent.KEYCODE_VOLUME_UP || c == android.view.KeyEvent.KEYCODE_VOLUME_DOWN) return false;
+    if (e.getAction() == android.view.KeyEvent.ACTION_UP) { if (c == android.view.KeyEvent.KEYCODE_BACK || c == android.view.KeyEvent.KEYCODE_ESCAPE) diagRetry(); else if (c == android.view.KeyEvent.KEYCODE_DPAD_CENTER || c == android.view.KeyEvent.KEYCODE_ENTER) diagShare(); else return false; }
+    return c == android.view.KeyEvent.KEYCODE_BACK || c == android.view.KeyEvent.KEYCODE_ESCAPE || c == android.view.KeyEvent.KEYCODE_DPAD_CENTER || c == android.view.KeyEvent.KEYCODE_ENTER;
+  }
   @Override public boolean dispatchKeyEvent(KeyEvent e) {
+    if (diagOn || web == null) return diagKey(e) || super.dispatchKeyEvent(e);
     int k = e.getKeyCode();
     if (k == KeyEvent.KEYCODE_POWER || k == KeyEvent.KEYCODE_HOME) return super.dispatchKeyEvent(e);
     if (inmo() && (k == KeyEvent.KEYCODE_VOLUME_UP || k == KeyEvent.KEYCODE_VOLUME_DOWN || k == KeyEvent.KEYCODE_VOLUME_MUTE) && !learned.contains(k)) return super.dispatchKeyEvent(e);
@@ -248,7 +295,7 @@ public class MainActivity extends Activity {
     if (a.equals("back")) { web.evaluateJavascript("window.basirahBack?window.basirahBack():false", v -> { if (!"true".equals(v)) finish(); }); return true; }
     js("window.basirahKey&&window.basirahKey('" + a + "')"); return true;
   }
-  private void js(String s) { web.evaluateJavascript(s, null); }
+  private void js(String s) { if (web != null) web.evaluateJavascript(s, null); }
   @Override protected void onStop() { if (qn != null) qn.clearBusy(); super.onStop(); }
   @Override protected void onDestroy() { try { if (link != null) link.linkStop(); } catch (Exception ignored) {} try { if (qn != null) qn.clearBusy(); if (asr != null) asr.asrStop(); if (llm != null) llm.close(); if (web != null) web.destroy(); } catch (Exception ignored) {} super.onDestroy(); }
 }
