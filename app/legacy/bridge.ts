@@ -13,7 +13,8 @@ import { QURAN_CTC_WORKER_SRC } from '../../src/engine/quran-ctc-worker-src.ts';
 import { rasmLetters } from '../../src/quran/letters.ts';
 import { startOnboarding, onboardingSeen } from './onboarding.ts';
 import { createKhutbah, KHUTBAH_CSS, llmState } from './khutbah.ts';
-import { initGlasses, homeHtml, openMenu, menuKey, menuOpen, close as closeMenu, hudSize, INMO, keyRaw, installGestures, learning } from './glasses.ts';
+import { initGlasses, homeHtml, openMenu, menuKey, menuOpen, close as closeMenu, hudSize, INMO, keyRaw, installGestures, learning, applyRemote, reportShown, closeReport, reportText } from './glasses.ts';
+import { hasLink, linkState, linkUp, onLinkState, onMsg, send as linkSend, startLink, stopLink, devices, stateText, type Msg } from './link.ts';
 const VERSION = '1.0 bêta';
 
 // Globales de l'interface (scripts classiques de la page)
@@ -248,6 +249,7 @@ function crashNote() {
 setTimeout(crashNote, 4500);
 function key(k: string) {
   if ($('crashNote')) { $('crashNote')!.remove(); return; }
+  if (reportShown()) { closeReport(); return; }
   const b = document.body, hud = b.classList.contains('sg');
   if ($('splash')) { (window as unknown as { __splashClose?: () => void }).__splashClose?.(); return; }
   if (menuOpen()) { menuKey(k); return; }
@@ -277,7 +279,7 @@ if (INMO) installGestures((c, n, d) => { if (rawKey(c, n, d) === 'exit') { /* ri
   if (GLASSES) {
     if (menuOpen()) { closeMenu(); return true; }
     if (b.classList.contains('sg')) { openMenu(VERSION); return true; } // réglages des lunettes
-    (window as unknown as { __hud?: (on: number) => void }).__hud?.(1); return true; // menu complet → retour aux lunettes
+    document.documentElement.classList.remove('gladv'); (window as unknown as { __hud?: (on: number) => void }).__hud?.(1); return true; // menu complet → retour aux lunettes
   }
   return false;
 };
@@ -578,8 +580,66 @@ body.sg #mlv{bottom:1.6vh}`;
     for (const id of ['hudOrder', 'hudNb']) { const sel = document.getElementById(id) as HTMLSelectElement; sel.value = LSg(id, id === 'hudOrder' ? 'tr' : '1'); sel.onchange = () => { LSs(id, sel.value); if (last >= 0) render(last); }; }
   }
   if (dr && !document.getElementById('khOpt')) installKhOpt(dr);
+  if (dr && !GLASSES && hasLink() && !document.getElementById('lkOpt')) installLinkOpt(dr);
 }
 installHud();
+
+// ═══ Liaison lunettes ⇄ téléphone ═══
+// Lunettes : attendent le téléphone, lui envoient le verset affiché, reçoivent réglages, commandes et traductions de khutbah.
+if (GLASSES && hasLink()) {
+  let lastSt = '';
+  const sendStatus = (force: boolean) => {
+    if (!linkUp()) return;
+    const w = last >= 0 ? W[last] : null, v = w ? V[w.k] : null;
+    const o: Msg = { t: 'st', mode: document.body.dataset.mode || 'salah', listening: !!$('wb')?.classList.contains('rec'), ref: v ? v.n + ':' + v.a : '', name: v ? v.name : '', tr: w ? trOf(w.k).slice(0, 400) : '' };
+    const j = JSON.stringify(o); if (force || j !== lastSt) { lastSt = j; linkSend(o); }
+  };
+  onLinkState(st => { if (st.state === 'connected') { linkSend({ t: 'hello', role: 'glasses' }); sendStatus(true); } });
+  onMsg('set', m => applyRemote(m));
+  onMsg('cmd', m => key(String(m.a)));
+  onMsg('report', () => linkSend({ t: 'report', text: reportText() }));
+  setInterval(() => sendStatus(false), 700);
+  setTimeout(() => startLink(''), 1500);
+}
+// Téléphone : choisit ses lunettes, leur envoie ses réglages, les pilote, et traduit pour elles (voir khutbah.ts).
+let glassesSt: Msg | null = null, glassesReport = '';
+function installLinkOpt(dr: HTMLElement) {
+  const box = document.createElement('div'); box.id = 'lkOpt'; const kb = document.getElementById('khOpt');
+  if (kb && kb.parentNode) kb.parentNode.insertBefore(box, kb.nextSibling); else dr.appendChild(box);
+  let picking = false;
+  const settings = (): Msg => ({ t: 'set', lang: lang(), order: LSg('hudOrder', 'tr'), nb: LSg('hudNb', '1') });
+  const esc2 = (x: string) => x.replace(/[<>&"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]!));
+  const draw = () => {
+    const st = linkState(), up = st?.state === 'connected', addr = LSg('linkAddr', '');
+    let body = `<p class="sm">${esc2(stateText(st))}${!up && addr ? ' · lunettes choisies : ' + esc2(LSg('linkName', addr)) : ''}</p>`;
+    if (up) {
+      const g = glassesSt;
+      body += g ? `<p class="sm">Lunettes : ${esc2(MODE_NAME[String(g.mode)] ?? String(g.mode))} · ${g.listening ? 'à l’écoute' : 'en pause'}${g.ref ? ' · <b>' + esc2(String(g.name)) + ' ' + esc2(String(g.ref)) + '</b>' : ''}</p>${g.tr ? `<p class="sm" style="opacity:.8">${esc2(String(g.tr))}</p>` : ''}` : '';
+      body += `<button class="pk" data-a="listen">Écouter / arrêter</button> <button class="pk" data-a="down">Mode suivant</button> <button class="pk" id="lkSet">Envoyer mes réglages</button> <button class="pk" id="lkRep">Rapport des lunettes</button> <button class="pk" id="lkOff">Déconnecter</button>`;
+      if (glassesReport) body += `<pre class="sm" style="white-space:pre-wrap;font-size:11px;max-height:220px;overflow:auto">${esc2(glassesReport)}</pre>`;
+    } else if (picking) {
+      const ds = devices();
+      body += ds.length ? '<p class="sm">Choisissez vos lunettes (appairez-les d’abord dans les réglages Bluetooth du téléphone) :</p>' + ds.map(d => `<button class="pk" data-addr="${esc2(d.addr)}" data-name="${esc2(d.name)}">${esc2(d.name)}</button>`).join(' ')
+        : '<p class="sm">Aucun appareil appairé. Appairez d’abord les lunettes dans les réglages Bluetooth du téléphone.</p>';
+    } else {
+      body += `<p class="sm">Les lunettes écoutent avec leur propre micro. Connecté, le téléphone traduit les khutbahs pour elles (avec son traducteur hors ligne), leur envoie vos réglages et sert de télécommande.</p><button class="pk" id="lkPick">Choisir mes lunettes</button>${addr ? ' <button class="pk" id="lkGo">Reconnecter</button>' : ''}`;
+    }
+    box.innerHTML = '<h4>Lunettes Basirah</h4>' + body;
+    box.querySelectorAll<HTMLElement>('[data-a]').forEach(b => b.addEventListener('click', () => linkSend({ t: 'cmd', a: b.dataset.a! })));
+    box.querySelectorAll<HTMLElement>('[data-addr]').forEach(b => b.addEventListener('click', () => { LSs('linkAddr', b.dataset.addr!); LSs('linkName', b.dataset.name!); picking = false; startLink(b.dataset.addr!); draw(); }));
+    box.querySelector('#lkPick')?.addEventListener('click', () => { picking = true; draw(); });
+    box.querySelector('#lkGo')?.addEventListener('click', () => { startLink(LSg('linkAddr', '')); draw(); });
+    box.querySelector('#lkSet')?.addEventListener('click', () => linkSend(settings()));
+    box.querySelector('#lkRep')?.addEventListener('click', () => linkSend({ t: 'report' }));
+    box.querySelector('#lkOff')?.addEventListener('click', () => { stopLink(); draw(); });
+  };
+  onLinkState(st => { if (st.state === 'connected') linkSend(settings()); draw(); });
+  onMsg('st', m => { glassesSt = m; draw(); });
+  onMsg('report', m => { glassesReport = String(m.text ?? ''); draw(); });
+  ($('lang') as HTMLSelectElement | null)?.addEventListener('change', () => { if (linkUp()) linkSend(settings()); });
+  draw();
+  const addr = LSg('linkAddr', ''); if (addr) startLink(addr); // reconnexion automatique aux lunettes choisies
+}
 { const c = document.createElement('style'); c.textContent = KHUTBAH_CSS; document.head.appendChild(c); }
 /** Réglages : traducteur hors ligne pour le mode Khutbah (application Android uniquement). */
 function installKhOpt(dr: HTMLElement) {

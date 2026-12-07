@@ -23,7 +23,7 @@ import java.util.Map;
 
 /** Basirah pour lunettes : la page (assets/www) est servie en https local, micro autorisé, anneau → commandes de la page. */
 public class MainActivity extends Activity {
-  private WebView web; private PermissionRequest pending; private Llm llm; private KhutbahAsr asr; private QuranNative qn;
+  private WebView web; private PermissionRequest pending; private Llm llm; private KhutbahAsr asr; private QuranNative qn; private BtLink link;
   private static final String HOST = "appassets.androidplatform.net";
 
   static byte[] readFile(java.io.File f) throws java.io.IOException {
@@ -32,6 +32,12 @@ public class MainActivity extends Activity {
   /** Message à montrer au prochain affichage (arrêt de l'application, moteur désactivé…). */
   static void note(android.content.Context c, String t) {
     try (java.io.FileOutputStream o = new java.io.FileOutputStream(new java.io.File(c.getFilesDir(), "last-crash.txt"), true)) { o.write((t + "\n").getBytes("UTF-8")); } catch (Exception ignored) {}
+    try { // historique gardé (les plus récents), consultable dans Réglages → Rapport d'incidents
+      java.io.File h = new java.io.File(c.getFilesDir(), "crash-history.txt"); String old = h.exists() ? new String(readFile(h), "UTF-8") : "";
+      String all = new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss", java.util.Locale.ROOT).format(new java.util.Date()) + "  " + t + "\n\n" + old;
+      if (all.length() > 12000) all = all.substring(0, 12000);
+      try (java.io.FileOutputStream o = new java.io.FileOutputStream(h)) { o.write(all.getBytes("UTF-8")); }
+    } catch (Exception ignored) {}
   }
   @Override protected void onCreate(Bundle b) {
     super.onCreate(b);
@@ -73,6 +79,7 @@ public class MainActivity extends Activity {
     asr = new KhutbahAsr(this, web); web.addJavascriptInterface(asr, "BasirahAsr");
     qn = new QuranNative(this, web); web.addJavascriptInterface(qn, "BasirahQuran");
     web.addJavascriptInterface(new Keys(), "BasirahKeys");
+    link = new BtLink(this, web, !getPackageName().endsWith(".phone")); web.addJavascriptInterface(link, "BasirahLink");
     web.loadUrl(getString(R.string.start_url));
   }
   private static String mime(String p) {
@@ -99,6 +106,22 @@ public class MainActivity extends Activity {
       java.io.File f = new java.io.File(getFilesDir(), "last-crash.txt"); if (!f.exists()) return "";
       try { String t = new String(MainActivity.readFile(f), "UTF-8"); f.delete(); return t; } catch (Throwable e) { f.delete(); return ""; }
     }
+    /** Appareil, pour le rapport d'incident : modèle, Android, processeur, mémoire, version de l'affichage (WebView). */
+    @android.webkit.JavascriptInterface public String deviceInfo() {
+      org.json.JSONObject o = new org.json.JSONObject();
+      try {
+        o.put("model", Build.MANUFACTURER + " " + Build.MODEL); o.put("android", Build.VERSION.RELEASE + " (API " + Build.VERSION.SDK_INT + ")");
+        o.put("abis", android.text.TextUtils.join(", ", Build.SUPPORTED_ABIS)); o.put("app64", android.os.Process.is64Bit());
+        android.app.ActivityManager am = (android.app.ActivityManager) getSystemService(ACTIVITY_SERVICE); android.app.ActivityManager.MemoryInfo mi = new android.app.ActivityManager.MemoryInfo(); am.getMemoryInfo(mi);
+        o.put("ramMB", mi.totalMem / 1048576); o.put("freeMB", mi.availMem / 1048576);
+        android.content.pm.PackageInfo wv = Build.VERSION.SDK_INT >= 26 ? WebView.getCurrentWebViewPackage() : null; o.put("webview", wv == null ? "?" : wv.packageName + " " + wv.versionName);
+        android.content.pm.PackageInfo me = getPackageManager().getPackageInfo(getPackageName(), 0); o.put("app", getPackageName() + " " + me.versionName + " (" + me.versionCode + ")");
+      } catch (Throwable ignored) {}
+      return o.toString();
+    }
+    /** Historique des incidents (conservé, les 8 derniers). */
+    @android.webkit.JavascriptInterface public String crashHistory() { try { java.io.File f = new java.io.File(getFilesDir(), "crash-history.txt"); return f.exists() ? new String(readFile(f), "UTF-8") : ""; } catch (Throwable t) { return ""; } }
+    @android.webkit.JavascriptInterface public void clearCrashHistory() { new java.io.File(getFilesDir(), "crash-history.txt").delete(); }
     @android.webkit.JavascriptInterface public void setLearned(String csv) { learned.clear(); for (String x : csv.split(",")) try { learned.add(Integer.parseInt(x.trim())); } catch (Exception ignored) {} }
   }
   @Override public boolean dispatchKeyEvent(KeyEvent e) {
@@ -134,5 +157,5 @@ public class MainActivity extends Activity {
   }
   private void js(String s) { web.evaluateJavascript(s, null); }
   @Override protected void onStop() { if (qn != null) qn.clearBusy(); super.onStop(); }
-  @Override protected void onDestroy() { try { if (qn != null) qn.clearBusy(); if (asr != null) asr.asrStop(); if (llm != null) llm.close(); if (web != null) web.destroy(); } catch (Exception ignored) {} super.onDestroy(); }
+  @Override protected void onDestroy() { try { if (link != null) link.linkStop(); } catch (Exception ignored) {} try { if (qn != null) qn.clearBusy(); if (asr != null) asr.asrStop(); if (llm != null) llm.close(); if (web != null) web.destroy(); } catch (Exception ignored) {} super.onDestroy(); }
 }

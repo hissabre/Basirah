@@ -10,6 +10,7 @@ import { QuranSpotter } from '../../src/khutbah/quran-spot.ts';
 import { cleanSegment } from '../../src/khutbah/clean.ts';
 import { formulaSplit } from '../../src/khutbah/formulas.ts';
 import { judge, canTranslate, type Conf } from '../../src/khutbah/guard.ts';
+import { linkUp, linkState, remoteTranslate, onMsg, send as linkSend } from './link.ts';
 
 type Verse = { n: number; a: number; ar: string; name: string } & Record<string, unknown>;
 export interface KhCtx { V: () => Verse[]; lang: () => string; base: string; st: (s: string) => void }
@@ -43,6 +44,11 @@ export function tidy(t: string): string {
   t = t.replace(/^(the current sentence|current sentence|the sentence|this sentence|la phrase( actuelle)?|as translated faithfully|i will translate[^:]*|firstly[^:]*)[^:]*:\s*/i, '');
   return t.replace(/^["«“]\s*|\s*["»”]$/g, '').trim();
 }
+/** Téléphone : traduit les phrases que les lunettes connectées lui envoient. */
+onMsg('tr', async m => {
+  try { const r = await translate(String(m.ar), String(m.lang)); linkSend({ t: 'trd', id: m.id, text: r.text, via: 'téléphone · ' + r.via, unsure: r.unsure }); }
+  catch (e) { linkSend({ t: 'trd', id: m.id, err: String((e as Error)?.message || e) }); }
+});
 async function translate(ar: string, to: string, ctx: { ar: string; tr: string }[] = []): Promise<{ text: string; via: string; unsure?: string }> {
   const ls = llmState();
   if (ls?.state === 'ready' && N()?.llmChat) {
@@ -54,6 +60,8 @@ async function translate(ar: string, to: string, ctx: { ar: string; tr: string }
     if (r.text) { const text = tidy(r.text), g = judge(ar, text, r.conf); return { text, via: 'traducteur hors ligne', unsure: g.ok ? undefined : g.why }; }
     if (r.err) throw new Error(r.err);
   }
+  // lunettes sans traducteur : le téléphone connecté traduit (le contrôle de l'arabe a déjà été fait ici, le garde-fou de la traduction est fait là-bas)
+  if (linkUp() && linkState()?.role === 'glasses') return remoteTranslate(ar, to);
   const c = await chromeTranslator(to);
   if (c) return { text: await c.translate(ar), via: 'traducteur de Chrome, sur l’appareil' };
   if (!navigator.onLine) throw new Error('pas de traducteur hors ligne sur cet appareil');

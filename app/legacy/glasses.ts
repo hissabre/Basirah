@@ -1,4 +1,5 @@
 // ═══ Lunettes : écran d'accueil et réglages pilotés à l'anneau / pavé tactile (haut, bas, gauche, droite, OK, Retour) ═══
+import { linkState, stateText, startLink, hasLink } from './link.ts';
 const LSg = (k: string, d: string) => { try { return localStorage.getItem(k) ?? d; } catch { return d; } };
 const LSs = (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* */ } };
 const esc = (s: string) => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
@@ -50,7 +51,9 @@ function build(version: string) {
     { id: 'size', label: 'Taille du texte', values: () => SIZES, get: () => LSg('hudSize', '1'), set: v => { LSs('hudSize', v); applySize(); W.__hudRefresh?.(); } },
     { id: 'color', label: 'Couleur', values: () => [['green', 'Vert'], ['white', 'Blanc'], ['color', 'Cyan']], get: () => document.body.dataset.sgm || 'green', set: v => W.__sgm?.(v) },
     { id: 'eng', label: 'Reconnaissance', info: () => 'Sur les lunettes · aucun son envoyé' },
-    { id: 'adv', label: 'Réglages avancés', info: () => 'Ouvrir le menu complet', act: () => { close(); W.__hud?.(0); } },
+    ...(hasLink() ? [{ id: 'phone', label: 'Téléphone', info: () => stateText(linkState()), act: () => { startLink(''); paint(); } }] as Row[] : []),
+    { id: 'report', label: 'Rapport d’incidents', info: () => 'Afficher', act: showReport },
+    { id: 'adv', label: 'Réglages avancés', info: () => 'Ouvrir le menu complet', act: () => { close(); document.documentElement.classList.add('gladv'); W.__hud?.(0); } },
     ...(INMO ? [
       { id: 'keys', label: 'Boutons (anneau, pavé)', info: () => Object.keys(kmap()).length ? 'Personnalisés · attribuer' : 'Par défaut · attribuer', act: startLearn },
       { id: 'keysReset', label: 'Boutons par défaut', info: () => 'Rétablir', act: () => { LSs('inmoKeys', '{}'); pushLearned(); paint(); } },
@@ -126,6 +129,7 @@ function endLearn() {
 /** Chaque appui (code Android ou geste « g-… ») passe ici ; retourne 'ok', 'pass' (non géré) ou 'exit' (quitter l'application). */
 export function keyRaw(code: string | number, name: string, def: string, run: (a: string) => void, back: () => boolean): string {
   const c = String(code); klog.push(name.replace('KEYCODE_', '')); if (klog.length > 12) klog.shift();
+  if (reportOpen) { closeReport(); return 'ok'; }
   if (learn) {
     if (learn.step >= ACTIONS.length) { endLearn(); return 'ok'; }
     learn.map[c] = ACTIONS[learn.step][0]; LSs('inmoKeyNames', JSON.stringify({ ...knames(), [c]: name })); learn.step++; paintLearn(name + ' → ' + ACTIONS[learn.step - 1][1]);
@@ -157,6 +161,41 @@ export function installGestures(send: (code: string, name: string, def: string) 
     }
   }, { passive: false, capture: true });
 }
+/** Réglages envoyés par le téléphone connecté. */
+export function applyRemote(m: Record<string, unknown>) {
+  if (typeof m.lang === 'string') setLang(m.lang);
+  if (m.order === 'tr' || m.order === 'ar') LSs('hudOrder', m.order);
+  if (m.nb === '1' || m.nb === '0') LSs('hudNb', m.nb);
+  if (typeof m.size === 'string' && SIZES.some(x => x[0] === m.size)) { LSs('hudSize', m.size); applySize(); }
+  if (typeof m.color === 'string') W.__sgm?.(m.color);
+  if (typeof m.mode === 'string' && MODE_NAME[m.mode]) setMode(m.mode);
+  W.__hudRefresh?.(); if (open) paint();
+}
+/** Rapport d'incidents : appareil + derniers arrêts, à photographier. */
+type KH = { deviceInfo?: () => string; crashHistory?: () => string; clearCrashHistory?: () => void };
+export function reportText(): string {
+  const K = (window as unknown as { BasirahKeys?: KH }).BasirahKeys;
+  let dev: Record<string, unknown> = {}; try { dev = JSON.parse(K?.deviceInfo?.() ?? '{}'); } catch { /* */ }
+  const nat = (window as unknown as { BasirahQuran?: { qAvailable(): boolean } }).BasirahQuran;
+  const lines = [
+    `Appareil : ${dev.model ?? navigator.userAgent.slice(0, 80)}`,
+    `Android : ${dev.android ?? '?'} · processeur : ${dev.abis ?? '?'} · application ${dev.app64 === true ? '64' : dev.app64 === false ? '32' : '?'} bits`,
+    `Mémoire : ${dev.ramMB ?? '?'} Mo (libre ${dev.freeMB ?? '?'} Mo) · affichage : ${dev.webview ?? '?'}`,
+    `Application : ${dev.app ?? '?'} · moteur Coran rapide : ${nat ? (nat.qAvailable() ? 'actif' : 'désactivé') : 'absent'}`,
+  ];
+  const h = K?.crashHistory?.() ?? '';
+  return lines.join('\n') + '\n\n' + (h.trim() ? 'Incidents (le plus récent en premier) :\n' + h.trim() : 'Aucun incident enregistré.');
+}
+let reportOpen = false;
+export const reportShown = () => reportOpen;
+export function showReport() {
+  close(); reportOpen = true;
+  let el = document.getElementById('grep'); if (!el) { el = document.createElement('div'); el.id = 'grep'; document.body.appendChild(el); }
+  el.hidden = false;
+  el.innerHTML = `<div class="gs-hd"><span class="gs-t">Rapport d’incidents</span><span class="gs-k">Photographiez cet écran · un bouton pour fermer</span></div><pre></pre>`;
+  (el.querySelector('pre') as HTMLElement).textContent = reportText();
+}
+export function closeReport() { reportOpen = false; const el = document.getElementById('grep'); if (el) el.hidden = true; }
 export function initGlasses() {
   applySize(); if (INMO) pushLearned();
   const css = document.createElement('style'); css.textContent = GLASSES_CSS; document.head.appendChild(css);
@@ -165,6 +204,8 @@ export function initGlasses() {
 const GLASSES_CSS = `
 #gkeys{position:fixed;inset:0;z-index:950;background:#000;color:var(--sgc,#7dffa8);display:flex;flex-direction:column;padding:6vh 8vw 5vh;gap:2.4vh;font-family:system-ui,sans-serif}
 #gkeys[hidden]{display:none}
+#grep{position:fixed;inset:0;z-index:960;background:#000;color:var(--sgc,#7dffa8);display:flex;flex-direction:column;padding:5vh 6vw;gap:2vh;font-family:system-ui,sans-serif}#grep[hidden]{display:none}
+#grep pre{margin:0;white-space:pre-wrap;word-break:break-word;font:min(2.5vh,1.6vw)/1.35 ui-monospace,monospace;overflow:hidden;flex:1}
 .gk-ask{font-size:min(3.8vh,2.4vw);display:flex;flex-direction:column;gap:1vh}.gk-ask b{font-size:min(6vh,3.8vw)}
 .gk-log{font-size:min(2.6vh,1.6vw);opacity:.85}
 body.sg #hud .idle.gh{font-size:inherit!important;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3.2vh;min-height:84vh;color:var(--sgc,#7dffa8);letter-spacing:0}
