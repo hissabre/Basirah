@@ -32,5 +32,11 @@ import { mkdirSync } from 'node:fs'; mkdirSync('public/installer', { recursive: 
   // CSS « inset » (Chrome 87+) développé en top/right/bottom/left pour les anciens affichages
   const insetX = o => o.replace(/(^|[^\w-])inset:\s*([^;}"'!\n]+?)\s*(?=[;}"'!\n])/g, (m, pre, v) => { const a = v.trim().split(/\s+/), t = a[0], r = a[1] ?? t, b = a[2] ?? t, l = a[3] ?? r; return `${pre}top:${t};right:${r};bottom:${b};left:${l}`; });
   out = insetX(out);
+  // sélecteurs « :has() » (Chrome 105+) : une règle qui en contient est ignorée en entier par les anciens moteurs → séparée
+  out = out.split('body.sg,html:has(body.sg){background:transparent!important}').join('body.sg{background:transparent!important}html:has(body.sg){background:transparent!important}')
+    .split('html:has(body.sg),body.sg{background:#000!important}').join('body.sg{background:#000!important}html:has(body.sg){background:#000!important}');
+  // fonctions récentes absentes des anciens affichages (Chrome < 73) : versions de remplacement, chargées en premier
+  const poly = '<script>(function(){var A=Array.prototype;if(!A.flat)A.flat=function(d){d=d===undefined?1:d;return A.reduce.call(this,function(a,x){return a.concat(Array.isArray(x)&&d>0?x.flat(d-1):[x])},[])};if(!A.flatMap)A.flatMap=function(f,t){return A.map.call(this,f,t).flat()};if(!Object.fromEntries)Object.fromEntries=function(it){var o={};Array.from(it).forEach(function(e){o[e[0]]=e[1]});return o};if(typeof globalThis==="undefined")window.globalThis=window;if(!window.queueMicrotask)window.queueMicrotask=function(f){Promise.resolve().then(f)};if(!String.prototype.padStart)String.prototype.padStart=function(n,c){var s=String(this);c=c===undefined?" ":String(c);while(s.length<n)s=c+s;return s.slice(-n)};if(!A.at)A.at=function(i){i=Math.trunc(i)||0;if(i<0)i+=this.length;return this[i]};if(!String.prototype.replaceAll)String.prototype.replaceAll=function(a,b){return typeof a==="string"?this.split(a).join(b):this.replace(a,b)}})();</script>';
+  out = out.replace('<meta charset="utf-8">', m => m + poly);
   writeFileSync('public/app.html', out); console.log('public/app.html', (out.length / 1e6).toFixed(2), 'Mo');
 }

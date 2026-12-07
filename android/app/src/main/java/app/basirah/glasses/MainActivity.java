@@ -134,6 +134,22 @@ public class MainActivity extends Activity {
     web.loadUrl(getString(R.string.start_url));
     pageReady = false; final WebView started = web;
     new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> { if (!pageReady && web == started && !isFinishing()) diagScreen("L'interface n'a pas démarré après 40 secondes."); }, 40000);
+    // Sonde automatique : 15 s après le démarrage, l'écran montre-t-il vraiment quelque chose ? Sinon, écran de secours.
+    new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(this::probeScreen, 15000);
+  }
+  static final String PROBE = "(function(){try{var o={},W=innerWidth,H=innerHeight;o.ua=navigator.userAgent;o.vue=W+'x'+H+' x'+devicePixelRatio;o.html=document.documentElement.className;o.body=document.body?document.body.className:'(pas de body)';var S=window.CSS&&CSS.supports;o.css={min:!!(S&&CSS.supports('width','min(1px,2px)')),clamp:!!(S&&CSS.supports('width','clamp(1px,2px,3px)')),dvh:!!(S&&CSS.supports('height','1dvh')),inset:!!(S&&CSS.supports('inset','0')),gap:!!(S&&CSS.supports('gap','1px')),aspect:!!(S&&CSS.supports('aspect-ratio','1'))};o.fn={key:typeof window.basirahKey,back:typeof window.basirahBack};var n=0,list=[],all=document.body?document.body.getElementsByTagName('*'):[];for(var i=0;i<all.length&&list.length<25;i++){var e=all[i],t='';for(var c=e.firstChild;c;c=c.nextSibling)if(c.nodeType===3)t+=c.nodeValue;t=t.replace(/\\s+/g,' ').trim();if(!t)continue;var r=e.getBoundingClientRect(),cs=getComputedStyle(e);var vis=r.width>0&&r.height>0&&r.right>0&&r.bottom>0&&r.left<W&&r.top<H&&cs.visibility!=='hidden'&&cs.display!=='none'&&parseFloat(cs.opacity)>0.05;if(!vis)continue;var hidden=false;for(var p=e;p&&p!==document.body;p=p.parentElement){var ps=getComputedStyle(p);if(ps.display==='none'||ps.visibility==='hidden'||parseFloat(ps.opacity)<0.05){hidden=true;break}}if(hidden)continue;n+=t.length;list.push((e.id?'#'+e.id:e.tagName.toLowerCase()+(e.className&&e.className.baseVal===undefined?'.'+String(e.className).split(' ')[0]:''))+' ['+Math.round(r.left)+','+Math.round(r.top)+' '+Math.round(r.width)+'x'+Math.round(r.height)+' '+cs.color+' '+cs.fontSize+'] '+t.slice(0,50))}o.texteVisible=n;o.elements=list;return JSON.stringify(o)}catch(x){return 'ERREUR SONDE '+x}})()";
+  volatile String probeText = ""; private final java.util.ArrayDeque<String> inputLog = new java.util.ArrayDeque<>();
+  void logInput(String t) { synchronized (inputLog) { inputLog.add(new java.text.SimpleDateFormat("HH:mm:ss", java.util.Locale.ROOT).format(new java.util.Date()) + " " + t); if (inputLog.size() > 25) inputLog.removeFirst(); } }
+  void probeScreen() {
+    if (web == null || diagOn || isFinishing()) return; final WebView w = web; final boolean[] answered = { false };
+    w.evaluateJavascript(PROBE, v -> {
+      answered[0] = true; String t = v == null ? "" : v;
+      try { if (t.startsWith("\"")) t = new org.json.JSONTokener(t).nextValue().toString(); } catch (Throwable ignored) {}
+      probeText = t; int vis = -1; try { vis = new org.json.JSONObject(t).optInt("texteVisible", -1); } catch (Throwable ignored) {}
+      if (vis >= 0 && vis < 4) diagScreen("L'écran de l'interface reste vide (aucun texte visible après 15 s : détection automatique).");
+      else if (vis < 0) diagScreen("L'interface ne répond pas correctement (sonde : " + (t.length() > 120 ? t.substring(0, 120) : t) + ").");
+    });
+    new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> { if (!answered[0] && web == w) diagScreen("L'interface est figée (pas de réponse en 5 s)."); }, 5000);
   }
   // ── Écran de secours, sans la page : montre pourquoi l'application ne démarre pas et permet d'envoyer le rapport ──
   volatile boolean pageReady = false; private final StringBuilder consoleErrs = new StringBuilder(); private String diagText = ""; private boolean diagOn = false;
@@ -141,7 +157,9 @@ public class MainActivity extends Activity {
   String diagReport(String why) {
     StringBuilder r = new StringBuilder("Basirah · rapport de démarrage\n").append(why).append("\n\n");
     try { r.append(new Keys().deviceSpecs()).append("\n"); } catch (Throwable ignored) {}
-    synchronized (consoleErrs) { if (consoleErrs.length() > 0) r.append("\nErreurs de la page :\n").append(consoleErrs); }
+    synchronized (consoleErrs) { r.append("\nErreurs de la page :\n").append(consoleErrs.length() > 0 ? consoleErrs : "aucune\n"); }
+    if (!probeText.isEmpty()) r.append("\nÉtat de l'écran (sonde) :\n").append(probeText.length() > 3000 ? probeText.substring(0, 3000) : probeText).append("\n");
+    synchronized (inputLog) { r.append("\nBoutons et touchers reçus :\n").append(inputLog.isEmpty() ? "aucun\n" : android.text.TextUtils.join("\n", inputLog) + "\n"); }
     try { java.io.File h = new java.io.File(getFilesDir(), "crash-history.txt"); if (h.exists()) { String t = new String(readFile(h), "UTF-8"); r.append("\nIncidents :\n").append(t.length() > 2500 ? t.substring(0, 2500) : t); } } catch (Throwable ignored) {}
     return r.toString();
   }
@@ -323,7 +341,21 @@ public class MainActivity extends Activity {
     if (e.getAction() == android.view.KeyEvent.ACTION_UP) { if (c == android.view.KeyEvent.KEYCODE_BACK || c == android.view.KeyEvent.KEYCODE_ESCAPE) diagRetry(); else if (c == android.view.KeyEvent.KEYCODE_DPAD_CENTER || c == android.view.KeyEvent.KEYCODE_ENTER) diagShare(); else return false; }
     return c == android.view.KeyEvent.KEYCODE_BACK || c == android.view.KeyEvent.KEYCODE_ESCAPE || c == android.view.KeyEvent.KEYCODE_DPAD_CENTER || c == android.view.KeyEvent.KEYCODE_ENTER;
   }
+  private long[] taps = new long[6]; private int tapN = 0;
+  /** 6 appuis en moins de 3 s : ouvrir le rapport (geste volontaire, jamais fait en usage normal). */
+  private boolean tapBurst() { long now = android.os.SystemClock.uptimeMillis(); taps[tapN++ % 6] = now; return tapN >= 6 && now - taps[tapN % 6] < 3000; }
+  @Override public boolean dispatchTouchEvent(android.view.MotionEvent e) {
+    if (e.getActionMasked() == android.view.MotionEvent.ACTION_DOWN) { logInput("toucher " + Math.round(e.getX()) + "," + Math.round(e.getY()) + " source 0x" + Integer.toHexString(e.getSource())); if (!diagOn && tapBurst()) { tapN = 0; diagScreen("Rapport demandé (6 touchers rapides)."); return true; } }
+    return super.dispatchTouchEvent(e);
+  }
+  @Override public boolean dispatchGenericMotionEvent(android.view.MotionEvent e) { logInput("mouvement " + android.view.MotionEvent.actionToString(e.getAction()) + " source 0x" + Integer.toHexString(e.getSource())); return super.dispatchGenericMotionEvent(e); }
   @Override public boolean dispatchKeyEvent(KeyEvent e) {
+    if (e.getAction() == KeyEvent.ACTION_DOWN && e.getRepeatCount() == 0) logInput("touche " + KeyEvent.keyCodeToString(e.getKeyCode()) + " (" + e.getKeyCode() + ") source 0x" + Integer.toHexString(e.getSource()));
+    if (!diagOn && web != null && e.getAction() == KeyEvent.ACTION_DOWN) {
+      boolean okKey = e.getKeyCode() == KeyEvent.KEYCODE_DPAD_CENTER || e.getKeyCode() == KeyEvent.KEYCODE_ENTER;
+      if (okKey && e.getRepeatCount() == 0 && tapBurst()) { tapN = 0; diagScreen("Rapport demandé (6 appuis rapides sur OK)."); return true; }
+      if (okKey && e.getRepeatCount() == 15) { diagScreen("Rapport demandé (bouton maintenu)."); return true; }
+    }
     if (diagOn || web == null) return diagKey(e) || super.dispatchKeyEvent(e);
     int k = e.getKeyCode();
     if (k == KeyEvent.KEYCODE_POWER || k == KeyEvent.KEYCODE_HOME) return super.dispatchKeyEvent(e);
