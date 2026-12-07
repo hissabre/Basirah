@@ -344,11 +344,28 @@ public class MainActivity extends Activity {
   private long[] taps = new long[6]; private int tapN = 0;
   /** 6 appuis en moins de 3 s : ouvrir le rapport (geste volontaire, jamais fait en usage normal). */
   private boolean tapBurst() { long now = android.os.SystemClock.uptimeMillis(); taps[tapN++ % 6] = now; return tapN >= 6 && now - taps[tapN % 6] < 3000; }
+  /** Action envoyée à l'interface comme une touche (bague en mode souris, etc.). */
+  private void sendAction(String a) {
+    if (web == null) return;
+    if (a.equals("back")) { web.evaluateJavascript("window.basirahBack?window.basirahBack():false", v -> { if (!"true".equals(v)) finish(); }); return; }
+    js("window.basirahKey&&window.basirahKey('" + a + "')");
+  }
+  private long lastScroll = 0;
+  // Bague INMO Ring 2 en « mode souris » (maintenir Retour sur la bague change de mode) : le clic OK arrive comme un
+  // clic de souris, pas comme une touche. Clic = OK, clic droit = Retour, molette = haut/bas.
+  private boolean mouseAsKeys(android.view.MotionEvent e) {
+    if (diagOn || web == null || !e.isFromSource(android.view.InputDevice.SOURCE_MOUSE)) return false;
+    int act = e.getActionMasked();
+    if (act == android.view.MotionEvent.ACTION_DOWN) { boolean right = (e.getButtonState() & android.view.MotionEvent.BUTTON_SECONDARY) != 0; logInput("clic souris " + (right ? "droit" : "gauche")); if (!right && tapBurst()) { tapN = 0; diagScreen("Rapport demandé (6 clics rapides)."); return true; } sendAction(right ? "back" : "ok"); return true; }
+    if (act == android.view.MotionEvent.ACTION_SCROLL) { long now = android.os.SystemClock.uptimeMillis(); if (now - lastScroll > 250) { lastScroll = now; float v = e.getAxisValue(android.view.MotionEvent.AXIS_VSCROLL); if (v != 0) sendAction(v > 0 ? "up" : "down"); } return true; }
+    return act != android.view.MotionEvent.ACTION_HOVER_MOVE && act != android.view.MotionEvent.ACTION_HOVER_ENTER && act != android.view.MotionEvent.ACTION_HOVER_EXIT;
+  }
   @Override public boolean dispatchTouchEvent(android.view.MotionEvent e) {
+    if (mouseAsKeys(e)) return true;
     if (e.getActionMasked() == android.view.MotionEvent.ACTION_DOWN) { logInput("toucher " + Math.round(e.getX()) + "," + Math.round(e.getY()) + " source 0x" + Integer.toHexString(e.getSource())); if (!diagOn && tapBurst()) { tapN = 0; diagScreen("Rapport demandé (6 touchers rapides)."); return true; } }
     return super.dispatchTouchEvent(e);
   }
-  @Override public boolean dispatchGenericMotionEvent(android.view.MotionEvent e) { logInput("mouvement " + android.view.MotionEvent.actionToString(e.getAction()) + " source 0x" + Integer.toHexString(e.getSource())); return super.dispatchGenericMotionEvent(e); }
+  @Override public boolean dispatchGenericMotionEvent(android.view.MotionEvent e) { if (e.getActionMasked() != android.view.MotionEvent.ACTION_HOVER_MOVE && mouseAsKeys(e)) return true; if (e.getActionMasked() == android.view.MotionEvent.ACTION_HOVER_MOVE) return super.dispatchGenericMotionEvent(e); logInput("mouvement " + android.view.MotionEvent.actionToString(e.getAction()) + " source 0x" + Integer.toHexString(e.getSource())); return super.dispatchGenericMotionEvent(e); }
   @Override public boolean dispatchKeyEvent(KeyEvent e) {
     if (e.getAction() == KeyEvent.ACTION_DOWN && e.getRepeatCount() == 0) logInput("touche " + KeyEvent.keyCodeToString(e.getKeyCode()) + " (" + e.getKeyCode() + ") source 0x" + Integer.toHexString(e.getSource()));
     if (!diagOn && web != null && e.getAction() == KeyEvent.ACTION_DOWN) {
@@ -372,7 +389,10 @@ public class MainActivity extends Activity {
       case KeyEvent.KEYCODE_DPAD_CENTER: case KeyEvent.KEYCODE_ENTER: case KeyEvent.KEYCODE_NUMPAD_ENTER: case KeyEvent.KEYCODE_SPACE:
       case KeyEvent.KEYCODE_BUTTON_A: case KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE: case KeyEvent.KEYCODE_HEADSETHOOK: a = "ok"; break;
       case KeyEvent.KEYCODE_BACK: case KeyEvent.KEYCODE_ESCAPE: case KeyEvent.KEYCODE_BUTTON_B: a = "back"; break;
+      // INMO Air 2, pavé tactile de la branche droite (doc INMO) : appui long 1 doigt = 289, appui long 2 doigts = 290
+      case 289: a = "mode"; break;
     }
+    if (k == 290 && e.getAction() == KeyEvent.ACTION_DOWN && e.getRepeatCount() == 0) { diagScreen("Rapport demandé (appui long à deux doigts)."); return true; }
     if (inmo()) {
       if (k == KeyEvent.KEYCODE_VOLUME_UP || k == KeyEvent.KEYCODE_VOLUME_DOWN) a = null;
       boolean mine = a != null || learned.contains(k);
