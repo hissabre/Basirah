@@ -55,7 +55,7 @@ async function startKh() {
   micChunks = 0; micPeak = 0; quietSince = 0; everHeard = false; agcRef = 0.05; gain = 1;
   const wb = $('wb');
   try {
-    await waitQuran(); await kh.start(); if (!kh.native()) await cap.start(); on = true; wb.classList.add('rec'); wb.setAttribute('aria-label', 'Arrêter');
+    mark('Khutbah : démarrage'); await waitQuran(); await kh.start(); mark('Khutbah : moteur démarré'); if (!kh.native()) await cap.start(); on = true; wb.classList.add('rec'); wb.setAttribute('aria-label', 'Arrêter');
     try { await (navigator as unknown as { wakeLock?: { request(t: string): Promise<unknown> } }).wakeLock?.request('screen'); } catch { /* */ }
   } catch (e) { on = false; kh.stop(); wb.classList.remove('rec'); st('Micro refusé ou moteur Khutbah indisponible : ' + ((e as Error).message || e)); }
 }
@@ -81,6 +81,7 @@ function load(): Promise<void> {
     engine.on('state', (s, w) => { if (s === 'loading-model') st('Moteur Basirah : ' + w); if (s === 'error') st('Erreur moteur : ' + w); });
     session.onUpdate(v => {
       if (!on && !remoteOn) return;
+      if (firstPass) { firstPass = false; mark('Première reconnaissance faite'); }
       if ((document.body.dataset.mode || 'salah') === 'salah' && v.heard && checkPhrase(v.heard, v.position, v.status === 'tracking')) return;
       const p = v.position;
       // En Prière, arriver « de nulle part » sur 16:98–99 = l'istiʿādha (أعوذ بالله من الشيطان الرجيم), pas la sourate An-Naḥl
@@ -101,6 +102,7 @@ function load(): Promise<void> {
 }
 // Anti-scintillement : un retour en arrière de quelques mots doit se confirmer deux fois ; en Prière, 16:98 (texte de
 // l'istiʿādha) et 27:30 (basmala) ne s'affichent qu'après 1,5 s, le temps que la formule de prière soit reconnue.
+let firstPass = false;
 let backCand = -1, holdKey = '', holdAt = 0, lastVerseKey = '', fatihaEndAt = 0;
 function steady(e: number, s: number, a: number): boolean {
 
@@ -142,16 +144,17 @@ async function start() {
   micChunks = 0; micPeak = 0; quietSince = 0; everHeard = false; agcRef = 0.05; gain = 1;
   const wb = $('wb');
   try {
-    await load(); syncMode();
+    mark('Écouter : chargement du moteur (' + (hasNativeQuran() ? 'natif' : 'WebAssembly') + ')');
+    await load(); syncMode(); mark('Moteur chargé');
     // reprend à la position affichée si l'utilisateur en a choisi une (Lecture, Hifz, mushaf, reprise)
     if (last >= 0 && session) { const w = W[last], v = V[w.k]; session.reset(); session.goto(v.n, v.a, w.j); ourLast = last; } else session?.reset();
-    await cap.start(); on = true; wb.classList.add('rec'); wb.setAttribute('aria-label', 'Arrêter');
+    mark('Ouverture du micro'); await cap.start(); on = true; firstPass = true; mark('Micro ouvert, écoute en cours'); wb.classList.add('rec'); wb.setAttribute('aria-label', 'Arrêter');
     st('À l’écoute… récitez');
     if (procPhone()) linkSend({ t: 'proc-start', mode: document.body.dataset.mode || 'salah' }); // la reconnaissance passera au téléphone dès qu'il confirme
     try { await (navigator as unknown as { wakeLock?: { request(t: string): Promise<unknown> } }).wakeLock?.request('screen'); } catch { /* */ }
   } catch (e) { on = false; wb.classList.remove('rec'); st('Micro refusé ou moteur indisponible : ' + ((e as Error).message || e)); }
 }
-async function stop() { on = false; if (phoneProc) { linkSend({ t: 'proc-stop' }); phoneProc = false; } if (kh.active) kh.stop(); try { await cap.stop(); } catch { /* */ } const wb = $('wb'); wb.classList.remove('rec'); wb.setAttribute('aria-label', 'Écouter'); st(''); }
+async function stop() { on = false; try { KX()?.markClear?.(); } catch { /* */ } if (phoneProc) { linkSend({ t: 'proc-stop' }); phoneProc = false; } if (kh.active) kh.stop(); try { await cap.stop(); } catch { /* */ } const wb = $('wb'); wb.classList.remove('rec'); wb.setAttribute('aria-label', 'Écouter'); st(''); }
 
 function install() {
   const hudCss = document.createElement('style');
@@ -235,22 +238,42 @@ function moveFocus(d: number) {
   const f = focusables(); if (!f.length) return; const i = f.indexOf(document.activeElement as HTMLElement);
   const n = f[(i + d + f.length) % f.length]; n.focus(); n.scrollIntoView?.({ block: 'nearest' });
 }
-/** Message laissé par un arrêt de l'application (lu une fois au démarrage) : à photographier et envoyer. */
-function crashNote() {
-  let t = ''; try { t = (window as unknown as { BasirahKeys?: { lastCrash?: () => string } }).BasirahKeys?.lastCrash?.() ?? ''; } catch { /* */ }
-  if (!t.trim()) return;
-  const d = document.createElement('div'); d.id = 'crashNote';
-  d.innerHTML = `<b>Incident précédent</b><pre></pre><span>Photographiez ce message et envoyez-le. Appuyez sur un bouton pour continuer.</span>`;
-  (d.querySelector('pre') as HTMLElement).textContent = t.trim().slice(0, 1500);
-  const css = document.createElement('style'); css.textContent = '#crashNote{position:fixed;inset:4vh 4vw;z-index:2000;background:#000;color:#ffd27a;border:2px solid #ffd27a;border-radius:14px;padding:3vh 3vw;font:min(2.6vh,15px)/1.35 system-ui,sans-serif;display:flex;flex-direction:column;gap:1.4vh;overflow:hidden}#crashNote b{font-size:1.4em}#crashNote pre{white-space:pre-wrap;word-break:break-word;flex:1;overflow:hidden;margin:0;font:inherit;font-family:monospace;font-size:.85em;color:#fff}';
-  document.head.appendChild(css); document.body.appendChild(d);
-  const off = () => { d.remove(); removeEventListener('click', off, true); };
-  addEventListener('click', off, true);
+/** Message laissé par un arrêt de l'application (lu une fois au démarrage). La personne qui porte les lunettes peut
+ *  l'envoyer (WhatsApp, e-mail… par la feuille de partage), et il part tout seul vers le téléphone Basirah s'il est connecté. */
+type KX = { lastCrash?(): string; share?(t: string): boolean; mark?(s: string): void; markClear?(): void; hist?(t: string): void };
+const KX = () => (window as unknown as { BasirahKeys?: KX }).BasirahKeys;
+export const mark = (s: string) => { try { KX()?.mark?.(s); } catch { /* */ } };
+let crashPending = '';
+function fullReport(extra = ''): string { return `Basirah ${BUILD} · ${GLASSES ? (INMO ? 'lunettes INMO Air 2' : 'lunettes') : 'téléphone'}\n${extra ? extra.trim() + '\n\n' : ''}${reportText()}`; }
+/** Envoyer le rapport : feuille de partage d'Android, sinon partage du navigateur, sinon copie. Renvoie un message d'état. */
+export async function shareReport(text: string): Promise<string> {
+  try { if (KX()?.share?.(text)) return 'Choisissez l’application pour l’envoyer (WhatsApp, e-mail…)'; } catch { /* */ }
+  try { const n = navigator as unknown as { share?: (d: { title: string; text: string }) => Promise<void> }; if (n.share) { await n.share({ title: 'Basirah : rapport d’incident', text }); return 'Envoyé'; } } catch { /* */ }
+  try { await navigator.clipboard.writeText(text); return 'Copié : collez-le dans un message'; } catch { /* */ }
+  return linkUp() ? 'Envoyé au téléphone Basirah' : 'Aucune application pour l’envoyer ici : photographiez l’écran, ou connectez le téléphone Basirah';
 }
+function crashNote() {
+  let t = ''; try { t = KX()?.lastCrash?.() ?? ''; } catch { /* */ }
+  if (!t.trim()) return;
+  const rep = fullReport('Incident précédent :\n' + t);
+  if (GLASSES) { crashPending = rep; if (linkUp()) { linkSend({ t: 'report', text: rep, crash: true }); crashPending = ''; } }
+  const d = document.createElement('div'); d.id = 'crashNote';
+  d.innerHTML = `<b>L’application s’est arrêtée la dernière fois</b><pre></pre><div class="cn-b"><button id="cnSend">Envoyer le rapport</button><button id="cnClose">Fermer</button></div><span id="cnMsg">${GLASSES ? 'OK (toucher la branche) : envoyer · Retour : fermer. ' : ''}Vous pouvez aussi photographier cet écran.</span>`;
+  (d.querySelector('pre') as HTMLElement).textContent = t.trim().slice(0, 1500);
+  const css = document.createElement('style'); css.textContent = '#crashNote{position:fixed;inset:4vh 4vw;z-index:2000;background:#000;color:#ffd27a;border:2px solid #ffd27a;border-radius:14px;padding:3vh 3vw;font:min(2.6vh,15px)/1.35 system-ui,sans-serif;display:flex;flex-direction:column;gap:1.4vh;overflow:hidden}#crashNote b{font-size:1.4em}#crashNote pre{white-space:pre-wrap;word-break:break-word;flex:1;overflow:hidden;margin:0;font:inherit;font-family:monospace;font-size:.85em;color:#fff}#crashNote .cn-b{display:flex;gap:2vw}#crashNote button{font:inherit;font-weight:600;padding:1.2vh 3vw;border-radius:10px;border:2px solid #ffd27a;background:#ffd27a;color:#000}#crashNote #cnClose{background:#000;color:#ffd27a}';
+  document.head.appendChild(css); document.body.appendChild(d);
+  const send = async () => { if (linkUp()) linkSend({ t: 'report', text: rep, crash: true }); ($('cnMsg') as HTMLElement).textContent = await shareReport(rep); };
+  (window as unknown as { __cnSend?: () => void }).__cnSend = () => { void send(); };
+  $('cnSend')!.addEventListener('click', e => { e.stopPropagation(); void send(); });
+  $('cnClose')!.addEventListener('click', e => { e.stopPropagation(); d.remove(); });
+}
+// erreurs de l'interface : gardées dans l'historique du rapport
+addEventListener('error', e => { try { KX()?.hist?.('Erreur interface : ' + (e.message || '') + ' @' + (e.filename || '').split('/').pop() + ':' + (e.lineno || '')); } catch { /* */ } });
+addEventListener('unhandledrejection', e => { try { KX()?.hist?.('Erreur interface (promesse) : ' + String((e.reason as Error)?.message || e.reason).slice(0, 300)); } catch { /* */ } });
 setTimeout(crashNote, 4500);
 function key(k: string) {
-  if ($('crashNote')) { $('crashNote')!.remove(); return; }
-  if (reportShown()) { closeReport(); return; }
+  if ($('crashNote')) { if (k === 'ok') (window as unknown as { __cnSend?: () => void }).__cnSend?.(); else $('crashNote')!.remove(); return; }
+  if (reportShown()) { if (k === 'ok') void shareReport(fullReport()).then(m => { const el = document.querySelector('#grep .gs-k'); if (el) el.textContent = m; }); else closeReport(); return; }
   const b = document.body, hud = b.classList.contains('sg');
   if ($('splash')) { (window as unknown as { __splashClose?: () => void }).__splashClose?.(); return; }
   if (menuOpen()) { menuKey(k); return; }
@@ -596,7 +619,7 @@ if (GLASSES && hasLink()) {
     const j = JSON.stringify(o); if (force || j !== lastSt) { lastSt = j; linkSend(o); }
   };
   onLinkState(st => {
-    if (st.state === 'connected') { linkSend({ t: 'hello', role: 'glasses', build: BUILD, upd: !!KH()?.updActive?.() }); sendStatus(true); if (on && procPhone()) linkSend({ t: 'proc-start', mode: document.body.dataset.mode || 'salah' }); }
+    if (st.state === 'connected') { linkSend({ t: 'hello', role: 'glasses', build: BUILD, upd: !!KH()?.updActive?.() }); sendStatus(true); if (crashPending) { linkSend({ t: 'report', text: crashPending, crash: true }); crashPending = ''; } if (on && procPhone()) linkSend({ t: 'proc-start', mode: document.body.dataset.mode || 'salah' }); }
     else phoneProc = false; // liaison perdue : les lunettes reprennent la reconnaissance elles-mêmes, sans interruption
   });
   onMsg('set', m => applyRemote(m));
@@ -612,12 +635,12 @@ if (GLASSES && hasLink()) {
   onMsg('show', m => { if (!phoneProc) return; const e = Number(m.e); if (e >= 0 && e < W.length) { ourLast = e; render(e); } });
   onMsg('ph', m => { if (!phoneProc) return; const p = PH.find(x => x.id === m.id); if (p) showPhrase(p); });
   onMsg('cmd', m => key(String(m.a)));
-  onMsg('report', () => linkSend({ t: 'report', text: reportText() }));
+  onMsg('report', () => linkSend({ t: 'report', text: fullReport() }));
   setInterval(() => sendStatus(false), 700);
   setTimeout(() => startLink(''), 1500);
 }
 // Téléphone : choisit ses lunettes, leur envoie ses réglages, les pilote, et traduit pour elles (voir khutbah.ts).
-let glassesSt: Msg | null = null, glassesReport = '', glassesBuild = '', updProg = '';
+let glassesSt: Msg | null = null, glassesReport = '', glassesCrash = false, glassesBuild = '', updProg = '';
 const BUILD = (window as unknown as { BASIRAH_BUILD?: string }).BASIRAH_BUILD ?? '0';
 const buildNum = (b: string) => parseInt(String(b).split('-')[0], 10) || 0;
 type KHost = { updBegin?(b: string): string; updChunk?(d: string): string; updEnd?(sha: string, size: number): string; updActive?(): boolean; bootOk?(): void; updRevert?(): void };
@@ -693,7 +716,7 @@ function installLinkOpt(dr: HTMLElement) {
       const newer = glassesBuild && buildNum(BUILD) > buildNum(glassesBuild);
       body += `<p class="sm">Version des lunettes : ${esc2(glassesBuild || '?')} · téléphone : ${esc2(BUILD)}${updProg ? ' · ' + esc2(updProg) : ''}</p>${newer ? '<button class="pk" id="lkUpd">Mettre à jour les lunettes (sans internet)</button> ' : ''}`;
       body += `<button class="pk" data-a="listen">Écouter / arrêter</button> <button class="pk" data-a="down">Mode suivant</button> <button class="pk" id="lkSet">Envoyer mes réglages</button> <button class="pk" id="lkRep">Rapport des lunettes</button> <button class="pk" id="lkOff">Déconnecter</button>`;
-      if (glassesReport) body += `<pre class="sm" style="white-space:pre-wrap;font-size:11px;max-height:220px;overflow:auto">${esc2(glassesReport)}</pre>`;
+      if (glassesReport) body += `${glassesCrash ? '<p style="color:#c0392b;font-weight:600">⚠ Les lunettes se sont arrêtées : voici leur rapport.</p>' : ''}<pre class="sm" style="white-space:pre-wrap;font-size:11px;max-height:220px;overflow:auto">${esc2(glassesReport)}</pre><button class="pk" id="lkShare">Envoyer ce rapport (WhatsApp, e-mail…)</button> <span class="sm" id="lkShMsg"></span>`;
     } else if (picking) {
       const ds = devices();
       body += ds.length ? '<p class="sm">Choisissez vos lunettes (appairez-les d’abord dans les réglages Bluetooth du téléphone) :</p>' + ds.map(d => `<button class="pk" data-addr="${esc2(d.addr)}" data-name="${esc2(d.name)}">${esc2(d.name)}</button>`).join(' ')
@@ -709,13 +732,14 @@ function installLinkOpt(dr: HTMLElement) {
     box.querySelector('#lkSet')?.addEventListener('click', () => linkSend(settings()));
     box.querySelector('#lkRep')?.addEventListener('click', () => linkSend({ t: 'report' }));
     box.querySelector('#lkOff')?.addEventListener('click', () => { stopLink(); draw(); });
+    box.querySelector('#lkShare')?.addEventListener('click', async () => { const m = await shareReport(glassesReport); const el = box.querySelector('#lkShMsg'); if (el) el.textContent = m; });
     box.querySelector('#lkUpd')?.addEventListener('click', () => { void sendUpdate(); draw(); });
   };
   box.addEventListener('redraw', () => draw());
   onMsg('hello', () => setTimeout(draw, 50));
   onLinkState(st => { if (st.state === 'connected') linkSend(settings()); draw(); });
   onMsg('st', m => { glassesSt = m; draw(); });
-  onMsg('report', m => { glassesReport = String(m.text ?? ''); draw(); });
+  onMsg('report', m => { glassesReport = String(m.text ?? ''); glassesCrash = !!m.crash; draw(); if (m.crash) box.scrollIntoView?.({ block: 'center' }); });
   ($('lang') as HTMLSelectElement | null)?.addEventListener('change', () => { if (linkUp()) linkSend(settings()); });
   draw();
   const addr = LSg('linkAddr', ''); if (addr) startLink(addr); // reconnexion automatique aux lunettes choisies

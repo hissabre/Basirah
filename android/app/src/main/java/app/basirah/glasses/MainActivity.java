@@ -39,6 +39,35 @@ public class MainActivity extends Activity {
       try (java.io.FileOutputStream o = new java.io.FileOutputStream(h)) { o.write(all.getBytes("UTF-8")); }
     } catch (Exception ignored) {}
   }
+  /** Étapes en cours (« journal de bord ») : s'il reste au démarrage suivant, l'application s'est arrêtée brutalement
+   *  (y compris un plantage dans le code natif, que Java ne voit pas). On note alors les étapes, la raison donnée par
+   *  Android et les lignes d'erreur du système. */
+  private void abruptStopCheck() {
+    java.io.File f = new java.io.File(getFilesDir(), "running.txt"); if (!f.exists()) return;
+    StringBuilder r = new StringBuilder("L'application s'est arrêtée brutalement.\nDernières étapes :\n");
+    String prevPid = "";
+    try { String t = new String(readFile(f), "UTF-8"); String[] ls = t.split("\n"); if (ls.length > 0 && ls[0].startsWith("pid ")) prevPid = ls[0].substring(4).trim(); r.append(t.substring(t.indexOf('\n') + 1)); } catch (Exception ignored) {}
+    f.delete();
+    if (Build.VERSION.SDK_INT >= 30) try {
+      android.app.ActivityManager am = (android.app.ActivityManager) getSystemService(ACTIVITY_SERVICE);
+      java.util.List<android.app.ApplicationExitInfo> l = am.getHistoricalProcessExitReasons(getPackageName(), 0, 1);
+      if (!l.isEmpty()) { android.app.ApplicationExitInfo x = l.get(0); r.append("\nRaison Android : ").append(x.getReason()).append(" ").append(x.getDescription() == null ? "" : x.getDescription()).append(" (signal/code ").append(x.getStatus()).append(")\n"); }
+    } catch (Throwable ignored) {}
+    try { // lignes d'erreur du processus précédent encore dans le journal système
+      Process lp = Runtime.getRuntime().exec(new String[]{"logcat", "-d", "-v", "threadtime", "-t", "3000"});
+      java.io.BufferedReader br = new java.io.BufferedReader(new java.io.InputStreamReader(lp.getInputStream(), "UTF-8"));
+      java.util.ArrayDeque<String> keep = new java.util.ArrayDeque<>(); String line;
+      while ((line = br.readLine()) != null) {
+        String[] c = line.trim().split("\\s+", 7); if (c.length < 6) continue;
+        boolean mine = !prevPid.isEmpty() && c[2].equals(prevPid);
+        boolean fatal = line.contains(" F ") || line.contains(" DEBUG ") || line.contains("libc") || line.contains("FATAL") || line.contains("backtrace") || line.contains("Abort message");
+        if ((mine && (c[4].equals("E") || c[4].equals("F") || c[4].equals("W"))) || (fatal && (mine || line.contains("pid: " + prevPid) || line.contains(" DEBUG ")))) { keep.add(line.length() > 220 ? line.substring(0, 220) : line); if (keep.size() > 45) keep.removeFirst(); }
+      }
+      lp.destroy();
+      if (!keep.isEmpty()) r.append("\nJournal système :\n").append(android.text.TextUtils.join("\n", keep));
+    } catch (Throwable ignored) {}
+    String out = r.toString(); note(this, out.length() > 5000 ? out.substring(0, 5000) : out);
+  }
   @Override protected void onCreate(Bundle b) {
     super.onCreate(b);
     try {
@@ -52,6 +81,7 @@ public class MainActivity extends Activity {
         } else { new java.io.FileOutputStream(boot).close(); }
       }
     } catch (Exception ignored) {}
+    abruptStopCheck();
     final Thread.UncaughtExceptionHandler prev = Thread.getDefaultUncaughtExceptionHandler();
     Thread.setDefaultUncaughtExceptionHandler((th, ex) -> {
       java.io.StringWriter sw = new java.io.StringWriter(); ex.printStackTrace(new java.io.PrintWriter(sw));
@@ -133,6 +163,29 @@ public class MainActivity extends Activity {
     }
     /** Historique des incidents (conservé, les 8 derniers). */
     @android.webkit.JavascriptInterface public String crashHistory() { try { java.io.File f = new java.io.File(getFilesDir(), "crash-history.txt"); return f.exists() ? new String(readFile(f), "UTF-8") : ""; } catch (Throwable t) { return ""; } }
+    /** Étape franchie (écoute, moteur, micro…) : gardée tant que l'écoute dure, pour savoir où un plantage s'est produit. */
+    @android.webkit.JavascriptInterface public synchronized void mark(String step) {
+      try { java.io.File f = new java.io.File(getFilesDir(), "running.txt"); String old = f.exists() ? new String(readFile(f), "UTF-8") : "";
+        String body = old.startsWith("pid ") ? old.substring(old.indexOf('\n') + 1) : ""; String[] ls = body.split("\n");
+        StringBuilder b = new StringBuilder(); for (int i = Math.max(0, ls.length - 14); i < ls.length; i++) if (!ls[i].isEmpty()) b.append(ls[i]).append('\n');
+        b.append(new java.text.SimpleDateFormat("HH:mm:ss", java.util.Locale.ROOT).format(new java.util.Date())).append("  ").append(step).append('\n');
+        try (java.io.FileOutputStream o = new java.io.FileOutputStream(f)) { o.write(("pid " + android.os.Process.myPid() + "\n" + b).getBytes("UTF-8")); }
+      } catch (Exception ignored) {}
+    }
+    /** Écoute arrêtée normalement : plus d'étapes à surveiller. */
+    @android.webkit.JavascriptInterface public void markClear() { new java.io.File(getFilesDir(), "running.txt").delete(); }
+    /** Erreur de l'interface : ajoutée à l'historique sans l'afficher. */
+    @android.webkit.JavascriptInterface public void hist(String t) {
+      try { java.io.File h = new java.io.File(getFilesDir(), "crash-history.txt"); String old = h.exists() ? new String(readFile(h), "UTF-8") : "";
+        String all = new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss", java.util.Locale.ROOT).format(new java.util.Date()) + "  " + t + "\n\n" + old; if (all.length() > 12000) all = all.substring(0, 12000);
+        try (java.io.FileOutputStream o = new java.io.FileOutputStream(h)) { o.write(all.getBytes("UTF-8")); } } catch (Exception ignored) {}
+    }
+    /** Envoyer un texte par WhatsApp, e-mail, SMS… (feuille de partage d'Android). */
+    @android.webkit.JavascriptInterface public boolean share(String text) {
+      try { android.content.Intent i = new android.content.Intent(android.content.Intent.ACTION_SEND); i.setType("text/plain"); i.putExtra(android.content.Intent.EXTRA_SUBJECT, "Basirah : rapport d'incident"); i.putExtra(android.content.Intent.EXTRA_TEXT, text);
+        android.content.Intent c = android.content.Intent.createChooser(i, "Envoyer le rapport"); c.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
+        if (i.resolveActivity(getPackageManager()) == null) return false; runOnUiThread(() -> startActivity(c)); return true; } catch (Throwable t) { return false; }
+    }
     @android.webkit.JavascriptInterface public void clearCrashHistory() { new java.io.File(getFilesDir(), "crash-history.txt").delete(); }
     // ── Mise à jour de l'interface envoyée par le téléphone (par morceaux, vérifiée par SHA-256) ──
     private java.io.FileOutputStream upOut; private long upLen;

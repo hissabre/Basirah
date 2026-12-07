@@ -194,7 +194,7 @@ export function showReport() {
   close(); reportOpen = true;
   let el = document.getElementById('grep'); if (!el) { el = document.createElement('div'); el.id = 'grep'; document.body.appendChild(el); }
   el.hidden = false;
-  el.innerHTML = `<div class="gs-hd"><span class="gs-t">Rapport d’incidents</span><span class="gs-k">Photographiez cet écran · un bouton pour fermer</span></div><pre></pre>`;
+  el.innerHTML = `<div class="gs-hd"><span class="gs-t">Rapport d’incidents</span><span class="gs-k">OK : envoyer (WhatsApp, e-mail…) · Retour : fermer · ou photographiez l’écran</span></div><pre></pre>`;
   (el.querySelector('pre') as HTMLElement).textContent = reportText();
 }
 export function closeReport() { reportOpen = false; const el = document.getElementById('grep'); if (el) el.hidden = true; }
