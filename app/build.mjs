@@ -32,6 +32,17 @@ import { mkdirSync } from 'node:fs'; mkdirSync('public/installer', { recursive: 
   // CSS « inset » (Chrome 87+) développé en top/right/bottom/left pour les anciens affichages
   const insetX = o => o.replace(/(^|[^\w-])inset:\s*([^;}"'!\n]+?)\s*(?=[;}"'!\n])/g, (m, pre, v) => { const a = v.trim().split(/\s+/), t = a[0], r = a[1] ?? t, b = a[2] ?? t, l = a[3] ?? r; return `${pre}top:${t};right:${r};bottom:${b};left:${l}`; });
   out = insetX(out);
+  // min()/max()/clamp() (Chrome 79+) et dvh/svh (Chrome 108+) : une valeur simple est écrite juste avant chaque déclaration.
+  // Les anciens moteurs gardent la valeur simple, les récents appliquent la valeur exacte qui suit.
+  const pick = v => { let o = v, prev; do { prev = o; o = o.replace(/\b(min|max|clamp)\(([^()]*)\)/g, (m, f, a) => { const xs = a.split(','); const x = (f === 'clamp' ? xs[1] : xs[0]).trim(); return /[+*\/]|\s-\s/.test(x) ? 'calc(' + x + ')' : x; }); } while (o !== prev); return o.replace(/(\d)(dvh|svh|lvh)/g, '$1vh').replace(/(\d)(dvw|svw|lvw)/g, '$1vw'); };
+  const VAL = '(?:[^;{}"\'`\n]|"[A-Za-z ]{1,30}")*?';
+  const cssCompat = o => o.replace(new RegExp('([{;"\'`\\s])([a-z-]+):(' + VAL + '(?:\\b(?:min|max|clamp)\\(|\\d(?:dvh|svh|lvh|dvw|svw|lvw)\\b)' + VAL.replace('*?', '*') + ')(?=[;}"\'`])', 'g'), (m, pre, prop, val) => {
+    if (/Math|\.[A-Za-z_$]|=>|\breturn\b/.test(val) || !/\d(vh|vw|px|em|rem|%)/.test(val)) return m; // pas du CSS
+    const fb = pick(val); return fb === val ? m : `${pre}${prop}:${fb};${prop}:${val}`;
+  });
+  out = cssCompat(out);
+  // aspect-ratio (Chrome 88+) : hauteur du logo de démarrage donnée autrement
+  out = out.replace('</style>', '@supports not (aspect-ratio:1){#splash .lg{height:47vw}#splash.gsp .lg{height:37.7vw}#splash .gl{height:8.5vw}}</style>');
   // sélecteurs « :has() » (Chrome 105+) : une règle qui en contient est ignorée en entier par les anciens moteurs → séparée
   out = out.split('body.sg,html:has(body.sg){background:transparent!important}').join('body.sg{background:transparent!important}html:has(body.sg){background:transparent!important}')
     .split('html:has(body.sg),body.sg{background:#000!important}').join('body.sg{background:#000!important}html:has(body.sg){background:#000!important}');

@@ -140,13 +140,29 @@ public class MainActivity extends Activity {
   static final String PROBE = "(function(){try{var o={},W=innerWidth,H=innerHeight;o.ua=navigator.userAgent;o.vue=W+'x'+H+' x'+devicePixelRatio;o.html=document.documentElement.className;o.body=document.body?document.body.className:'(pas de body)';var S=window.CSS&&CSS.supports;o.css={min:!!(S&&CSS.supports('width','min(1px,2px)')),clamp:!!(S&&CSS.supports('width','clamp(1px,2px,3px)')),dvh:!!(S&&CSS.supports('height','1dvh')),inset:!!(S&&CSS.supports('inset','0')),gap:!!(S&&CSS.supports('gap','1px')),aspect:!!(S&&CSS.supports('aspect-ratio','1'))};o.fn={key:typeof window.basirahKey,back:typeof window.basirahBack};var n=0,list=[],all=document.body?document.body.getElementsByTagName('*'):[];for(var i=0;i<all.length&&list.length<25;i++){var e=all[i],t='';for(var c=e.firstChild;c;c=c.nextSibling)if(c.nodeType===3)t+=c.nodeValue;t=t.replace(/\\s+/g,' ').trim();if(!t)continue;var r=e.getBoundingClientRect(),cs=getComputedStyle(e);var vis=r.width>0&&r.height>0&&r.right>0&&r.bottom>0&&r.left<W&&r.top<H&&cs.visibility!=='hidden'&&cs.display!=='none'&&parseFloat(cs.opacity)>0.05;if(!vis)continue;var hidden=false;for(var p=e;p&&p!==document.body;p=p.parentElement){var ps=getComputedStyle(p);if(ps.display==='none'||ps.visibility==='hidden'||parseFloat(ps.opacity)<0.05){hidden=true;break}}if(hidden)continue;n+=t.length;list.push((e.id?'#'+e.id:e.tagName.toLowerCase()+(e.className&&e.className.baseVal===undefined?'.'+String(e.className).split(' ')[0]:''))+' ['+Math.round(r.left)+','+Math.round(r.top)+' '+Math.round(r.width)+'x'+Math.round(r.height)+' '+cs.color+' '+cs.fontSize+'] '+t.slice(0,50))}o.texteVisible=n;o.elements=list;return JSON.stringify(o)}catch(x){return 'ERREUR SONDE '+x}})()";
   volatile String probeText = ""; private final java.util.ArrayDeque<String> inputLog = new java.util.ArrayDeque<>();
   void logInput(String t) { synchronized (inputLog) { inputLog.add(new java.text.SimpleDateFormat("HH:mm:ss", java.util.Locale.ROOT).format(new java.util.Date()) + " " + t); if (inputLog.size() > 25) inputLog.removeFirst(); } }
+  String screenDesc() { android.util.DisplayMetrics dm = new android.util.DisplayMetrics(); getWindowManager().getDefaultDisplay().getRealMetrics(dm); return dm.widthPixels + "×" + dm.heightPixels + " (" + dm.densityDpi + " dpi)"; }
+  /** Petite image texte de ce que la vue dessine : 48 colonnes, une ligne par tranche. */
+  String snapshot(View v) {
+    try {
+      int W = v.getWidth(), H = v.getHeight(); if (W <= 0 || H <= 0) return "(vue vide : " + W + "×" + H + ")";
+      int cols = 48, rows = Math.max(6, Math.min(24, Math.round(cols * H / (float) W / 2f)));
+      android.graphics.Bitmap b = android.graphics.Bitmap.createBitmap(cols * 4, rows * 8, android.graphics.Bitmap.Config.ARGB_8888);
+      android.graphics.Canvas c = new android.graphics.Canvas(b); c.scale(cols * 4f / W, rows * 8f / H); v.draw(c);
+      StringBuilder o = new StringBuilder(); int lit = 0;
+      for (int r = 0; r < rows; r++) { for (int q = 0; q < cols; q++) { int m = 0; for (int y = r * 8; y < r * 8 + 8; y++) for (int x = q * 4; x < q * 4 + 4; x++) { int px = b.getPixel(x, y); m = Math.max(m, Math.max(android.graphics.Color.red(px), Math.max(android.graphics.Color.green(px), android.graphics.Color.blue(px)))); } char ch = m > 140 ? '#' : m > 60 ? '+' : m > 20 ? ':' : '.'; if (ch != '.') lit++; o.append(ch); } o.append('\n'); }
+      b.recycle(); return o + "(" + lit + " cases allumées sur " + cols * rows + ")";
+    } catch (Throwable t) { return "(capture impossible : " + t + ")"; }
+  }
   void probeScreen() {
     if (web == null || diagOn || isFinishing()) return; final WebView w = web; final boolean[] answered = { false };
     w.evaluateJavascript(PROBE, v -> {
       answered[0] = true; String t = v == null ? "" : v;
       try { if (t.startsWith("\"")) t = new org.json.JSONTokener(t).nextValue().toString(); } catch (Throwable ignored) {}
-      probeText = t; int vis = -1; try { vis = new org.json.JSONObject(t).optInt("texteVisible", -1); } catch (Throwable ignored) {}
-      if (vis >= 0 && vis < 4) diagScreen("L'écran de l'interface reste vide (aucun texte visible après 15 s : détection automatique).");
+      probeText = t + "\nTailles : écran " + screenDesc() + " · vue " + w.getWidth() + "×" + w.getHeight() + " · échelle page " + w.getScale() + "\nCe que l'application dessine (# = clair, . = sombre) :\n" + snapshot(w);
+      try { new Keys().hist("Sonde de démarrage :\n" + probeText); } catch (Throwable ignored) {}
+      int vis = -1; try { vis = new org.json.JSONObject(t).optInt("texteVisible", -1); } catch (Throwable ignored) {}
+      if (inmo() && vis >= 4 && probeText.contains("(0 cases allumées")) diagScreen("L'interface a du texte mais rien n'est dessiné à l'écran (détection automatique).");
+      else if (vis >= 0 && vis < 4) diagScreen("L'écran de l'interface reste vide (aucun texte visible après 15 s : détection automatique).");
       else if (vis < 0) diagScreen("L'interface ne répond pas correctement (sonde : " + (t.length() > 120 ? t.substring(0, 120) : t) + ").");
     });
     new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> { if (!answered[0] && web == w) diagScreen("L'interface est figée (pas de réponse en 5 s)."); }, 5000);
