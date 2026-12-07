@@ -174,7 +174,7 @@ export function applyRemote(m: Record<string, unknown>) {
   W.__hudRefresh?.(); if (open) paint();
 }
 /** Rapport d'incidents : appareil + derniers arrêts, à photographier. */
-type KH = { deviceInfo?: () => string; crashHistory?: () => string; clearCrashHistory?: () => void };
+type KH = { deviceInfo?: () => string; deviceSpecs?: () => string; crashHistory?: () => string; clearCrashHistory?: () => void };
 export function reportText(): string {
   const K = (window as unknown as { BasirahKeys?: KH }).BasirahKeys;
   let dev: Record<string, unknown> = {}; try { dev = JSON.parse(K?.deviceInfo?.() ?? '{}'); } catch { /* */ }
@@ -186,7 +186,9 @@ export function reportText(): string {
     `Application : ${dev.app ?? '?'} · moteur Coran rapide : ${nat ? (nat.qAvailable() ? 'actif' : 'désactivé') : 'absent'}`,
   ];
   const h = K?.crashHistory?.() ?? '';
-  return lines.join('\n') + '\n\n' + (h.trim() ? 'Incidents (le plus récent en premier) :\n' + h.trim() : 'Aucun incident enregistré.');
+  let specs = ''; try { specs = K?.deviceSpecs?.() ?? ''; } catch { /* */ }
+  const web = `— Navigateur intégré —\nÉcran CSS : ${innerWidth}×${innerHeight} (×${devicePixelRatio}) · WebAssembly ${typeof WebAssembly === 'object' ? 'oui' : 'non'} · SIMD/threads ${typeof SharedArrayBuffer !== 'undefined' ? 'SAB oui' : 'SAB non'} · mémoire JS ${(performance as unknown as { memory?: { jsHeapSizeLimit: number } }).memory ? Math.round((performance as unknown as { memory: { jsHeapSizeLimit: number } }).memory.jsHeapSizeLimit / 1048576) + ' Mo' : '?'}\n${navigator.userAgent}`;
+  return lines.join('\n') + '\n\n' + (h.trim() ? 'Incidents (le plus récent en premier) :\n' + h.trim() : 'Aucun incident enregistré.') + '\n\n=== Fiche technique ===\n' + (specs.trim() || '(non disponible ici)') + '\n' + web;
 }
 let reportOpen = false;
 export const reportShown = () => reportOpen;

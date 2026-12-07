@@ -140,7 +140,7 @@ public class MainActivity extends Activity {
   void consoleErr(String t) { synchronized (consoleErrs) { if (consoleErrs.length() < 3000) consoleErrs.append(t.length() > 400 ? t.substring(0, 400) : t).append('\n'); } }
   String diagReport(String why) {
     StringBuilder r = new StringBuilder("Basirah · rapport de démarrage\n").append(why).append("\n\n");
-    try { r.append(new Keys().deviceInfo()).append("\n"); } catch (Throwable ignored) {}
+    try { r.append(new Keys().deviceSpecs()).append("\n"); } catch (Throwable ignored) {}
     synchronized (consoleErrs) { if (consoleErrs.length() > 0) r.append("\nErreurs de la page :\n").append(consoleErrs); }
     try { java.io.File h = new java.io.File(getFilesDir(), "crash-history.txt"); if (h.exists()) { String t = new String(readFile(h), "UTF-8"); r.append("\nIncidents :\n").append(t.length() > 2500 ? t.substring(0, 2500) : t); } } catch (Throwable ignored) {}
     return r.toString();
@@ -198,6 +198,66 @@ public class MainActivity extends Activity {
         android.content.pm.PackageInfo me = getPackageManager().getPackageInfo(getPackageName(), 0); o.put("app", getPackageName() + " " + me.versionName + " (" + me.versionCode + ")");
       } catch (Throwable ignored) {}
       return o.toString();
+    }
+    /** Fiche technique complète de l'appareil (texte), jointe à chaque rapport : de quoi adapter le code à ce matériel. */
+    @android.webkit.JavascriptInterface public String deviceSpecs() {
+      StringBuilder r = new StringBuilder();
+      java.util.function.BiConsumer<String, Object> p = (k, v) -> r.append(k).append(" : ").append(v).append('\n');
+      try {
+        r.append("— Appareil —\n");
+        p.accept("Fabricant / marque / modèle", Build.MANUFACTURER + " / " + Build.BRAND + " / " + Build.MODEL);
+        p.accept("Appareil / produit / carte / matériel", Build.DEVICE + " / " + Build.PRODUCT + " / " + Build.BOARD + " / " + Build.HARDWARE);
+        if (Build.VERSION.SDK_INT >= 31) p.accept("Puce (SoC)", Build.SOC_MANUFACTURER + " " + Build.SOC_MODEL);
+        p.accept("Système", "Android " + Build.VERSION.RELEASE + " (API " + Build.VERSION.SDK_INT + ")" + (Build.VERSION.SDK_INT >= 23 ? " · correctif sécurité " + Build.VERSION.SECURITY_PATCH : ""));
+        p.accept("Version du système", Build.DISPLAY + " · " + Build.VERSION.INCREMENTAL + " · " + Build.TYPE + "/" + Build.TAGS);
+        p.accept("Empreinte", Build.FINGERPRINT);
+        r.append("— Processeur —\n");
+        p.accept("Architectures", android.text.TextUtils.join(", ", Build.SUPPORTED_ABIS) + " (32 bits : " + android.text.TextUtils.join(", ", Build.SUPPORTED_32_BIT_ABIS) + " · 64 bits : " + android.text.TextUtils.join(", ", Build.SUPPORTED_64_BIT_ABIS) + ")");
+        p.accept("Application lancée en", (android.os.Process.is64Bit() ? "64" : "32") + " bits");
+        int n = Runtime.getRuntime().availableProcessors(); StringBuilder f = new StringBuilder();
+        for (int i = 0; i < n; i++) { try { f.append(Long.parseLong(new String(readFile(new java.io.File("/sys/devices/system/cpu/cpu" + i + "/cpufreq/cpuinfo_max_freq")), "UTF-8").trim()) / 1000).append(i < n - 1 ? "/" : ""); } catch (Throwable t) { f.append("?").append(i < n - 1 ? "/" : ""); } }
+        p.accept("Cœurs / fréquences max (MHz)", n + " / " + f);
+        try { String ci = new String(readFile(new java.io.File("/proc/cpuinfo")), "UTF-8"); for (String l : ci.split("\n")) { String k = l.split(":")[0].trim(); if (k.equals("Hardware") || k.equals("Processor") || k.equals("model name") || k.equals("Features") || k.equals("CPU part") || k.equals("CPU implementer")) { if (r.indexOf(k + " (cpuinfo)") < 0) p.accept(k + " (cpuinfo)", l.substring(l.indexOf(':') + 1).trim()); } } } catch (Throwable ignored) {}
+        r.append("— Mémoire et stockage —\n");
+        android.app.ActivityManager am = (android.app.ActivityManager) getSystemService(ACTIVITY_SERVICE); android.app.ActivityManager.MemoryInfo mi = new android.app.ActivityManager.MemoryInfo(); am.getMemoryInfo(mi);
+        p.accept("RAM totale / libre / seuil bas", mi.totalMem / 1048576 + " / " + mi.availMem / 1048576 + " / " + mi.threshold / 1048576 + " Mo" + (mi.lowMemory ? " (MÉMOIRE BASSE)" : ""));
+        p.accept("Mémoire par application (normale / grande)", am.getMemoryClass() + " / " + am.getLargeMemoryClass() + " Mo" + (am.isLowRamDevice() ? " · appareil « faible RAM »" : ""));
+        Runtime rt = Runtime.getRuntime(); p.accept("Mémoire Java de l'application (utilisée / max)", (rt.totalMemory() - rt.freeMemory()) / 1048576 + " / " + rt.maxMemory() / 1048576 + " Mo");
+        android.os.StatFs sf = new android.os.StatFs(getFilesDir().getPath()); p.accept("Stockage libre / total", sf.getAvailableBytes() / 1048576 + " / " + sf.getTotalBytes() / 1048576 + " Mo");
+        r.append("— Écran —\n");
+        android.util.DisplayMetrics dm = new android.util.DisplayMetrics(); getWindowManager().getDefaultDisplay().getRealMetrics(dm);
+        p.accept("Résolution / densité", dm.widthPixels + "×" + dm.heightPixels + " px · " + dm.densityDpi + " dpi (×" + dm.density + ") · police ×" + getResources().getConfiguration().fontScale);
+        p.accept("Rafraîchissement", getWindowManager().getDefaultDisplay().getRefreshRate() + " Hz");
+        if (web != null) p.accept("Zone d'affichage de l'appli", web.getWidth() + "×" + web.getHeight() + " px");
+        android.content.pm.ConfigurationInfo gl = am.getDeviceConfigurationInfo(); p.accept("OpenGL ES", gl.getGlEsVersion());
+        r.append("— Affichage web (moteur de l'interface) —\n");
+        android.content.pm.PackageInfo wv = Build.VERSION.SDK_INT >= 26 ? WebView.getCurrentWebViewPackage() : null; p.accept("WebView", wv == null ? "?" : wv.packageName + " " + wv.versionName);
+        try { p.accept("Agent", WebSettings.getDefaultUserAgent(MainActivity.this)); } catch (Throwable ignored) {}
+        r.append("— Son —\n");
+        android.media.AudioManager au = (android.media.AudioManager) getSystemService(AUDIO_SERVICE);
+        p.accept("Micro présent", getPackageManager().hasSystemFeature(PackageManager.FEATURE_MICROPHONE) + " · permission micro " + (Build.VERSION.SDK_INT < 23 || checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED ? "accordée" : "NON accordée"));
+        p.accept("Fréquence native / taille de tampon", au.getProperty(android.media.AudioManager.PROPERTY_OUTPUT_SAMPLE_RATE) + " Hz / " + au.getProperty(android.media.AudioManager.PROPERTY_OUTPUT_FRAMES_PER_BUFFER));
+        if (Build.VERSION.SDK_INT >= 23) { StringBuilder mics = new StringBuilder(); for (android.media.AudioDeviceInfo d : au.getDevices(android.media.AudioManager.GET_DEVICES_INPUTS)) mics.append(d.getProductName()).append(" (type ").append(d.getType()).append(", ").append(java.util.Arrays.toString(d.getSampleRates())).append(" Hz) "); p.accept("Entrées audio", mics.length() > 0 ? mics : "aucune"); }
+        p.accept("Volume musique", au.getStreamVolume(android.media.AudioManager.STREAM_MUSIC) + "/" + au.getStreamMaxVolume(android.media.AudioManager.STREAM_MUSIC));
+        r.append("— Boutons, anneau et pavé tactile —\n");
+        for (int id : android.view.InputDevice.getDeviceIds()) { android.view.InputDevice d = android.view.InputDevice.getDevice(id); if (d == null) continue; p.accept("Entrée « " + d.getName() + " »", "sources 0x" + Integer.toHexString(d.getSources()) + (d.isVirtual() ? " · virtuelle" : "") + " · clavier " + d.getKeyboardType() + (Build.VERSION.SDK_INT >= 29 ? (d.isExternal() ? " · externe" : " · interne") : "")); }
+        r.append("— Bluetooth, réseau, capteurs —\n");
+        android.bluetooth.BluetoothAdapter bt = android.bluetooth.BluetoothAdapter.getDefaultAdapter(); p.accept("Bluetooth", bt == null ? "absent" : (bt.isEnabled() ? "activé" : "désactivé") + " · BLE " + getPackageManager().hasSystemFeature(PackageManager.FEATURE_BLUETOOTH_LE));
+        android.net.ConnectivityManager cm = (android.net.ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE); android.net.NetworkInfo ni = cm.getActiveNetworkInfo(); p.accept("Réseau", ni == null ? "aucun (hors ligne)" : ni.getTypeName() + (ni.isConnected() ? " connecté" : ""));
+        android.hardware.SensorManager sm = (android.hardware.SensorManager) getSystemService(SENSOR_SERVICE); StringBuilder se = new StringBuilder(); for (android.hardware.Sensor x : sm.getSensorList(android.hardware.Sensor.TYPE_ALL)) se.append(x.getName()).append("; "); p.accept("Capteurs", se.length() > 0 ? se : "aucun");
+        p.accept("Caméra", getPackageManager().hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY));
+        r.append("— État —\n");
+        android.content.Intent bat = registerReceiver(null, new android.content.IntentFilter(android.content.Intent.ACTION_BATTERY_CHANGED));
+        if (bat != null) p.accept("Batterie", bat.getIntExtra(android.os.BatteryManager.EXTRA_LEVEL, -1) * 100 / Math.max(1, bat.getIntExtra(android.os.BatteryManager.EXTRA_SCALE, 100)) + " % · " + bat.getIntExtra(android.os.BatteryManager.EXTRA_TEMPERATURE, 0) / 10.0 + " °C" + (bat.getIntExtra(android.os.BatteryManager.EXTRA_PLUGGED, 0) != 0 ? " · en charge" : ""));
+        if (Build.VERSION.SDK_INT >= 29) { android.os.PowerManager pm = (android.os.PowerManager) getSystemService(POWER_SERVICE); p.accept("Chauffe (0 = normale)", pm.getCurrentThermalStatus()); }
+        p.accept("Allumé depuis", android.os.SystemClock.elapsedRealtime() / 60000 + " min");
+        p.accept("Langue / fuseau", java.util.Locale.getDefault() + " / " + java.util.TimeZone.getDefault().getID());
+        r.append("— Application —\n");
+        android.content.pm.PackageInfo me = getPackageManager().getPackageInfo(getPackageName(), 0); p.accept("Application", getPackageName() + " " + me.versionName + " (" + me.versionCode + ")");
+        p.accept("Bibliothèques natives", android.text.TextUtils.join(", ", new java.io.File(getApplicationInfo().nativeLibraryDir).list() == null ? new String[0] : new java.io.File(getApplicationInfo().nativeLibraryDir).list()));
+        p.accept("Interface reçue du téléphone", new java.io.File(getFilesDir(), "upd/app.html").exists() ? "oui" : "non");
+      } catch (Throwable t) { r.append("(fiche incomplète : ").append(t).append(")\n"); }
+      return r.toString();
     }
     /** Historique des incidents (conservé, les 8 derniers). */
     @android.webkit.JavascriptInterface public String crashHistory() { try { java.io.File f = new java.io.File(getFilesDir(), "crash-history.txt"); return f.exists() ? new String(readFile(f), "UTF-8") : ""; } catch (Throwable t) { return ""; } }
