@@ -50,15 +50,17 @@ function build(version: string) {
     { id: 'nb', label: 'Versets voisins', values: () => [['1', 'Affichés'], ['0', 'Masqués']], get: () => LSg('hudNb', '1'), set: v => { LSs('hudNb', v); W.__hudRefresh?.(); } },
     { id: 'size', label: 'Taille du texte', values: () => SIZES, get: () => LSg('hudSize', '1'), set: v => { LSs('hudSize', v); applySize(); W.__hudRefresh?.(); } },
     { id: 'color', label: 'Couleur', values: () => [['green', 'Vert'], ['white', 'Blanc'], ['color', 'Cyan']], get: () => document.body.dataset.sgm || 'green', set: v => W.__sgm?.(v) },
-    { id: 'eng', label: 'Reconnaissance', info: () => 'Sur les lunettes · aucun son envoyé' },
+    { id: 'eng', label: 'Micro', info: () => 'Celui des lunettes · le son ne quitte jamais vos appareils' },
     ...(hasLink() ? [{ id: 'phone', label: 'Téléphone', info: () => stateText(linkState()), act: () => { startLink(''); paint(); } }] as Row[] : []),
+    ...(hasLink() ? [{ id: 'proc', label: 'Reconnaissance', values: () => [['local', 'Sur les lunettes'], ['phone', 'Sur le téléphone si connecté']] as [string, string][], get: () => LSg('proc', 'local'), set: (v: string) => LSs('proc', v) }] as Row[] : []),
+    ...((window as unknown as { BasirahKeys?: { updActive?: () => boolean } }).BasirahKeys?.updActive?.() ? [{ id: 'updrev', label: 'Version reçue du téléphone', info: () => 'Revenir à la version intégrée', act: () => { (window as unknown as { BasirahKeys?: { updRevert?: () => void } }).BasirahKeys?.updRevert?.(); location.reload(); } }] as Row[] : []),
     { id: 'report', label: 'Rapport d’incidents', info: () => 'Afficher', act: showReport },
     { id: 'adv', label: 'Réglages avancés', info: () => 'Ouvrir le menu complet', act: () => { close(); document.documentElement.classList.add('gladv'); W.__hud?.(0); } },
     ...(INMO ? [
       { id: 'keys', label: 'Boutons (anneau, pavé)', info: () => Object.keys(kmap()).length ? 'Personnalisés · attribuer' : 'Par défaut · attribuer', act: startLearn },
       { id: 'keysReset', label: 'Boutons par défaut', info: () => 'Rétablir', act: () => { LSs('inmoKeys', '{}'); pushLearned(); paint(); } },
     ] as Row[] : []),
-    { id: 'about', label: 'Version', info: () => 'Basirah ' + version + (INMO ? ' · INMO Air 2' : '') },
+    { id: 'about', label: 'Version', info: () => 'Basirah ' + version + (INMO ? ' · INMO Air 2' : '') + ' · ' + ((window as unknown as { BASIRAH_BUILD?: string }).BASIRAH_BUILD ?? '') },
   ];
 }
 function valueOf(r: Row) {

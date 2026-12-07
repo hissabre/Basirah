@@ -41,6 +41,17 @@ public class MainActivity extends Activity {
   }
   @Override protected void onCreate(Bundle b) {
     super.onCreate(b);
+    try {
+      java.io.File d = new java.io.File(getFilesDir(), "upd"), app = new java.io.File(d, "app.html"), boot = new java.io.File(d, "boot.pending"), apk = new java.io.File(d, "apk.txt");
+      if (app.exists()) {
+        String stamp = String.valueOf(getPackageManager().getPackageInfo(getPackageName(), 0).lastUpdateTime);
+        boolean apkChanged = !apk.exists() || !stamp.equals(new String(readFile(apk), "UTF-8").trim());
+        if (apkChanged || boot.exists()) {
+          app.delete(); boot.delete(); new java.io.File(d, "build.txt").delete();
+          if (!apkChanged) note(this, "La mise à jour reçue du téléphone n'a pas démarré correctement : retour à la version intégrée.");
+        } else { new java.io.FileOutputStream(boot).close(); }
+      }
+    } catch (Exception ignored) {}
     final Thread.UncaughtExceptionHandler prev = Thread.getDefaultUncaughtExceptionHandler();
     Thread.setDefaultUncaughtExceptionHandler((th, ex) -> {
       java.io.StringWriter sw = new java.io.StringWriter(); ex.printStackTrace(new java.io.PrintWriter(sw));
@@ -54,7 +65,8 @@ public class MainActivity extends Activity {
     s.setAllowFileAccess(false); s.setAllowContentAccess(false); s.setCacheMode(WebSettings.LOAD_NO_CACHE);
     final WebViewAssetLoader loader = new WebViewAssetLoader.Builder().setDomain(HOST).addPathHandler("/assets/", path -> {
       try {
-        InputStream in = getAssets().open(path);
+        java.io.File up = new java.io.File(getFilesDir(), "upd/app.html");
+        InputStream in = "www/app.html".equals(path) && up.exists() ? new java.io.FileInputStream(up) : getAssets().open(path); // interface mise à jour par le téléphone
         WebResourceResponse r = new WebResourceResponse(mime(path), mime(path).startsWith("text") ? "utf-8" : null, in);
         Map<String, String> h = new HashMap<>(); h.put("Cache-Control", "no-store"); r.setResponseHeaders(h); return r;
       } catch (Exception e) { return null; }
@@ -122,6 +134,34 @@ public class MainActivity extends Activity {
     /** Historique des incidents (conservé, les 8 derniers). */
     @android.webkit.JavascriptInterface public String crashHistory() { try { java.io.File f = new java.io.File(getFilesDir(), "crash-history.txt"); return f.exists() ? new String(readFile(f), "UTF-8") : ""; } catch (Throwable t) { return ""; } }
     @android.webkit.JavascriptInterface public void clearCrashHistory() { new java.io.File(getFilesDir(), "crash-history.txt").delete(); }
+    // ── Mise à jour de l'interface envoyée par le téléphone (par morceaux, vérifiée par SHA-256) ──
+    private java.io.FileOutputStream upOut; private long upLen;
+    @android.webkit.JavascriptInterface public synchronized String updBegin(String build) {
+      try { java.io.File d = new java.io.File(getFilesDir(), "upd"); d.mkdirs(); if (upOut != null) upOut.close(); upOut = new java.io.FileOutputStream(new java.io.File(d, "app.html.part")); upLen = 0;
+        try (java.io.FileOutputStream o = new java.io.FileOutputStream(new java.io.File(d, "build.part"))) { o.write(build.getBytes("UTF-8")); } return "ok"; }
+      catch (Exception e) { return "err " + e.getMessage(); }
+    }
+    @android.webkit.JavascriptInterface public synchronized String updChunk(String b64) {
+      try { byte[] b = android.util.Base64.decode(b64, android.util.Base64.NO_WRAP); upOut.write(b); upLen += b.length; return "ok"; } catch (Exception e) { return "err " + e.getMessage(); }
+    }
+    @android.webkit.JavascriptInterface public synchronized String updEnd(String shaHex, long size) {
+      try {
+        upOut.close(); upOut = null; java.io.File d = new java.io.File(getFilesDir(), "upd"), part = new java.io.File(d, "app.html.part");
+        if (part.length() != size) { part.delete(); return "err taille " + part.length() + " ≠ " + size; }
+        java.security.MessageDigest md = java.security.MessageDigest.getInstance("SHA-256"); md.update(readFile(part));
+        StringBuilder h = new StringBuilder(); for (byte x : md.digest()) h.append(String.format("%02x", x));
+        if (!h.toString().equalsIgnoreCase(shaHex)) { part.delete(); return "err empreinte"; }
+        java.io.File app = new java.io.File(d, "app.html"); app.delete(); if (!part.renameTo(app)) return "err renommage";
+        new java.io.File(d, "build.part").renameTo(new java.io.File(d, "build.txt"));
+        try (java.io.FileOutputStream o = new java.io.FileOutputStream(new java.io.File(d, "apk.txt"))) { o.write(String.valueOf(getPackageManager().getPackageInfo(getPackageName(), 0).lastUpdateTime).getBytes("UTF-8")); }
+        new java.io.File(d, "boot.pending").delete(); return "ok";
+      } catch (Exception e) { return "err " + e.getMessage(); }
+    }
+    /** L'interface a bien démarré : la mise à jour est confirmée. */
+    @android.webkit.JavascriptInterface public void bootOk() { new java.io.File(getFilesDir(), "upd/boot.pending").delete(); }
+    /** Revenir à la version intégrée à l'application. */
+    @android.webkit.JavascriptInterface public void updRevert() { java.io.File d = new java.io.File(getFilesDir(), "upd"); new java.io.File(d, "app.html").delete(); new java.io.File(d, "build.txt").delete(); new java.io.File(d, "boot.pending").delete(); }
+    @android.webkit.JavascriptInterface public boolean updActive() { return new java.io.File(getFilesDir(), "upd/app.html").exists(); }
     @android.webkit.JavascriptInterface public void setLearned(String csv) { learned.clear(); for (String x : csv.split(",")) try { learned.add(Integer.parseInt(x.trim())); } catch (Exception ignored) {} }
   }
   @Override public boolean dispatchKeyEvent(KeyEvent e) {
