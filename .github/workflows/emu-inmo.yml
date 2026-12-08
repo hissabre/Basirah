@@ -28,7 +28,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - name: APK INMO pour émulateur (x86_64 en plus)
         run: |
-          set -e; mkdir -p android/app/src/main/assets/www && cp site/app.html site/glasses.html android/app/src/main/assets/www/
+          set -e; mkdir -p android/app/src/main/assets
+          for i in 1 2 3 4 5; do curl -fsSL -o inmo.apk "https://hissabre.github.io/Basirah/basirah-inmo.apk?x=$RANDOM" && break; sleep 20; done
+          unzip -q -o inmo.apk 'assets/www/*' -d /tmp/apkx && cp -r /tmp/apkx/assets/www android/app/src/main/assets/ && cp site/app.html android/app/src/main/assets/www/app.html
+          du -sh android/app/src/main/assets/www; ls android/app/src/main/assets/www
           gradle -p android assembleInmoDebug --no-daemon -q -PnoNative -PinmoEmu
           cp android/app/build/outputs/apk/inmo/debug/app-inmo-debug.apk app.apk && ls -la app.apk
       - uses: reactivecircus/android-emulator-runner@v2
