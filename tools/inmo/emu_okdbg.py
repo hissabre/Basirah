@@ -36,9 +36,16 @@ def drain(sec):
     for e in events:
         m = e.get('method', '')
         if m == 'Runtime.exceptionThrown': out.append('EXCEPTION ' + json.dumps(e['params']['exceptionDetails'])[:700])
+        elif m == 'Log.entryAdded': out.append('log.' + e['params']['entry'].get('level','') + ' ' + e['params']['entry'].get('text','')[:300] + ' ' + e['params']['entry'].get('url','')[-60:])
         elif m == 'Runtime.consoleAPICalled' and e['params']['type'] in ('error', 'warning', 'log'): out.append('console.' + e['params']['type'] + ' ' + ' '.join(str(a.get('value', a.get('description', '')))[:300] for a in e['params']['args']))
     events.clear(); return out
-call('Runtime.enable'); drain(1)
+call('Runtime.enable'); call('Log.enable'); drain(1)
+P('=== Rechargement de la page, tous les messages du démarrage (25 s) ===')
+call('Page.reload', {'ignoreCache': True})
+for l in drain(25): P(' ', l)
+for e in []: pass
+P('moteur :', ev("JSON.stringify({nat: typeof BasirahQuran!=='undefined' ? BasirahQuran.qAvailable() : 'absent', eng: !!window.__qEngine, build: window.BASIRAH_BUILD, wasm: typeof WebAssembly, worker: typeof Worker, sab: typeof SharedArrayBuffer, aw: typeof AudioWorkletNode})"))
+P('ressources en échec :', ev("JSON.stringify(performance.getEntriesByType('resource').filter(function(r){return !r.transferSize && !r.decodedBodySize}).map(function(r){return r.name.slice(-60)}).slice(0,15))"))
 STATE = "[document.getElementById('st')&&document.getElementById('st').textContent, document.querySelector('.gh-st')&&document.querySelector('.gh-st').textContent, (document.getElementById('wb')||{}).className].join(' | ')"
 P('=== Débogage de la touche OK dans l\'émulateur ===')
 P('avant :', ev(STATE))
