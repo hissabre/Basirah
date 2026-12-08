@@ -27,6 +27,9 @@ log "--- bague en mode souris : clic ---"; adb shell input mouse tap 320 240; sl
 adb shell input mouse tap 320 240; sleep 2
 log "--- appui long 1 doigt (289) ---"; adb shell input keyevent 289; sleep 2; shot 10-appui-long
 log "--- 6 appuis rapides sur OK : rapport ---"; for i in 1 2 3 4 5 6; do adb shell input keyevent 66; done; sleep 3; shot 11-rapport
+pip install -q websocket-client >/dev/null 2>&1; adb shell input keyevent 4; adb shell input keyevent 4; sleep 2
+adb shell pm grant $P android.permission.RECORD_AUDIO; adb shell am force-stop $P; adb shell am start -n $P/app.basirah.glasses.MainActivity; sleep 15
+python3 tools/inmo/emu_okdbg.py $P $R || true; shot 12-apres-debug
 log ""; log "=== Historique enregistré par l'application (sonde, incidents) ==="
 adb shell run-as $P cat files/crash-history.txt 2>&1 | head -150 | tee -a $R
 log ""; log "=== Journal (erreurs page et appli) ==="
