@@ -47,4 +47,4 @@ jobs:
       - if: always()
         env:
           GH_TOKEN: ${{ github.token }}
-        run: cp out/emu-inmo.txt . 2>/dev/null; bash tools/khutbah/push_result.sh emu-inmo.txt
+        run: cp out/emu-inmo.txt . 2>/dev/null; rm -rf emu-inmo-shots && mkdir emu-inmo-shots && cp out/*.png emu-inmo-shots/ 2>/dev/null; bash tools/khutbah/push_result.sh emu-inmo.txt; bash tools/khutbah/push_result.sh emu-inmo-shots
