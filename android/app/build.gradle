@@ -70,7 +70,7 @@ android {
     inmo {
       dimension 'device'
       applicationIdSuffix '.inmo'
-      ndk { abiFilters 'armeabi-v7a', 'arm64-v8a' }
+      ndk { if (project.hasProperty('inmoEmu')) abiFilters 'armeabi-v7a', 'arm64-v8a', 'x86', 'x86_64' else abiFilters 'armeabi-v7a', 'arm64-v8a' } // inmoEmu : test sur émulateur
       if (!project.hasProperty('noNative')) { externalNativeBuild { cmake { abiFilters 'arm64-v8a' } } }
       manifestPlaceholders = [orientation: 'landscape']
       resValue 'string', 'app_name', 'Basirah INMO'

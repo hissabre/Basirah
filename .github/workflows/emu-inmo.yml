@@ -1,0 +1,50 @@
+# Émulateur proche des lunettes INMO Air 2 : Android 9 (API 28) avec son affichage web d'origine, écran 640×480 paysage.
+# Installe Basirah INMO, appuie sur les mêmes touches que le pavé et la bague (codes INMO), prend des captures.
+# Résultats : artefact « emu-inmo » (captures + rapport) et emu-inmo.txt sur la branche khutbah-results.
+name: emu-inmo
+on:
+  workflow_dispatch: {}
+  workflow_run: { workflows: [build-and-deploy], types: [completed] }
+permissions: { contents: write, actions: read }
+concurrency: { group: emu-inmo, cancel-in-progress: true }
+jobs:
+  e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - name: KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Interface publiée
+        run: |
+          set -e; mkdir -p site && cd site
+          for i in 1 2 3 4 5 6 7 8 9 10; do curl -fsSL -o app.html "https://hissabre.github.io/Basirah/app.html?x=$RANDOM" && grep -q basirah-build app.html && break; sleep 30; done
+          curl -fsSL -o glasses.html "https://hissabre.github.io/Basirah/glasses.html" || cp app.html glasses.html
+          ls -la; grep -o 'basirah-build" content="[^"]*' app.html
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+      - name: APK INMO pour émulateur (x86_64 en plus)
+        run: |
+          set -e; mkdir -p android/app/src/main/assets/www && cp site/app.html site/glasses.html android/app/src/main/assets/www/
+          gradle -p android assembleInmoDebug --no-daemon -q -PnoNative -PinmoEmu
+          cp android/app/build/outputs/apk/inmo/debug/app-inmo-debug.apk app.apk && ls -la app.apk
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 28
+          arch: x86_64
+          target: default
+          ram-size: 2048M
+          cores: 4
+          disable-animations: false
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -skin 640x480
+          script: bash tools/inmo/emu_inmo.sh
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: emu-inmo, path: out/ }
+      - if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: cp out/emu-inmo.txt . 2>/dev/null; bash tools/khutbah/push_result.sh emu-inmo.txt
