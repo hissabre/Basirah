@@ -60,7 +60,10 @@ async function startKh() {
   } catch (e) { on = false; kh.stop(); wb.classList.remove('rec'); st('Micro refusé ou moteur Khutbah indisponible : ' + ((e as Error).message || e)); }
 }
 function waitQuran(): Promise<void> {
-  return new Promise(res => { const t = setInterval(() => { try { if (V.length === 6236 && W.length) { clearInterval(t); res(); } } catch { /* pas encore */ } }, 150); });
+  return new Promise((res, rej) => { const t0 = Date.now(); const t = setInterval(() => {
+    try { if (V.length === 6236 && W.length) { clearInterval(t); res(); return; } } catch { /* pas encore */ }
+    if (Date.now() - t0 > 25000) { clearInterval(t); const why = (document.getElementById('ds')?.textContent || '').trim(); const m = 'Texte du Coran non chargé' + (why ? ' (' + why + ')' : ''); try { KX()?.hist?.(m); } catch { /* */ } rej(new Error(m)); }
+  }, 150); });
 }
 function eOf(s: number, a: number, j: number): number {
   if (!firstOf.size) W.forEach((w, i) => { const v = V[w.k], k = v.n + ':' + v.a; if (!firstOf.has(k)) firstOf.set(k, i); });
