@@ -53,6 +53,8 @@ jobs:
           cp android/app/build/outputs/apk/glasses/release/app-glasses-release.apk public/basirah-glasses.apk
           cp android/app/build/outputs/apk/phone/release/app-phone-release.apk public/basirah-phone.apk
           cp android/app/build/outputs/apk/inmo/release/app-inmo-release.apk public/basirah-inmo.apk
+          # version INMO pour émulateur d'ordinateur (processeurs x86 en plus, sans traducteur natif)
+          gradle -p android assembleInmoRelease --no-daemon -q -PinmoEmu -PnoNative && cp android/app/build/outputs/apk/inmo/release/app-inmo-release.apk public/basirah-inmo-emu.apk || echo '::warning::APK émulateur INMO non construite'
           echo INMO; unzip -l public/basirah-inmo.apk | grep -E 'lib/.*\.so' ; aapt2 dump badging public/basirah-inmo.apk 2>/dev/null | grep -E 'sdkVersion|native-code|package' || true
           ls -la public/*.apk
           unzip -l public/basirah-phone.apk | grep -E 'lib/.*\.so|fc-ar' || true
