@@ -2,11 +2,17 @@
 Android 9 API 28
 Affichage web :  Current WebView package (name, version): (com.android.webview, 66.0.3359.158)  Valid package com.android.webview (versionName: 66.0.3359.158, versionCode: 336015865, targetSdkVersion: 28) is installed/enabled for all users 
 Success
+--- premier lancement, micro PAS encore autorisé (comme sur des lunettes neuves) ---
 capture 01-demarrage-2s.png
 capture 02-6s.png
 capture 03-20s.png
---- touche OK (66, toucher du pavé) ---
-capture 04-ok.png
+--- touche OK (66, toucher du pavé) : écouter → demande du micro ---
+capture 04-ok-demande-micro.png
+--- navigation dans la fenêtre d'Android : flèche droite puis OK ---
+capture 04b-fleche.png
+capture 04c-apres-choix.png
+micro :  android.permission.RECORD_AUDIO
+capture 04d-ok-encore.png
 --- glisser avant (22) ---
 capture 05-droite.png
 --- double toucher = Retour (4) : réglages ---
@@ -21,9 +27,9 @@ capture 10-appui-long.png
 capture 11-rapport.png
 
 === Historique enregistré par l'application (sonde, incidents) ===
-2026-12-08 02:31:10  Rapport demandé (6 appuis rapides sur OK).
+2026-12-08 02:43:19  Rapport demandé (6 appuis rapides sur OK).
 
-2026-12-08 02:30:43  Sonde de démarrage :
+2026-12-08 02:42:45  Sonde de démarrage :
 {"ua":"Mozilla/5.0 (Linux; Android 9; Android SDK built for x86_64 Build/PSR1.180720.012; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/66.0.3359.158 Mobile Safari/537.36","vue":"640x480 x1","html":"gl","body":"sg","css":{"min":false,"clamp":false,"dvh":false,"inset":false,"gap":true,"aspect":false},"fn":{"key":"function","back":"function"},"texteVisible":128,"elements":["span.gh-ar [289,127 61x53 rgb(125, 255, 180) 33.6px] بصيرة","span.gh-lat [279,180 89x13 rgb(125, 255, 180) 10.56px] BASIRAH","span.gh-mar [295,203 51x34 rgb(125, 255, 180) 28.8px] صلاة","span.gh-mfr [259,237 122x43 rgb(125, 255, 180) 43.2px] Prière","div.gh-st [259,280 122x20 rgb(125, 255, 180) 17.28px] Prêt · hors ligne","div.gh-help [169,300 303x17 rgb(125, 255, 180) 14.4px] Suivez la récitation de l’imam, verset par verset.","span [151,331 77x17 rgb(125, 255, 180) 12.48px] écouter","b [152,329 26x19 rgb(125, 255, 180) 12.48px] OK","span [228,331 80x17 rgb(125, 255, 180) 12.48px] verset","b [229,331 38x19 rgb(125, 255, 180) 12.48px] ◀ ▶","span [308,331 78x17 rgb(125, 255, 180) 12.48px] mode","b [309,331 38x19 rgb(125, 255, 180) 12.48px] ▲ ▼","span [386,331 103x17 rgb(125, 255, 180) 12.48px] réglages","b [387,329 47x19 rgb(125, 255, 180) 12.48px] Retour"]}
 Tailles : écran 640×480 (160 dpi) · vue 640×480 · échelle page 1.0
 Ce que l'application dessine (# = clair, . = sombre) :
@@ -49,28 +55,30 @@ Ce que l'application dessine (# = clair, . = sombre) :
 
 
 === Journal (erreurs page et appli) ===
-I/ActivityManager( 1899): START u0 {flg=0x10000000 cmp=app.basirah.glasses.inmo/app.basirah.glasses.MainActivity} from uid 2000
-I/ActivityManager( 1899): Start proc 3027:app.basirah.glasses.inmo/u0a67 for activity app.basirah.glasses.inmo/app.basirah.glasses.MainActivity
-I/WebViewFactory( 3027): Loading com.android.webview version 66.0.3359.158 (code 336015865)
-I/chromium( 3027): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
-W/cr_ChildProcLH( 3027): Create a new ChildConnectionAllocator with package name = com.android.webview, sandboxed = true
-I/cr_BrowserStartup( 3027): Initializing chromium process, singleProcess=false
-I/ActivityManager( 1899): Start proc 3049:com.android.webview:sandboxed_process0/u0i0 for webview_service app.basirah.glasses.inmo/org.chromium.content.app.SandboxedProcessService0
-I/LoadedApk( 3049): No resource references to update in package com.android.webview
-E/chromium( 3027): [ERROR:devtools_http_handler.cc(292)] Cannot start http server for devtools. Stop devtools.
-W/cr_CrashFileManager( 3027): /data/user/0/app.basirah.glasses.inmo/cache/WebView/Crash Reports does not exist or is not a directory
-I/chromium( 3049): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
-I/ActivityManager( 1899): Displayed app.basirah.glasses.inmo/app.basirah.glasses.MainActivity: +498ms
-W/SurfaceFlinger( 1745): Attempting to set client state on removed layer: Splash Screen app.basirah.glasses.inmo#0
-W/SurfaceFlinger( 1745): Attempting to destroy on removed layer: Splash Screen app.basirah.glasses.inmo#0
-I/chatty  ( 3027): uid=10067(app.basirah.glasses.inmo) identical 1 line
-I/chatty  ( 3027): uid=10067(app.basirah.glasses.inmo) identical 13 lines
-I/chatty  ( 3027): uid=10067(app.basirah.glasses.inmo) identical 4 lines
-I/chatty  ( 3027): uid=10067(app.basirah.glasses.inmo) identical 6 lines
-I/chatty  ( 3027): uid=10067(app.basirah.glasses.inmo) identical 31 lines
-I/chatty  ( 3027): uid=10067(app.basirah.glasses.inmo) identical 16 lines
-I/chatty  ( 3027): uid=10067(app.basirah.glasses.inmo) identical 7 lines
-I/chatty  ( 3027): uid=10067(app.basirah.glasses.inmo) identical 9 lines
-I/chatty  ( 3027): uid=10067(app.basirah.glasses.inmo) identical 42 lines
-I/chatty  ( 3027): uid=10067(app.basirah.glasses.inmo) identical 45 lines
-I/chatty  ( 3027): uid=10067(app.basirah.glasses.inmo) identical 25 lines
+I/ActivityManager( 1904): START u0 {flg=0x10000000 cmp=app.basirah.glasses.inmo/app.basirah.glasses.MainActivity} from uid 2000
+I/ActivityManager( 1904): Start proc 3042:app.basirah.glasses.inmo/u0a67 for activity app.basirah.glasses.inmo/app.basirah.glasses.MainActivity
+I/WebViewFactory( 3042): Loading com.android.webview version 66.0.3359.158 (code 336015865)
+I/chromium( 3042): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+W/cr_ChildProcLH( 3042): Create a new ChildConnectionAllocator with package name = com.android.webview, sandboxed = true
+I/cr_BrowserStartup( 3042): Initializing chromium process, singleProcess=false
+I/ActivityManager( 1904): Start proc 3064:com.android.webview:sandboxed_process0/u0i0 for webview_service app.basirah.glasses.inmo/org.chromium.content.app.SandboxedProcessService0
+I/LoadedApk( 3064): No resource references to update in package com.android.webview
+W/cr_CrashFileManager( 3042): /data/user/0/app.basirah.glasses.inmo/cache/WebView/Crash Reports does not exist or is not a directory
+E/chromium( 3042): [ERROR:devtools_http_handler.cc(292)] Cannot start http server for devtools. Stop devtools.
+I/chromium( 3064): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+I/ActivityManager( 1904): Displayed app.basirah.glasses.inmo/app.basirah.glasses.MainActivity: +550ms
+W/SurfaceFlinger( 1750): Attempting to set client state on removed layer: Splash Screen app.basirah.glasses.inmo#0
+W/SurfaceFlinger( 1750): Attempting to destroy on removed layer: Splash Screen app.basirah.glasses.inmo#0
+I/chatty  ( 3042): uid=10067(app.basirah.glasses.inmo) identical 1 line
+I/chatty  ( 3042): uid=10067(app.basirah.glasses.inmo) identical 5 lines
+I/chatty  ( 3042): uid=10067(app.basirah.glasses.inmo) identical 5 lines
+I/chatty  ( 3042): uid=10067(app.basirah.glasses.inmo) identical 3 lines
+I/chatty  ( 3042): uid=10067(app.basirah.glasses.inmo) identical 2 lines
+I/chatty  ( 3042): uid=10067(app.basirah.glasses.inmo) identical 1 line
+I/chatty  ( 3042): uid=10067(app.basirah.glasses.inmo) identical 1 line
+I/chatty  ( 3042): uid=10067(app.basirah.glasses.inmo) identical 23 lines
+I/chatty  ( 3042): uid=10067(app.basirah.glasses.inmo) identical 16 lines
+I/chatty  ( 3042): uid=10067(app.basirah.glasses.inmo) identical 55 lines
+I/chatty  ( 3042): uid=10067(app.basirah.glasses.inmo) identical 13 lines
+I/chatty  ( 3042): uid=10067(app.basirah.glasses.inmo) identical 43 lines
+I/chatty  ( 3042): uid=10067(app.basirah.glasses.inmo) identical 19 lines
