@@ -7,13 +7,17 @@ adb shell wm density 160; adb shell wm size; adb shell wm density
 log "Android $(adb shell getprop ro.build.version.release) API $(adb shell getprop ro.build.version.sdk)"
 log "Affichage web : $(adb shell dumpsys webviewupdate | grep -iE 'Current WebView package|versionName' | head -3 | tr -s ' ' | tr '\n' ' ')"
 adb install -r app.apk 2>&1 | tail -1 | tee -a $R
-adb shell pm grant $P android.permission.RECORD_AUDIO
 adb logcat -c
+log "--- premier lancement, micro PAS encore autorisé (comme sur des lunettes neuves) ---"
 adb shell am start -n $P/app.basirah.glasses.MainActivity
 sleep 2; shot 01-demarrage-2s
 sleep 4; shot 02-6s
 sleep 14; shot 03-20s
-log "--- touche OK (66, toucher du pavé) ---"; adb shell input keyevent 66; sleep 4; shot 04-ok
+log "--- touche OK (66, toucher du pavé) : écouter → demande du micro ---"; adb shell input keyevent 66; sleep 3; shot 04-ok-demande-micro
+log "--- navigation dans la fenêtre d'Android : flèche droite puis OK ---"; adb shell input keyevent 22; sleep 1; shot 04b-fleche; adb shell input keyevent 66; sleep 3; shot 04c-apres-choix
+log "micro : $(adb shell dumpsys package $P | grep -m1 RECORD_AUDIO | tr -s ' ')"
+adb shell input keyevent 66; sleep 3; shot 04d-ok-encore
+adb shell pm grant $P android.permission.RECORD_AUDIO
 adb shell input keyevent 66; sleep 2
 log "--- glisser avant (22) ---"; adb shell input keyevent 22; sleep 2; shot 05-droite
 log "--- double toucher = Retour (4) : réglages ---"; adb shell input keyevent 4; sleep 2; shot 06-reglages

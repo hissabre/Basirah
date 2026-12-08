@@ -119,12 +119,13 @@ public class MainActivity extends Activity {
       @Override public void onPermissionRequest(PermissionRequest req) {
         runOnUiThread(() -> {
           if (Build.VERSION.SDK_INT < 23 || checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) req.grant(req.getResources());
-          else { pending = req; requestPermissions(new String[]{ Manifest.permission.RECORD_AUDIO }, 7); }
+          else { pending = req; logInput("demande d'autorisation du micro affichée"); try { new Keys().hist("Demande d'autorisation du micro affichée (fenêtre d'Android)."); } catch (Throwable ignored) {}
+            js("window.basirahPermAsk&&window.basirahPermAsk()"); requestPermissions(new String[]{ Manifest.permission.RECORD_AUDIO }, 7); }
         });
       }
     });
-    if (Build.VERSION.SDK_INT >= 23 && checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED)
-      requestPermissions(new String[]{ Manifest.permission.RECORD_AUDIO }, 6);
+    // L'autorisation du micro n'est plus demandée au démarrage : la fenêtre d'Android peut être invisible sur des lunettes
+    // et bloquer toutes les touches. Elle est demandée au premier « Écouter » (onPermissionRequest ci-dessus).
     WebView.setWebContentsDebuggingEnabled(true); // version d'essai : permet le test automatique sur émulateur
     llm = new Llm(this, web); web.addJavascriptInterface(llm, "BasirahLlm");
     asr = new KhutbahAsr(this, web); web.addJavascriptInterface(asr, "BasirahAsr");
@@ -181,7 +182,7 @@ public class MainActivity extends Activity {
   }
   void diagScreen(String why) {
     runOnUiThread(() -> {
-      if (diagOn) return; diagOn = true; diagText = diagReport(why); note(this, why);
+      if (diagOn) return; diagOn = true; diagAt = android.os.SystemClock.uptimeMillis(); diagText = diagReport(why); note(this, why);
       android.widget.LinearLayout col = new android.widget.LinearLayout(this); col.setOrientation(android.widget.LinearLayout.VERTICAL); col.setBackgroundColor(0xFF000000); col.setPadding(28, 20, 28, 20);
       android.widget.TextView hd = new android.widget.TextView(this); hd.setText("Basirah ne démarre pas"); hd.setTextColor(0xFFFFD27A); hd.setTextSize(20); col.addView(hd);
       android.widget.TextView hint = new android.widget.TextView(this); hint.setText("OK (toucher la branche) : envoyer ce rapport (WhatsApp, e-mail…) · Retour : réessayer · ou photographiez l'écran"); hint.setTextColor(0xFFFFD27A); hint.setTextSize(13); col.addView(hint);
@@ -203,6 +204,8 @@ public class MainActivity extends Activity {
     return "application/octet-stream";
   }
   @Override public void onRequestPermissionsResult(int code, String[] perms, int[] res) {
+    boolean ok = res.length > 0 && res[0] == PackageManager.PERMISSION_GRANTED; logInput("autorisation du micro : " + (ok ? "accordée" : "refusée"));
+    try { new Keys().hist("Autorisation du micro " + (ok ? "accordée." : "refusée.")); } catch (Throwable ignored) {}
     if (pending != null) { if (res.length > 0 && res[0] == PackageManager.PERMISSION_GRANTED) pending.grant(pending.getResources()); else pending.deny(); pending = null; }
   }
   private void immersive() {
@@ -351,8 +354,10 @@ public class MainActivity extends Activity {
     @android.webkit.JavascriptInterface public boolean updActive() { return new java.io.File(getFilesDir(), "upd/app.html").exists(); }
     @android.webkit.JavascriptInterface public void setLearned(String csv) { learned.clear(); for (String x : csv.split(",")) try { learned.add(Integer.parseInt(x.trim())); } catch (Exception ignored) {} }
   }
+  private long diagAt = 0;
   private boolean diagKey(android.view.KeyEvent e) {
     if (!diagOn) return false; int c = e.getKeyCode();
+    if (android.os.SystemClock.uptimeMillis() - diagAt < 1200 && c != android.view.KeyEvent.KEYCODE_VOLUME_UP && c != android.view.KeyEvent.KEYCODE_VOLUME_DOWN) return true; // l'appui qui a ouvert l'écran ne l'envoie pas
     if (c == android.view.KeyEvent.KEYCODE_VOLUME_UP || c == android.view.KeyEvent.KEYCODE_VOLUME_DOWN) return false;
     if (e.getAction() == android.view.KeyEvent.ACTION_UP) { if (c == android.view.KeyEvent.KEYCODE_BACK || c == android.view.KeyEvent.KEYCODE_ESCAPE) diagRetry(); else if (c == android.view.KeyEvent.KEYCODE_DPAD_CENTER || c == android.view.KeyEvent.KEYCODE_ENTER) diagShare(); else return false; }
     return c == android.view.KeyEvent.KEYCODE_BACK || c == android.view.KeyEvent.KEYCODE_ESCAPE || c == android.view.KeyEvent.KEYCODE_DPAD_CENTER || c == android.view.KeyEvent.KEYCODE_ENTER;
