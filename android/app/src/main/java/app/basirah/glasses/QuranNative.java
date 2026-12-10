@@ -36,7 +36,9 @@ public final class QuranNative {
     boolean wasmOk = webViewMajor() >= MIN_WASM_WEBVIEW;
     if (busy.exists()) {
       busy.delete(); fails++; write(off, ver + " " + fails);
-      if (!wasmOk) MainActivity.note(a, "Le moteur rapide s'est arrêté au démarrage de l'écoute : nouvel essai (le moteur standard n'est pas pris en charge par le WebView de cet appareil).");
+      // WebView ancien (INMO) : on réessaie le moteur natif sans afficher d'écran (rien ne change pour l'utilisateur,
+      // et un arrêt des lunettes pendant la prière ne doit pas bloquer l'écran au prochain démarrage)
+      if (!wasmOk) { /* nouvel essai silencieux */ }
       else if (fails >= 2) MainActivity.note(a, "Le moteur rapide s'est arrêté deux fois au démarrage de l'écoute : le moteur standard est utilisé à la place.");
       else MainActivity.note(a, "Le moteur rapide s'est arrêté au démarrage de l'écoute : nouvel essai au prochain lancement.");
     }

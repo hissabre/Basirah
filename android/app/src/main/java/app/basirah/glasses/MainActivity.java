@@ -182,9 +182,9 @@ public class MainActivity extends Activity {
   }
   void diagScreen(String why) {
     runOnUiThread(() -> {
-      if (diagOn) return; diagOn = true; diagAt = android.os.SystemClock.uptimeMillis(); diagText = diagReport(why); note(this, why);
+      if (diagOn) return; diagOn = true; diagAt = android.os.SystemClock.uptimeMillis(); diagText = diagReport(why); final boolean asked = why.startsWith("Rapport demandé"); if (!asked) note(this, why);
       android.widget.LinearLayout col = new android.widget.LinearLayout(this); col.setOrientation(android.widget.LinearLayout.VERTICAL); col.setBackgroundColor(0xFF000000); col.setPadding(28, 20, 28, 20);
-      android.widget.TextView hd = new android.widget.TextView(this); hd.setText("Basirah ne démarre pas"); hd.setTextColor(0xFFFFD27A); hd.setTextSize(20); col.addView(hd);
+      android.widget.TextView hd = new android.widget.TextView(this); hd.setText(asked ? "Rapport Basirah" : "Basirah ne démarre pas"); hd.setTextColor(0xFFFFD27A); hd.setTextSize(20); col.addView(hd);
       android.widget.TextView hint = new android.widget.TextView(this); hint.setText("OK (toucher la branche) : envoyer ce rapport (WhatsApp, e-mail…) · Retour : réessayer · ou photographiez l'écran"); hint.setTextColor(0xFFFFD27A); hint.setTextSize(13); col.addView(hint);
       android.widget.ScrollView sv = new android.widget.ScrollView(this); android.widget.TextView body = new android.widget.TextView(this);
       body.setText(diagText); body.setTextColor(0xFFFFFFFF); body.setTextSize(11); body.setTypeface(android.graphics.Typeface.MONOSPACE); sv.addView(body);
