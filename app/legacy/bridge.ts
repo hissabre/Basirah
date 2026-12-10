@@ -151,7 +151,7 @@ async function start() {
     await load(); syncMode(); mark('Moteur chargé');
     // reprend à la position affichée si l'utilisateur en a choisi une (Lecture, Hifz, mushaf, reprise)
     if (last >= 0 && session) { const w = W[last], v = V[w.k]; session.reset(); session.goto(v.n, v.a, w.j); ourLast = last; } else session?.reset();
-    mark('Ouverture du micro'); await cap.start(); on = true; firstPass = true; mark('Micro ouvert, écoute en cours'); wb.classList.add('rec'); wb.setAttribute('aria-label', 'Arrêter');
+    mark('Ouverture du micro'); await cap.start(); on = true; firstPass = true; mark('Micro ouvert, écoute en cours'); setTimeout(() => { if (on) mark('Capture micro : ' + (cap.mode === 'script' ? 'ScriptProcessor (repli)' : cap.mode === 'worklet' ? 'AudioWorklet' : 'aucun bloc reçu') + ' · blocs ' + micChunks); }, 3000); wb.classList.add('rec'); wb.setAttribute('aria-label', 'Arrêter');
     st('À l’écoute… récitez');
     if (procPhone()) linkSend({ t: 'proc-start', mode: document.body.dataset.mode || 'salah' }); // la reconnaissance passera au téléphone dès qu'il confirme
     try { await (navigator as unknown as { wakeLock?: { request(t: string): Promise<unknown> } }).wakeLock?.request('screen'); } catch { /* */ }
