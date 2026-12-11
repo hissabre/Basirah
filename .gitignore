@@ -17,3 +17,6 @@ android/models/src/
 android/models/build/
 public/vendor/
 public/models/
+ios/www/
+ios/build/
+ios/*.xcodeproj/

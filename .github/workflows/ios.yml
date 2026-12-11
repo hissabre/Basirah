@@ -1,0 +1,39 @@
+# Application iPhone / iPad : construite et lancée dans un simulateur iPhone sur un Mac de GitHub, à chaque envoi.
+# Sans compte Apple Developer : application pour simulateur + captures d'écran. Avec le compte : voir store/LANCEMENT.md.
+name: ios
+on: { push: { branches: [main, phone-launch] }, workflow_dispatch: {} }
+concurrency: { group: 'ios-${{ github.ref }}', cancel-in-progress: true }
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install && npm run build:app
+      - run: tools/fetch-assets.sh
+      - name: Fichiers de l'application
+        run: |
+          mkdir -p ios/www && cp public/app.html ios/www/ && cp -r public/vendor public/models ios/www/
+          du -sh ios/www
+      - name: Projet Xcode
+        run: brew install xcodegen && cd ios && xcodegen generate
+      - name: Construire (simulateur, sans signature)
+        run: |
+          cd ios && xcodebuild -project Basirah.xcodeproj -scheme Basirah -configuration Release -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -20
+          ls build/Build/Products/Release-iphonesimulator/
+      - name: Lancer dans un simulateur iPhone et photographier
+        run: |
+          APP=ios/build/Build/Products/Release-iphonesimulator/Basirah.app
+          DEV=$(xcrun simctl list devices available | grep -E "iPhone 1[5-7]( Pro)? \(" | head -1 | sed -E 's/.*\(([0-9A-F-]{36})\).*/\1/')
+          echo "simulateur $DEV"; xcrun simctl boot "$DEV"; xcrun simctl bootstatus "$DEV" -b
+          xcrun simctl privacy "$DEV" grant microphone app.basirah.quran || true
+          xcrun simctl install "$DEV" "$APP"; xcrun simctl launch "$DEV" app.basirah.quran
+          mkdir -p shots; sleep 12; xcrun simctl io "$DEV" screenshot shots/ios-1-start.png
+          sleep 10; xcrun simctl io "$DEV" screenshot shots/ios-2-later.png
+          xcrun simctl spawn "$DEV" log show --last 2m --predicate 'process == "Basirah"' --style compact > shots/log.txt 2>&1 || true
+          tail -40 shots/log.txt
+          cd ios/build/Build/Products/Release-iphonesimulator && zip -qr ../../../../../shots/Basirah-simulator.app.zip Basirah.app
+      - uses: actions/upload-artifact@v4
+        with: { name: ios, path: shots, retention-days: 7 }

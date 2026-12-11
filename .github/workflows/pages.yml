@@ -15,30 +15,9 @@ jobs:
       - run: npm run typecheck   # garde-fou : tout le code TypeScript (moteur + interface) est vérifié
       - run: npm test
       - run: npm run build:app
-      # Modèle Coran publié AVEC l'application (aucun téléchargement externe à l'exécution). Licence MIT (Abdou/quran-asr-tiny).
-      # Si Hugging Face est injoignable, l'application se rabat sur Hugging Face au moment de l'utilisation.
-      - name: Embarquer le modèle quran-asr-tiny
-        continue-on-error: true
-        run: |
-          mkdir -p public/models/quran-asr-tiny
-          for f in model.int8.onnx tokens.txt; do curl -fsSL --retry 3 -o public/models/quran-asr-tiny/$f https://huggingface.co/Abdou/quran-asr-tiny/resolve/main/$f; done
-          ls -la public/models/quran-asr-tiny; head -40 public/models/quran-asr-tiny/tokens.txt
-      # Modèle Khutbah (NVIDIA FastConformer arabe, CC-BY-4.0, int8, 132 Mo en 3 parties) : branche fc-model + configuration de l'app
-      - name: Embarquer le modèle Khutbah
-        continue-on-error: true
-        run: |
-          mkdir -p public/models/fc-ar && cp app/models/fc-ar/config.json public/models/fc-ar/
-          git clone -q -b fc-model --depth 1 https://github.com/${{ github.repository }} /tmp/fc
-          cp /tmp/fc/model.int8.onnx.part* public/models/fc-ar/
-          python3 -c "import os,json;d='public/models/fc-ar';p=sorted(f for f in os.listdir(d) if '.onnx.part' in f);json.dump({'parts':p,'size':sum(os.path.getsize(d+'/'+f) for f in p)},open(d+'/model.parts.json','w'))"
-          ls -la public/models/fc-ar
-      # ONNX Runtime Web publié avec l'application (même origine : fonctionne hors ligne, même si le CDN est bloqué).
-      - name: Embarquer ONNX Runtime Web 1.27.0
-        continue-on-error: true
-        run: |
-          mkdir -p public/vendor/ort
-          for f in ort.wasm.min.js ort-wasm-simd-threaded.wasm ort-wasm-simd-threaded.mjs; do curl -fsSL --retry 3 -o public/vendor/ort/$f https://cdn.jsdelivr.net/npm/onnxruntime-web@1.27.0/dist/$f; done
-          ls -la public/vendor/ort
+      # Modèles (Coran, Khutbah) et ONNX Runtime Web embarqués : tools/fetch-assets.sh (partagé avec l'iPhone)
+      - name: Modèles et moteur embarqués
+        run: tools/fetch-assets.sh
       # Applications Android : lunettes / INMO (APK installées à la main) et téléphone (AAB Google Play + APK de test).
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
