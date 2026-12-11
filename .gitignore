@@ -10,3 +10,8 @@ android/app/src/main/assets/
 android/app/build/
 android/.gradle/
 android/build/
+
+# éléments copiés par android/stage-assets.sh
+android/app/src/*/assets/
+android/models/src/
+android/models/build/

@@ -1,0 +1,6 @@
+// Pack d'éléments Google Play « install-time » : installé en même temps que l'application, lu comme les éléments normaux.
+plugins { id 'com.android.asset-pack' }
+assetPack {
+  packName = 'models'
+  dynamicDelivery { deliveryType = 'install-time' }
+}

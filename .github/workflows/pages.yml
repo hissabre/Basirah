@@ -1,9 +1,9 @@
 # Construit la page à chaque envoi sur GitHub et la publie (GitHub Pages). Aucune commande à lancer par vous.
 # NB : GitHub Pages pour un dépôt PRIVÉ exige un compte payant ; sinon utiliser Netlify/Cloudflare (voir LISEZ-MOI-DEPLOIEMENT.md).
 name: build-and-deploy
-on: { push: { branches: [main] }, workflow_dispatch: {} }
+on: { push: { branches: [main, phone-launch] }, workflow_dispatch: {} }
 permissions: { contents: read, pages: write, id-token: write }
-concurrency: { group: pages, cancel-in-progress: true }
+concurrency: { group: 'pages-${{ github.ref }}', cancel-in-progress: true }
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -38,32 +38,37 @@ jobs:
           mkdir -p public/vendor/ort
           for f in ort.wasm.min.js ort-wasm-simd-threaded.wasm ort-wasm-simd-threaded.mjs; do curl -fsSL --retry 3 -o public/vendor/ort/$f https://cdn.jsdelivr.net/npm/onnxruntime-web@1.27.0/dist/$f; done
           ls -la public/vendor/ort
-      # Application Android pour les lunettes (INMO Air 2) : page lunettes + modèle + ONNX Runtime à l'intérieur (100 % hors ligne).
+      # Applications Android : lunettes / INMO (APK installées à la main) et téléphone (AAB Google Play + APK de test).
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
-        with: { gradle-version: '8.7' }
-      - name: Construire l'APK lunettes
+        with: { gradle-version: '8.11.1' }
+      - name: Clé d'envoi Google Play (si les secrets existent)
+        env: { KS: '${{ secrets.UPLOAD_KEYSTORE_B64 }}' }
+        run: if [ -n "$KS" ]; then echo "$KS" | base64 -d > /tmp/upload.jks && echo "UPLOAD_KEYSTORE=/tmp/upload.jks" >> $GITHUB_ENV; fi
+      - name: Construire les applications Android
         continue-on-error: true
+        env: { UPLOAD_KEYSTORE_PASSWORD: '${{ secrets.UPLOAD_KEYSTORE_PASSWORD }}' }
         run: |
-          mkdir -p android/app/src/main/assets/www
-          cp public/glasses.html public/app.html android/app/src/main/assets/www/
-          cp -r public/models public/vendor android/app/src/main/assets/www/
-          gradle -p android assembleGlassesRelease assemblePhoneRelease assembleInmoRelease --no-daemon -q || { echo "::warning::traducteur natif : compilation impossible, APK sans traducteur hors ligne"; gradle -p android clean assembleGlassesRelease assemblePhoneRelease assembleInmoRelease --no-daemon -q -PnoNative; }
+          android/stage-assets.sh
+          T="assembleGlassesRelease assembleInmoRelease bundlePhoneRelease"
+          gradle -p android $T --no-daemon -q || { echo "::warning::traducteur natif : compilation impossible, applications sans traducteur hors ligne"; gradle -p android clean $T --no-daemon -q -PnoNative; }
           cp android/app/build/outputs/apk/glasses/release/app-glasses-release.apk public/basirah-glasses.apk
-          cp android/app/build/outputs/apk/phone/release/app-phone-release.apk public/basirah-phone.apk
           cp android/app/build/outputs/apk/inmo/release/app-inmo-release.apk public/basirah-inmo.apk
+          android/release-phone.sh
           # version INMO pour émulateur d'ordinateur (processeurs x86 en plus, sans traducteur natif)
           gradle -p android assembleInmoRelease --no-daemon -q -PinmoEmu -PnoNative && cp android/app/build/outputs/apk/inmo/release/app-inmo-release.apk public/basirah-inmo-emu.apk || echo '::warning::APK émulateur INMO non construite'
-          echo INMO; unzip -l public/basirah-inmo.apk | grep -E 'lib/.*\.so' ; aapt2 dump badging public/basirah-inmo.apk 2>/dev/null | grep -E 'sdkVersion|native-code|package' || true
-          ls -la public/*.apk
-          unzip -l public/basirah-phone.apk | grep -E 'lib/.*\.so|fc-ar' || true
-          for so in $(unzip -Z1 public/basirah-phone.apk | grep '\.so$'); do unzip -p public/basirah-phone.apk "$so" > /tmp/x.so; echo "ALIGN $so $(readelf -lW /tmp/x.so | awk '/LOAD/{print $NF}' | sort -u | tr '\n' ' ')"; done
-      - uses: actions/upload-artifact@v4
-        with: { name: phone-apk, path: public/basirah-phone.apk, retention-days: 3, compression-level: 0 }
+      # Garde-fous : identifiants, API 36, moteur natif par processeur, alignement 16 Ko. Un échec bloque la publication.
+      - name: Vérifier les applications Android
+        run: android/check-apks.sh
+      - name: Applications (branche de test)
+        if: github.ref != 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with: { name: android, path: 'public/*.ap[kb]', retention-days: 7, compression-level: 0 }
       - uses: actions/upload-pages-artifact@v3
         with: { path: public }
   deploy:
+    if: github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     environment: { name: github-pages, url: '${{ steps.d.outputs.page_url }}' }

@@ -2,3 +2,4 @@ pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal()
 dependencyResolutionManagement { repositories { google(); mavenCentral() } }
 rootProject.name = 'basirah-glasses'
 include ':app'
+include ':models' // modèles livrés à l'installation par Google Play (pack d'éléments « install-time »)

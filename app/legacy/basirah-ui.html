@@ -1098,7 +1098,7 @@ function sync(){
  $$('#mog button').forEach(b=>b.classList.toggle('on',b.dataset.v===(R.dataset.mo||'')));
  $$('#sgg button').forEach(b=>b.classList.toggle('on',b.dataset.v===(B.dataset.sgm||'green')));
  $$('#dgg button').forEach(b=>b.classList.toggle('on',(b.dataset.v==='1')===B.classList.contains('dg')));
- const m=Q('meta[name=theme-color]');if(m)m.content=getComputedStyle(R).getPropertyValue('--bg').trim()}
+ const m=Q('meta[name=theme-color]'),bgc=getComputedStyle(R).getPropertyValue('--bg').trim();if(m)m.content=bgc;try{let h=bgc;if(/^#[0-9a-f]{3}$/i.test(h))h='#'+h[1]+h[1]+h[2]+h[2]+h[3]+h[3];if(window.BasirahKeys&&BasirahKeys.setBars&&/^#[0-9a-f]{6}$/i.test(h))BasirahKeys.setBars(h,R.dataset.light==='1')}catch(e){}}
 sync();
 
 /* ---------- sélecteurs maison : plus aucun <select> natif (leur fenêtre ferait planter le panneau VR) ---------- */

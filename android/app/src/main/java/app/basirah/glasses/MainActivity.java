@@ -88,8 +88,31 @@ public class MainActivity extends Activity {
       String st = sw.toString(); note(this, "Arrêt de l'application (" + th.getName() + ") : " + st.substring(0, Math.min(1200, st.length())));
       if (prev != null) prev.uncaughtException(th, ex);
     });
-    getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON | WindowManager.LayoutParams.FLAG_FULLSCREEN);
-    web = new WebView(this); web.setBackgroundColor(0xFF000000); setContentView(web); immersive();
+    if (phone()) {
+      // Téléphone : barres système visibles (heure, batterie), dessin bord à bord (Android 15+) avec marges = barres + encoche + clavier
+      getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+      web = new WebView(this); web.setBackgroundColor(0xFF0B0F0E);
+      barsRoot = new android.widget.FrameLayout(this); barsRoot.setBackgroundColor(0xFF0B0F0E); barsRoot.addView(web, -1, -1); setContentView(barsRoot);
+      if (Build.VERSION.SDK_INT >= 30) getWindow().setDecorFitsSystemWindows(false);
+      if (Build.VERSION.SDK_INT >= 21 && Build.VERSION.SDK_INT < 35) { getWindow().setStatusBarColor(0); getWindow().setNavigationBarColor(0); }
+      barsRoot.setOnApplyWindowInsetsListener((v, ins) -> {
+        if (Build.VERSION.SDK_INT >= 30) {
+          android.graphics.Insets i = ins.getInsets(android.view.WindowInsets.Type.systemBars() | android.view.WindowInsets.Type.displayCutout() | android.view.WindowInsets.Type.ime());
+          v.setPadding(i.left, i.top, i.right, i.bottom);
+        } else v.setPadding(ins.getSystemWindowInsetLeft(), ins.getSystemWindowInsetTop(), ins.getSystemWindowInsetRight(), ins.getSystemWindowInsetBottom());
+        return ins;
+      });
+      setBarsLight(false);
+    } else {
+      getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON | WindowManager.LayoutParams.FLAG_FULLSCREEN);
+      web = new WebView(this); web.setBackgroundColor(0xFF000000); setContentView(web); immersive();
+    }
+    // Retour (geste ou bouton) : Android 13+ passe par ce rappel ; la page décide (fermer un panneau…), sinon l'application se ferme
+    if (Build.VERSION.SDK_INT >= 33) getOnBackInvokedDispatcher().registerOnBackInvokedCallback(android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, () -> {
+      if (diagOn) { diagRetry(); return; }
+      if (web == null) { finish(); return; }
+      web.evaluateJavascript("window.basirahBack?window.basirahBack():false", v -> { if (!"true".equals(v)) finish(); });
+    });
     WebSettings s = web.getSettings();
     s.setJavaScriptEnabled(true); s.setDomStorageEnabled(true); s.setMediaPlaybackRequiresUserGesture(false);
     s.setAllowFileAccess(false); s.setAllowContentAccess(false); s.setCacheMode(WebSettings.LOAD_NO_CACHE);
@@ -131,7 +154,7 @@ public class MainActivity extends Activity {
     asr = new KhutbahAsr(this, web); web.addJavascriptInterface(asr, "BasirahAsr");
     qn = new QuranNative(this, web); web.addJavascriptInterface(qn, "BasirahQuran");
     web.addJavascriptInterface(new Keys(), "BasirahKeys");
-    link = new BtLink(this, web, !getPackageName().endsWith(".phone")); web.addJavascriptInterface(link, "BasirahLink");
+    link = new BtLink(this, web, !phone()); web.addJavascriptInterface(link, "BasirahLink");
     web.loadUrl(getString(R.string.start_url));
     pageReady = false; final WebView started = web;
     new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> { if (!pageReady && web == started && !isFinishing()) diagScreen("L'interface n'a pas démarré après 40 secondes."); }, 40000);
@@ -209,15 +232,36 @@ public class MainActivity extends Activity {
     if (pending != null) { if (res.length > 0 && res[0] == PackageManager.PERMISSION_GRANTED) pending.grant(pending.getResources()); else pending.deny(); pending = null; }
   }
   private void immersive() {
+    if (phone()) return;
     View dv = web != null ? web : getWindow().getDecorView(); dv.setSystemUiVisibility(View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY | View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_LAYOUT_STABLE);
+  }
+  /** Icônes des barres système sombres (thème clair) ou claires (thème sombre). */
+  void setBarsLight(boolean light) {
+    if (Build.VERSION.SDK_INT >= 30) {
+      android.view.WindowInsetsController c = getWindow().getInsetsController(); if (c == null) return;
+      int m = android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS | android.view.WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+      c.setSystemBarsAppearance(light ? m : 0, m);
+    } else if (Build.VERSION.SDK_INT >= 23) {
+      View d = getWindow().getDecorView(); int f = d.getSystemUiVisibility();
+      d.setSystemUiVisibility(light ? (f | View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR) : (f & ~View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR));
+    }
   }
   @Override public void onWindowFocusChanged(boolean f) { super.onWindowFocusChanged(f); if (f) immersive(); }
 
   /** Anneau / pavé tactile / télécommande : chaque touche devient une commande de la page. Les touches inconnues sont signalées (Aide). */
   // INMO Air 2 : touches brutes envoyées à la page (apprentissage des boutons de l'anneau et du pavé) ; le volume reste au système
   private boolean inmo() { return getPackageName().endsWith(".inmo"); }
+  /** Application téléphone (app.basirah.quran) : décidé par la page de départ, pas par le nom du paquet. */
+  boolean phone() { return getString(R.string.start_url).contains("phone=1"); }
+  private android.widget.FrameLayout barsRoot;
   private final java.util.Set<Integer> learned = java.util.Collections.synchronizedSet(new java.util.HashSet<>());
   final class Keys {
+    @android.webkit.JavascriptInterface public boolean isPhone() { return phone(); }
+    /** Couleur de fond du thème (#rrggbb) derrière les barres système, et icônes adaptées (téléphone). */
+    @android.webkit.JavascriptInterface public void setBars(String color, boolean light) {
+      if (!phone()) return; final int c; try { c = android.graphics.Color.parseColor(color.trim()); } catch (Throwable e) { return; }
+      runOnUiThread(() -> { if (barsRoot != null) barsRoot.setBackgroundColor(c); if (web != null) web.setBackgroundColor(c); setBarsLight(light); });
+    }
     /** Dernier arrêt ou incident (vide si aucun) ; effacé une fois lu. */
     @android.webkit.JavascriptInterface public String lastCrash() {
       java.io.File f = new java.io.File(getFilesDir(), "last-crash.txt"); if (!f.exists()) return "";
@@ -397,6 +441,7 @@ public class MainActivity extends Activity {
     if (diagOn || web == null) return diagKey(e) || super.dispatchKeyEvent(e);
     int k = e.getKeyCode();
     if (k == KeyEvent.KEYCODE_POWER || k == KeyEvent.KEYCODE_HOME) return super.dispatchKeyEvent(e);
+    if (phone() && (k == KeyEvent.KEYCODE_VOLUME_UP || k == KeyEvent.KEYCODE_VOLUME_DOWN || k == KeyEvent.KEYCODE_VOLUME_MUTE)) return super.dispatchKeyEvent(e); // téléphone : volume normal
     if (inmo() && (k == KeyEvent.KEYCODE_VOLUME_UP || k == KeyEvent.KEYCODE_VOLUME_DOWN || k == KeyEvent.KEYCODE_VOLUME_MUTE) && !learned.contains(k)) return super.dispatchKeyEvent(e);
     String a = null;
     switch (k) {

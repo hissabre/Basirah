@@ -4,12 +4,12 @@ plugins {
 
 android {
   namespace 'app.basirah.glasses'
-  compileSdk 34
+  compileSdk 36
 
   defaultConfig {
     applicationId 'app.basirah.glasses'
     minSdk 24
-    targetSdk 34
+    targetSdk 36  // Google Play : API 36 exigée depuis le 31 août 2026
     versionCode = Integer.parseInt(System.getenv('GITHUB_RUN_NUMBER') ?: '1')
     versionName = '0.1.' + (System.getenv('GITHUB_RUN_NUMBER') ?: '0')
     if (!project.hasProperty('noNative')) {
@@ -35,11 +35,20 @@ android {
       keyAlias 'basirah'
       keyPassword 'basirahbeta'
     }
+    // Clé d'envoi Google Play (« upload key ») : fournie par les secrets GitHub UPLOAD_KEYSTORE_B64 / UPLOAD_KEYSTORE_PASSWORD.
+    // Sans secrets, l'application téléphone est signée avec la clé bêta (versions de test).
+    if (System.getenv('UPLOAD_KEYSTORE')) {
+      upload {
+        storeFile file(System.getenv('UPLOAD_KEYSTORE'))
+        storePassword System.getenv('UPLOAD_KEYSTORE_PASSWORD')
+        keyAlias System.getenv('UPLOAD_KEY_ALIAS') ?: 'upload'
+        keyPassword System.getenv('UPLOAD_KEYSTORE_PASSWORD')
+      }
+    }
   }
 
   buildTypes {
     release {
-      signingConfig signingConfigs.beta
       minifyEnabled false
     }
     debug {
@@ -52,15 +61,18 @@ android {
   productFlavors {
     glasses {
       dimension 'device'
+      signingConfig signingConfigs.beta
       ndk { abiFilters 'arm64-v8a', 'x86_64' }
       manifestPlaceholders = [orientation: 'landscape']
       resValue 'string', 'app_name', 'Basirah'
       resValue 'string', 'start_url', 'https://appassets.androidplatform.net/assets/www/app.html?glasses=1'
     }
+    // Application téléphone publiée (Google Play) : identifiant définitif app.basirah.quran
     phone {
       dimension 'device'
-      ndk { abiFilters 'arm64-v8a', 'x86_64' }
-      applicationIdSuffix '.phone'
+      applicationId 'app.basirah.quran'
+      ndk { abiFilters 'arm64-v8a', 'x86_64' } // téléphones 64 bits (exigence Google Play) + émulateurs
+      signingConfig signingConfigs.findByName('upload') ?: signingConfigs.beta
       manifestPlaceholders = [orientation: 'unspecified']
       resValue 'string', 'app_name', 'Basirah'
       resValue 'string', 'start_url', 'https://appassets.androidplatform.net/assets/www/app.html?phone=1'
@@ -69,6 +81,7 @@ android {
     // le traducteur de khutbah (64 bits seulement) reste sur le téléphone.
     inmo {
       dimension 'device'
+      signingConfig signingConfigs.beta
       applicationIdSuffix '.inmo'
       ndk { if (project.hasProperty('inmoEmu')) abiFilters 'armeabi-v7a', 'arm64-v8a', 'x86', 'x86_64' else abiFilters 'armeabi-v7a', 'arm64-v8a' } // inmoEmu : test sur émulateur
       if (!project.hasProperty('noNative')) { externalNativeBuild { cmake { abiFilters 'arm64-v8a' } } }
@@ -82,6 +95,10 @@ android {
     sourceCompatibility JavaVersion.VERSION_17
     targetCompatibility JavaVersion.VERSION_17
   }
+
+  // Modèle Khutbah (132 Mo) dans un pack livré avec l'application par Google Play : le téléchargement principal reste sous 200 Mo.
+  // Les APK lunettes (installées à la main) gardent le modèle dans leurs propres éléments (src/glasses, src/inmo).
+  assetPacks = [':models']
 
   androidResources {
     noCompress += ['onnx', 'wasm', 'txt', 'json', 'html', 'js', 'mjs', 'part00', 'part01', 'part02', 'part03', 'part04']
