@@ -9,3 +9,20 @@ capture 03-20s.png
 --- touche OK (66, toucher du pavé) : écouter → demande du micro ---
 capture 04-ok-demande-micro.png
 --- navigation dans la fenêtre d'Android : flèche droite puis OK ---
+capture 04b-fleche.png
+capture 04c-apres-choix.png
+micro :  android.permission.RECORD_AUDIO
+capture 04d-ok-encore.png
+--- glisser avant (22) ---
+capture 05-droite.png
+--- double toucher = Retour (4) : réglages ---
+capture 06-reglages.png
+capture 07-reglages-bas.png
+capture 08-retour.png
+--- bague en mode souris : clic ---
+capture 09-clic-souris.png
+--- appui long 1 doigt (289) ---
+capture 10-appui-long.png
+--- 6 appuis rapides sur OK : rapport ---
+capture 11-rapport.png
+=== Rechargement de la page, tous les messages du démarrage (25 s) ===
