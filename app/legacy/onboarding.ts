@@ -3,6 +3,8 @@
  * Revoir : Réglages › « Revoir la présentation ». Rien n'est simulé : l'écran 5 demande vraiment l'accès au micro.
  */
 declare const LOGO_GOLD: string;
+/** Traducteur hors ligne disponible (application Android) : la Khutbah peut fonctionner sans internet. */
+const KH_OFF = !!(window as unknown as { BasirahLlm?: unknown }).BasirahLlm;
 const FR = (navigator.language || 'fr').toLowerCase().startsWith('fr') || !(navigator.language || '').toLowerCase().startsWith('en');
 const T = FR ? {
   skip: 'Passer', next: 'Suivant', back: 'Retour', start: 'Commencer', allow: 'Autoriser le micro', allowed: 'Micro autorisé', denied: 'Micro refusé — vous pourrez l’autoriser plus tard dans les réglages du téléphone.',
@@ -13,7 +15,7 @@ const T = FR ? {
     ['Votre lecture, à votre façon', 'Choisissez la traduction (français, anglais…), la taille du texte et le thème dans les réglages ⚙. Avec les lunettes Basirah, le même suivi s’affiche devant vos yeux : traduction en grand, arabe en dessous.'],
     ['Une dernière étape', 'Basirah a besoin du micro pour vous entendre. L’écoute se fait uniquement sur l’appareil.'],
   ],
-  modes: [['Prière', 'Discret. Le verset en cours, et les formules de la prière : takbīr, āmīn, après le rukūʿ, taslīm, qunūt…'], ['Lecture', 'Le verset en cours, le précédent et le suivant, avec la traduction.'], ['Hifz', 'Le texte est caché et se révèle au fil de votre récitation. Un indice si vous bloquez.'], ['Khutbah', 'Traduction d’un discours en direct (nécessite internet).']],
+  modes: [['Prière', 'Discret. Le verset en cours, et les formules de la prière : takbīr, āmīn, après le rukūʿ, taslīm, qunūt…'], ['Lecture', 'Le verset en cours, le précédent et le suivant, avec la traduction.'], ['Hifz', 'Le texte est caché et se révèle au fil de votre récitation. Un indice si vous bloquez.'], ['Khutbah', KH_OFF ? 'Traduction d’un discours en direct, sans internet une fois le traducteur installé (Réglages).' : 'Traduction d’un discours en direct (en ligne : seul le texte reconnu est envoyé, jamais le son).']],
 } : {
   skip: 'Skip', next: 'Next', back: 'Back', start: 'Get started', allow: 'Allow microphone', allowed: 'Microphone allowed', denied: 'Microphone refused — you can allow it later in your phone settings.',
   s: [
@@ -23,7 +25,7 @@ const T = FR ? {
     ['Your reading, your way', 'Choose the translation (English, French…), text size and theme in settings ⚙. With Basirah glasses, the same tracking appears before your eyes: translation large, Arabic below.'],
     ['One last step', 'Basirah needs the microphone to hear you. Listening happens on the device only.'],
   ],
-  modes: [['Prayer', 'Discreet. The current verse, plus the prayer phrases: takbīr, āmīn, after rukūʿ, taslīm, qunūt…'], ['Reading', 'The current verse with the previous and next ones, and the translation.'], ['Hifz', 'The text is hidden and revealed as you recite. A hint when you get stuck.'], ['Khutbah', 'Live translation of a sermon (needs internet).']],
+  modes: [['Prayer', 'Discreet. The current verse, plus the prayer phrases: takbīr, āmīn, after rukūʿ, taslīm, qunūt…'], ['Reading', 'The current verse with the previous and next ones, and the translation.'], ['Hifz', 'The text is hidden and revealed as you recite. A hint when you get stuck.'], ['Khutbah', KH_OFF ? 'Live translation of a sermon, offline once the translator is installed (Settings).' : 'Live translation of a sermon (online: only the recognised text is sent, never the audio).']],
 };
 
 const ART = [

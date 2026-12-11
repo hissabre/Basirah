@@ -1168,7 +1168,7 @@ const findBtn=re=>bar&&[...bar.querySelectorAll('button')].find(b=>re.test(b.tex
 if(top&&!Q('#gear')){const g=D.createElement('button');g.id='gear';g.setAttribute('aria-label','Réglages');top.appendChild(g);
  g.onclick=()=>{const o=findBtn(/⚙/);if(o)o.click()}}
 if(dr&&!Q('#tools')){
- const defs=[['disc',/Discret/,'◐','Discret'],['demo',/Démo|Stop|Arr/,'▶','Démo']];
+ const defs=[['disc',/Discret/,'◐','Discret']];if(/[?&]demo=1/.test(location.search))defs.push(['demo',/Démo|Stop|Arr/,'▶','Démo']);
  if(!NAT)defs.unshift(['ar',/\bAR\b/,'👓','Réalité augmentée']);
  const t=D.createElement('section');t.id='tools';
  t.innerHTML=defs.map(d=>'<button data-k="'+d[0]+'"><i>'+d[2]+'</i>'+d[3]+'</button>').join('');

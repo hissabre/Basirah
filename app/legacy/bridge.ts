@@ -12,6 +12,7 @@ import { hasNativeQuran, nativeQuranWorker } from '../../src/engine/quran-native
 import { QURAN_CTC_WORKER_SRC } from '../../src/engine/quran-ctc-worker-src.ts';
 import { rasmLetters } from '../../src/quran/letters.ts';
 import { startOnboarding, onboardingSeen } from './onboarding.ts';
+import { installAbout } from './about.ts';
 import { createKhutbah, KHUTBAH_CSS, llmState } from './khutbah.ts';
 import { initGlasses, homeHtml, openMenu, menuKey, menuOpen, close as closeMenu, hudSize, INMO, keyRaw, installGestures, learning, applyRemote, reportShown, closeReport, reportText } from './glasses.ts';
 import { hasLink, linkState, linkUp, onLinkState, onMsg, send as linkSend, startLink, stopLink, devices, stateText, type Msg } from './link.ts';
@@ -333,7 +334,7 @@ if (GLASSES) {
 
 // ═══ Formules de prière (takbīr, tasmīʿ, taḥmīd, rukūʿ, sujūd, tashahhud, ṣalawāt, taslīm, qunūt, āmīn…) ═══
 // Repérées dans les LETTRES entendues par le moteur (même modèle), comparées aux formules de l'interface (PH).
-interface PhL { p: (typeof PH)[number]; L: number[][] }
+interface PhL { p: (typeof PH)[number]; L: string[][] } // lettres (rasm) de chaque variante de la formule
 let PHL: PhL[] | null = null, phShown: { id: string; at: number; p?: (typeof PH)[number]; heard?: string; gone?: boolean } | null = null, phTimer = 0, phActive = false;
 function addPrayerExtras() {
   const t = PH.find(p => p.id === 'tasmi'); if (t) t.nm = 'Tasmīʿ (en se relevant)';
@@ -782,10 +783,13 @@ function installKhOpt(dr: HTMLElement) {
 }
 // Présentation au premier lancement (téléphone ; pas sur les lunettes), juste après l'animation du logo
 if (!GLASSES) {
-  const t = setInterval(() => { if (document.getElementById('splash')) return; clearInterval(t); if (!onboardingSeen()) startOnboarding(); }, 300);
-  setTimeout(() => clearInterval(t), 30000);
+  // après l'animation du logo ET le choix de la langue de traduction (sinon deux écrans d'accueil se superposent)
+  const t = setInterval(() => { if (document.getElementById('splash') || document.getElementById('fr')) return; clearInterval(t); if (!onboardingSeen()) startOnboarding(); }, 300);
+  setTimeout(() => clearInterval(t), 120000);
   const box = document.getElementById('hudOpt');
   if (box) { const b = document.createElement('button'); b.type = 'button'; b.className = 'pk'; b.style.cssText = 'margin:10px 0;width:100%;min-height:44px'; b.textContent = 'Revoir la présentation'; b.onclick = () => { $('dx2')?.click(); startOnboarding(); }; box.prepend(b); }
+  const drA = document.getElementById('dr2');
+  if (drA) installAbout(drA, { build: BUILD, report: () => { void shareReport(fullReport('Signalé depuis Réglages › À propos.')); } });
 }
 (window as unknown as { __phTest: (h: string, s?: number, a?: number) => string | null }).__phTest = (h, s, a) => { phShown = null; let r: string | null = null; const o = showPhrase; try { (globalThis as any).__noShow = 1; } catch {} const ok = checkPhrase(h, s ? { surah: s, ayah: a ?? 1 } : null); r = ok ? (phShown as any)?.id ?? null : null; return r; };
 (window as unknown as { __renderAt: (s: number, a: number, f: number) => void }).__renderAt = (s, a, f) => { const k = V.findIndex(v => v.n === s && v.a === a); if (k < 0) return; const j = Math.round(f * (V[k].w.length - 1)); const e = W.findIndex(w => w.k === k && w.j === j); if (e >= 0) (window as unknown as { render: (e: number) => void }).render(e); };

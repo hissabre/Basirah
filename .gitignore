@@ -15,3 +15,5 @@ android/build/
 android/app/src/*/assets/
 android/models/src/
 android/models/build/
+public/vendor/
+public/models/

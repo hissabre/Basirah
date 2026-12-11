@@ -8,49 +8,55 @@
  */
 import { RingBuffer } from './ringbuffer.ts';
 
-const WORKLET = `
-class Cap extends AudioWorkletProcessor {
-  constructor(o){super();this.ratio=sampleRate/16000;this.acc=[];this.pos=0;this.n=0;this.sumsq=0;this.peak=0;this.cnt=0;
-    // filtre anti-repliement (sinc fenêtré, 31 coefficients, coupure 7,2 kHz) avant la décimation : sans lui, tout ce qui
-    // dépasse 8 kHz se replie dans la bande de la voix et dégrade la reconnaissance
-    const M=31,fc=7200/sampleRate;this.h=new Float32Array(M);let s=0;for(let i=0;i<M;i++){const k=i-(M-1)/2,w=0.42-0.5*Math.cos(2*Math.PI*i/(M-1))+0.08*Math.cos(4*Math.PI*i/(M-1));this.h[i]=(k===0?2*fc:Math.sin(2*Math.PI*fc*k)/(Math.PI*k))*w;s+=this.h[i]}for(let i=0;i<M;i++)this.h[i]/=s;
-    this.hist=new Float32Array(M-1);this.lp=this.ratio>1.01;}
-  process(inp){
-    let x=inp[0]&&inp[0][0]; if(!x) return true;
-    for(let i=0;i<x.length;i++){const v=x[i];this.sumsq+=v*v;const a=Math.abs(v);if(a>this.peak)this.peak=a;this.cnt++;}
-    if(this.lp){const M=this.h.length,b=new Float32Array(M-1+x.length);b.set(this.hist);b.set(x,M-1);const y=new Float32Array(x.length);
-      for(let i=0;i<x.length;i++){let s=0;for(let k=0;k<M;k++)s+=this.h[k]*b[i+k];y[i]=s}this.hist=b.slice(x.length);x=y}
-    // rééchantillonnage linéaire vers 16 kHz (après filtrage)
-    for(let p=this.pos;p<x.length;p+=this.ratio){const i=Math.floor(p),f=p-i,y=(x[i]*(1-f))+((x[i+1]!==undefined?x[i+1]:x[i])*f);this.acc.push(y);}
-    this.pos=((this.pos+ (Math.ceil((x.length-this.pos)/this.ratio))*this.ratio) - x.length);
-    if(this.acc.length>=1600){const out=Float32Array.from(this.acc);this.acc=[];
-      const rms=Math.sqrt(this.sumsq/Math.max(1,this.cnt));this.port.postMessage({pcm:out,rms,peak:this.peak},[out.buffer]);this.sumsq=0;this.peak=0;this.cnt=0;}
-    return true;}
-}
-registerProcessor('basirah-capture',Cap);`;
-
-/** Même traitement que le worklet (filtre anti-repliement + décimation linéaire vers 16 kHz, blocs de 1600 échantillons). */
-export class Downsampler {
-  private ratio: number; private acc: number[] = []; private pos = 0; private sumsq = 0; private peak = 0; private cnt = 0;
-  private h: Float32Array; private hist: Float32Array; private lp: boolean;
-  constructor(sampleRate: number) {
-    this.ratio = sampleRate / 16000;
-    const M = 31, fc = 7200 / sampleRate; this.h = new Float32Array(M); let s = 0;
-    for (let i = 0; i < M; i++) { const k = i - (M - 1) / 2, w = 0.42 - 0.5 * Math.cos(2 * Math.PI * i / (M - 1)) + 0.08 * Math.cos(4 * Math.PI * i / (M - 1)); this.h[i] = (k === 0 ? 2 * fc : Math.sin(2 * Math.PI * fc * k) / (Math.PI * k)) * w; s += this.h[i]; }
-    for (let i = 0; i < M; i++) this.h[i] /= s;
+/**
+ * Conversion du micro vers 16 kHz — UNE seule implémentation, écrite en JavaScript simple (Chrome 61+) car elle tourne
+ * à la fois dans l'AudioWorklet (fil audio) et sur le fil principal (repli ScriptProcessorNode, WebView 66 / INMO).
+ *  1. filtre anti-repliement (sinc fenêtré de Blackman, 31 coefficients, coupure 7,2 kHz) : sans lui, tout ce qui
+ *     dépasse 8 kHz se replie dans la bande de la voix ;
+ *  2. interpolation linéaire continue d'un bloc à l'autre : le dernier échantillon du bloc précédent est gardé, la
+ *     position fractionnaire aussi. (L'ancienne version interpolait mal au bord de chaque bloc : à 44,1 kHz, un défaut
+ *     tous les 128 échantillons, soit ~345 fois par seconde.) Le résultat ne dépend donc pas de la taille des blocs ;
+ *  3. sortie en blocs d'exactement 1600 échantillons (0,1 s), avec niveau RMS et crête du son d'origine.
+ */
+export const DOWNSAMPLER_SRC = `class Downsampler {
+  constructor(sampleRate) {
+    this.ratio = sampleRate / 16000; this.acc = []; this.pos = 0; this.last = 0; this.sumsq = 0; this.peak = 0; this.cnt = 0;
+    var M = 31, fc = 7200 / sampleRate, s = 0; this.h = new Float32Array(M);
+    for (var i = 0; i < M; i++) { var k = i - (M - 1) / 2, w = 0.42 - 0.5 * Math.cos(2 * Math.PI * i / (M - 1)) + 0.08 * Math.cos(4 * Math.PI * i / (M - 1));
+      this.h[i] = (k === 0 ? 2 * fc : Math.sin(2 * Math.PI * fc * k) / (Math.PI * k)) * w; s += this.h[i]; }
+    for (var j = 0; j < M; j++) this.h[j] /= s;
     this.hist = new Float32Array(M - 1); this.lp = this.ratio > 1.01;
   }
-  push(input: Float32Array): { pcm: Float32Array; rms: number; peak: number }[] {
-    let x = input; const out: { pcm: Float32Array; rms: number; peak: number }[] = [];
-    for (let i = 0; i < x.length; i++) { const v = x[i]; this.sumsq += v * v; const a = Math.abs(v); if (a > this.peak) this.peak = a; this.cnt++; }
-    if (this.lp) { const M = this.h.length, b = new Float32Array(M - 1 + x.length); b.set(this.hist); b.set(x, M - 1); const y = new Float32Array(x.length);
-      for (let i = 0; i < x.length; i++) { let s = 0; for (let k = 0; k < M; k++) s += this.h[k] * b[i + k]; y[i] = s; } this.hist = b.slice(x.length); x = y; }
-    for (let p = this.pos; p < x.length; p += this.ratio) { const i = Math.floor(p), f = p - i, y = (x[i] * (1 - f)) + ((x[i + 1] !== undefined ? x[i + 1] : x[i]) * f); this.acc.push(y); }
-    this.pos = ((this.pos + (Math.ceil((x.length - this.pos) / this.ratio)) * this.ratio) - x.length);
-    while (this.acc.length >= 1600) { const pcm = Float32Array.from(this.acc.splice(0, 1600)); out.push({ pcm, rms: Math.sqrt(this.sumsq / Math.max(1, this.cnt)), peak: this.peak }); this.sumsq = 0; this.peak = 0; this.cnt = 0; }
+  push(input) {
+    var x = input, out = [], i;
+    for (i = 0; i < x.length; i++) { var v = x[i]; this.sumsq += v * v; var a = Math.abs(v); if (a > this.peak) this.peak = a; this.cnt++; }
+    if (!x.length) return out;
+    if (this.lp) { var M = this.h.length, b = new Float32Array(M - 1 + x.length); b.set(this.hist); b.set(x, M - 1); var y = new Float32Array(x.length);
+      for (i = 0; i < x.length; i++) { var s = 0; for (var k = 0; k < M; k++) s += this.h[k] * b[i + k]; y[i] = s; } this.hist = b.slice(x.length); x = y; }
+    // z[0] = dernier échantillon du bloc précédent : les positions entre deux blocs sont interpolées correctement
+    var z = new Float32Array(x.length + 1); z[0] = this.last; z.set(x, 1);
+    var p = this.pos + 1;
+    while (p < z.length - 1) { var n = Math.floor(p), f = p - n; this.acc.push(z[n] * (1 - f) + z[n + 1] * f); p += this.ratio; }
+    this.pos = p - 1 - x.length; this.last = x[x.length - 1];
+    while (this.acc.length >= 1600) { out.push({ pcm: Float32Array.from(this.acc.splice(0, 1600)), rms: Math.sqrt(this.sumsq / Math.max(1, this.cnt)), peak: this.peak }); this.sumsq = 0; this.peak = 0; this.cnt = 0; }
     return out;
   }
+}`;
+
+const WORKLET = DOWNSAMPLER_SRC + `
+class Cap extends AudioWorkletProcessor {
+  constructor(o) { super(); this.ds = new Downsampler(sampleRate); }
+  process(inp) {
+    var x = inp[0] && inp[0][0]; if (!x) return true;
+    var o = this.ds.push(x); for (var i = 0; i < o.length; i++) this.port.postMessage(o[i], [o[i].pcm.buffer]);
+    return true;
+  }
 }
+registerProcessor('basirah-capture', Cap);`;
+
+export interface DownsamplerLike { push(input: Float32Array): { pcm: Float32Array; rms: number; peak: number }[] }
+/** La même classe sur le fil principal (repli) et dans les tests. */
+export const Downsampler = new Function(DOWNSAMPLER_SRC + '; return Downsampler;')() as new (sampleRate: number) => DownsamplerLike;
 
 export type CaptureStatus = 'stopped' | 'requesting' | 'running' | 'suspended' | 'interrupted';
 export interface CaptureStats { track: { label: string; muted: boolean; enabled: boolean; readyState: string; settings: string } | null; maxPeak: number; status: CaptureStatus; rms: number; peak: number; silentMs: number; buffered: number; dropped: number; permissionRequests: number; streams: number; sampleRate: number | null }
@@ -109,7 +115,7 @@ export class AudioCapture {
     this.set('running', 'capture démarrée');
   }
   private src: MediaStreamAudioSourceNode | null = null; private mute: GainNode | null = null;
-  private sp: ScriptProcessorNode | null = null; private ds: Downsampler | null = null;
+  private sp: ScriptProcessorNode | null = null; private ds: DownsamplerLike | null = null;
   private gotChunk = false; private fbTimer: ReturnType<typeof setTimeout> | null = null;
   /** Mode de capture effectif (pour le diagnostic). */
   mode: 'worklet' | 'script' | null = null;

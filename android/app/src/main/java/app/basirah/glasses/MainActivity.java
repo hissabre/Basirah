@@ -126,6 +126,13 @@ public class MainActivity extends Activity {
     }).build();
     web.setWebViewClient(new WebViewClient() {
       @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest req) { return loader.shouldInterceptRequest(req.getUrl()); }
+      // Liens extérieurs (confidentialité, licences…) : navigateur du système ; la page de l'application reste en place
+      @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest req) {
+        android.net.Uri u = req.getUrl(); if (HOST.equals(u.getHost())) return false;
+        String s = u.getScheme(); if (!"https".equals(s) && !"http".equals(s) && !"mailto".equals(s)) return true;
+        try { startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW, u).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)); } catch (Exception ignored) {}
+        return true;
+      }
       // La page a planté (mémoire) : on la recharge au lieu de fermer l'application
       @Override public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) {
         String why = "L'affichage s'est arrêté" + (Build.VERSION.SDK_INT >= 26 && !d.didCrash() ? " (mémoire insuffisante)" : " (plantage)");
@@ -257,6 +264,7 @@ public class MainActivity extends Activity {
   private final java.util.Set<Integer> learned = java.util.Collections.synchronizedSet(new java.util.HashSet<>());
   final class Keys {
     @android.webkit.JavascriptInterface public boolean isPhone() { return phone(); }
+    @android.webkit.JavascriptInterface public String appVersion() { try { return getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (Exception e) { return ""; } }
     /** Couleur de fond du thème (#rrggbb) derrière les barres système, et icônes adaptées (téléphone). */
     @android.webkit.JavascriptInterface public void setBars(String color, boolean light) {
       if (!phone()) return; final int c; try { c = android.graphics.Color.parseColor(color.trim()); } catch (Throwable e) { return; }

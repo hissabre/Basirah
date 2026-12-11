@@ -23,7 +23,7 @@ import { mkdirSync } from 'node:fs'; mkdirSync('public/installer', { recursive: 
 // Application complète avec l'interface Basirah (basirah-ui.html) + moteur Basirah (pont) : public/app.html
 {
   const OLD = '--target=chrome61'; // anciens affichages Android (INMO Air 2 : Android 9) : syntaxe récente convertie
-  const bjs = execFileSync(ES, ['app/legacy/bridge.ts', '--bundle', '--format=iife', OLD, '--minify'], { maxBuffer: 1 << 26 }).toString();
+  const bjs = execFileSync(ES, ['app/legacy/bridge.ts', '--bundle', '--format=iife', OLD, '--minify', '--loader:.html=text'], { maxBuffer: 1 << 26 }).toString();
   const ui = readFileSync('app/legacy/basirah-ui.html', 'utf8').replace(/<script>([\s\S]*?)<\/script>/g, (m, code) => '<script>' + execFileSync(ES, ['--loader=js', OLD], { input: code, maxBuffer: 1 << 27 }).toString() + '</script>'), i = ui.lastIndexOf('</body>');
   const logo = readFileSync('app/legacy/logo-gold.b64', 'utf8').trim();
   // numéro de version de l'interface (horodatage du commit) : sert aux mises à jour des lunettes par le téléphone
@@ -52,4 +52,14 @@ import { mkdirSync } from 'node:fs'; mkdirSync('public/installer', { recursive: 
   const pako = '<script>' + readFileSync('app/vendor/pako_inflate.min.js', 'utf8') + '</script>';
   out = out.replace('<meta charset="utf-8">', m => m + poly + pako);
   writeFileSync('public/app.html', out); console.log('public/app.html', (out.length / 1e6).toFixed(2), 'Mo');
+}
+
+// Politique de confidentialité publique (lien demandé par Google Play et l'App Store) : même texte que dans l'application
+{
+  const meta = JSON.parse(readFileSync('app/legal/meta.json', 'utf8'));
+  const fill = h => h.split('%%CONTACT%%').join(meta.contact.startsWith('http') ? `<a href="${meta.contact}">${meta.contact}</a>` : `<a href="mailto:${meta.contact}">${meta.contact}</a>`).split('%%DATE%%').join(meta.updated);
+  const page = `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Basirah — Confidentialité / Privacy</title>
+<style>body{max-width:720px;margin:0 auto;padding:24px 18px;font:16px/1.6 system-ui,sans-serif;background:#0b0f0e;color:#eef3f1}h2{color:#e6c36a}a{color:#3fb58a}.sm{color:#7f8d88;font-size:14px}hr{border:0;border-top:1px solid #24302c;margin:36px 0}</style></head>
+<body><p><a href="#en">English below</a></p>${fill(readFileSync('app/legal/privacy.fr.html', 'utf8'))}<hr id="en">${fill(readFileSync('app/legal/privacy.en.html', 'utf8'))}<hr><h2>Crédits et licences / Credits &amp; licences</h2>${readFileSync('app/legal/credits.html', 'utf8')}</body></html>`;
+  writeFileSync('public/privacy.html', page); console.log('public/privacy.html');
 }

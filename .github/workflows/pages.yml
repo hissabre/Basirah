@@ -12,6 +12,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm install
+      - run: npm run typecheck   # garde-fou : tout le code TypeScript (moteur + interface) est vérifié
       - run: npm test
       - run: npm run build:app
       # Modèle Coran publié AVEC l'application (aucun téléchargement externe à l'exécution). Licence MIT (Abdou/quran-asr-tiny).

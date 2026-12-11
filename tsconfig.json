@@ -16,7 +16,9 @@
  },
  "include": [
   "src",
-  "app/main.ts"
+  "app/main.ts",
+  "app/legacy/*.ts",
+  "app/glasses/*.ts"
  ],
  "exclude": [
   "src/eval/cli.ts"
