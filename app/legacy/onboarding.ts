@@ -54,7 +54,8 @@ export function startOnboarding(onDone?: () => void) {
 #ob .ob-skip{background:none;border:0;color:var(--mut,#7f8d88);font-size:15px;padding:10px 6px;min-height:44px}
 #ob .ob-track{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;min-height:0}
 #ob .ob-track::-webkit-scrollbar{display:none}
-#ob .ob-s{flex:0 0 100%;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px;padding:0 4px;min-width:0}
+#ob .ob-s{flex:0 0 100%;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:18px;padding:0 4px;min-width:0;overflow-y:auto}
+#ob .ob-s>:first-child{margin-top:auto}#ob .ob-s>:last-child{margin-bottom:auto} /* centré, mais défilable sur petit écran (le titre n'est plus coupé) */
 #ob .ob-logo{width:min(64vw,300px);filter:drop-shadow(0 0 18px rgba(230,195,106,.25))}
 #ob .ob-art{width:min(70vw,300px);height:auto}
 #ob h2{font-size:clamp(22px,6.4vw,30px);line-height:1.15;margin:0;color:var(--gold,#e6c36a);font-weight:700;text-wrap:balance}

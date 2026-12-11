@@ -332,7 +332,7 @@ body:not(.sg)::before{content:"";position:fixed;inset:0;z-index:0;pointer-events
 #gear{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;background:var(--glass);border:1px solid var(--line);display:grid;place-items:center;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 #gear::before{content:"";width:20px;height:20px;background:var(--fg);-webkit-mask:var(--ico-gear) center/contain no-repeat;mask:var(--ico-gear) center/contain no-repeat}
 :root{--ico-gear:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zm8.4 5.2l1.5 1.2-1.9 3.3-1.8-.7a7.6 7.6 0 0 1-1.6.9l-.3 1.9H11.7l-.3-1.9a7.6 7.6 0 0 1-1.6-.9l-1.8.7-1.9-3.3 1.5-1.2a7.7 7.7 0 0 1 0-1.8L6.1 10.7 8 7.4l1.8.7a7.6 7.6 0 0 1 1.6-.9l.3-1.9h3.8l.3 1.9c.6.2 1.1.5 1.6.9l1.8-.7 1.9 3.3-1.5 1.2c.1.6.1 1.2 0 1.9z' fill-rule='evenodd'/%3E%3C/svg%3E")}
-.ts{top:60px;left:50%;padding:5px 12px;font-size:11.5px;z-index:5}
+.ts{top:60px;left:50%;padding:5px 12px;font-size:11.5px;z-index:5}.ts em{font-style:normal}@media (max-width:520px){body:not(.sg) .ts{top:calc(env(safe-area-inset-top,0px) + 12px);left:86px;transform:none;max-width:calc(100% - 86px - 132px);white-space:nowrap;overflow:hidden;z-index:6}body:not(.sg) .ts .te{display:none}body:not(.sg) .ts span{overflow:hidden;text-overflow:ellipsis;min-width:0}}
 
 /* barre de navigation basse */
 #bar3{display:none!important}
@@ -927,7 +927,7 @@ const ES=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','
 // 1) états de suivi (FR-SR-01)
 const SD={IDLE:['#6b7a76','Inactif'],LISTENING:['#4aa3e8','Écoute'],MATCHED:['#2fbf8f','Position confirmée'],UNCERTAIN:['#e0a526','Incertain'],PAUSED:['#9aa7a3','En pause (position conservée)'],RECOVERING:['#e07a26','Recherche de la position…'],ERROR:['#e05252','Erreur']};
 document.body.insertAdjacentHTML('beforeend','<div class="ts" id="ts" role="status" aria-live="polite"><i></i><span></span></div>');
-window.__paint=()=>paint();function paint(){const b=$('ts');if(!b)return;const d=SD[state];b.querySelector('i').style.background=d[0];b.querySelector('span').textContent=d[1]+(window.__eg?' · '+window.__eg:'');b.dataset.s=state}
+window.__paint=()=>paint();function paint(){const b=$('ts');if(!b)return;const d=SD[state];b.querySelector('i').style.background=d[0];b.querySelector('span').innerHTML=ES(d[1])+(window.__eg?'<em class="te"> · '+ES(window.__eg)+'</em>':'');b.dataset.s=state}
 function log(o){if(cur&&cur.events.length<400)cur.events.push(o)}
 function setS(s){if(s===state)return;const p=state;state=s;paint();log({t:Date.now(),ev:'state',from:p,to:s});if(cur){if(s==='UNCERTAIN')cur.amb++;if(s==='RECOVERING')cur.rec++;if(p==='RECOVERING'&&s==='MATCHED')log({t:Date.now(),ev:'recovered'})}}
 const _r=render;render=function(e){_r(e);const w=W[e],v=V[w.k],now=Date.now();
