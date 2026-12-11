@@ -53,6 +53,8 @@ console.log('\n[Android : exigences Google Play]');
   t('rôle téléphone/lunettes indépendant du nom du paquet', !/endsWith\("\.phone"\)/.test(j) && /new BtLink\(this, web, !phone\(\)\)/.test(j));
   t('retour Android 13+ (OnBackInvokedCallback)', /registerOnBackInvokedCallback/.test(j));
   t('liens extérieurs ouverts hors de l’application', /shouldOverrideUrlLoading/.test(j));
+  t('rapport : écran affiché avant d’assembler le rapport (pas d’écran noir sur appareil lent)', /new Thread\(\(\) -> \{ final String full = diagReport\(why\)/.test(j) && !/diagText = diagReport\(why\)/.test(j));
+  t('écran recréé dans le même processus ≠ arrêt brutal', /prevPid\.equals\(String\.valueOf\(android\.os\.Process\.myPid\(\)\)\)\) return;/.test(j));
   const m = read('android/app/src/main/AndroidManifest.xml');
   t('pas de permission de localisation', !/ACCESS_(FINE|COARSE)_LOCATION/.test(m));
   t('Bluetooth facultatif (installable sans Bluetooth)', /hardware\.bluetooth" android:required="false"/.test(m));

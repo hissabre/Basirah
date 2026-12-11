@@ -24,6 +24,15 @@ struct WebScreen: UIViewRepresentable {
     web.backgroundColor = UIColor(red: 0.043, green: 0.059, blue: 0.055, alpha: 1)
     web.scrollView.contentInsetAdjustmentBehavior = .never // la page gère les marges (env(safe-area-inset-*))
     web.scrollView.bounces = false
+    // journal de la page (erreurs, état du moteur) → journal système : diagnostic et vérification automatique (CI)
+    cfg.userContentController.add(context.coordinator, name: "basirahLog")
+    let probe = """
+    (function(){var L=function(m){try{window.webkit.messageHandlers.basirahLog.postMessage(String(m).slice(0,600))}catch(e){}};
+     window.addEventListener('error',function(e){L('ERREUR '+(e.message||e))});
+     window.addEventListener('unhandledrejection',function(e){L('ERREUR (promesse) '+((e.reason&&e.reason.message)||e.reason))});
+     var last='';setInterval(function(){var s=document.getElementById('ts'),t=document.querySelector('.st,#st');var v=(s?s.textContent:'')+' | '+(t?t.textContent:'');if(v!==last){last=v;L('ETAT '+v)}},1000);})();
+    """
+    cfg.userContentController.addUserScript(WKUserScript(source: probe, injectionTime: .atDocumentEnd, forMainFrameOnly: true))
     web.uiDelegate = context.coordinator
     web.navigationDelegate = context.coordinator
     #if DEBUG
@@ -37,7 +46,8 @@ struct WebScreen: UIViewRepresentable {
   }
   func updateUIView(_ v: WKWebView, context: Context) {}
 
-  final class Coordinator: NSObject, WKUIDelegate, WKNavigationDelegate {
+  final class Coordinator: NSObject, WKUIDelegate, WKNavigationDelegate, WKScriptMessageHandler {
+    func userContentController(_ c: WKUserContentController, didReceive m: WKScriptMessage) { NSLog("BasirahPage %@", String(describing: m.body)) }
     // micro : la page le demande (getUserMedia) ; iOS affiche sa propre autorisation (NSMicrophoneUsageDescription)
     @available(iOS 15.0, *)
     func webView(_ webView: WKWebView, requestMediaCapturePermissionFor origin: WKSecurityOrigin, initiatedByFrame frame: WKFrameInfo,

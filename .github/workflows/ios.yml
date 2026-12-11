@@ -31,9 +31,12 @@ jobs:
           xcrun simctl privacy "$DEV" grant microphone app.basirah.quran || true
           xcrun simctl install "$DEV" "$APP"; xcrun simctl launch "$DEV" app.basirah.quran
           mkdir -p shots; sleep 12; xcrun simctl io "$DEV" screenshot shots/ios-1-start.png
-          sleep 10; xcrun simctl io "$DEV" screenshot shots/ios-2-later.png
-          xcrun simctl spawn "$DEV" log show --last 2m --predicate 'process == "Basirah"' --style compact > shots/log.txt 2>&1 || true
-          tail -40 shots/log.txt
+          sleep 20; xcrun simctl io "$DEV" screenshot shots/ios-2-later.png
+          xcrun simctl spawn "$DEV" log show --last 3m --predicate 'process == "Basirah"' --style compact > shots/log.txt 2>&1 || true
+          grep -h "BasirahPage" shots/log.txt | tail -30 || true
+          # garde-fou : la page s'affiche et le moteur Coran se charge sans erreur
+          grep -q "BasirahPage ETAT" shots/log.txt || { echo "::error::la page Basirah ne s'est pas affichée"; exit 1; }
+          if grep -h "BasirahPage" shots/log.txt | grep -qiE "ERREUR|indisponible|inaccessible|introuvable"; then echo "::warning::erreurs dans la page (voir ci-dessus)"; fi
           cd ios/build/Build/Products/Release-iphonesimulator && zip -qr ../../../../../shots/Basirah-simulator.app.zip Basirah.app
       - uses: actions/upload-artifact@v4
         with: { name: ios, path: shots, retention-days: 7 }

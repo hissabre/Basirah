@@ -48,6 +48,8 @@ public class MainActivity extends Activity {
     String prevPid = "";
     try { String t = new String(readFile(f), "UTF-8"); String[] ls = t.split("\n"); if (ls.length > 0 && ls[0].startsWith("pid ")) prevPid = ls[0].substring(4).trim(); r.append(t.substring(t.indexOf('\n') + 1)); } catch (Exception ignored) {}
     f.delete();
+    // même processus : l'écran a seulement été recréé (« Réessayer », rotation…), ce n'est pas un arrêt
+    if (prevPid.equals(String.valueOf(android.os.Process.myPid()))) return;
     if (Build.VERSION.SDK_INT >= 30) try {
       android.app.ActivityManager am = (android.app.ActivityManager) getSystemService(ACTIVITY_SERVICE);
       java.util.List<android.app.ApplicationExitInfo> l = am.getHistoricalProcessExitReasons(getPackageName(), 0, 1);
@@ -212,12 +214,14 @@ public class MainActivity extends Activity {
   }
   void diagScreen(String why) {
     runOnUiThread(() -> {
-      if (diagOn) return; diagOn = true; diagAt = android.os.SystemClock.uptimeMillis(); diagText = diagReport(why); final boolean asked = why.startsWith("Rapport demandé"); if (!asked) note(this, why);
+      if (diagOn) return; diagOn = true; diagAt = android.os.SystemClock.uptimeMillis(); diagText = why; final boolean asked = why.startsWith("Rapport demandé"); if (!asked) note(this, why);
       android.widget.LinearLayout col = new android.widget.LinearLayout(this); col.setOrientation(android.widget.LinearLayout.VERTICAL); col.setBackgroundColor(0xFF000000); col.setPadding(28, 20, 28, 20);
       android.widget.TextView hd = new android.widget.TextView(this); hd.setText(asked ? "Rapport Basirah" : "Basirah ne démarre pas"); hd.setTextColor(0xFFFFD27A); hd.setTextSize(20); col.addView(hd);
       android.widget.TextView hint = new android.widget.TextView(this); hint.setText("OK (toucher la branche) : envoyer ce rapport (WhatsApp, e-mail…) · Retour : réessayer · ou photographiez l'écran"); hint.setTextColor(0xFFFFD27A); hint.setTextSize(13); col.addView(hint);
       android.widget.ScrollView sv = new android.widget.ScrollView(this); android.widget.TextView body = new android.widget.TextView(this);
-      body.setText(diagText); body.setTextColor(0xFFFFFFFF); body.setTextSize(11); body.setTypeface(android.graphics.Typeface.MONOSPACE); sv.addView(body);
+      body.setText("Préparation du rapport…\n\n" + why); body.setTextColor(0xFFFFFFFF);
+      // le rapport (appareil, journaux) est assemblé hors du fil de l'écran : l'écran s'affiche tout de suite, même sur un appareil lent
+      new Thread(() -> { final String full = diagReport(why); runOnUiThread(() -> { diagText = full; body.setText(full); }); }, "basirah-rapport").start(); body.setTextSize(11); body.setTypeface(android.graphics.Typeface.MONOSPACE); sv.addView(body);
       col.addView(sv, new android.widget.LinearLayout.LayoutParams(-1, 0, 1f));
       android.widget.LinearLayout row = new android.widget.LinearLayout(this);
       android.widget.Button send = new android.widget.Button(this); send.setText("Envoyer le rapport"); send.setOnClickListener(x -> diagShare()); row.addView(send);
