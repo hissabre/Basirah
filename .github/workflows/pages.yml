@@ -32,7 +32,9 @@ jobs:
         run: |
           android/stage-assets.sh
           T="assembleGlassesRelease assembleInmoRelease bundlePhoneRelease"
-          gradle -p android $T --no-daemon -q || { echo "::warning::traducteur natif : compilation impossible, applications sans traducteur hors ligne"; gradle -p android clean $T --no-daemon -q -PnoNative; }
+          # une nouvelle tentative après 60 s si un dépôt de bibliothèques refuse (ex. Maven Central « 429 Too Many Requests »)
+          gradle -p android $T --no-daemon -q || { echo "::warning::échec de construction, nouvelle tentative dans 60 s"; sleep 60; gradle -p android $T --no-daemon -q; } \
+            || { echo "::warning::traducteur natif : compilation impossible, applications sans traducteur hors ligne"; gradle -p android clean $T --no-daemon -q -PnoNative; }
           cp android/app/build/outputs/apk/glasses/release/app-glasses-release.apk public/basirah-glasses.apk
           cp android/app/build/outputs/apk/inmo/release/app-inmo-release.apk public/basirah-inmo.apk
           android/release-phone.sh
