@@ -27,7 +27,7 @@ capture 10-appui-long.png
 capture 11-rapport.png
 === Rechargement de la page, tous les messages du démarrage (25 s) ===
   log.error Failed to load resource: net::ERR_NAME_NOT_RESOLVED https://appassets.androidplatform.net/favicon.ico
-  console.log index Coran 329 ms
+  console.log index Coran 401 ms
 moteur : {"nat":true,"eng":true,"build":"1796871514-46e97e3","wasm":"object","worker":"function","sab":"undefined","aw":"function"}
 ressources en échec : []
 === Débogage de la touche OK dans l'émulateur ===
@@ -40,90 +40,90 @@ getUserMedia direct -> micro ok 1
 capture 12-apres-debug.png
 
 === Historique enregistré par l'application (sonde, incidents) ===
-2026-12-12 01:40:08  Sonde de démarrage :
+2026-12-12 01:50:23  Sonde de démarrage :
 {"ua":"Mozilla/5.0 (Linux; Android 9; Android SDK built for x86_64 Build/PSR1.180720.012; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/66.0.3359.158 Mobile Safari/537.36","vue":"640x480 x1","html":"gl","body":"sg","css":{"min":false,"clamp":false,"dvh":false,"inset":false,"gap":true,"aspect":false},"fn":{"key":"function","back":"function"},"texteVisible":1791,"elements":["span.gh-ar [289,127 61x53 rgb(125, 255, 180) 33.6px] بصيرة","span.gh-lat [279,180 89x13 rgb(125, 255, 180) 10.56px] BASIRAH","span.gh-mar [297,203 46x34 rgb(125, 255, 180) 28.8px] قراءة","span.gh-mfr [244,237 153x43 rgb(125, 255, 180) 43.2px] Lecture","div.gh-st [259,280 122x20 rgb(125, 255, 180) 17.28px] Prêt · hors ligne","div.gh-help [191,300 258x17 rgb(125, 255, 180) 14.4px] Lisez en récitant : le texte suit votre voix.","span [151,331 77x17 rgb(125, 255, 180) 12.48px] écouter","b [152,329 26x19 rgb(125, 255, 180) 12.48px] OK","span [228,331 80x17 rgb(125, 255, 180) 12.48px] verset","b [229,331 38x19 rgb(125, 255, 180) 12.48px] ◀ ▶","span [308,331 78x17 rgb(125, 255, 180) 12.48px] mode","b [309,331 38x19 rgb(125, 255, 180) 12.48px] ▲ ▼","span [386,331 103x17 rgb(125, 255, 180) 12.48px] réglages","b [387,329 47x19 rgb(125, 255, 180) 12.48px] Retour","#st [0,444 640x12 rgb(125, 255, 180) 9.6px] Moteur Basirah prêt (hors ligne).","b [47,36 546x23 rgb(255, 210, 122) 17.472px] L’application s’est arrêtée la dernière fois","pre [47,59 546x324 rgb(255, 255, 255) 10.608px] L'application s'est arrêtée brutalement. Dernières","#cnSend [47,382 145x46 rgb(0, 0, 0) 12.48px] Envoyer le rapport","#cnClose [191,382 82x46 rgb(255, 210, 122) 12.48px] Fermer","#cnMsg [47,428 546x16 rgb(255, 210, 122) 12.48px] OK (toucher la branche) : envoyer · Retour : ferme"]}
 Tailles : écran 640×480 (160 dpi) · vue 640×480 · échelle page 1.0
 Ce que l'application dessine (# = clair, . = sombre) :
 +:#::::::::::::::::::::::::::::::::::::::::::#:+
 :.##########################.................#.:
 :..####################........................:
-:..##+#:##################+....................:
+:..##+####################+....................:
 :..#+############..............................:
-:..#.#################.####....................:
-:..#++#.#######:######:####....................:
+:..#.#################.###+....................:
+:..#++#########:######:####....................:
 :..##+######...................................:
 :..##################+.#:#+:###.:###+:###+.....:
-:..#############.+###+##.#.####+.########+.....:
+:..##################+##.#.####+.########+.....:
+:..:########.##.#####################.##.......:
+:..###.#####.############################+.....:
 :..#########.#############################.....:
-:..###.#####.###.+#######################+.....:
-:..#########.##.#####################.##.......:
-:..##################################:###+.....:
+:..##################+.#:#+:###.:###+:###+.....:
 :..#############....#..........................:
 :..############.###.#..........................:
 :.######.####+#############################..#.:
 +:#::::::::::::::::::::::::::::::::::::::::::#:+
-(557 cases allumées sur 864)
+(558 cases allumées sur 864)
 
-2026-12-12 01:39:51  L'application s'est arrêtée brutalement.
+2026-12-12 01:50:06  L'application s'est arrêtée brutalement.
 Dernières étapes :
-01:39:46  Écouter : chargement du moteur (natif)
-01:39:46  Moteur chargé
-01:39:46  Ouverture du micro
-01:39:46  Micro ouvert, écoute en cours
-01:39:49  Capture micro : AudioWorklet · blocs 25
-01:39:49  Capture micro : AudioWorklet · blocs 28
-01:39:49  Capture micro : AudioWorklet · blocs 30
+01:50:01  Écouter : chargement du moteur (natif)
+01:50:01  Moteur chargé
+01:50:01  Ouverture du micro
+01:50:01  Micro ouvert, écoute en cours
+01:50:03  Capture micro : AudioWorklet · blocs 24
+01:50:04  Capture micro : AudioWorklet · blocs 27
+01:50:04  Capture micro : AudioWorklet · blocs 30
 
 Journal système :
-12-12 01:39:01.642  3025  3025 W ah.glasses.inm: Attempt to remove non-JNI local reference, dumping thread
-12-12 01:39:01.813  3025  3025 W ah.glasses.inm: Attempt to remove non-JNI local reference, dumping thread
-12-12 01:39:01.829  3025  3025 W ah.glasses.inm: Attempt to remove non-JNI local reference, dumping thread
-12-12 01:39:01.881  3025  3025 W ah.glasses.inm: Attempt to remove non-JNI local reference, dumping thread
-12-12 01:39:01.894  3025  3103 E BluetoothAdapter: Bluetooth binder is null
-12-12 01:39:01.895  3025  3103 E BluetoothAdapter: Bluetooth binder is null
-12-12 01:39:01.898  3025  3025 W ah.glasses.inm: Attempt to remove non-JNI local reference, dumping thread
-12-12 01:39:02.614  3025  3025 W ah.glasses.inm: Attempt to remove non-JNI local reference, dumping thread
-12-12 01:39:02.631  3025  3025 W ah.glasses.inm: Attempt to remove non-JNI local reference, dumping thread
-12-12 01:39:03.619  3025  3025 W ah.glasses.inm: Attempt to remove non-JNI local reference, dumping thread
-12-12 01:39:03.635  3025  3025 W ah.glasses.inm: Attempt to remove non-JNI local reference, dumping thread
-12-12 01:39:03.805  3025  3025 W ah.glasses.inm: Attempt to remove non-JNI local reference, dumping thread
-12-12 01:39:04.912  3025  3025 W ah.glasses.inm: Attempt to remove non-JNI local reference, dumping thread
-12-12 01:39:13.536  3025  3025 W ah.glasses.inm: Attempt to remove non-JNI local reference, dumping thread
-12-12 01:39:18.577  3025  3025 W ah.glasses.inm: Attempt to remove non-JNI local reference, dumping thread
-12-12 01:39:21.782  3025  3025 W ah.glasses.inm: Attempt to remove non-JNI local reference, dumping thread
-12-12 01:39:22.905  3025  3064 W cr_media: Requires MODIFY_AUDIO_SETTINGS and RECORD_AUDIO. No audio device will be available for recording
-12-12 01:39:22.909  3025  3064 W cr_media: Requires MODIFY_AUDIO_SETTINGS and RECORD_AUDIO. No audio device will be available for recording
-12-12 01:39:22.923  3025  3025 W ah.glasses.inm: Attempt to remove non-JNI local reference, dumping thread
-12-12 01:39:29.171  3025  3025 W ah.glasses.inm: Attempt to remove non-JNI local reference, dumping thread
-12-12 01:39:29.302  3025  3025 W ah.glasses.inm: Attempt to remove non-JNI local reference, dumping thread
-12-12 01:39:29.314  3025  3025 W ah.glasses.inm: Attempt to remove non-JNI local reference, dumping thread
-12-12 01:39:29.325  3025  3232 W chromium: [WARNING:audio_input_sync_writer.cc(365)] AISW: No room in socket buffer.: Broken pipe (32)
-12-12 01:39:31.426  3025  3025 W ah.glasses.inm: Attempt to remove non-JNI local reference, dumping thread
-12-12 01:39:33.591  3025  3025 W ah.glasses.inm: Attempt to remove non-JNI local reference, dumping thread
-12-12 01:39:35.754  3025  3025 W ah.glasses.inm: Attempt to remove non-JNI local reference, dumping thread
-12-12 01:39:36.913  3025  3025 W ah.glasses.inm: Attempt to remove non-JNI local reference, dumping thread
-12-12 01:39:39.094  3025  3025 W ah.glasses.inm: Attempt to remove non-JNI local reference, dumping thread
-12-12 01:39:39.401  3025  3025 W ah.glasses.inm: Attempt to remove non-JNI local reference, dumping thread
-12-12 01:39:39.656  3025  3025 W ah.glasses.inm: Attempt to remove non-JNI local reference, dumping thread
-12-12 01:39:40.150  3025  3025 W ah.glasses.inm: Attempt to remove non-JNI local reference, dumping thread
-12-12 01:39:41.159  3025  3025 W ah.glasses.inm: Attempt to remove non-JNI local reference, dumping thread
-12-12 01:39:42.198  3025  3327 W chromium: [WARNING:audio_sync_reader.cc(175)] ASR: No room in socket buffer.: Broken pipe (32)
-12-12 01:39:42.219  3025  3025 W ah.glasses.inm: Attempt to remove non-JNI local reference, dumping thread
-12-12 01:39:42.405  3025  3025 W ah.glasses.inm: Attempt to remove non-JNI local reference, dumping thread
-12-12 01:39:44.326  3025  3025 W ah.glasses.inm: Attempt to remove non-JNI local reference, dumping thread
-12-12 01:39:46.130  3025  3025 W ah.glasses.inm: Attempt to remove non-JNI local reference, dumping thread
-12-12 01:39:46.518  3025  3025 W ah.glasses.inm: Attempt to remove non-JNI local reference, dumping thread
-12-12 01:39:46.593  3025  3327 W chromium: [WARNING:audio_sync_reader.cc(175)] ASR: No room in socket buffer.: Broken pipe (32)
-12-12 01:39:46.602  3025  3025 W ah.glasses.inm: Attempt to remove non-JNI local reference, dumping thread
-12-12 01:39:46.771  3025  3025 W ah.glasses.inm: Attempt to remove non-JNI local reference, dumping thread
-12-12 01:39:46.821  3025  3025 W ah.glasses.inm: Attempt to remove non-JNI local reference, dumping thread
-12-12 01:39:46.832  3025  3327 W chromium: [WARNING:audio_syn
+12-12 01:49:16.665  3152  3152 W ah.glasses.inm: Attempt to remove non-JNI local reference, dumping thread
+12-12 01:49:16.683  3152  3152 W ah.glasses.inm: Attempt to remove non-JNI local reference, dumping thread
+12-12 01:49:16.686  3152  3230 E BluetoothAdapter: Bluetooth binder is null
+12-12 01:49:16.688  3152  3230 E BluetoothAdapter: Bluetooth binder is null
+12-12 01:49:16.701  3152  3152 W ah.glasses.inm: Attempt to remove non-JNI local reference, dumping thread
+12-12 01:49:17.110  3152  3152 W ah.glasses.inm: Attempt to remove non-JNI local reference, dumping thread
+12-12 01:49:17.126  3152  3152 W ah.glasses.inm: Attempt to remove non-JNI local reference, dumping thread
+12-12 01:49:17.756  3152  3152 W ah.glasses.inm: Attempt to remove non-JNI local reference, dumping thread
+12-12 01:49:19.529  3152  3152 W ah.glasses.inm: Attempt to remove non-JNI local reference, dumping thread
+12-12 01:49:27.398  3152  3152 W ah.glasses.inm: Attempt to remove non-JNI local reference, dumping thread
+12-12 01:49:32.606  3152  3152 W ah.glasses.inm: Attempt to remove non-JNI local reference, dumping thread
+12-12 01:49:35.863  3152  3152 W ah.glasses.inm: Attempt to remove non-JNI local reference, dumping thread
+12-12 01:49:37.006  3152  3195 W cr_media: Requires MODIFY_AUDIO_SETTINGS and RECORD_AUDIO. No audio device will be available for recording
+12-12 01:49:37.011  3152  3195 W cr_media: Requires MODIFY_AUDIO_SETTINGS and RECORD_AUDIO. No audio device will be available for recording
+12-12 01:49:37.041  3152  3152 W ah.glasses.inm: Attempt to remove non-JNI local reference, dumping thread
+12-12 01:49:43.340  3152  3152 W ah.glasses.inm: Attempt to remove non-JNI local reference, dumping thread
+12-12 01:49:43.485  3152  3152 W ah.glasses.inm: Attempt to remove non-JNI local reference, dumping thread
+12-12 01:49:43.499  3152  3344 W chromium: [WARNING:audio_input_sync_writer.cc(365)] AISW: No room in socket buffer.: Broken pipe (32)
+12-12 01:49:43.521  3152  3152 W ah.glasses.inm: Attempt to remove non-JNI local reference, dumping thread
+12-12 01:49:45.667  3152  3152 W ah.glasses.inm: Attempt to remove non-JNI local reference, dumping thread
+12-12 01:49:47.867  3152  3152 W ah.glasses.inm: Attempt to remove non-JNI local reference, dumping thread
+12-12 01:49:50.048  3152  3152 W ah.glasses.inm: Attempt to remove non-JNI local reference, dumping thread
+12-12 01:49:51.241  3152  3152 W ah.glasses.inm: Attempt to remove non-JNI local reference, dumping thread
+12-12 01:49:53.492  3152  3152 W ah.glasses.inm: Attempt to remove non-JNI local reference, dumping thread
+12-12 01:49:54.039  3152  3152 W ah.glasses.inm: Attempt to remove non-JNI local reference, dumping thread
+12-12 01:49:54.277  3152  3152 W ah.glasses.inm: Attempt to remove non-JNI local reference, dumping thread
+12-12 01:49:54.534  3152  3152 W ah.glasses.inm: Attempt to remove non-JNI local reference, dumping thread
+12-12 01:49:55.531  3152  3152 W ah.glasses.inm: Attempt to remove non-JNI local reference, dumping thread
+12-12 01:49:56.637  3152  3440 W chromium: [WARNING:audio_sync_reader.cc(175)] ASR: No room in socket buffer.: Broken pipe (32)
+12-12 01:49:56.644  3152  3152 W ah.glasses.inm: Attempt to remove non-JNI local reference, dumping thread
+12-12 01:49:56.780  3152  3152 W ah.glasses.inm: Attempt to remove non-JNI local reference, dumping thread
+12-12 01:49:58.762  3152  3152 W ah.glasses.inm: Attempt to remove non-JNI local reference, dumping thread
+12-12 01:50:00.574  3152  3152 W ah.glasses.inm: Attempt to remove non-JNI local reference, dumping thread
+12-12 01:50:01.015  3152  3152 W ah.glasses.inm: Attempt to remove non-JNI local reference, dumping thread
+12-12 01:50:01.033  3152  3152 W ah.glasses.inm: Attempt to remove non-JNI local reference, dumping thread
+12-12 01:50:01.116  3152  3152 W ah.glasses.inm: Attempt to remove non-JNI local reference, dumping thread
+12-12 01:50:01.128  3152  3440 W chromium: [WARNING:audio_sync_reader.cc(175)] ASR: No room in socket buffer.: Broken pipe (32)
+12-12 01:50:01.281  3152  3195 W chromium: [WARNING:audio_sync_reader.cc(175)] ASR: No room in socket buffer.: Broken pipe (32)
+12-12 01:50:01.285  3152  3152 W ah.glasses.inm: Attempt to remove non-JNI local reference, dumping thread
+12-12 01:50:01.304  3152  3152 W ah.glasses.inm: Attempt to remove non-JNI local reference, dumping thread
+12-12 01:50:01.404  3152  3152 W ah.glasses.inm: Attempt to remove non-JNI local reference, dumping thread
+12-12 01:50:01.413  3152  3440 W chromium: [WARNING:audio_sync_reader.cc(175)] ASR: No room in socket buffer.: Broken pipe (32)
+12-12 01:50:01.572 
 
-2026-12-12 01:39:29  Autorisation du micro accordée.
+2026-12-12 01:49:43  Autorisation du micro accordée.
 
-2026-12-12 01:39:22  Demande d'autorisation du micro affichée (fenêtre d'Android).
+2026-12-12 01:49:37  Demande d'autorisation du micro affichée (fenêtre d'Android).
 
-2026-12-12 01:39:13  Sonde de démarrage :
+2026-12-12 01:49:27  Sonde de démarrage :
 {"ua":"Mozilla/5.0 (Linux; Android 9; Android SDK built for x86_64 Build/PSR1.180720.012; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/66.0.3359.158 Mobile Safari/537.36","vue":"640x480 x1","html":"gl","body":"sg","css":{"min":false,"clamp":false,"dvh":false,"inset":false,"gap":true,"aspect":false},"fn":{"key":"function","back":"function"},"texteVisible":161,"elements":["span.gh-ar [289,127 61x53 rgb(125, 255, 180) 33.6px] بصيرة","span.gh-lat [279,180 89x13 rgb(125, 255, 180) 10.56px] BASIRAH","span.gh-mar [295,203 51x34 rgb(125, 255, 180) 28.8px] صلاة","span.gh-mfr [259,237 122x43 rgb(125, 255, 180) 43.2px] Prière","div.gh-st [259,280 122x20 rgb(125, 255, 180) 17.28px] Prêt · hors ligne","div.gh-help [169,300 303x17 rgb(125, 255, 180) 14.4px] Suivez la récitation de l’imam, verset par verset.","span [151,331 77x17 rgb(125, 255, 180) 12.48px] écouter","b [152,329 26x19 rgb(125, 255, 180) 12.48px] OK","span [228,331 80x17 rgb(125, 255, 180) 12.48px] verset","b [229,331 38x19 rgb(125, 255, 180) 12.48px] ◀ ▶","span [308,331 78x17 rgb(125, 255, 180) 12.48px] mode","b [309,331 38x19 rgb(125, 255, 180) 12.48px] ▲ ▼","span [386,331 103x17 rgb(125, 255, 180) 12.48px] réglages","b [387,329 47x19 rgb(125, 255, 180) 12.48px] Retour","#st [0,444 640x12 rgb(125, 255, 180) 9.6px] Moteur Basirah prêt (hors ligne)."]}
 Tailles : écran 640×480 (160 dpi) · vue 640×480 · échelle page 1.0
 Ce que l'application dessine (# = clair, . = sombre) :
@@ -149,106 +149,105 @@ Ce que l'application dessine (# = clair, . = sombre) :
 
 
 === Journal (erreurs page et appli) ===
-I/ActivityManager( 1894): START u0 {flg=0x10000000 cmp=app.basirah.glasses.inmo/app.basirah.glasses.MainActivity} from uid 2000
-I/ActivityManager( 1894): Start proc 3025:app.basirah.glasses.inmo/u0a67 for activity app.basirah.glasses.inmo/app.basirah.glasses.MainActivity
-I/WebViewFactory( 3025): Loading com.android.webview version 66.0.3359.158 (code 336015865)
-I/chromium( 3025): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
-W/cr_ChildProcLH( 3025): Create a new ChildConnectionAllocator with package name = com.android.webview, sandboxed = true
-I/cr_BrowserStartup( 3025): Initializing chromium process, singleProcess=false
-I/ActivityManager( 1894): Start proc 3048:com.android.webview:sandboxed_process0/u0i0 for webview_service app.basirah.glasses.inmo/org.chromium.content.app.SandboxedProcessService0
-I/LoadedApk( 3048): No resource references to update in package com.android.webview
-E/chromium( 3025): [ERROR:devtools_http_handler.cc(292)] Cannot start http server for devtools. Stop devtools.
-W/cr_CrashFileManager( 3025): /data/user/0/app.basirah.glasses.inmo/cache/WebView/Crash Reports does not exist or is not a directory
-I/chromium( 3048): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
-W/SurfaceFlinger( 1742): Attempting to set client state on removed layer: Surface(name=AppWindowToken{743389 token=Token{19fbe90 ActivityRecord{a7c0553 u0 app.basirah.glasses.inmo/app.basirah.glasses.MainActivity t6}}})/@0x1bf2ef2 - animation-leash#0
-W/SurfaceFlinger( 1742): Attempting to destroy on removed layer: Surface(name=AppWindowToken{743389 token=Token{19fbe90 ActivityRecord{a7c0553 u0 app.basirah.glasses.inmo/app.basirah.glasses.MainActivity t6}}})/@0x1bf2ef2 - animation-leash#0
-I/ActivityManager( 1894): Displayed app.basirah.glasses.inmo/app.basirah.glasses.MainActivity: +453ms
-I/chatty  ( 3025): uid=10067(app.basirah.glasses.inmo) identical 2 lines
-W/SurfaceFlinger( 1742): Attempting to set client state on removed layer: Splash Screen app.basirah.glasses.inmo#0
-W/SurfaceFlinger( 1742): Attempting to destroy on removed layer: Splash Screen app.basirah.glasses.inmo#0
-I/chatty  ( 3025): uid=10067(app.basirah.glasses.inmo) identical 36 lines
-I/chatty  ( 3025): uid=10067(app.basirah.glasses.inmo) identical 34 lines
-I/chatty  ( 3025): uid=10067(app.basirah.glasses.inmo) identical 14 lines
-I/chatty  ( 3025): uid=10067(app.basirah.glasses.inmo) identical 27 lines
-I/chatty  ( 3025): uid=10067(app.basirah.glasses.inmo) identical 24 lines
-I/chatty  ( 3025): uid=10067(app.basirah.glasses.inmo) identical 9 lines
-I/chromium( 3025): [INFO:CONSOLE(2621)] "index Coran", source: https://appassets.androidplatform.net/assets/www/app.html?glasses=1&inmo=1 (2621)
-I/chatty  ( 3025): uid=10067(app.basirah.glasses.inmo) identical 2 lines
-I/chatty  ( 3025): uid=10067(app.basirah.glasses.inmo) identical 41 lines
-I/chatty  ( 3025): uid=10067(app.basirah.glasses.inmo) identical 57 lines
-I/chatty  ( 3025): uid=10067(app.basirah.glasses.inmo) identical 9 lines
-I/chromium( 3048): [INFO:audio_latency.cc(136)] audioHardwareBufferSize = 2308
-W/chromium( 3048): [WARNING:PushPullFIFO.cpp(190)] PushPullFIFO: underflow while pulling (underflowCount=1, availableFrames=0, requestedFrames=2308, fifoLength=12288)
-W/chromium( 3025): [WARNING:audio_input_sync_writer.cc(365)] AISW: No room in socket buffer.: Broken pipe (32)
-I/chromium( 3048): [INFO:audio_latency.cc(136)] audioHardwareBufferSize = 2308
-W/chromium( 3048): [WARNING:PushPullFIFO.cpp(190)] PushPullFIFO: underflow while pulling (underflowCount=1, availableFrames=0, requestedFrames=2308, fifoLength=12288)
-I/chatty  ( 3025): uid=10067(app.basirah.glasses.inmo) identical 1 line
-I/chatty  ( 3025): uid=10067(app.basirah.glasses.inmo) identical 1 line
-W/chromium( 3025): [WARNING:audio_sync_reader.cc(175)] ASR: No room in socket buffer.: Broken pipe (32)
-I/chromium( 3048): [INFO:audio_latency.cc(136)] audioHardwareBufferSize = 2308
-W/chromium( 3048): [WARNING:PushPullFIFO.cpp(190)] PushPullFIFO: underflow while pulling (underflowCount=1, availableFrames=0, requestedFrames=2308, fifoLength=12288)
-W/chromium( 3025): [WARNING:audio_sync_reader.cc(175)] ASR: No room in socket buffer.: Broken pipe (32)
-I/chromium( 3048): [INFO:audio_latency.cc(136)] audioHardwareBufferSize = 2308
-W/chromium( 3048): [WARNING:PushPullFIFO.cpp(190)] PushPullFIFO: underflow while pulling (underflowCount=1, availableFrames=0, requestedFrames=2308, fifoLength=12288)
-W/chromium( 3025): [WARNING:audio_sync_reader.cc(175)] ASR: No room in socket buffer.: Broken pipe (32)
-I/chromium( 3048): [INFO:audio_latency.cc(136)] audioHardwareBufferSize = 2308
-W/chromium( 3048): [WARNING:PushPullFIFO.cpp(190)] PushPullFIFO: underflow while pulling (underflowCount=1, availableFrames=0, requestedFrames=2308, fifoLength=12288)
-I/PackageManager.DexOptimizer( 1894): Running dexopt (dexoptNeeded=1) on: /data/app/app.basirah.glasses.inmo-RdaUcahQlsO9k6UENeybtw==/base.apk pkg=app.basirah.glasses.inmo isa=x86_64 dexoptFlags=boot_complete,debuggable,public,enable_hidden_api_checks targetFilter=verify oatDir=/data/app/app.basirah.glasses.inmo-RdaUcahQlsO9k6UENeybtw==/oat classLoaderContext=PCL[]
-V/installed( 1748): DexInv: --- BEGIN '/data/app/app.basirah.glasses.inmo-RdaUcahQlsO9k6UENeybtw==/base.apk' ---
-I/dex2oat ( 3451): /system/bin/dex2oat --input-vdex-fd=-1 --output-vdex-fd=10 --compiler-filter=verify --debuggable --classpath-dir=/data/app/app.basirah.glasses.inmo-RdaUcahQlsO9k6UENeybtw== --class-loader-context=PCL[] --generate-mini-debug-info --compact-dex-level=none --compilation-reason=boot
-V/installed( 1748): DexInv: --- END '/data/app/app.basirah.glasses.inmo-RdaUcahQlsO9k6UENeybtw==/base.apk' (success) ---
-I/BackgroundDexOptService( 1894): Pinning optimized code {app.basirah.glasses.inmo}
-I/chatty  ( 3025): uid=10067(app.basirah.glasses.inmo) identical 15 lines
-I/chatty  ( 3025): uid=10067(app.basirah.glasses.inmo) identical 17 lines
-I/chatty  ( 3025): uid=10067(app.basirah.glasses.inmo) identical 38 lines
-I/chatty  ( 3025): uid=10067(app.basirah.glasses.inmo) identical 46 lines
-I/ActivityManager( 1894): Force stopping app.basirah.glasses.inmo appid=10067 user=0: from pid 3500
-I/ActivityManager( 1894): Killing 3025:app.basirah.glasses.inmo/u0a67 (adj 0): stop app.basirah.glasses.inmo
-W/ActivityManager( 1894): Force removing ActivityRecord{a7c0553 u0 app.basirah.glasses.inmo/app.basirah.glasses.MainActivity t6}: app died, no saved state
-I/ActivityManager( 1894): Killing 3048:com.android.webview:sandboxed_process0/u0a67i0 (adj 0): isolated not needed
-I/ActivityManager( 1894): START u0 {flg=0x10000000 cmp=app.basirah.glasses.inmo/app.basirah.glasses.MainActivity} from uid 2000
-I/ActivityManager( 1894): Start proc 3509:app.basirah.glasses.inmo/u0a67 for activity app.basirah.glasses.inmo/app.basirah.glasses.MainActivity
-I/WebViewFactory( 3509): Loading com.android.webview version 66.0.3359.158 (code 336015865)
-I/chromium( 3509): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
-W/cr_ChildProcLH( 3509): Create a new ChildConnectionAllocator with package name = com.android.webview, sandboxed = true
-I/cr_BrowserStartup( 3509): Initializing chromium process, singleProcess=false
-I/ActivityManager( 1894): Start proc 3530:com.android.webview:sandboxed_process0/u0i1 for webview_service app.basirah.glasses.inmo/org.chromium.content.app.SandboxedProcessService0
-I/LoadedApk( 3530): No resource references to update in package com.android.webview
-W/cr_CrashFileManager( 3509): /data/user/0/app.basirah.glasses.inmo/cache/WebView/Crash Reports does not exist or is not a directory
-E/chromium( 3509): [ERROR:devtools_http_handler.cc(292)] Cannot start http server for devtools. Stop devtools.
-I/chromium( 3530): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
-I/ActivityManager( 1894): Displayed app.basirah.glasses.inmo/app.basirah.glasses.MainActivity: +338ms
-W/SurfaceFlinger( 1742): Attempting to set client state on removed layer: Splash Screen app.basirah.glasses.inmo#0
-W/SurfaceFlinger( 1742): Attempting to destroy on removed layer: Splash Screen app.basirah.glasses.inmo#0
-I/chatty  ( 3509): uid=10067(app.basirah.glasses.inmo) identical 3 lines
-I/chatty  ( 3509): uid=10067(app.basirah.glasses.inmo) identical 1 line
-I/chatty  ( 3509): uid=10067(app.basirah.glasses.inmo) identical 12 lines
-I/chatty  ( 3509): uid=10067(app.basirah.glasses.inmo) identical 53 lines
-I/chatty  ( 3509): uid=10067(app.basirah.glasses.inmo) identical 43 lines
-I/chatty  ( 3509): uid=10067(app.basirah.glasses.inmo) identical 11 lines
-I/chatty  ( 3509): uid=10067(app.basirah.glasses.inmo) identical 18 lines
-I/chromium( 3509): [INFO:CONSOLE(2621)] "index Coran", source: https://appassets.androidplatform.net/assets/www/app.html?glasses=1&inmo=1 (2621)
-I/chatty  ( 3509): uid=10067(app.basirah.glasses.inmo) identical 12 lines
-I/chatty  ( 3509): uid=10067(app.basirah.glasses.inmo) identical 23 lines
-I/chatty  ( 3509): uid=10067(app.basirah.glasses.inmo) identical 58 lines
-I/chatty  ( 3509): uid=10067(app.basirah.glasses.inmo) identical 21 lines
-I/chatty  ( 3509): uid=10067(app.basirah.glasses.inmo) identical 56 lines
-I/chatty  ( 3509): uid=10067(app.basirah.glasses.inmo) identical 23 lines
-I/chatty  ( 3509): uid=10067(app.basirah.glasses.inmo) identical 34 lines
-I/chatty  ( 3509): uid=10067(app.basirah.glasses.inmo) identical 10 lines
-I/chatty  ( 3509): uid=10067(app.basirah.glasses.inmo) identical 20 lines
-I/chromium( 3509): [INFO:CONSOLE(2621)] "index Coran", source: https://appassets.androidplatform.net/assets/www/app.html?glasses=1&inmo=1 (2621)
-I/chatty  ( 3509): uid=10067(app.basirah.glasses.inmo) identical 23 lines
-I/chatty  ( 3509): uid=10067(app.basirah.glasses.inmo) identical 57 lines
-I/chatty  ( 3509): uid=10067(app.basirah.glasses.inmo) identical 58 lines
-I/chromium( 3530): [INFO:audio_latency.cc(136)] audioHardwareBufferSize = 2308
-W/chromium( 3530): [WARNING:PushPullFIFO.cpp(190)] PushPullFIFO: underflow while pulling (underflowCount=1, availableFrames=0, requestedFrames=2308, fifoLength=12288)
-I/chatty  ( 3509): uid=10067(app.basirah.glasses.inmo) identical 29 lines
-I/chatty  ( 3509): uid=10067(app.basirah.glasses.inmo) identical 57 lines
-I/chatty  ( 3509): uid=10067(app.basirah.glasses.inmo) identical 57 lines
-I/chatty  ( 3509): uid=10067(app.basirah.glasses.inmo) identical 57 lines
-I/chatty  ( 3509): uid=10067(app.basirah.glasses.inmo) identical 57 lines
-I/chatty  ( 3509): uid=10067(app.basirah.glasses.inmo) identical 57 lines
-I/chatty  ( 3509): uid=10067(app.basirah.glasses.inmo) identical 7 lines
-W/chromium( 3509): [WARNING:audio_sync_reader.cc(175)] ASR: No room in socket buffer.: Broken pipe (32)
-I/chatty  ( 3509): uid=10067(app.basirah.glasses.inmo) identical 17 lines
+I/ActivityManager( 1981): START u0 {flg=0x10000000 cmp=app.basirah.glasses.inmo/app.basirah.glasses.MainActivity} from uid 2000
+I/ActivityManager( 1981): Start proc 3152:app.basirah.glasses.inmo/u0a67 for activity app.basirah.glasses.inmo/app.basirah.glasses.MainActivity
+I/WebViewFactory( 3152): Loading com.android.webview version 66.0.3359.158 (code 336015865)
+I/chromium( 3152): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+W/cr_ChildProcLH( 3152): Create a new ChildConnectionAllocator with package name = com.android.webview, sandboxed = true
+I/cr_BrowserStartup( 3152): Initializing chromium process, singleProcess=false
+I/ActivityManager( 1981): Start proc 3174:com.android.webview:sandboxed_process0/u0i0 for webview_service app.basirah.glasses.inmo/org.chromium.content.app.SandboxedProcessService0
+I/LoadedApk( 3174): No resource references to update in package com.android.webview
+E/chromium( 3152): [ERROR:devtools_http_handler.cc(292)] Cannot start http server for devtools. Stop devtools.
+W/cr_CrashFileManager( 3152): /data/user/0/app.basirah.glasses.inmo/cache/WebView/Crash Reports does not exist or is not a directory
+W/SurfaceFlinger( 1928): Attempting to set client state on removed layer: Surface(name=AppWindowToken{9d42a0a token=Token{cfd6a75 ActivityRecord{1b90dac u0 app.basirah.glasses.inmo/app.basirah.glasses.MainActivity t6}}})/@0x3f139dc - animation-leash#0
+W/SurfaceFlinger( 1928): Attempting to destroy on removed layer: Surface(name=AppWindowToken{9d42a0a token=Token{cfd6a75 ActivityRecord{1b90dac u0 app.basirah.glasses.inmo/app.basirah.glasses.MainActivity t6}}})/@0x3f139dc - animation-leash#0
+I/chromium( 3174): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+I/ActivityManager( 1981): Displayed app.basirah.glasses.inmo/app.basirah.glasses.MainActivity: +530ms
+W/SurfaceFlinger( 1928): Attempting to set client state on removed layer: Splash Screen app.basirah.glasses.inmo#0
+W/SurfaceFlinger( 1928): Attempting to destroy on removed layer: Splash Screen app.basirah.glasses.inmo#0
+I/chatty  ( 3152): uid=10067(app.basirah.glasses.inmo) identical 10 lines
+I/chatty  ( 3152): uid=10067(app.basirah.glasses.inmo) identical 50 lines
+I/chatty  ( 3152): uid=10067(app.basirah.glasses.inmo) identical 1 line
+I/chatty  ( 3152): uid=10067(app.basirah.glasses.inmo) identical 47 lines
+I/chatty  ( 3152): uid=10067(app.basirah.glasses.inmo) identical 35 lines
+I/chatty  ( 3152): uid=10067(app.basirah.glasses.inmo) identical 17 lines
+I/chatty  ( 3152): uid=10067(app.basirah.glasses.inmo) identical 31 lines
+I/chromium( 3152): [INFO:CONSOLE(2621)] "index Coran", source: https://appassets.androidplatform.net/assets/www/app.html?glasses=1&inmo=1 (2621)
+I/chatty  ( 3152): uid=10067(app.basirah.glasses.inmo) identical 23 lines
+I/chatty  ( 3152): uid=10067(app.basirah.glasses.inmo) identical 36 lines
+I/chromium( 3174): [INFO:audio_latency.cc(136)] audioHardwareBufferSize = 2308
+W/chromium( 3174): [WARNING:PushPullFIFO.cpp(190)] PushPullFIFO: underflow while pulling (underflowCount=1, availableFrames=0, requestedFrames=2308, fifoLength=12288)
+W/chromium( 3152): [WARNING:audio_input_sync_writer.cc(365)] AISW: No room in socket buffer.: Broken pipe (32)
+I/chromium( 3174): [INFO:audio_latency.cc(136)] audioHardwareBufferSize = 2308
+W/chromium( 3174): [WARNING:PushPullFIFO.cpp(190)] PushPullFIFO: underflow while pulling (underflowCount=1, availableFrames=0, requestedFrames=2308, fifoLength=12288)
+I/chatty  ( 3152): uid=10067(app.basirah.glasses.inmo) identical 2 lines
+W/chromium( 3152): [WARNING:audio_sync_reader.cc(175)] ASR: No room in socket buffer.: Broken pipe (32)
+I/chromium( 3174): [INFO:audio_latency.cc(136)] audioHardwareBufferSize = 2308
+W/chromium( 3174): [WARNING:PushPullFIFO.cpp(190)] PushPullFIFO: underflow while pulling (underflowCount=1, availableFrames=0, requestedFrames=2308, fifoLength=12288)
+W/chromium( 3152): [WARNING:audio_sync_reader.cc(175)] ASR: No room in socket buffer.: Broken pipe (32)
+I/chromium( 3174): [INFO:audio_latency.cc(136)] audioHardwareBufferSize = 2308
+W/chromium( 3152): [WARNING:audio_sync_reader.cc(175)] ASR: No room in socket buffer.: Broken pipe (32)
+W/chromium( 3174): [WARNING:PushPullFIFO.cpp(190)] PushPullFIFO: underflow while pulling (underflowCount=1, availableFrames=0, requestedFrames=2308, fifoLength=12288)
+W/chromium( 3152): [WARNING:audio_sync_reader.cc(175)] ASR: No room in socket buffer.: Broken pipe (32)
+I/chromium( 3174): [INFO:audio_latency.cc(136)] audioHardwareBufferSize = 2308
+W/chromium( 3152): [WARNING:audio_sync_reader.cc(175)] ASR: No room in socket buffer.: Broken pipe (32)
+W/chromium( 3174): [WARNING:PushPullFIFO.cpp(190)] PushPullFIFO: underflow while pulling (underflowCount=1, availableFrames=0, requestedFrames=2308, fifoLength=12288)
+I/chatty  ( 3152): uid=10067(app.basirah.glasses.inmo) identical 52 lines
+I/chatty  ( 3152): uid=10067(app.basirah.glasses.inmo) identical 22 lines
+I/chatty  ( 3152): uid=10067(app.basirah.glasses.inmo) identical 3 lines
+I/chatty  ( 3152): uid=10067(app.basirah.glasses.inmo) identical 27 lines
+I/chatty  ( 3152): uid=10067(app.basirah.glasses.inmo) identical 8 lines
+I/ActivityManager( 1981): Force stopping app.basirah.glasses.inmo appid=10067 user=0: from pid 3603
+I/ActivityManager( 1981): Killing 3152:app.basirah.glasses.inmo/u0a67 (adj 0): stop app.basirah.glasses.inmo
+W/ActivityManager( 1981): Force removing ActivityRecord{1b90dac u0 app.basirah.glasses.inmo/app.basirah.glasses.MainActivity t6}: app died, no saved state
+I/ActivityManager( 1981): Killing 3174:com.android.webview:sandboxed_process0/u0a67i0 (adj 0): isolated not needed
+I/ActivityManager( 1981): START u0 {flg=0x10000000 cmp=app.basirah.glasses.inmo/app.basirah.glasses.MainActivity} from uid 2000
+I/ActivityManager( 1981): Start proc 3611:app.basirah.glasses.inmo/u0a67 for activity app.basirah.glasses.inmo/app.basirah.glasses.MainActivity
+I/WebViewFactory( 3611): Loading com.android.webview version 66.0.3359.158 (code 336015865)
+I/chromium( 3611): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+W/cr_ChildProcLH( 3611): Create a new ChildConnectionAllocator with package name = com.android.webview, sandboxed = true
+I/cr_BrowserStartup( 3611): Initializing chromium process, singleProcess=false
+I/ActivityManager( 1981): Start proc 3632:com.android.webview:sandboxed_process0/u0i1 for webview_service app.basirah.glasses.inmo/org.chromium.content.app.SandboxedProcessService0
+I/LoadedApk( 3632): No resource references to update in package com.android.webview
+E/chromium( 3611): [ERROR:devtools_http_handler.cc(292)] Cannot start http server for devtools. Stop devtools.
+W/cr_CrashFileManager( 3611): /data/user/0/app.basirah.glasses.inmo/cache/WebView/Crash Reports does not exist or is not a directory
+I/chromium( 3632): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+I/ActivityManager( 1981): Displayed app.basirah.glasses.inmo/app.basirah.glasses.MainActivity: +452ms
+W/SurfaceFlinger( 1928): Attempting to set client state on removed layer: Splash Screen app.basirah.glasses.inmo#0
+W/SurfaceFlinger( 1928): Attempting to destroy on removed layer: Splash Screen app.basirah.glasses.inmo#0
+I/chatty  ( 3611): uid=10067(app.basirah.glasses.inmo) identical 1 line
+I/chatty  ( 3611): uid=10067(app.basirah.glasses.inmo) identical 49 lines
+I/chatty  ( 3611): uid=10067(app.basirah.glasses.inmo) identical 57 lines
+I/chatty  ( 3611): uid=10067(app.basirah.glasses.inmo) identical 51 lines
+I/chatty  ( 3611): uid=10067(app.basirah.glasses.inmo) identical 5 lines
+I/chatty  ( 3611): uid=10067(app.basirah.glasses.inmo) identical 47 lines
+I/chromium( 3611): [INFO:CONSOLE(2621)] "index Coran", source: https://appassets.androidplatform.net/assets/www/app.html?glasses=1&inmo=1 (2621)
+I/chatty  ( 3611): uid=10067(app.basirah.glasses.inmo) identical 8 lines
+I/chatty  ( 3611): uid=10067(app.basirah.glasses.inmo) identical 54 lines
+I/PackageManager.DexOptimizer( 1981): Running dexopt (dexoptNeeded=1) on: /data/app/app.basirah.glasses.inmo-knjHCZNq-Anbzi8szvnE3Q==/base.apk pkg=app.basirah.glasses.inmo isa=x86_64 dexoptFlags=boot_complete,debuggable,public,enable_hidden_api_checks targetFilter=verify oatDir=/data/app/app.basirah.glasses.inmo-knjHCZNq-Anbzi8szvnE3Q==/oat classLoaderContext=PCL[]
+V/installed( 1760): DexInv: --- BEGIN '/data/app/app.basirah.glasses.inmo-knjHCZNq-Anbzi8szvnE3Q==/base.apk' ---
+I/dex2oat ( 3694): /system/bin/dex2oat --input-vdex-fd=-1 --output-vdex-fd=10 --compiler-filter=verify --debuggable --classpath-dir=/data/app/app.basirah.glasses.inmo-knjHCZNq-Anbzi8szvnE3Q== --class-loader-context=PCL[] --generate-mini-debug-info --compact-dex-level=none --compilation-reason=boot
+V/installed( 1760): DexInv: --- END '/data/app/app.basirah.glasses.inmo-knjHCZNq-Anbzi8szvnE3Q==/base.apk' (success) ---
+I/BackgroundDexOptService( 1981): Pinning optimized code {app.basirah.glasses.inmo}
+I/chatty  ( 3611): uid=10067(app.basirah.glasses.inmo) identical 33 lines
+I/chatty  ( 3611): uid=10067(app.basirah.glasses.inmo) identical 57 lines
+I/chatty  ( 3611): uid=10067(app.basirah.glasses.inmo) identical 57 lines
+I/chatty  ( 3611): uid=10067(app.basirah.glasses.inmo) identical 15 lines
+I/chatty  ( 3611): uid=10067(app.basirah.glasses.inmo) identical 33 lines
+I/chromium( 3611): [INFO:CONSOLE(2621)] "index Coran", source: https://appassets.androidplatform.net/assets/www/app.html?glasses=1&inmo=1 (2621)
+I/chatty  ( 3611): uid=10067(app.basirah.glasses.inmo) identical 5 lines
+I/chatty  ( 3611): uid=10067(app.basirah.glasses.inmo) identical 1 line
+I/chatty  ( 3611): uid=10067(app.basirah.glasses.inmo) identical 54 lines
+I/chatty  ( 3611): uid=10067(app.basirah.glasses.inmo) identical 23 lines
+I/chromium( 3632): [INFO:audio_latency.cc(136)] audioHardwareBufferSize = 2308
+W/chromium( 3632): [WARNING:PushPullFIFO.cpp(190)] PushPullFIFO: underflow while pulling (underflowCount=1, availableFrames=0, requestedFrames=2308, fifoLength=12288)
+I/chatty  ( 3611): uid=10067(app.basirah.glasses.inmo) identical 26 lines
+I/chatty  ( 3611): uid=10067(app.basirah.glasses.inmo) identical 57 lines
+I/chatty  ( 3611): uid=10067(app.basirah.glasses.inmo) identical 57 lines
+I/chatty  ( 3611): uid=10067(app.basirah.glasses.inmo) identical 57 lines
+I/chatty  ( 3611): uid=10067(app.basirah.glasses.inmo) identical 4 lines
+I/chatty  ( 3611): uid=10067(app.basirah.glasses.inmo) identical 51 lines
+I/chatty  ( 3611): uid=10067(app.basirah.glasses.inmo) identical 57 lines
+I/chatty  ( 3611): uid=10067(app.basirah.glasses.inmo) identical 26 lines
+W/chromium( 3611): [WARNING:audio_sync_reader.cc(175)] ASR: No room in socket buffer.: Broken pipe (32)
+I/chatty  ( 3611): uid=10067(app.basirah.glasses.inmo) identical 1 line
