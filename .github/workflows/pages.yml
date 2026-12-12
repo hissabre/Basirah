@@ -2,7 +2,7 @@
 # NB : GitHub Pages pour un dépôt PRIVÉ exige un compte payant ; sinon utiliser Netlify/Cloudflare (voir LISEZ-MOI-DEPLOIEMENT.md).
 name: build-and-deploy
 on: { push: { branches: [main, phone-launch] }, workflow_dispatch: {} }
-permissions: { contents: read, pages: write, id-token: write }
+permissions: { contents: write, pages: write, id-token: write }  # contents: write = pré-version de test des branches
 concurrency: { group: 'pages-${{ github.ref }}', cancel-in-progress: true }
 jobs:
   build:
@@ -41,10 +41,17 @@ jobs:
       # Garde-fous : identifiants, API 36, moteur natif par processeur, alignement 16 Ko. Un échec bloque la publication.
       - name: Vérifier les applications Android
         run: android/check-apks.sh
-      - name: Applications (branche de test)
+      # Branche de test : les applications sont publiées en pré-version GitHub (lien fixe, pour les tester sur un ordinateur)
+      #   https://github.com/<dépôt>/releases/download/test-<branche>/basirah-phone.apk
+      - name: Pré-version de test (branche)
         if: github.ref != 'refs/heads/main'
-        uses: actions/upload-artifact@v4
-        with: { name: android, path: 'public/*.ap[kb]', retention-days: 7, compression-level: 0 }
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          T="test-${GITHUB_REF_NAME}"
+          gh release delete "$T" --yes --cleanup-tag -R "$GITHUB_REPOSITORY" || true
+          gh release create "$T" --prerelease --target "$GITHUB_SHA" -R "$GITHUB_REPOSITORY" \
+            --title "Test ${GITHUB_REF_NAME} (${GITHUB_SHA::7})" --notes "Versions de test de la branche ${GITHUB_REF_NAME} — non publiées sur les stores." \
+            $(ls public/basirah-*.apk public/basirah-quran.aab 2>/dev/null)
       - uses: actions/upload-pages-artifact@v3
         with: { path: public }
   deploy:
