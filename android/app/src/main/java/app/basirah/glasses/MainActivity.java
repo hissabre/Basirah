@@ -134,9 +134,11 @@ public class MainActivity extends Activity {
     link = new BtLink(this, web, !getPackageName().endsWith(".phone")); web.addJavascriptInterface(link, "BasirahLink");
     web.loadUrl(getString(R.string.start_url));
     pageReady = false; final WebView started = web;
-    new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> { if (!pageReady && web == started && !isFinishing()) diagScreen("L'interface n'a pas démarré après 40 secondes."); }, 40000);
-    // Sonde automatique : 15 s après le démarrage, l'écran montre-t-il vraiment quelque chose ? Sinon, écran de secours.
-    new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(this::probeScreen, 15000);
+    new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> { if (!pageReady && web == started && !isFinishing()) diagScreen("L'interface n'a pas démarré après 75 secondes."); }, 75000);
+    // Sonde automatique : 20 s après le démarrage, l'écran montre-t-il vraiment quelque chose ? Sur un processeur lent
+    // (INMO Air 2 : environ 12 s de préparation), elle réessaie jusqu'à 4 fois, 10 s d'écart, avant l'écran de secours.
+    probeTry = 0;
+    new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(this::probeScreen, 20000);
   }
   static final String PROBE = "(function(){try{var o={},W=innerWidth,H=innerHeight;o.ua=navigator.userAgent;o.vue=W+'x'+H+' x'+devicePixelRatio;o.html=document.documentElement.className;o.body=document.body?document.body.className:'(pas de body)';var S=window.CSS&&CSS.supports;o.css={min:!!(S&&CSS.supports('width','min(1px,2px)')),clamp:!!(S&&CSS.supports('width','clamp(1px,2px,3px)')),dvh:!!(S&&CSS.supports('height','1dvh')),inset:!!(S&&CSS.supports('inset','0')),gap:!!(S&&CSS.supports('gap','1px')),aspect:!!(S&&CSS.supports('aspect-ratio','1'))};o.fn={key:typeof window.basirahKey,back:typeof window.basirahBack};var n=0,list=[],all=document.body?document.body.getElementsByTagName('*'):[];for(var i=0;i<all.length&&list.length<25;i++){var e=all[i],t='';for(var c=e.firstChild;c;c=c.nextSibling)if(c.nodeType===3)t+=c.nodeValue;t=t.replace(/\\s+/g,' ').trim();if(!t)continue;var r=e.getBoundingClientRect(),cs=getComputedStyle(e);var vis=r.width>0&&r.height>0&&r.right>0&&r.bottom>0&&r.left<W&&r.top<H&&cs.visibility!=='hidden'&&cs.display!=='none'&&parseFloat(cs.opacity)>0.05;if(!vis)continue;var hidden=false;for(var p=e;p&&p!==document.body;p=p.parentElement){var ps=getComputedStyle(p);if(ps.display==='none'||ps.visibility==='hidden'||parseFloat(ps.opacity)<0.05){hidden=true;break}}if(hidden)continue;n+=t.length;list.push((e.id?'#'+e.id:e.tagName.toLowerCase()+(e.className&&e.className.baseVal===undefined?'.'+String(e.className).split(' ')[0]:''))+' ['+Math.round(r.left)+','+Math.round(r.top)+' '+Math.round(r.width)+'x'+Math.round(r.height)+' '+cs.color+' '+cs.fontSize+'] '+t.slice(0,50))}o.texteVisible=n;o.elements=list;return JSON.stringify(o)}catch(x){return 'ERREUR SONDE '+x}})()";
   volatile String probeText = ""; private final java.util.ArrayDeque<String> inputLog = new java.util.ArrayDeque<>();
@@ -154,19 +156,31 @@ public class MainActivity extends Activity {
       b.recycle(); return o + "(" + lit + " cases allumées sur " + cols * rows + ")";
     } catch (Throwable t) { return "(capture impossible : " + t + ")"; }
   }
+  int probeTry = 0; static final int PROBE_RETRIES = 4;
+  /** Encore un essai plus tard (préparation lente) ? Vrai si un nouvel essai est programmé. */
+  private boolean probeAgain(WebView w, String why) {
+    if (probeTry >= PROBE_RETRIES || web != w || diagOn || isFinishing()) return false;
+    probeTry++; logInput("sonde " + probeTry + "/" + PROBE_RETRIES + " : " + why + " · nouvel essai dans 10 s");
+    new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(this::probeScreen, 10000); return true;
+  }
   void probeScreen() {
-    if (web == null || diagOn || isFinishing()) return; final WebView w = web; final boolean[] answered = { false };
+    if (web == null || diagOn || isFinishing()) return; final WebView w = web; final boolean[] answered = { false }, timedOut = { false };
     w.evaluateJavascript(PROBE, v -> {
+      if (timedOut[0]) return; // réponse arrivée après le délai : l'essai suivant est déjà programmé
       answered[0] = true; String t = v == null ? "" : v;
       try { if (t.startsWith("\"")) t = new org.json.JSONTokener(t).nextValue().toString(); } catch (Throwable ignored) {}
       probeText = t + "\nTailles : écran " + screenDesc() + " · vue " + w.getWidth() + "×" + w.getHeight() + " · échelle page " + w.getScale() + "\nCe que l'application dessine (# = clair, . = sombre) :\n" + snapshot(w);
-      try { new Keys().hist("Sonde de démarrage :\n" + probeText); } catch (Throwable ignored) {}
+      try { new Keys().hist("Sonde de démarrage (essai " + (probeTry + 1) + ") :\n" + probeText); } catch (Throwable ignored) {}
       int vis = -1; try { vis = new org.json.JSONObject(t).optInt("texteVisible", -1); } catch (Throwable ignored) {}
-      if (inmo() && vis >= 4 && probeText.contains("(0 cases allumées")) diagScreen("L'interface a du texte mais rien n'est dessiné à l'écran (détection automatique).");
-      else if (vis >= 0 && vis < 4) diagScreen("L'écran de l'interface reste vide (aucun texte visible après 15 s : détection automatique).");
-      else if (vis < 0) diagScreen("L'interface ne répond pas correctement (sonde : " + (t.length() > 120 ? t.substring(0, 120) : t) + ").");
+      String why = null;
+      if (inmo() && vis >= 4 && probeText.contains("(0 cases allumées")) why = "L'interface a du texte mais rien n'est dessiné à l'écran (détection automatique).";
+      else if (vis >= 0 && vis < 4) why = "L'écran de l'interface reste vide (aucun texte visible après " + (20 + 10 * probeTry) + " s : détection automatique).";
+      else if (vis < 0) why = "L'interface ne répond pas correctement (sonde : " + (t.length() > 120 ? t.substring(0, 120) : t) + ").";
+      if (why != null && !probeAgain(w, why)) diagScreen(why);
     });
-    new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> { if (!answered[0] && web == w) diagScreen("L'interface est figée (pas de réponse en 5 s)."); }, 5000);
+    new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> {
+      if (!answered[0] && web == w) { timedOut[0] = true; if (!probeAgain(w, "pas de réponse en 5 s")) diagScreen("L'interface est figée (pas de réponse en 5 s, " + (probeTry + 1) + " essais)."); }
+    }, 5000);
   }
   // ── Écran de secours, sans la page : montre pourquoi l'application ne démarre pas et permet d'envoyer le rapport ──
   volatile boolean pageReady = false; private final StringBuilder consoleErrs = new StringBuilder(); private String diagText = ""; private boolean diagOn = false;
